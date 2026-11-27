@@ -59,13 +59,33 @@ Done:
 Pending, Adarsh runs on the Mac (tick when done):
 - [x] Private repo created on GitHub: `tiwari-adarsh0830/borrowed-style-borrowed-facts`
       (empty, created Nov 26). Named after the paper title, not `nlp-final-project`.
-- [ ] Commit the session 2 changes, push `main`, invite Sheetal as collaborator.
-- [ ] `./setup_local.sh 2>&1 | tee setup_local.log` (expect `mps True` and `5 passed`).
+- [x] Session 2 changes committed (`a4183a6`) and `main` pushed to `origin`
+      (https://github.com/tiwari-adarsh0830/borrowed-style-borrowed-facts). 2 commits on GitHub.
+- [ ] Invite Sheetal as collaborator (repo Settings > Collaborators); she must accept.
+- [x] `./setup_local.sh` ran clean on the Mac (log: `setup_local.log`, gitignored, no errors
+      or warnings). `.venv` on Python 3.13.5: torch 2.15.0 (`mps True`), spaCy 3.8.18,
+      en_core_web_sm 3.8.0, sentence-transformers 6.3.0. `5 passed`. Versions are not
+      pinned in `requirements.txt`; these are the ones to cite in the report.
+
+On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
+- `sacctmgr show assoc`: accounts ds_ga_1003-2026sp, ds_ga_1006_001-2026fa,
+  `ds_ga_1011-2026fa` (active), users. No partition restriction listed on the association.
+- `sinfo -s`: `c24m170-a100-2` exists (91 of 100 nodes idle). Also `c12m85-a100-1` and
+  `a100-4-std`. Whether the NLP account is accepted there is proven by the first job.
+- `scontrol show partition c24m170-a100-2`: AllowAccounts=ALL, AllowQos=ALL, no MaxTime.
+- `/scratch/at7095` on burst holds only `tulip`. gpt-oss-20b weights are already there:
+  `/scratch/at7095/tulip/models/gpt-oss-20b` (reuse, do not download again). Tulip also has
+  `envs/`, `miniforge3/` and working sbatch files (`run_full_1gpu.sbatch`,
+  `run_r8_2gpu.sbatch`, `setup_cb.sbatch`). Do not modify anything under `tulip/`.
+- `/scratch` is a shared 48T filesystem at 97% (1.8T free).
+- Tulip env on burst uses vLLM 0.30.0 (python 3.11). `hpc/setup_env.sh` now pins
+  `vllm==0.30.0`, symlinks the Tulip weights when present (else downloads), skips steps
+  that already ran, and ends by running the tests.
 
 ## Next: start here
 
 1. Finish the two pending items above if they are not ticked.
-2. On burst (OOD terminal): confirm the partition (`sinfo -s`), clone the repo (private,
+2. On burst (OOD Jupyter terminal; partition already checked above): clone the repo (private,
    so it needs a GitHub token that covers `borrowed-style-borrowed-facts`), run `hpc/setup_env.sh`,
    upload `data/processed/` (11 MB, gitignored) through OOD Files into the repo folder.
 3. Smoke test: `LIMIT=5 sbatch hpc/gen_gptoss20b.sbatch`; read 10 raw outputs to confirm
