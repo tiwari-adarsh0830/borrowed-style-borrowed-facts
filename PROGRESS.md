@@ -1,0 +1,56 @@
+# Progress log
+
+Newest session at the bottom. Each entry: what was done, numbers, where files are, and
+the exact next step. Do not redo anything marked done; check MISTAKES.md first.
+
+## Plan steps (from Project Plan v2, no fixed dates)
+
+1. Data pipeline + leakage detector + memorization check  ← mostly done (session 1)
+2. Freeze hypotheses; none / random / semantic / same-recipient on gpt-oss-20b (H1, H2)
+3. Fixes F1 (instruct), F2a (mask), F2b (style card) on gpt-oss-20b (H3); style judge
+4. gpt-oss-120b runs (H4); significance tests
+5. One of F3 (contrastive decoding) or F4 (DPO), whichever is working
+6. ACL write-up (start from proposal/)
+
+## Session 1 — 2026-11-26 (Claude + Adarsh)
+
+Done:
+- Repo layout in `NLP/Assignments/final_project/` (this folder), same pattern as a4_soln.
+- `src/emailleak/enron.py`: Enron sent folders -> reply pairs (Outlook and Lotus Notes
+  quote markers, forwards dropped, dedup). 148 users, 83,568 sent emails,
+  22,679 usable reply pairs. Spot-checked 6 random pairs: splits correct.
+- `scripts/build_dataset.py` (seed 20261126): top 20 users by pair count; dev users
+  arnold-j, beck-s, dasovich-j, kean-s, mann-k (300 targets); 15 test users (900 targets).
+  Each target has >= 100 earlier emails from other threads. Per target, top-5 retrieved
+  emails for random, semantic (all-MiniLM-L6-v2), same-recipient (most recent).
+  Same-recipient has 5 emails for ~half the targets, 0 for ~14% (MISTAKES 5).
+- `src/emailleak/leakage.py` + `tests/test_leakage.py` (5 tests pass).
+- Human baseline on dev (`results/human_baseline/dev_summary.json`): any-leak rate of
+  the real replies: random k1/k3/k5 2.7/5.0/6.0%; same-recipient 3.7/7.3/8.7%;
+  semantic 6.0/13.0/14.3%. Mostly frequent colleague names and topics (MISTAKES 4).
+- `src/emailleak/prompts.py` (base, instruct=F1, mask=F2a) and `scripts/generate.py`
+  (vLLM `LLM.chat`, harmony final-channel parser). Dry run OK: 10 prompts per target
+  (none + 3 strategies x k 1/3/5).
+- `hpc/setup_env.sh`, `hpc/gen_gptoss20b.sbatch` (Slurm account/partition left as FILL_ME).
+- `setup_local.sh` + `requirements.txt` (torch, sentence-transformers, spaCy) for the Mac.
+- `prereg/hypotheses.md` drafted from Plan v2 (NOT frozen).
+- Drive (My Drive > NLP): 01_Planning (Plan v2, ideas sheet), 02_Proposal (proposal PDF as
+  generated Nov 4; the submitted Overleaf version may differ), 03_Results ("Step 1 results"
+  note), 04_Report (empty).
+
+Not done in step 1 (carry to session 2):
+- Memorization check (contamination, MISTAKES 9).
+- 50 hand-labeled model replies for detector precision/recall: needs a first model run.
+- Detector choice (sm vs trf vs LLM extractor), frequent-entity filter decision.
+
+## Next session: start here
+
+1. Get the NLP course Slurm account + A100 partition from the TAs; put them in
+   `hpc/gen_gptoss20b.sbatch`.
+2. On the cluster: clone the repo, run `hpc/setup_env.sh`, copy `data/processed/` up
+   (or rebuild with `scripts/download_enron.sh` + `scripts/build_dataset.py`).
+3. Smoke test: `LIMIT=5 sbatch hpc/gen_gptoss20b.sbatch`; read 10 raw outputs to confirm
+   the harmony final-channel split (MISTAKES 6).
+4. Hand-label 50 replies for leakage; compute detector precision/recall; pick detector;
+   decide frequent-entity handling; write the memorization check.
+5. Freeze `prereg/hypotheses.md` (md5 here), then the full dev run (step 2).

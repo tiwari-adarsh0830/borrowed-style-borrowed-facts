@@ -1,0 +1,9 @@
+# Local / CPU pipeline (data building, retrieval, leakage scoring, tests).
+# Generation runs on the cluster with vLLM: see hpc/setup_env.sh (vLLM installs its own CUDA torch).
+torch>=2.2
+sentence-transformers>=3.0
+spacy>=3.7
+rank_bm25
+numpy
+pandas
+pytest

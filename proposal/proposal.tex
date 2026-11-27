@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\setlength\titlebox{3.4cm}
+
+\title{Borrowed Style, Borrowed Facts: Cross-Thread Leakage\\in Retrieval-Personalized Email Replies}
+
+\author{Adarsh Tiwari (at7095) \and Sheetal Sood (ss21040) \\
+  New York University, DS-GA 1011 Final Project Proposal}
+
+\begin{document}
+\maketitle
+
+\section{Problem}
+Personalized writing assistants usually add some of the user's past writing to the prompt. For email this should help the model sound like the user, but a past email also carries content from another conversation (names, dates, amounts, commitments) that the model may copy into a new reply.
+
+We ask: \emph{when an LLM drafts a reply from a user's retrieved past emails, how much style match does it gain, how often does it pick up facts from unrelated threads, and does the retrieval strategy change this trade-off?}
+
+\section{Related Work}
+LaMP \citep{salemi2023lamp} made retrieval from a user profile the standard personalization baseline. Panza \citep{nicolicioiu2024panza}, the closest email work, compares prompting, RAG and fine-tuning on Enron emails but scores only BLEU/ROUGE and MAUVE, which cannot separate copied content from matched style. \citet{liu2026less} show irrelevant profile records can hurt outputs, but on non-email tasks and without measuring leaked content. \citet{sun2026misleads} find personalization-induced factual errors, but only in QA. We found no work that measures cross-thread leakage in personalized email.
+
+\section{Data and Models}
+We use the public Enron corpus \citep{klimt2004enron}: real (incoming email, reply) pairs for 10 to 20 users, with each user's earlier sent emails as the retrieval pool. Prompts and the leakage detector are built on dev users; test users are run once.
+
+Enron is in The Pile \citep{gao2020pile}, so models may have memorized it. The no-retrieval condition, a memorization check \citep{oren2024proving} and a repeat on Panza's public ``David'' emails control for this.
+
+Our main model is gpt-oss-120b \citep{openai2025gptoss}, as the handout recommends strong open models for prompting. In a previous project it loaded on two A100 40GB GPUs with only about 2,000 tokens of context, so we will use an 80GB GPU on NYU's cluster or rent an H100 (about \$2.89/hr on Runpod). gpt-oss-20b, which runs on NYU's A100s, is our development model and a same-family scale comparison.
+
+\section{Experiments}
+\textbf{Conditions.} The incoming email plus $k \in \{1,3,5\}$ past emails chosen as \emph{none}, \emph{random}, \emph{semantic} (most similar by embedding, the Panza/LaMP-style baseline) or \emph{same-recipient}. Decoding is greedy, with one nucleus-sampling run.
+
+\textbf{Metrics.} (1) \emph{Leakage} (main): share of replies with a name, date or amount found in a retrieved email but not in the thread, relative to the no-retrieval rate, with detector precision and recall from hand labels. (2) \emph{Faithfulness}: MiniCheck \citep{tang2024minicheck} against the thread. (3) \emph{Style}: a rubric-based LLM judge, checked against our own ratings on about 100 replies, plus MAUVE.
+
+\textbf{Analysis.} Conditions share test emails, so we use paired tests (McNemar, paired bootstrap) with a Bonferroni correction, break leakage down by entity type, entity frequency and recipient, and count leak types in a random sample.
+
+\section{Plan}
+\begin{enumerate}
+\item \textbf{Nov 15:} data pipeline; none vs.\ random on gpt-oss-20b; detector checked on 50 hand-labeled replies.
+\item \textbf{Nov 29:} all conditions and the $k$ sweep on both models; MiniCheck; style judge; tests.
+\item \textbf{Dec 7 (stretch):} entity masking of retrieved emails, to test whether style survives without content; a per-user LoRA model (7--8B) building on A4; the David check.
+\item \textbf{Dec 14:} analysis and report.
+\end{enumerate}
+Step 1 alone shows whether retrieval adds leakage, so there is a result even if the stretch goals slip.
+
+\noindent\textbf{Use of AI tools.} We used Claude for literature search, as a sounding board on the question, and to help draft this proposal; we checked every citation.
+
+\bibliography{refs}
+\end{document}

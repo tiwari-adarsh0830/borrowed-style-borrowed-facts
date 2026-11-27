@@ -1,0 +1,34 @@
+#!/bin/bash
+# Step 2: generate replies on the dev set with gpt-oss-20b on 2x A100 40GB.
+# FILL IN the NLP course account and partition (do NOT use the capstone ds_ga_1006 account).
+# Submit from the repo root on the cluster:  sbatch hpc/gen_gptoss20b.sbatch
+#SBATCH --job-name=fp_gen20b
+#SBATCH --account=FILL_ME_NLP_ACCOUNT
+#SBATCH --partition=FILL_ME_A100_PARTITION
+#SBATCH --gres=gpu:2
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=150G
+#SBATCH --time=03:00:00
+#SBATCH --output=/scratch/%u/nlp_fp/logs/gen20b_%j.out
+#SBATCH --error=/scratch/%u/nlp_fp/logs/gen20b_%j.out
+
+echo "start $(date) on $(hostname)"
+BASE=/scratch/$USER/nlp_fp
+source $BASE/miniforge3/etc/profile.d/conda.sh
+conda activate $BASE/envs/fp
+export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
+export LD_PRELOAD=$CONDA_PREFIX/lib/libstdc++.so.6
+export VLLM_USE_FLASHINFER_SAMPLER=0
+export HF_HOME=$BASE/.hf HF_HUB_OFFLINE=1
+export TP=2 MAXLEN=16384
+nvidia-smi --query-gpu=name,memory.total --format=csv
+
+SPLIT=${SPLIT:-dev}
+VARIANT=${VARIANT:-base}
+LIMIT=${LIMIT:-0}
+python scripts/generate.py --split $SPLIT --variant $VARIANT --limit $LIMIT \
+  --model $BASE/models/gpt-oss-20b \
+  --strategies none random semantic same_recipient --ks 1 3 5 \
+  --out results/gen/${SPLIT}_${VARIANT}_gptoss20b.jsonl
+python scripts/score_leakage.py --gen results/gen/${SPLIT}_${VARIANT}_gptoss20b.jsonl --split $SPLIT
+echo "done $(date)"
