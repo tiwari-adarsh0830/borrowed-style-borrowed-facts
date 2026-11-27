@@ -1,10 +1,13 @@
 #!/bin/bash
 # Step 2: generate replies on the dev set with gpt-oss-20b on 2x A100 40GB.
-# FILL IN the NLP course account and partition (do NOT use the capstone ds_ga_1006 account).
+# Runs on NYU HPC Cloud Bursting (OOD: https://ood.burst.hpc.nyu.edu/), NOT Torch.
+# Account: NLP Brightspace announcement, Oct 7 2026 (do NOT use the capstone ds_ga_1006 account).
+# Partition: c24m170-a100-2 = 2x A100 40GB in the burst partition table. Not yet confirmed for
+# the NLP account: check partitions.pdf (Brightspace, Oct 14) or `sinfo -s` before the first job.
 # Submit from the repo root on the cluster:  sbatch hpc/gen_gptoss20b.sbatch
 #SBATCH --job-name=fp_gen20b
-#SBATCH --account=FILL_ME_NLP_ACCOUNT
-#SBATCH --partition=FILL_ME_A100_PARTITION
+#SBATCH --account=ds_ga_1011-2026fa
+#SBATCH --partition=c24m170-a100-2
 #SBATCH --gres=gpu:2
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=150G

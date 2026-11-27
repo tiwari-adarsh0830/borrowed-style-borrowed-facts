@@ -43,14 +43,34 @@ Not done in step 1 (carry to session 2):
 - 50 hand-labeled model replies for detector precision/recall: needs a first model run.
 - Detector choice (sm vs trf vs LLM extractor), frequent-entity filter decision.
 
-## Next session: start here
+## Session 2 — 2026-11-26 (Claude + Adarsh)
 
-1. Get the NLP course Slurm account + A100 partition from the TAs; put them in
-   `hpc/gen_gptoss20b.sbatch`.
-2. On the cluster: clone the repo, run `hpc/setup_env.sh`, copy `data/processed/` up
-   (or rebuild with `scripts/download_enron.sh` + `scripts/build_dataset.py`).
+Done:
+- Slurm account found, no need to ask the TAs: `ds_ga_1011-2026fa` on NYU HPC Cloud
+  Bursting, 300 GPU hours per student. Source: Brightspace announcement "GPU access for
+  coursework" (Oct 7 2026). Access is through OOD, https://ood.burst.hpc.nyu.edu/ (VPN
+  off campus). Coursework must not run on Torch (MISTAKES 11, 12).
+- `hpc/gen_gptoss20b.sbatch`: account filled in; partition set to `c24m170-a100-2`
+  (2x A100 40GB). The partition name comes from the burst partition table in the capstone
+  announcement (Sep 15). NOT yet confirmed for the NLP account: check `partitions.pdf`
+  (Brightspace NLP announcement, Oct 14) or `sinfo -s` on burst before the first job.
+- Comments in `hpc/setup_env.sh` and `README.md` now say Cloud Bursting, not Torch.
+
+Pending, Adarsh runs on the Mac (tick when done):
+- [x] Private repo created on GitHub: `tiwari-adarsh0830/borrowed-style-borrowed-facts`
+      (empty, created Nov 26). Named after the paper title, not `nlp-final-project`.
+- [ ] Commit the session 2 changes, push `main`, invite Sheetal as collaborator.
+- [ ] `./setup_local.sh 2>&1 | tee setup_local.log` (expect `mps True` and `5 passed`).
+
+## Next: start here
+
+1. Finish the two pending items above if they are not ticked.
+2. On burst (OOD terminal): confirm the partition (`sinfo -s`), clone the repo (private,
+   so it needs a GitHub token that covers `borrowed-style-borrowed-facts`), run `hpc/setup_env.sh`,
+   upload `data/processed/` (11 MB, gitignored) through OOD Files into the repo folder.
 3. Smoke test: `LIMIT=5 sbatch hpc/gen_gptoss20b.sbatch`; read 10 raw outputs to confirm
-   the harmony final-channel split (MISTAKES 6).
+   the harmony final-channel split (MISTAKES 6). Burst shuts down instances after 20 min
+   of low GPU use, so do not leave an idle GPU session open.
 4. Hand-label 50 replies for leakage; compute detector precision/recall; pick detector;
    decide frequent-entity handling; write the memorization check.
 5. Freeze `prereg/hypotheses.md` (md5 here), then the full dev run (step 2).

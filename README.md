@@ -28,7 +28,7 @@ final_project/
     score_leakage.py    leak rates per condition
   hpc/
     setup_env.sh        one-time cluster env (vLLM, spaCy) + gpt-oss weights
-    gen_gptoss20b.sbatch  step 2 job (fill in the NLP account/partition)
+    gen_gptoss20b.sbatch  step 2 job (NYU Cloud Bursting, 2x A100 40GB)
   tests/              pytest
   results/            small summaries (committed); big generation files ignored
   report/             final ACL paper (start from proposal/)

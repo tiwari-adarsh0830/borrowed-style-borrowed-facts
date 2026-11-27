@@ -1,5 +1,6 @@
 #!/bin/bash
-# One-time environment on NYU cloud bursting / Torch (run on a CPU node, inside your scratch).
+# One-time environment on NYU HPC Cloud Bursting (run on a CPU node, inside your scratch).
+# Not Torch: the course announcement (Oct 7 2026) says coursework must not run there.
 # vLLM brings its own CUDA torch build, so do NOT pip install torch separately here.
 # Fixes carried over from the Tulip capstone runs (Sep-Oct 2026):
 #   - export LD_PRELOAD=$CONDA_PREFIX/lib/libstdc++.so.6   (libstdc++ version error otherwise)

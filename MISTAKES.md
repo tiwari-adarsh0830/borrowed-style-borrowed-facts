@@ -48,3 +48,13 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
 10. **Proposal/Overleaf** (2026-11-04). The ACL .tex needs acl.sty, acl_natbib.bst and
     refs.bib next to it; a new Overleaf project compiles its own blank main.tex until
     the main document is switched.
+
+11. **The Slurm account was already announced; session 1 said "ask the TAs"**
+    (2026-11-26). It is `ds_ga_1011-2026fa`, in the Brightspace announcement "GPU access
+    for coursework" (Oct 7). Before writing "unknown, ask someone" in PROGRESS.md, search
+    the course announcements (they arrive by email from Brightspace).
+
+12. **No coursework on Torch** (announcement Oct 7 2026). All final project jobs go on
+    NYU HPC Cloud Bursting through OOD (https://ood.burst.hpc.nyu.edu/). Session 1 notes
+    and `hpc/setup_env.sh` mentioned Torch as an option; that was wrong and is removed.
+    Burst also shuts down instances after 20 minutes of low GPU utilization.
