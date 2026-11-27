@@ -131,18 +131,43 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   ordered in blocks of 60 per user, so `--stride 30 --offset 7` gives 10 targets, 2 per dev
   user, 100 prompts, none of them the 5 smoke-test targets. The sbatch takes `STRIDE` and
   `OFFSET`. Dry run checked on the Mac side.
+- Pilot submitted on burst: job 44660, `STRIDE=30,OFFSET=7,REASONING=low` (code at
+  `6b72109`). Output will be `results/gen/dev_base_gptoss20b_rlow_s30o7.jsonl`.
+- `scripts/make_label_sheet.py` (new): samples N replies that had retrieved emails (fixed
+  seed) and writes a blind labeling sheet (`_sheet.md`), a CSV to fill in (`_labels.csv`)
+  and a key (`_key.jsonl`) under `results/labels/`. Tested on fake replies only.
+- Pilot result (job 44660, 10 targets, 2 per dev user, reasoning low, temperature 0):
+  **no final answer in 0 of 100**, no retries. So the decoding setup holds across all 5 dev
+  users. Detector flags (any-leak, n=10 per cell, detector NOT yet validated): none 0;
+  random k1/k3/k5 0/0/0; same_recipient 0.2/0.1/0.4; semantic 0.3/0.2/0.2. Do not report
+  these: 10 replies per cell, one same_recipient target has 0 retrieved emails (MISTAKES 5),
+  and the detector may be flagging common names and topics (MISTAKES 4). The hand labels
+  decide what these flags are worth.
+- Pilot file copied to the Mac (`results/gen/dev_base_gptoss20b_rlow_s30o7.jsonl`,
+  gitignored) and checked: 100 rows, 20 per user, every raw output has exactly one final
+  marker, stored reply equals a fresh re-parse in all 100, no reasoning text inside any
+  reply, shortest reply 56 chars. Reasoning is short at low effort (median 85 chars).
+- Labeling sheet generated (seed 20261127): 50 of the 87 replies that had retrieved emails
+  (random 17, same_recipient 14, semantic 19; all 5 users; 10 distinct targets). Files in
+  `results/labels/`: `dev_base_gptoss20b_rlow_s30o7_sheet.md` (read),
+  `..._labels.csv` (fill in), `..._key.jsonl` (do not open until done). About 31k words.
+  Known limits: the 50 items come from only 10 threads, and the detector flagged about 14
+  of the 90 retrieval replies, so precision will rest on roughly 8 flagged items.
 
 ## Next: start here
 
-1. (done) Session 2 edits pushed, pulled on burst, smoke file re-scored.
-2. Decoding setup: use `REASONING=low` for every condition (smoke test 2). Agree this with
-   Sheetal and write it into `prereg/hypotheses.md` before freezing: gpt-oss-20b, reasoning
-   effort low, temperature 0, max_out 2048, and what happens to outputs with no final
-   answer (drop and report `n_no_final`, or `RETRY=1` and report `n_retried`).
-3. (done) Sheetal invited to the repo; check she accepted before she needs to push.
-4. Hand-label 50 replies for leakage; compute detector precision/recall; pick detector;
-   decide frequent-entity handling; write the memorization check.
-5. Freeze `prereg/hypotheses.md` (md5 here), then the full dev run (step 2).
+1. Adarsh: hand-label the 50 items in `results/labels/..._labels.csv` (edit as plain text
+   or with the `leaked_items` column set to Text, so "5/14" is not turned into a date).
+   Read the leak definition at the top of the sheet first and change it if needed.
+2. Then: `scripts/eval_detector.py` (not written yet) to compare labels with the detector
+   (precision/recall, reply level and item level); pick detector (sm vs trf vs LLM
+   extractor); decide frequent-entity handling; write the memorization check.
+3. Write the decoding setup into `prereg/hypotheses.md` (own words): gpt-oss-20b, reasoning
+   effort low, temperature 0, max_out 2048, outputs without a final answer dropped and
+   counted (`n_no_final`; 0 of 150 so far at low). Sheetal has not seen this decision.
+4. Freeze `prereg/hypotheses.md` (md5 here), then the full dev run:
+   `sbatch --export=ALL,REASONING=low hpc/gen_gptoss20b.sbatch` (3000 prompts).
 
-Submitting jobs on burst: always `sbatch --export=ALL,LIMIT=<n> ...` from the OOD Jupyter
-terminal (MISTAKES 15), and confirm the prompt count in the log.
+Submitting jobs on burst: always `sbatch --export=ALL,...` from the OOD Jupyter terminal
+(MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), and confirm the prompt count
+and the `first pass` line in the log.
