@@ -22,6 +22,9 @@ if [ ! -d $BASE/envs/fp ]; then
   conda create -y -p $BASE/envs/fp python=3.11
 fi
 conda activate $BASE/envs/fp
+# The sbatch file preloads $CONDA_PREFIX/lib/libstdc++.so.6. A plain python=3.11 env does not
+# ship that file, so install it explicitly (MISTAKES 14).
+conda install -y -c conda-forge libstdcxx-ng
 pip install "vllm==0.30.0" openai-harmony spacy sentence-transformers rank_bm25 pandas pytest
 python -m spacy download en_core_web_sm
 
@@ -40,5 +43,6 @@ fi
 
 python -c "import vllm, spacy; print('vllm', vllm.__version__, 'spacy', spacy.__version__)"
 ls $BASE/models/gpt-oss-20b | head -5
+ls -l $CONDA_PREFIX/lib/libstdc++.so.6
 python -m pytest -q "$REPO/tests"
 echo "env ready at $BASE/envs/fp"

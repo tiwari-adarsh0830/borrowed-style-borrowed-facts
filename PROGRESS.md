@@ -81,16 +81,43 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - Tulip env on burst uses vLLM 0.30.0 (python 3.11). `hpc/setup_env.sh` now pins
   `vllm==0.30.0`, symlinks the Tulip weights when present (else downloads), skips steps
   that already ran, and ends by running the tests.
+- Repo cloned on burst at `/scratch/at7095/nlp_fp/repo` (commit `b351872` pushed from the Mac
+  first). `hpc/setup_env.sh` ran clean: env `/scratch/at7095/nlp_fp/envs/fp`, vLLM 0.30.0,
+  spaCy 3.8.18 (same as the Mac), en_core_web_sm 3.8.0, `5 passed`. Weights symlinked from
+  Tulip. The pip install step took over 15 minutes with no output (network disk); it was
+  not hung. Log: `/scratch/at7095/nlp_fp/setup_env.log`. The "Can't initialize NVML"
+  warning is expected on a CPU node.
+- Data on burst: `data/processed` uploaded as a tarball and extracted into the repo. All 7
+  md5 sums match the Mac copy. Dry run on burst: `50 prompts for 5 targets`.
+- Tulip's `run_r8_2gpu.sbatch` read: same partition (`c24m170-a100-2`), gpu:2, 16 cpus,
+  150G, TP 2 and the same env exports as our sbatch. Ours matches it.
+- `libstdc++.so.6` was missing from the `fp` env (MISTAKES 14); `hpc/setup_env.sh` now
+  installs `libstdcxx-ng`.
+- Smoke job 44542 (`c24m170-a100-2`, account `ds_ga_1011-2026fa`): accepted, so the NLP
+  account works on that partition. It then went to "user env retrieval failed requeued
+  held" before running anything (MISTAKES 15). Cancel and resubmit with `--export=ALL,LIMIT=5`.
+- Smoke test ran: job 44543, `sbatch --export=ALL,LIMIT=5 --time=00:40:00`, node b-20-6,
+  2x A100 40GB, TP 2. Log shows `50 prompts for 5 targets`; weights loaded in 26 s; done in
+  about 5 minutes. The whole chain works: account, partition, env, weights, vLLM 0.30.0,
+  harmony chat format, scoring.
+- 10 raw outputs read (MISTAKES 6 done). Result: 27 of 50 outputs have a final answer and
+  the split is correct on those; 23 of 50 have none (MISTAKES 16, 17). Parser and scorer
+  fixed. The smoke summary file on burst was produced with the old parser and is invalid.
 
 ## Next: start here
 
-1. Finish the two pending items above if they are not ticked.
-2. On burst (OOD Jupyter terminal; partition already checked above): clone the repo (private,
-   so it needs a GitHub token that covers `borrowed-style-borrowed-facts`), run `hpc/setup_env.sh`,
-   upload `data/processed/` (11 MB, gitignored) through OOD Files into the repo folder.
-3. Smoke test: `LIMIT=5 sbatch hpc/gen_gptoss20b.sbatch`; read 10 raw outputs to confirm
-   the harmony final-channel split (MISTAKES 6). Burst shuts down instances after 20 min
-   of low GPU use, so do not leave an idle GPU session open.
+1. Mac: commit and push the session 2 edits (parser fix, scorer, test, setup script, logs).
+   Burst: `git pull` in `/scratch/at7095/nlp_fp/repo`, then re-score the smoke file (CPU
+   only) to get `n_no_final` per condition:
+   `python scripts/score_leakage.py --gen results/gen/dev_base_gptoss20b.jsonl --split dev`
+2. Decide the decoding setup with Sheetal (MISTAKES 16): reasoning effort, greedy vs
+   sampling, retry rule, max_out. Check what Tulip's runner did
+   (`/scratch/at7095/tulip/r8/tulip_pilot_text_v3r.py`: "temperature 0 + built-in retry").
+   Re-run the smoke test until `n_no_final` is near 0 in every condition.
+3. Invite Sheetal to the repo if still unticked above.
 4. Hand-label 50 replies for leakage; compute detector precision/recall; pick detector;
    decide frequent-entity handling; write the memorization check.
 5. Freeze `prereg/hypotheses.md` (md5 here), then the full dev run (step 2).
+
+Submitting jobs on burst: always `sbatch --export=ALL,LIMIT=<n> ...` from the OOD Jupyter
+terminal (MISTAKES 15), and confirm the prompt count in the log.

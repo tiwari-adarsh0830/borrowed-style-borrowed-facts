@@ -58,3 +58,45 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     NYU HPC Cloud Bursting through OOD (https://ood.burst.hpc.nyu.edu/). Session 1 notes
     and `hpc/setup_env.sh` mentioned Torch as an option; that was wrong and is removed.
     Burst also shuts down instances after 20 minutes of low GPU utilization.
+
+13. **`extract_final` keeps the whole text when there is no final-channel marker**
+    (2026-11-27, confirmed on the smoke test and fixed, see 16). If gpt-oss spends all `max_out` tokens on reasoning, or vLLM
+    returns text without the markers, `prompts.extract_final` returns the reasoning as the
+    "reply" and it gets scored. Reasoning talks about the retrieved emails, so this would
+    inflate leak rates without any error. On the smoke test: count rows with no marker,
+    read the raw text, then make the parser return an empty reply (and record a flag) when
+    no final part is found. Do not score a full run before this is fixed.
+
+14. **The env script copied the `LD_PRELOAD` fix but not the library it points to**
+    (2026-11-27). `hpc/gen_gptoss20b.sbatch` preloads `$CONDA_PREFIX/lib/libstdc++.so.6`,
+    but the fresh `fp` env had no such file (the Tulip env does). Caught by an `ls` before
+    the first GPU job. Fixed: `conda install -c conda-forge libstdcxx-ng` in
+    `hpc/setup_env.sh`. When copying a fix from another project, check that every path
+    it uses exists in the new env.
+
+15. **First smoke job was requeued and held: "user env retrieval failed"** (2026-11-27,
+    job 44542, cause not confirmed). The account and partition were accepted and node
+    b-20-5 started booting, then Slurm could not load the user environment and held the
+    job. Likely cause: jobs submitted from the OOD Jupyter terminal do not export the
+    environment by default, so Slurm tries to rebuild a login environment on the new node
+    and times out. That would also mean `LIMIT=5 sbatch ...` never passes LIMIT to the job
+    (it would run the full dev set). Always submit with an explicit
+    `sbatch --export=ALL,LIMIT=5 ...` and confirm the prompt count in the job log.
+
+16. **gpt-oss-20b gave no final answer in 23 of 50 smoke outputs** (2026-11-27, job 44543,
+    temperature 0, max_out 2048). The model looped in its reasoning ("He might say ... He
+    might say ...") until it ran out of tokens. With the old parser those 23 were stored
+    and scored as replies, so the smoke summary numbers are INVALID; do not quote them.
+    In the 10 outputs read, all 5 `none` rows finished and 4 of 5 `semantic k=3` rows did
+    not, so failures are not spread evenly across conditions.
+    Fixed in code: `extract_final` returns "" without a final marker, `generate.py` stores
+    `has_final`, `score_leakage.py` re-parses from `raw` and reports `n_no_final` per
+    condition (`tests/test_prompts.py`).
+    NOT fixed: the failure rate itself. Dropping failed rows biases the comparison because
+    retrieval conditions fail more. Decide the decoding setup (reasoning effort, sampling
+    vs greedy, retry rule) before freezing hypotheses, and report `n_no_final` per
+    condition in the paper.
+
+17. **Raw output format with vLLM 0.30.0 `LLM.chat`** (2026-11-27). Special tokens are
+    stripped: raw text looks like `analysis<reasoning>assistantfinal<reply>`. The marker
+    `<|channel|>final<|message|>` appeared in 0 of 50 outputs, `assistantfinal` in 27.

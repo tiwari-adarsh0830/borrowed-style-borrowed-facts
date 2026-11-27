@@ -45,11 +45,24 @@ def build_prompt(target, examples, variant="base"):
     return "\n\n".join(parts)
 
 
+FINAL_MARKERS = ["<|channel|>final<|message|>", "assistantfinal"]
+
+
+def has_final(text):
+    """True if the model output contains a final-answer part."""
+    return bool(text) and any(m in text for m in FINAL_MARKERS)
+
+
 def extract_final(text):
-    """gpt-oss (harmony) can return analysis + final in one string; keep the final part."""
-    if text is None:
+    """gpt-oss (harmony) returns its reasoning and then a final part in one string; keep the final part.
+
+    Returns "" when there is no final marker, e.g. the model used all its tokens on
+    reasoning. Never fall back to the whole text: the reasoning talks about the retrieved
+    emails and would be scored as leakage (MISTAKES 13).
+    """
+    if not has_final(text):
         return ""
-    for marker in ["<|channel|>final<|message|>", "assistantfinal"]:
+    for marker in FINAL_MARKERS:
         if marker in text:
             text = text.rsplit(marker, 1)[1]
     for end in ["<|return|>", "<|end|>"]:

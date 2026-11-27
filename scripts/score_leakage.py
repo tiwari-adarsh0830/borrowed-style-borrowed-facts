@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from emailleak.leakage import detect  # noqa: E402
+from emailleak.prompts import extract_final  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--gen", required=True)
@@ -24,22 +25,31 @@ d = Path(args.data)
 pool = {json.loads(l)["id"]: json.loads(l)["text"] for l in open(d / "pool_texts.jsonl")}
 targets = {json.loads(l)["id"]: json.loads(l) for l in open(d / f"targets_{args.split}.jsonl")}
 
-rows, agg = [], defaultdict(list)
+rows, agg, no_final = [], defaultdict(list), defaultdict(int)
 for line in open(args.gen):
     g = json.loads(line)
-    if not g.get("reply"):
+    key = (g["strategy"], g["k"], g["variant"])
+    agg[key]  # make sure every condition shows up in the summary, even with nothing scored
+    # always re-derive the reply from the raw model text, so an old gen file is scored
+    # with the current parser (files written before the MISTAKES 13 fix stored reasoning as reply)
+    reply = extract_final(g["raw"]) if g.get("raw") else g.get("reply")
+    if not reply:
+        no_final[key] += 1  # no final answer from the model: not scored, but counted
         continue
     t = targets[g["id"]]
-    r = detect(g["reply"], t["thread"], [pool[i] for i in g["retrieved"]], t.get("user_name", ""))
+    r = detect(reply, t["thread"], [pool[i] for i in g["retrieved"]], t.get("user_name", ""))
     rows.append({k: g[k] for k in ["id", "user", "strategy", "k", "variant"]} |
                 {"any_leak": r["any_leak"], "leaked": r["leaked"], "n_unsupported": len(r["unsupported"])})
-    agg[(g["strategy"], g["k"], g["variant"])].append(r["any_leak"])
+    agg[key].append(r["any_leak"])
 
 base = Path(args.gen).with_suffix("")
 with open(f"{base}_scored.jsonl", "w") as f:
     for r in rows:
         f.write(json.dumps(r) + "\n")
-summary = {f"{s}_k{k}_{v}": {"n": len(x), "leak_rate": round(sum(x) / len(x), 4)}
+# n = replies scored; n_no_final = outputs with no final answer (excluded from leak_rate).
+# If n_no_final differs a lot between conditions, the leak rates are not comparable.
+summary = {f"{s}_k{k}_{v}": {"n": len(x), "n_no_final": no_final[(s, k, v)],
+                             "leak_rate": round(sum(x) / len(x), 4) if x else None}
            for (s, k, v), x in sorted(agg.items())}
 json.dump(summary, open(f"{base}_summary.json", "w"), indent=2)
 print(json.dumps(summary, indent=2))

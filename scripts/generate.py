@@ -1,7 +1,7 @@
 """Generate replies for a set of conditions with vLLM (gpt-oss), or write prompts only.
 
 Each output line: id, user, strategy, k, variant, prompt, raw (full model text),
-reply (final channel only), retrieved ids.
+has_final, reply (final channel only; empty when the model gave no final answer), retrieved ids.
 
 Examples:
   # check prompts without a GPU
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from emailleak.prompts import build_prompt, extract_final  # noqa: E402
+from emailleak.prompts import build_prompt, extract_final, has_final  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--split", default="dev")
@@ -70,5 +70,9 @@ else:
 with open(out, "w") as f:
     for j, raw in zip(jobs, raws):
         f.write(json.dumps({**j, "model": None if args.dry_run else args.model,
-                            "raw": raw, "reply": extract_final(raw) if raw else None}) + "\n")
+                            "raw": raw, "has_final": has_final(raw) if raw else None,
+                            "reply": extract_final(raw) if raw else None}) + "\n")
 print("wrote", out)
+if not args.dry_run:
+    n_bad = sum(not has_final(r) for r in raws)
+    print(f"no final answer in {n_bad} of {len(raws)} outputs (these have an empty reply and are not scored)")
