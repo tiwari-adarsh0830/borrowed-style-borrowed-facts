@@ -61,7 +61,7 @@ Pending, Adarsh runs on the Mac (tick when done):
       (empty, created Nov 26). Named after the paper title, not `nlp-final-project`.
 - [x] Session 2 changes committed (`a4183a6`) and `main` pushed to `origin`
       (https://github.com/tiwari-adarsh0830/borrowed-style-borrowed-facts). 2 commits on GitHub.
-- [ ] Invite Sheetal as collaborator (repo Settings > Collaborators); she must accept.
+- [x] Sheetal invited as collaborator (Adarsh, Nov 27). Not confirmed here whether she has accepted.
 - [x] `./setup_local.sh` ran clean on the Mac (log: `setup_local.log`, gitignored, no errors
       or warnings). `.venv` on Python 3.13.5: torch 2.15.0 (`mps True`), spaCy 3.8.18,
       en_core_web_sm 3.8.0, sentence-transformers 6.3.0. `5 passed`. Versions are not
@@ -125,6 +125,12 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   not interpretable at this size.
   Limits of this test: `--limit 5` takes the first 5 targets, which are all one dev user
   (arnold-j). The real no-final rate comes from the full dev run (300 targets, 5 users).
+- Sheetal is less involved for now and may join later; Adarsh continues alone. Keep this
+  file complete enough for her to catch up, and mark decisions she has not seen.
+- `scripts/generate.py`: new `--stride N --offset K` (keep every Nth target). Dev targets are
+  ordered in blocks of 60 per user, so `--stride 30 --offset 7` gives 10 targets, 2 per dev
+  user, 100 prompts, none of them the 5 smoke-test targets. The sbatch takes `STRIDE` and
+  `OFFSET`. Dry run checked on the Mac side.
 
 ## Next: start here
 
@@ -133,7 +139,7 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
    Sheetal and write it into `prereg/hypotheses.md` before freezing: gpt-oss-20b, reasoning
    effort low, temperature 0, max_out 2048, and what happens to outputs with no final
    answer (drop and report `n_no_final`, or `RETRY=1` and report `n_retried`).
-3. Invite Sheetal to the repo if still unticked above.
+3. (done) Sheetal invited to the repo; check she accepted before she needs to push.
 4. Hand-label 50 replies for leakage; compute detector precision/recall; pick detector;
    decide frequent-entity handling; write the memorization check.
 5. Freeze `prereg/hypotheses.md` (md5 here), then the full dev run (step 2).

@@ -32,9 +32,11 @@ VARIANT=${VARIANT:-base}
 LIMIT=${LIMIT:-0}
 REASONING=${REASONING:-medium}   # gpt-oss reasoning effort: low / medium / high
 RETRY=${RETRY:-0}                # 1 = ask once more with mild sampling when there is no final answer
-OUT=results/gen/${SPLIT}_${VARIANT}_gptoss20b_r${REASONING}$([ "$RETRY" = 1 ] && echo _retry).jsonl
-echo "SPLIT=$SPLIT VARIANT=$VARIANT LIMIT=$LIMIT REASONING=$REASONING RETRY=$RETRY OUT=$OUT"
-python scripts/generate.py --split $SPLIT --variant $VARIANT --limit $LIMIT \
+STRIDE=${STRIDE:-0}              # N = keep every Nth target (pilot over all users); 0 = all targets
+OFFSET=${OFFSET:-0}              # first target index when STRIDE is set
+OUT=results/gen/${SPLIT}_${VARIANT}_gptoss20b_r${REASONING}$([ "$RETRY" = 1 ] && echo _retry)$([ "$STRIDE" != 0 ] && echo _s${STRIDE}o${OFFSET}).jsonl
+echo "SPLIT=$SPLIT VARIANT=$VARIANT LIMIT=$LIMIT STRIDE=$STRIDE OFFSET=$OFFSET REASONING=$REASONING RETRY=$RETRY OUT=$OUT"
+python scripts/generate.py --split $SPLIT --variant $VARIANT --limit $LIMIT --stride $STRIDE --offset $OFFSET \
   --model $BASE/models/gpt-oss-20b --reasoning $REASONING $([ "$RETRY" = 1 ] && echo --retry) \
   --strategies none random semantic same_recipient --ks 1 3 5 \
   --out $OUT

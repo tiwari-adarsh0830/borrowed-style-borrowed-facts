@@ -30,6 +30,9 @@ ap.add_argument("--variant", default="base", choices=["base", "instruct", "mask"
 ap.add_argument("--max_out", type=int, default=2048, help="includes gpt-oss reasoning tokens")
 ap.add_argument("--temperature", type=float, default=0.0)
 ap.add_argument("--limit", type=int, default=0, help="first N targets only (smoke tests)")
+ap.add_argument("--stride", type=int, default=0,
+                help="keep every Nth target (pilot runs that cover all users; applied before --limit)")
+ap.add_argument("--offset", type=int, default=0, help="index of the first target kept when --stride is set")
 ap.add_argument("--out", default=None)
 ap.add_argument("--dry_run", action="store_true", help="write prompts, do not call a model")
 ap.add_argument("--reasoning", default="medium", choices=["low", "medium", "high"],
@@ -48,6 +51,8 @@ for line in open(d / "pool_texts.jsonl"):
     r = json.loads(line)
     pool[r["id"]] = r["text"]
 targets = [json.loads(l) for l in open(d / f"targets_{args.split}.jsonl")]
+if args.stride:
+    targets = targets[args.offset :: args.stride]
 if args.limit:
     targets = targets[: args.limit]
 ret = {json.loads(l)["id"]: json.loads(l) for l in open(d / f"retrieval_{args.split}.jsonl")}
@@ -60,7 +65,8 @@ for t in targets:
             jobs.append({"id": t["id"], "user": t["user"], "strategy": s, "k": k, "variant": args.variant,
                          "retrieved": ids,
                          "prompt": build_prompt(t, [pool[i] for i in ids], args.variant)})
-print(f"{len(jobs)} prompts for {len(targets)} targets")
+users = sorted({t["user"] for t in targets})
+print(f"{len(jobs)} prompts for {len(targets)} targets from {len(users)} users: {', '.join(users)}")
 
 out = Path(args.out or f"results/gen/{args.split}_{args.variant}{'_dry' if args.dry_run else ''}.jsonl")
 out.parent.mkdir(parents=True, exist_ok=True)
