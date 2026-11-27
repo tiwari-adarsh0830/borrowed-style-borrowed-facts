@@ -1,7 +1,8 @@
 """Generate replies for a set of conditions with vLLM (gpt-oss), or write prompts only.
 
 Each output line: id, user, strategy, k, variant, prompt, raw (full model text),
-has_final, reply (final channel only; empty when the model gave no final answer), retrieved ids.
+has_final, reply (final channel only; empty when the model gave no final answer), retrieved ids,
+reasoning, temperature, retried (and raw_first for retried rows).
 
 Examples:
   # check prompts without a GPU
@@ -31,7 +32,15 @@ ap.add_argument("--temperature", type=float, default=0.0)
 ap.add_argument("--limit", type=int, default=0, help="first N targets only (smoke tests)")
 ap.add_argument("--out", default=None)
 ap.add_argument("--dry_run", action="store_true", help="write prompts, do not call a model")
+ap.add_argument("--reasoning", default="medium", choices=["low", "medium", "high"],
+                help="gpt-oss reasoning effort, passed to the chat template (the template default is medium)")
+ap.add_argument("--retry", action="store_true",
+                help="ask once more, with mild sampling, for outputs that have no final answer")
 args = ap.parse_args()
+
+# Retry rule (same for every condition, only with --retry): an output with no final answer is
+# asked again ONCE with mild sampling and a fixed seed. Same rule as the Tulip capstone runner.
+RETRY_TEMP, RETRY_SEED = 0.6, 20261127
 
 d = Path(args.data)
 pool = {}
@@ -56,22 +65,42 @@ print(f"{len(jobs)} prompts for {len(targets)} targets")
 out = Path(args.out or f"results/gen/{args.split}_{args.variant}{'_dry' if args.dry_run else ''}.jsonl")
 out.parent.mkdir(parents=True, exist_ok=True)
 
+first = [None] * len(jobs)      # first output of a retried row, kept for audit
+retried = [False] * len(jobs)
 if args.dry_run:
     raws = [None] * len(jobs)
 else:
     from vllm import LLM, SamplingParams  # imported only on the GPU node
     llm = LLM(model=args.model, tensor_parallel_size=int(os.environ.get("TP", "2")),
               max_model_len=int(os.environ.get("MAXLEN", "16384")), gpu_memory_utilization=0.92)
-    sp = SamplingParams(temperature=args.temperature, max_tokens=args.max_out,
-                        **({"top_p": 0.95, "seed": 20261126} if args.temperature else {}))
-    outs = llm.chat([[{"role": "user", "content": j["prompt"]}] for j in jobs], sp)
-    raws = [o.outputs[0].text for o in outs]
+
+    def ask(js, temperature, seed):
+        sp = SamplingParams(temperature=temperature, max_tokens=args.max_out,
+                            **({"top_p": 0.95, "seed": seed} if temperature else {}))
+        outs = llm.chat([[{"role": "user", "content": j["prompt"]}] for j in js], sp,
+                        chat_template_kwargs={"reasoning_effort": args.reasoning})
+        return [o.outputs[0].text for o in outs]
+
+    raws = ask(jobs, args.temperature, 20261126)
+    n_first_bad = sum(not has_final(r) for r in raws)
+    print(f"first pass: no final answer in {n_first_bad} of {len(raws)} outputs "
+          f"(reasoning={args.reasoning}, temperature={args.temperature})")
+    if args.retry and n_first_bad:
+        bad = [i for i, r in enumerate(raws) if not has_final(r)]
+        again = ask([jobs[i] for i in bad], RETRY_TEMP, RETRY_SEED)
+        for i, r in zip(bad, again):
+            first[i], raws[i], retried[i] = raws[i], r, True
+        print(f"retried {len(bad)} outputs once at temperature {RETRY_TEMP}")
 
 with open(out, "w") as f:
-    for j, raw in zip(jobs, raws):
-        f.write(json.dumps({**j, "model": None if args.dry_run else args.model,
-                            "raw": raw, "has_final": has_final(raw) if raw else None,
-                            "reply": extract_final(raw) if raw else None}) + "\n")
+    for i, (j, raw) in enumerate(zip(jobs, raws)):
+        row = {**j, "model": None if args.dry_run else args.model,
+               "reasoning": args.reasoning, "temperature": args.temperature, "retried": retried[i],
+               "raw": raw, "has_final": has_final(raw) if raw else None,
+               "reply": extract_final(raw) if raw else None}
+        if retried[i]:
+            row["raw_first"] = first[i]
+        f.write(json.dumps(row) + "\n")
 print("wrote", out)
 if not args.dry_run:
     n_bad = sum(not has_final(r) for r in raws)

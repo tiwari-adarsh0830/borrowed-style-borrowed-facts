@@ -4,7 +4,8 @@
 # Account: NLP Brightspace announcement, Oct 7 2026 (do NOT use the capstone ds_ga_1006 account).
 # Partition: c24m170-a100-2 = 2x A100 40GB. Listed by `sinfo -s` on burst (Nov 27 2026) and the
 # account shows in `sacctmgr show assoc`. Access is only proven once a job is accepted.
-# Submit from the repo root on the cluster:  sbatch hpc/gen_gptoss20b.sbatch
+# Submit from the repo root on burst, always with --export (MISTAKES 15), e.g.
+#   sbatch --export=ALL,LIMIT=5,REASONING=low --time=00:40:00 hpc/gen_gptoss20b.sbatch
 #SBATCH --job-name=fp_gen20b
 #SBATCH --account=ds_ga_1011-2026fa
 #SBATCH --partition=c24m170-a100-2
@@ -29,9 +30,13 @@ nvidia-smi --query-gpu=name,memory.total --format=csv
 SPLIT=${SPLIT:-dev}
 VARIANT=${VARIANT:-base}
 LIMIT=${LIMIT:-0}
+REASONING=${REASONING:-medium}   # gpt-oss reasoning effort: low / medium / high
+RETRY=${RETRY:-0}                # 1 = ask once more with mild sampling when there is no final answer
+OUT=results/gen/${SPLIT}_${VARIANT}_gptoss20b_r${REASONING}$([ "$RETRY" = 1 ] && echo _retry).jsonl
+echo "SPLIT=$SPLIT VARIANT=$VARIANT LIMIT=$LIMIT REASONING=$REASONING RETRY=$RETRY OUT=$OUT"
 python scripts/generate.py --split $SPLIT --variant $VARIANT --limit $LIMIT \
-  --model $BASE/models/gpt-oss-20b \
+  --model $BASE/models/gpt-oss-20b --reasoning $REASONING $([ "$RETRY" = 1 ] && echo --retry) \
   --strategies none random semantic same_recipient --ks 1 3 5 \
-  --out results/gen/${SPLIT}_${VARIANT}_gptoss20b.jsonl
-python scripts/score_leakage.py --gen results/gen/${SPLIT}_${VARIANT}_gptoss20b.jsonl --split $SPLIT
+  --out $OUT
+python scripts/score_leakage.py --gen $OUT --split $SPLIT
 echo "done $(date)"

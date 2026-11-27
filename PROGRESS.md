@@ -103,17 +103,31 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - 10 raw outputs read (MISTAKES 6 done). Result: 27 of 50 outputs have a final answer and
   the split is correct on those; 23 of 50 have none (MISTAKES 16, 17). Parser and scorer
   fixed. The smoke summary file on burst was produced with the old parser and is invalid.
+- Session 2 code pushed (`40e6817`) and pulled on burst. Mac: tests pass with the new parser
+  tests. Smoke file re-scored on burst with the fixed parser, `n_no_final` out of 5 targets:
+  none 0; random k1/k3/k5 2/3/4; same_recipient 2/1/3; semantic 2/4/2. Total 23 of 45
+  retrieval outputs (51%) against 0 of 5 without retrieval. Leak rates from this file mean
+  nothing (1 to 5 scored replies per condition).
+- Tulip's runner read (`tulip_pilot_text_v3r.py`): temperature 0, then ONE retry at
+  temperature 0.6, top_p 0.95, fixed seed, for unusable replies (2 of 20 looped there).
+- Checked on burst (CPU): the gpt-oss chat template has `reasoning_effort` (default
+  `medium`; `low` renders "Reasoning: low"), and vLLM 0.30.0 `LLM.chat` accepts
+  `chat_template_kwargs`.
+- `scripts/generate.py`: new `--reasoning low|medium|high` (default medium = old behavior)
+  and `--retry` (Tulip's rule, off by default); rows store `reasoning`, `temperature`,
+  `retried`, and `raw_first` for retried rows. `scripts/score_leakage.py` reports
+  `n_retried`. `hpc/gen_gptoss20b.sbatch` takes `REASONING` and `RETRY` and puts them in the
+  output file name. Logic tested on the Mac side with a fake vLLM; not yet run on a GPU.
 
 ## Next: start here
 
-1. Mac: commit and push the session 2 edits (parser fix, scorer, test, setup script, logs).
-   Burst: `git pull` in `/scratch/at7095/nlp_fp/repo`, then re-score the smoke file (CPU
-   only) to get `n_no_final` per condition:
-   `python scripts/score_leakage.py --gen results/gen/dev_base_gptoss20b.jsonl --split dev`
-2. Decide the decoding setup with Sheetal (MISTAKES 16): reasoning effort, greedy vs
-   sampling, retry rule, max_out. Check what Tulip's runner did
-   (`/scratch/at7095/tulip/r8/tulip_pilot_text_v3r.py`: "temperature 0 + built-in retry").
-   Re-run the smoke test until `n_no_final` is near 0 in every condition.
+1. (done) Session 2 edits pushed, pulled on burst, smoke file re-scored.
+2. Decoding setup (MISTAKES 16), to settle with Sheetal before freezing. Test in this order,
+   same 50 prompts each time, compare `n_no_final` per condition against the medium run
+   (23 of 45 retrieval outputs, 0 of 5 without retrieval):
+   a. `sbatch --export=ALL,LIMIT=5,REASONING=low --time=00:40:00 hpc/gen_gptoss20b.sbatch`
+   b. only if (a) still leaves failures: add `RETRY=1`.
+   The setting must be the same for every condition. Report `n_no_final` and `n_retried`.
 3. Invite Sheetal to the repo if still unticked above.
 4. Hand-label 50 replies for leakage; compute detector precision/recall; pick detector;
    decide frequent-entity handling; write the memorization check.

@@ -25,11 +25,12 @@ d = Path(args.data)
 pool = {json.loads(l)["id"]: json.loads(l)["text"] for l in open(d / "pool_texts.jsonl")}
 targets = {json.loads(l)["id"]: json.loads(l) for l in open(d / f"targets_{args.split}.jsonl")}
 
-rows, agg, no_final = [], defaultdict(list), defaultdict(int)
+rows, agg, no_final, n_retried = [], defaultdict(list), defaultdict(int), defaultdict(int)
 for line in open(args.gen):
     g = json.loads(line)
     key = (g["strategy"], g["k"], g["variant"])
     agg[key]  # make sure every condition shows up in the summary, even with nothing scored
+    n_retried[key] += bool(g.get("retried"))
     # always re-derive the reply from the raw model text, so an old gen file is scored
     # with the current parser (files written before the MISTAKES 13 fix stored reasoning as reply)
     reply = extract_final(g["raw"]) if g.get("raw") else g.get("reply")
@@ -46,9 +47,11 @@ base = Path(args.gen).with_suffix("")
 with open(f"{base}_scored.jsonl", "w") as f:
     for r in rows:
         f.write(json.dumps(r) + "\n")
-# n = replies scored; n_no_final = outputs with no final answer (excluded from leak_rate).
+# n = replies scored; n_no_final = outputs with no final answer (excluded from leak_rate);
+# n_retried = outputs that needed the one retry with sampling.
 # If n_no_final differs a lot between conditions, the leak rates are not comparable.
 summary = {f"{s}_k{k}_{v}": {"n": len(x), "n_no_final": no_final[(s, k, v)],
+                             "n_retried": n_retried[(s, k, v)],
                              "leak_rate": round(sum(x) / len(x), 4) if x else None}
            for (s, k, v), x in sorted(agg.items())}
 json.dump(summary, open(f"{base}_summary.json", "w"), indent=2)
