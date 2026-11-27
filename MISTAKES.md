@@ -100,3 +100,11 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
 17. **Raw output format with vLLM 0.30.0 `LLM.chat`** (2026-11-27). Special tokens are
     stripped: raw text looks like `analysis<reasoning>assistantfinal<reply>`. The marker
     `<|channel|>final<|message|>` appeared in 0 of 50 outputs, `assistantfinal` in 27.
+
+18. **Default reasoning effort (medium) is the wrong setting for this task** (2026-11-27).
+    At medium, gpt-oss-20b looped in its reasoning on 23 of 50 smoke prompts; at
+    `reasoning_effort=low` it was 0 of 50 on the same prompts (jobs 44543 and 44636). Always
+    pass `REASONING=low` (or whatever the frozen prereg says) explicitly; the sbatch default
+    is still medium. Tested on 5 targets from one user only, so check `first pass: no final
+    answer in X of N` in the log of every run.
+

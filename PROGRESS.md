@@ -118,16 +118,21 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   `retried`, and `raw_first` for retried rows. `scripts/score_leakage.py` reports
   `n_retried`. `hpc/gen_gptoss20b.sbatch` takes `REASONING` and `RETRY` and puts them in the
   output file name. Logic tested on the Mac side with a fake vLLM; not yet run on a GPU.
+- Smoke test 2: job 44636, `REASONING=low`, no retry, same 50 prompts. **No final answer
+  in 0 of 50** (medium: 23 of 50). All 10 conditions have 5 scored replies. So low
+  reasoning effort removes the looping on this sample. Output:
+  `results/gen/dev_base_gptoss20b_rlow.jsonl` on burst. Leak flags: 1 of 50 (semantic k3);
+  not interpretable at this size.
+  Limits of this test: `--limit 5` takes the first 5 targets, which are all one dev user
+  (arnold-j). The real no-final rate comes from the full dev run (300 targets, 5 users).
 
 ## Next: start here
 
 1. (done) Session 2 edits pushed, pulled on burst, smoke file re-scored.
-2. Decoding setup (MISTAKES 16), to settle with Sheetal before freezing. Test in this order,
-   same 50 prompts each time, compare `n_no_final` per condition against the medium run
-   (23 of 45 retrieval outputs, 0 of 5 without retrieval):
-   a. `sbatch --export=ALL,LIMIT=5,REASONING=low --time=00:40:00 hpc/gen_gptoss20b.sbatch`
-   b. only if (a) still leaves failures: add `RETRY=1`.
-   The setting must be the same for every condition. Report `n_no_final` and `n_retried`.
+2. Decoding setup: use `REASONING=low` for every condition (smoke test 2). Agree this with
+   Sheetal and write it into `prereg/hypotheses.md` before freezing: gpt-oss-20b, reasoning
+   effort low, temperature 0, max_out 2048, and what happens to outputs with no final
+   answer (drop and report `n_no_final`, or `RETRY=1` and report `n_retried`).
 3. Invite Sheetal to the repo if still unticked above.
 4. Hand-label 50 replies for leakage; compute detector precision/recall; pick detector;
    decide frequent-entity handling; write the memorization check.
