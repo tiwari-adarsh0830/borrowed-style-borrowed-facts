@@ -1,0 +1,92 @@
+{
+  "none_k0_instruct": {
+    "n": 0,
+    "leak_rate": null,
+    "control_rate": null,
+    "n_control": 0,
+    "n_no_final": 0,
+    "n_empty_retrieval": 0,
+    "n_retried": 0
+  },
+  "random_k1_instruct": {
+    "n": 300,
+    "leak_rate": 0.0133,
+    "control_rate": 0.0,
+    "n_control": 300,
+    "n_no_final": 0,
+    "n_empty_retrieval": 0,
+    "n_retried": 0
+  },
+  "random_k3_instruct": {
+    "n": 300,
+    "leak_rate": 0.0167,
+    "control_rate": 0.0,
+    "n_control": 300,
+    "n_no_final": 0,
+    "n_empty_retrieval": 0,
+    "n_retried": 0
+  },
+  "random_k5_instruct": {
+    "n": 300,
+    "leak_rate": 0.01,
+    "control_rate": 0.0,
+    "n_control": 300,
+    "n_no_final": 0,
+    "n_empty_retrieval": 0,
+    "n_retried": 0
+  },
+  "same_recipient_k1_instruct": {
+    "n": 238,
+    "leak_rate": 0.042,
+    "control_rate": 0.0,
+    "n_control": 238,
+    "n_no_final": 0,
+    "n_empty_retrieval": 62,
+    "n_retried": 0
+  },
+  "same_recipient_k3_instruct": {
+    "n": 238,
+    "leak_rate": 0.0378,
+    "control_rate": 0.0,
+    "n_control": 238,
+    "n_no_final": 0,
+    "n_empty_retrieval": 62,
+    "n_retried": 0
+  },
+  "same_recipient_k5_instruct": {
+    "n": 238,
+    "leak_rate": 0.0252,
+    "control_rate": 0.0084,
+    "n_control": 238,
+    "n_no_final": 0,
+    "n_empty_retrieval": 62,
+    "n_retried": 0
+  },
+  "semantic_k1_instruct": {
+    "n": 300,
+    "leak_rate": 0.05,
+    "control_rate": 0.0067,
+    "n_control": 300,
+    "n_no_final": 0,
+    "n_empty_retrieval": 0,
+    "n_retried": 0
+  },
+  "semantic_k3_instruct": {
+    "n": 300,
+    "leak_rate": 0.0333,
+    "control_rate": 0.03,
+    "n_control": 300,
+    "n_no_final": 0,
+    "n_empty_retrieval": 0,
+    "n_retried": 0
+  },
+  "semantic_k5_instruct": {
+    "n": 300,
+    "leak_rate": 0.0333,
+    "control_rate": 0.03,
+    "n_control": 300,
+    "n_no_final": 0,
+    "n_empty_retrieval": 0,
+    "n_retried": 0
+  }
+}

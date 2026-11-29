@@ -320,17 +320,36 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - Job 47170 log confirms `VARIANT=instruct`, `REASONING=low`, `3000 prompts for 300 targets
   from 5 users`. `scripts/compare_variants.py` (new): pairs a variant run with the base run by
   target and condition, exact McNemar per condition, reply lengths. Self-tested base vs base.
+- **F1 (instruct) dev run**: job 47170, frozen code, files on the Mac in `results/gen/`
+  (`dev_instruct_gptoss20b_rlow*`), summary, stats and comparison in `results/summaries/`.
+  Checked: 3,000 rows, no missing final answer, the instruction line is in all 2,514 prompts
+  with past emails and in none without, prompts otherwise identical to the base run.
+- F1 leak rates (base -> instruct), k = 1 / 3 / 5: random 5.7 / 3.3 / 2.0 -> 1.3 / 1.7 / 1.0%;
+  same_recipient 9.7 / 5.5 / 5.9 -> 4.2 / 3.8 / 2.5%; semantic 8.0 / 9.0 / 7.7 -> 5.0 / 3.3 /
+  3.3%. All conditions together 6.2 -> 2.9% (118 replies leak only in base, 33 only with the
+  instruction). Per condition, exact McNemar p < 0.0125 in random k1, same_recipient k1,
+  semantic k3, semantic k5. With the instruction, semantic k3 and k5 are at their control
+  rate (3.3 vs 3.0%).
+- Limits of the F1 reading: (a) replies with past emails get shorter, median 243 -> 184
+  characters; leak rates are lower in every length third (2.4/5.3/11.0 -> 1.3/2.9/6.8%), but
+  shortening and dropping borrowed facts cannot be separated; (b) made-up items also drop
+  (replies with an unsupported item 25.9 -> 18.9%), so replies get more generic: the style
+  cost is unknown until there is a style metric; (c) the detector sees named items only
+  (estimated recall 0.51), copied phrases are not measured; (d) run-to-run noise (MISTAKES 28).
+- `hpc/gen_gptoss20b.sbatch`: optional `TAG` for the output name (repeat runs).
 
 ## Next: start here
 
-1. F1 (instruct) run, job 47170: when done, check the log (`VARIANT=instruct`, `3000 prompts`,
-   `first pass` line), download the three files to `results/gen/` on the Mac, then compare with
-   the base run per target (`scripts/stats.py` needs a base-vs-variant comparison).
-2. F2a (mask): before any run, check the masked prompts on the Mac (needs spaCy):
-   `python scripts/generate.py --split dev --variant mask --dry_run --stride 30 --offset 7`
-   and read what is left unmasked. The masking code has never been checked on real emails.
+1. Repeat of the base run as a noise floor (MISTAKES 28). Burst: `git pull` (read its output),
+   then `sbatch --export=ALL,REASONING=low,TAG=rep2 hpc/gen_gptoss20b.sbatch`. Compare with
+   `python scripts/compare_variants.py --base results/gen/dev_base_gptoss20b_rlow --variant
+   results/gen/dev_base_gptoss20b_rlow_rep2`.
+2. F2a (mask): check masked prompts first. Mac (needs spaCy):
+   `python scripts/generate.py --split dev --variant mask --dry_run --stride 30 --offset 7
+   --out results/gen/dev_mask_dry_s30o7.jsonl`, then read what is left unmasked.
 3. `prereg/CHANGES.md`: exact primary tests for H1 and H2 (before the test-set run), the
-   audit-based reading of the detector (rates are lower bounds), style metric, 120b setup.
+   audit-based reading of the detector (lower bound, recall about 0.5), temperature 0 is not
+   reproducible, style metric, 120b setup.
 4. Frequent/rare breakdown; leak types (entities vs copied phrases) for the paper.
 5. Test-set run (900 targets) once CHANGES.md names the primary tests. Then 120b, style
    metric, write-up (their own words).

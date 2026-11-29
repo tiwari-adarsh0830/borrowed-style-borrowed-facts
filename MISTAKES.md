@@ -195,3 +195,14 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     kept summaries go to `results/summaries/`. Lesson: read the output of `git pull` before
     submitting; a line starting with `error:` or `Aborting` means the code did not change.
 
+28. **Temperature 0 is not reproducible from run to run** (2026-11-29). The no-retrieval
+    prompts are identical in the base run (job 47101) and the instruct run (job 47170), same
+    model, same settings, yet only 78 of 300 raw outputs are identical (replies: 84 of 300;
+    median similarity 0.71; the texts part ways after about 150 characters). Likely cause:
+    vLLM batches prompts differently in each run and tiny numeric differences flip close
+    token choices; not verified. Consequences: (a) never call the runs deterministic in the
+    paper; (b) a comparison between two runs (base vs a fix) contains this noise on top of the
+    fix, so it needs a repeat of the base run as a noise floor; (c) comparisons inside one run
+    are not affected in the same way, but a single run is still one draw. Aggregates look
+    stable: control flags 17 vs 22 of 2,514 between the two runs.
+
