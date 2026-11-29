@@ -394,18 +394,24 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - Still to build before the test run: the multi-run sign test in `scripts/stats.py`, and
   `SPLIT=test` data on burst (`targets_test.jsonl` and `retrieval_test.jsonl` are already
   there from the upload).
+- `prereg/CHANGES.md` committed by Adarsh (`5da5a4d`): the test-set design is now fixed.
+- `scripts/stats_multirun.py` (new): the four primary tests of CHANGES.md as exact sign tests on
+  per-target leak shares over several runs, plus descriptive secondary lines. Mechanics checked
+  on dev (2 base runs, 1 mask, 1 instruct); that dev output is not a result and was not saved
+  in the repo.
 
 ## Next: start here
 
-1. `prereg/CHANGES.md` (not written): exact primary tests for H1 and H2 and the number of
-   runs for the test set (suggest 3 per condition, paired test on per-target leak counts);
-   detector read as a lower bound (precision 0.94, recall about 0.5); temperature 0 not
-   reproducible; generate.py change for mask (MISTAKES 29); style metric; 120b setup.
-2. Style metric (H1, H3): none exists yet. Needed to say what F1 and F2a cost.
-3. Frequent/rare breakdown; leak types (entities vs copied phrases) for the paper.
-4. Test-set run (900 targets) once CHANGES.md is written. Then 120b (check partition
-   `a100-4-std`), write-up (their own words).
-5. Drive: status note for Sheetal written Nov 29 in the NLP Drive folder (03_Results).
+1. Test-set run on burst, 9 jobs (3 variants x 3 runs), frozen setup:
+   `for V in base instruct mask; do for T in run1 run2 run3; do sbatch --export=ALL,SPLIT=test,REASONING=low,VARIANT=$V,TAG=$T hpc/gen_gptoss20b.sbatch; done; done`
+   Each log must show `SPLIT=test`, `9000 prompts for 900 targets from 15 users` and a
+   `first pass` line. Outputs: `results/gen/test_<variant>_gptoss20b_rlow_run<n>*`.
+2. Download the scored and gen files to the Mac, run `scripts/stats_multirun.py` (see its
+   docstring) and `scripts/compare_variants.py`.
+3. Test-set detector audit: 50 flagged + 50 unflagged replies from base run 1
+   (`make_label_sheet.py --flagged 50 --unflagged 50`), labeled blind.
+4. Style metric (not defined; must be added to CHANGES.md first). Leak-type breakdown.
+5. 120b (H4), write-up in their own words.
 
 Submitting jobs on burst: always `sbatch --export=ALL,...` from the OOD Jupyter terminal
 (MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), read the output of `git pull`
