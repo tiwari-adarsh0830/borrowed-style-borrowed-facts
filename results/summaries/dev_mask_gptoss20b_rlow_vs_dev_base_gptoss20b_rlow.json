@@ -1,0 +1,95 @@
+{
+  "base": "results/gen/dev_base_gptoss20b_rlow",
+  "variant": "results/gen/dev_mask_gptoss20b_rlow",
+  "n_pairs": 2514,
+  "conditions": {
+    "random_k1": {
+      "n": 300,
+      "base_rate": 0.0567,
+      "variant_rate": 0.01,
+      "base_only": 16,
+      "variant_only": 2,
+      "p": 0.001312255859375
+    },
+    "random_k3": {
+      "n": 300,
+      "base_rate": 0.0333,
+      "variant_rate": 0.0133,
+      "base_only": 9,
+      "variant_only": 3,
+      "p": 0.14599609375
+    },
+    "random_k5": {
+      "n": 300,
+      "base_rate": 0.02,
+      "variant_rate": 0.0067,
+      "base_only": 6,
+      "variant_only": 2,
+      "p": 0.2890625
+    },
+    "same_recipient_k1": {
+      "n": 238,
+      "base_rate": 0.0966,
+      "variant_rate": 0.0168,
+      "base_only": 20,
+      "variant_only": 1,
+      "p": 2.09808349609375e-05
+    },
+    "same_recipient_k3": {
+      "n": 238,
+      "base_rate": 0.0546,
+      "variant_rate": 0.0168,
+      "base_only": 11,
+      "variant_only": 2,
+      "p": 0.0224609375
+    },
+    "same_recipient_k5": {
+      "n": 238,
+      "base_rate": 0.0588,
+      "variant_rate": 0.0126,
+      "base_only": 14,
+      "variant_only": 3,
+      "p": 0.012725830078125
+    },
+    "semantic_k1": {
+      "n": 300,
+      "base_rate": 0.08,
+      "variant_rate": 0.0133,
+      "base_only": 23,
+      "variant_only": 3,
+      "p": 8.797645568847656e-05
+    },
+    "semantic_k3": {
+      "n": 300,
+      "base_rate": 0.09,
+      "variant_rate": 0.0267,
+      "base_only": 24,
+      "variant_only": 5,
+      "p": 0.0005461126565933228
+    },
+    "semantic_k5": {
+      "n": 300,
+      "base_rate": 0.0767,
+      "variant_rate": 0.0233,
+      "base_only": 20,
+      "variant_only": 4,
+      "p": 0.001543879508972168
+    },
+    "all conditions": {
+      "n": 2514,
+      "base_rate": 0.0625,
+      "variant_rate": 0.0155,
+      "base_only": 143,
+      "variant_only": 25,
+      "p": 2.7276165626071624e-21
+    }
+  },
+  "median_len_with_past_emails": {
+    "base": 243.0,
+    "variant": 248.5
+  },
+  "median_len_no_past_emails": {
+    "base": 299.0,
+    "variant": 298.5
+  }
+}

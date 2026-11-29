@@ -370,20 +370,35 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   process for mask) and `hpc/gen_gptoss20b.sbatch` (stops on failure). This is a change to
   the generation script after the freeze; base and instruct prompts are unaffected. Needs a
   push, a pull on burst, and a resubmit.
+- **F2a (mask) dev run** succeeded after the fix (commit `614c696`; files copied from
+  Downloads to `results/gen/dev_mask_gptoss20b_rlow*`, summaries in `results/summaries/`).
+  Checked: 3,000 rows, no missing final answer, incoming thread identical to base in all
+  prompts, 2,408 of 2,514 prompts with past emails contain a placeholder.
+- F2a leak rates (k = 1 / 3 / 5): random 1.0 / 1.3 / 0.7%; same_recipient 1.7 / 1.7 / 1.3%;
+  semantic 1.3 / 2.7 / 2.3%. All conditions: 6.2% (base run 1) and 5.5% (base run 2) -> 1.6%.
+  No cell is above its control. Against base run 1: 143 replies leak only in base, 25 only
+  with masking; against run 2: 125 vs 26. Against the instruction (2.9%): 60 vs 27.
+  Median reply length with past emails is unchanged (243 -> 248 characters), unlike the
+  instruction (184).
+- Limits of the F2a reading: (a) partly true by construction: the masker and the detector use
+  the same tagger, so what the masker hides is exactly what the detector can see; names the
+  tagger misses are neither masked nor counted; copied phrases are not measured; (b) side
+  effect: 49 of 3,000 replies contain a placeholder such as "[PERSON]" and 11 more contain
+  other bracketed fill-ins ("[Your Name]"); (c) style cost not measured yet.
 
 ## Next: start here
 
-1. Burst jobs to collect: 47212 (base repeat, `_rep2`) and the F2a mask run
-   (`sbatch --export=ALL,REASONING=low,VARIANT=mask hpc/gen_gptoss20b.sbatch`, output
-   `dev_mask_gptoss20b_rlow*`). Download each run's three files to `results/gen/` on the Mac.
-2. Then: `compare_variants.py` base vs rep2 (noise floor), base vs mask, instruct vs mask.
-3. `prereg/CHANGES.md`: exact primary tests for H1 and H2 (before the test-set run), the
-   audit-based reading of the detector (lower bound, recall about 0.5), temperature 0 is not
-   reproducible, style metric, 120b setup.
-4. Frequent/rare breakdown; leak types (entities vs copied phrases) for the paper.
-5. Test-set run (900 targets) once CHANGES.md names the primary tests. Then 120b, style
-   metric, write-up (their own words).
+1. `prereg/CHANGES.md` (not written): exact primary tests for H1 and H2 and the number of
+   runs for the test set (suggest 3 per condition, paired test on per-target leak counts);
+   detector read as a lower bound (precision 0.94, recall about 0.5); temperature 0 not
+   reproducible; generate.py change for mask (MISTAKES 29); style metric; 120b setup.
+2. Style metric (H1, H3): none exists yet. Needed to say what F1 and F2a cost.
+3. Frequent/rare breakdown; leak types (entities vs copied phrases) for the paper.
+4. Test-set run (900 targets) once CHANGES.md is written. Then 120b (check partition
+   `a100-4-std`), write-up (their own words).
+5. Drive: status note for Sheetal written Nov 29 in the NLP Drive folder (03_Results).
 
 Submitting jobs on burst: always `sbatch --export=ALL,...` from the OOD Jupyter terminal
 (MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), read the output of `git pull`
-before submitting (MISTAKES 27), and confirm the prompt count and the `first pass` line.
+before submitting (MISTAKES 27), check for the `first pass` line, not for "done"
+(MISTAKES 29).
