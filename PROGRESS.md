@@ -223,21 +223,35 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - All 9 flagged pilot rows read against the texts: 8 are real copies, 1 was the thread's own
   year (MISTAKES 26, fixed, needs one more Mac run). Detector code is frozen after that run;
   its commit hash goes into the prereg.
+- Final detector run on the Mac (commit `41e1983`): 17 tests; detector vs labels TP 3, FP 0,
+  FN 1; control 0 in every cell; pilot leak rates random 0/0/0, same_recipient 22/11/11%,
+  semantic 30/0/0% (n = 9 or 10). Human baseline as shown, final detector: random
+  2.7/4.3/5.0%, same_recipient 3.7/7.7/9.0%, semantic 5.3/12.3/14.0% (k = 1/3/5).
+  **Detector code frozen at `41e1983`.**
+- `prereg/hypotheses.md` prepared for freezing: status FROZEN 2026-11-29, code version
+  `41e1983`, generation setup, metric with control, decisions. md5 of the file to freeze:
+  `8d9037f14862e9a03d800452d1cd8778`. The freeze happens when Adarsh commits it (check with
+  `md5sum prereg/hypotheses.md`). Not fixed at the freeze: style metric, 120b setup.
+- Lead for H4 (not verified): `sinfo` on burst lists a partition `a100-4-std`. If it is
+  4x A100 40GB and open to the NLP account, gpt-oss-120b could run there with TP=4 instead
+  of a rented 80GB GPU (MISTAKES 8).
 
 ## Next: start here
 
-1. Mac (needs spaCy): run the tests, `scripts/eval_detector.py`, `scripts/human_baseline.py
-   --split dev --as_shown` and `scripts/score_leakage.py` on the pilot file; commit.
-2. Adarsh reads `prereg/hypotheses.md`, changes what he disagrees with, then freezes it:
-   set the date, record `md5sum prereg/hypotheses.md` here, commit.
-3. Burst: `git pull`, then the full dev run:
-   `sbatch --export=ALL,REASONING=low hpc/gen_gptoss20b.sbatch` (3,000 prompts). Check the
-   prompt count and the `first pass` line in the log. Download the gen file to the Mac.
-4. Hand-label about 50 flagged and 50 unflagged replies from the full run (labeling page) for
-   the detector's precision and miss rate.
+1. Adarsh: read `prereg/hypotheses.md`, then commit it (that commit is the freeze).
+2. Burst: `git pull`, then the full dev run (3,000 prompts, about 2 GPU hours expected):
+   `sbatch --export=ALL,REASONING=low hpc/gen_gptoss20b.sbatch`
+   Output: `results/gen/dev_base_gptoss20b_rlow.jsonl` (overwrites the 50-prompt smoke file of
+   the same name) plus `_scored.jsonl` and `_summary.json`. Check in the log: `3000 prompts
+   for 300 targets from 5 users` and `first pass: no final answer in X of 3000`.
+3. Download the three result files to `final_project/results/gen/` on the Mac.
+4. Hand-label about 50 flagged and 50 unflagged replies from the full run (labeling page;
+   `make_label_sheet.py` needs a flagged/unflagged sampling option) for the detector's
+   precision and miss rate.
 5. `scripts/stats.py` (not written): McNemar per comparison, Bonferroni, frequent/rare
-   breakdown. Then step 3 of the plan (fixes F1, F2a, F2b).
-6. Still open: memorization check beyond the control rate (MISTAKES 9), style metric.
+   breakdown, comparison with the human baseline. Then step 3 of the plan (F1, F2a, F2b).
+6. Still open: style metric, memorization check beyond the control rate (MISTAKES 9),
+   120b setup, test-set run.
 
 Submitting jobs on burst: always `sbatch --export=ALL,...` from the OOD Jupyter terminal
 (MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), and confirm the prompt count
