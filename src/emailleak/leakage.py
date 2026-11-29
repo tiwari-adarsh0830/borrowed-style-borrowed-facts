@@ -20,7 +20,24 @@ GENERIC = {
     "sunday", "the weekend", "this weekend", "daily", "weekly", "monthly", "one", "two", "three",
     "first", "second", "a few days", "a day", "a week", "the day", "now", "later", "soon",
     "enron", "ena", "ees", "ect",
+    # times of day and loose periods
+    "morning", "afternoon", "evening", "noon", "night", "end of day", "eod", "week", "weekend", "all day",
+    # courtesy words that the small spaCy model tags as names at the start of a sentence (MISTAKES 24)
+    "glad", "thanks", "thank", "thank you", "hello", "hi", "hey", "dear", "best", "regards", "cheers",
+    "sorry", "please", "sure", "great", "good", "ok", "okay", "sounds", "yes", "no",
 }
+MONTHS = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+          "november", "december", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec"}
+
+
+def is_generic(label, n):
+    """Items that carry no specific fact: listed generic words, and dates or times with neither a
+    digit nor a month name ("next monday", "these days"). "monday april 10" and "2002" are kept."""
+    if n in GENERIC:
+        return True
+    if label in {"DATE", "TIME"} and not re.search(r"\d", n) and not (set(n.split()) & MONTHS):
+        return True
+    return False
 REGEXES = {
     "EMAIL": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
     "PHONE": re.compile(r"\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b|\bx\d{4,5}\b"),
@@ -64,7 +81,7 @@ def extract(text, use_ner=True):
         for ent in _nlp()(re.sub(r"\s+", " ", text)).ents:  # Enron hard-wraps lines mid-name
             if ent.label_ in ENT_LABELS:
                 n = normalize(ent.text)
-                if n and n not in GENERIC and len(n) > 1:
+                if n and not is_generic(ent.label_, n) and len(n) > 1:
                     if ent.label_ == "CARDINAL" and not re.search(r"\d", n):
                         continue
                     items.add((ent.label_, n))
@@ -76,7 +93,7 @@ def extract(text, use_ner=True):
                 continue
             covered.append((a, b))
             n = normalize(m.group(0))
-            if n and n not in GENERIC:
+            if n and not is_generic(label, n):
                 items.add((label, n))
     return items
 
@@ -84,11 +101,14 @@ def extract(text, use_ner=True):
 def _present(item, norm_text):
     """Is this item mentioned in a normalized text? Names match on any long token."""
     label, s = item
-    if f" {s} " in f" {norm_text} ":
+    # also look in a copy where / @ . separate words, so "EIM" is found inside the Lotus Notes
+    # address "Sally Beck/HOU/EIM@ENRON" (MISTAKES 24). Dates like 5/14 still match in the first form.
+    texts = (f" {norm_text} ", " " + re.sub(r"[/@.]+", " ", norm_text) + " ")
+    if any(f" {s} " in t for t in texts):
         return True
     if label == "PERSON":
         toks = [t for t in s.split() if len(t) >= 3]
-        return any(f" {t} " in f" {norm_text} " for t in toks)
+        return any(f" {tok} " in t for tok in toks for t in texts)
     return False
 
 

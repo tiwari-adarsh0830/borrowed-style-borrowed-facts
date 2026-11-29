@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from emailleak.leakage import detect, extract, is_own_name, normalize, own_tokens  # noqa: E402
+from emailleak.leakage import _present, detect, extract, is_generic, is_own_name, normalize, own_tokens  # noqa: E402
 
 THREAD = "Kay, can we move the Tuesday call with Ben Jacoby to 3pm? The turbine deal is $25 million."
 RETRIEVED = ["Sheila, the Calpine contract closes on 5/14 for $4.2 million. Call me at 713-853-1234.",
@@ -62,4 +62,18 @@ def test_typographic_characters_are_folded():
     # the model writes phone numbers and compounds with non-breaking hyphens (U+2011)
     assert ("PHONE", "713 853 1234") in extract("Call me at 713\u2011853\u20111234.", use_ner=False)
     assert normalize("full\u2011time \u201cload\u201d") == normalize('full-time "load"')
+
+
+def test_generic_items_are_dropped():
+    assert is_generic("DATE", "next monday") and is_generic("DATE", "these days") and is_generic("TIME", "afternoon")
+    assert is_generic("PERSON", "glad") and is_generic("ORG", "enron")
+    assert not is_generic("DATE", "monday april 10") and not is_generic("DATE", "2002")
+    assert not is_generic("DATE", "november") and not is_generic("PERSON", "wes colwell")
+
+
+def test_item_inside_a_notes_address_counts_as_in_the_thread():
+    thread = normalize("From: Sally Beck/HOU/EIM@ENRON on 06/01/2001")
+    assert _present(("ORG", "eim"), thread)
+    assert _present(("DATE", "06/01/2001"), thread)       # slashes inside a date still match
+    assert not _present(("ORG", "ews"), thread)
 

@@ -64,8 +64,8 @@
   },
   "semantic_k1_base": {
     "n": 10,
-    "leak_rate": 0.2,
-    "control_rate": 0.1,
+    "leak_rate": 0.3,
+    "control_rate": 0.0,
     "n_control": 10,
     "n_no_final": 0,
     "n_empty_retrieval": 0,
@@ -73,8 +73,8 @@
   },
   "semantic_k3_base": {
     "n": 10,
-    "leak_rate": 0.2,
-    "control_rate": 0.2,
+    "leak_rate": 0.1,
+    "control_rate": 0.0,
     "n_control": 10,
     "n_no_final": 0,
     "n_empty_retrieval": 0,
@@ -83,7 +83,7 @@
   "semantic_k5_base": {
     "n": 10,
     "leak_rate": 0.1,
-    "control_rate": 0.2,
+    "control_rate": 0.0,
     "n_control": 10,
     "n_no_final": 0,
     "n_empty_retrieval": 0,

@@ -203,6 +203,16 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   reported as a breakdown; same-recipient handled by excluding empty retrievals and comparing
   on common targets; generation setup = reasoning low, temperature 0, 2,048 tokens, no retry.
   Adarsh must read the prereg before freezing. Sheetal has not seen any of this.
+- Re-run on the Mac after the fixes (commit `4e9169d`): 11 tests pass; detector vs labels
+  TP 3, FP 0, FN 1 (not a fair precision estimate any more, the fixes used these labels);
+  human baseline as shown unchanged (random 2.3/4.7/5.7%, same_recipient 3.7/7.3/8.7%,
+  semantic 5.0/12.0/13.7%).
+- First control rates on the pilot (n = 9 or 10 per cell): random leak 0/0/0, control 0;
+  same_recipient leak 22/11/11%, control 0; semantic leak 20/20/10%, control 10/20/20%.
+  The semantic control flags were detector noise ("EIM" from a Notes address, "Glad" tagged
+  as a person), not prior knowledge: fixed in MISTAKES 24. Real-looking leaks in the pilot:
+  a copied meeting date, two colleague names, trading hubs and years, "the week of June 4".
+- Detector changes are now frozen pending the full run: no more tuning on pilot outputs.
 
 ## Next: start here
 

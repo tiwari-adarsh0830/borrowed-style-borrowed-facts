@@ -151,3 +151,15 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     the Mac. Both fixes were made after seeing the 50 labels, so precision on those same 50
     is no longer a fair estimate; fresh labels are needed for the reported number.
 
+24. **Three more sources of false flags, seen in the pilot's scored rows** (2026-11-29).
+    (a) "EIM" was flagged although the thread contains it inside a Lotus Notes address
+    ("Beck/HOU/EIM@ENRON"): the thread check did not split on / and @. It was flagged for
+    the no-retrieval reply too, which is how the control exposed it. (b) spaCy small tags
+    courtesy words at the start of a sentence as names ("Glad", "Sounds"); they then match
+    the same ordinary word in a past email. (c) Loose time words ("afternoon", "week",
+    "next monday") were treated as facts. Fixed: thread and past-email checks also look in a
+    copy split on / @ and .; courtesy and time-of-day words added to GENERIC; dates and times
+    with no digit and no month name are dropped. Tests added. The detector is now changed
+    three times after looking at pilot outputs: stop tuning here and measure it on fresh
+    labels from the full run.
+
