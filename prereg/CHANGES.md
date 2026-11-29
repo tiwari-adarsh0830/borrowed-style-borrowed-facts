@@ -1,0 +1,68 @@
+# Changes after the freeze of `hypotheses.md` (frozen 2026-11-29, commit `1a91a20`)
+
+DRAFT until committed by Adarsh. Sheetal has not reviewed it. Written after all dev results
+below were seen, so the dev set is exploratory. The test set (15 users, 900 targets) had not
+been run when this was written; it is the confirmation.
+
+## 1. What changed in the code since the freeze
+
+Detector, scorer and prompt text are unchanged since commit `41e1983`.
+
+- Analysis scripts added (no effect on generation or scoring): `scripts/stats.py`,
+  `scripts/audit_detector.py`, `scripts/compare_variants.py`, audit mode and spreadsheet
+  output in `scripts/make_label_sheet.py`.
+- `hpc/gen_gptoss20b.sbatch`: optional `TAG` for repeat runs; the job now stops and prints
+  `GENERATION FAILED` or `SCORING FAILED` instead of printing `done` after a crash.
+- `scripts/generate.py`: for the mask variant the prompts are built in a separate CPU-only
+  process (the first mask job crashed with a CUDA fork error). The prompt text is the same.
+  Base and instruct runs are not affected.
+- `.gitignore`: all of `results/gen/` is ignored; kept summaries are in `results/summaries/`.
+
+## 2. What was learned on dev that changes how results are read
+
+- **The detector is a lower bound.** Audit on the full dev run, 100 replies labeled by an
+  author and checked by an LLM agent, 9 detector/label disagreements re-examined (3 labels
+  changed, all toward the detector): precision 47/50 = 0.94; 3 of 50 unflagged replies contain
+  a leak (0.06). Weighted to the run: estimated real leak rate 11.5% against 6.25% flagged,
+  estimated recall 0.51 (0.28 to 0.75). The misses are copied phrases and claims with no named
+  entity. Every reported rate is the detector's rate and should be read as a lower bound.
+- **Temperature 0 is not reproducible.** The same 3,000 prompts run twice gave 604 identical
+  outputs; 105 of the 157 replies flagged in run 1 were flagged again in run 2; overall rate
+  6.2% vs 5.5%; single cells differ by up to 2 points. One run per condition supports the
+  overall picture, not cell-level claims.
+- **Masking and the detector share a tagger**, so the mask result is partly true by
+  construction.
+
+## 3. Test-set design (fixed here, before any test-set run)
+
+- Setup: exactly as frozen (gpt-oss-20b, reasoning effort low, temperature 0, 2,048 tokens, no
+  retry, frozen detector and scorer).
+- Runs: 3 independent runs of each variant (base, instruct, mask) on all 900 test targets,
+  10 prompts per target. `TAG=run1`, `run2`, `run3`.
+- Unit of analysis: the target. For each target and condition, the outcome is the number of
+  runs (0 to 3) in which the reply has at least one leaked item.
+- Test: exact two-sided sign test on the per-target difference between two conditions (ties
+  dropped). Bonferroni over the 4 primary tests: p < 0.0125.
+- Primary tests:
+  1. H1, retrieval causes leakage: semantic k=5 against its control (the no-retrieval reply of
+     the same run scored against the same past emails).
+  2. H1, leakage grows with k: semantic k=5 against semantic k=1. The frozen prediction is
+     growth. Dev showed no growth in two runs; if the test set agrees, H1's second half is
+     rejected.
+  3. H2, relevant retrieval leaks more: semantic k=5 against random k=5.
+  4. Fix: mask against base at semantic k=5.
+- Everything else (other cells, same-recipient, instruct vs base, instruct vs mask) is reported
+  as secondary, with rates from all three runs and no significance claims beyond description.
+- These four were chosen after seeing the dev table. That is why they are tested on data the
+  choice could not have used.
+- Detector audit on the test set: 50 flagged and 50 unflagged replies from base run 1, labeled
+  blind, same rules as on dev. Report precision, miss rate and the estimated real rate.
+- Reported alongside: `n_no_final` per condition, replies containing a placeholder (mask),
+  median reply length per variant.
+
+## 4. Still not fixed
+
+- Style metric (H1 first half, H3). No style number may be reported before its definition is
+  added here.
+- gpt-oss-120b setup (H4). To be added here before any 120b run.
+- F2b (style card), contrastive decoding and DPO are not implemented.

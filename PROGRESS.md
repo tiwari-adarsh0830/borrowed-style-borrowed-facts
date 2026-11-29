@@ -385,6 +385,15 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   tagger misses are neither masked nor counted; copied phrases are not measured; (b) side
   effect: 49 of 3,000 replies contain a placeholder such as "[PERSON]" and 11 more contain
   other bracketed fill-ins ("[Your Name]"); (c) style cost not measured yet.
+- `prereg/CHANGES.md` drafted (Claude, for Adarsh to read; his commit adopts it): code
+  changes since the freeze, the audit and the non-reproducibility finding, and the test-set
+  design: 3 runs each of base, instruct and mask on 900 targets, per-target leak counts, exact
+  sign test, 4 primary tests at p < 0.0125 (semantic k5 vs control; semantic k5 vs k1;
+  semantic k5 vs random k5; mask vs base at semantic k5). `hypotheses.md` is untouched
+  (md5 still `8d9037f14862e9a03d800452d1cd8778`).
+- Still to build before the test run: the multi-run sign test in `scripts/stats.py`, and
+  `SPLIT=test` data on burst (`targets_test.jsonl` and `retrieval_test.jsonl` are already
+  there from the upload).
 
 ## Next: start here
 
