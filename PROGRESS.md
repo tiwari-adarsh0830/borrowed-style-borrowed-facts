@@ -235,6 +235,14 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - Lead for H4 (not verified): `sinfo` on burst lists a partition `a100-4-std`. If it is
   4x A100 40GB and open to the NLP account, gpt-oss-120b could run there with TP=4 instead
   of a rented 80GB GPU (MISTAKES 8).
+- Freeze done: commit `1a91a20`, md5 of `prereg/hypotheses.md` confirmed on the Mac as
+  `8d9037f14862e9a03d800452d1cd8778`.
+- Full dev run submitted on burst: job 47101, `REASONING=low`, but on commit `6b72109`
+  because `git pull` aborted (MISTAKES 27). Generation code is identical to the frozen
+  version (diff checked), so the replies are valid; the job's own summary is from the old
+  scorer unless the pull was fixed before the job ended. Re-score with the frozen code.
+- `results/gen/` is now fully gitignored; the pilot summary moved to
+  `results/summaries/pilot_dev_base_gptoss20b_rlow_s30o7_summary.json`.
 
 ## Next: start here
 

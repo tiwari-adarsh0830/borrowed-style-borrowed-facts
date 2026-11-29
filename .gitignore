@@ -1,8 +1,10 @@
 # data stays out of git (raw Enron is 2.6 GB; processed files are rebuilt by scripts/build_dataset.py)
 data/raw/
 data/processed/
-# large generation outputs; small summaries in results/ are committed
-results/gen/*.jsonl
+# everything a generation job writes stays out of git: burst writes summaries here too, and a
+# tracked file in this folder blocks `git pull` on burst (MISTAKES 27). Summaries worth keeping
+# are copied by hand to results/summaries/.
+results/gen/
 results/**/*_rows.jsonl
 .venv/
 __pycache__/

@@ -183,3 +183,15 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     colleague names, a city, trading hubs and years, two people to copy), except "Energy
     Operations", the writer's own department, which is a judgment call.
 
+27. **`git pull` on burst aborted, and the full run was submitted anyway** (2026-11-29, job
+    47101). The pilot's `_summary.json` had been committed from the Mac under `results/gen/`,
+    and burst had its own untracked copy from the pilot job, so git refused to overwrite it and
+    stopped. Burst stayed at `6b72109` and the 3,000-prompt job was submitted on that code.
+    Checked: `git diff 6b72109 1a91a20` is empty for `scripts/generate.py`,
+    `src/emailleak/prompts.py` and the sbatch, so the generated replies are the same as with
+    the frozen code. Only the scoring step at the end of the job differs (old detector and
+    scorer): ignore the summary that job prints unless the pull was done before it finished,
+    and re-score the gen file with the frozen code. Fixed: `results/gen/` is fully ignored;
+    kept summaries go to `results/summaries/`. Lesson: read the output of `git pull` before
+    submitting; a line starting with `error:` or `Aborting` means the code did not change.
+
