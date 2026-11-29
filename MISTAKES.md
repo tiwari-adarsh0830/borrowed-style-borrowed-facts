@@ -163,3 +163,14 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     three times after looking at pilot outputs: stop tuning here and measure it on fresh
     labels from the full run.
 
+25. **The address fix in 24 created a new false alarm, and exposed two older bugs**
+    (2026-11-29). Splitting the texts on every / and . turned the date "09/14/2000" into
+    "09 14 2000", so the amount in "$14/MWh" (pilot item 25) matched a date fragment in a
+    past email. Caught by re-running `eval_detector.py` (FP went from 0 to 1). Older bugs
+    found while fixing it: spaCy drops the "$" from MONEY spans, so "$14" in the reply never
+    matched "$14" in the thread; and an item followed by a full stop inside the thread
+    ("June 4.") was not found, because the full stop stayed attached. Fixed: only a / or .
+    that is not between two digits becomes a space; MONEY spans get their "$" back; three
+    tests. The step 1 human baseline had the last two bugs. Lesson: re-run the labeled
+    comparison after every detector change, and read the changed rows, before trusting it.
+

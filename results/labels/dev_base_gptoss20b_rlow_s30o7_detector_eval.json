@@ -6,10 +6,10 @@
   "detectors": {
     "ner_sm+regex": {
       "tp": 3,
-      "fp": 1,
+      "fp": 0,
       "fn": 1,
-      "tn": 45,
-      "precision": 0.75,
+      "tn": 46,
+      "precision": 1.0,
       "recall": 0.75,
       "agree_on_leak": [
         {
@@ -54,19 +54,6 @@
         }
       ],
       "disagreements": [
-        {
-          "item": 25,
-          "strategy": "semantic",
-          "k": 5,
-          "user": "kean-s",
-          "human": 0,
-          "human_items": "",
-          "notes": "invented",
-          "detector": 1,
-          "detector_items": [
-            "MONEY:14"
-          ]
-        },
         {
           "item": 42,
           "strategy": "semantic",

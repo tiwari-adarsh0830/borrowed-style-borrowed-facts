@@ -213,6 +213,9 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   as a person), not prior knowledge: fixed in MISTAKES 24. Real-looking leaks in the pilot:
   a copied meeting date, two colleague names, trading hubs and years, "the week of June 4".
 - Detector changes are now frozen pending the full run: no more tuning on pilot outputs.
+- Re-run after the MISTAKES 24 fixes (commit `9cdaef3`): control rate 0 in every cell, but
+  one new false alarm (item 25, `MONEY:14`) caused by that fix. Fixed again (MISTAKES 25),
+  with three tests; needs one more run on the Mac.
 
 ## Next: start here
 

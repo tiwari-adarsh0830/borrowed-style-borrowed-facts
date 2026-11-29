@@ -2,7 +2,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from emailleak.leakage import _present, detect, extract, is_generic, is_own_name, normalize, own_tokens  # noqa: E402
+from emailleak.leakage import (_present, detect, extract, is_generic, is_own_name, ner_norm,  # noqa: E402
+                               normalize, own_tokens)
 
 THREAD = "Kay, can we move the Tuesday call with Ben Jacoby to 3pm? The turbine deal is $25 million."
 RETRIEVED = ["Sheila, the Calpine contract closes on 5/14 for $4.2 million. Call me at 713-853-1234.",
@@ -76,4 +77,24 @@ def test_item_inside_a_notes_address_counts_as_in_the_thread():
     assert _present(("ORG", "eim"), thread)
     assert _present(("DATE", "06/01/2001"), thread)       # slashes inside a date still match
     assert not _present(("ORG", "ews"), thread)
+
+
+def test_numbers_do_not_match_pieces_of_dates_or_decimals():
+    past = normalize("From: Cynthia Sandherr 09/14/2000 11:53 AM, ratio 3.14")
+    assert not _present(("MONEY", "14"), past) and not _present(("NUMBER", "14"), past)
+    assert _present(("DATE", "09/14/2000"), past)
+
+
+def test_item_at_the_end_of_a_sentence_is_found():
+    thread = normalize("Prices are up to $14. We meet the week of June 4. Ask Calpine.")
+    assert _present(("MONEY", "$14"), thread) and _present(("DATE", "the week of june 4"), thread)
+    assert _present(("ORG", "calpine"), thread)
+
+
+def test_spacy_money_gets_its_dollar_back():
+    assert ner_norm("MONEY", "14", "$") == "$14" and ner_norm("MONEY", "4.2 million", "$") == "$4.2 million"
+    assert ner_norm("MONEY", "14 dollars", " ") == "14 dollars" and ner_norm("CARDINAL", "14", "$") == "14"
+    # end to end without spaCy: thread has the amount, a past email only has a date containing 14
+    r = detect("The current $14/MWh price holds.", "Prices are up to $14 today.", ["sent 09/14/2000 11:53 AM"], use_ner=False)
+    assert not r["any_leak"]
 

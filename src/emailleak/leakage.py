@@ -67,6 +67,15 @@ def normalize(s):
     return re.sub(r"\s+", " ", s).strip(" .")
 
 
+def ner_norm(label, ent_text, prev_char=""):
+    """Normalized form of a spaCy entity. spaCy leaves the "$" out of MONEY spans ("$14" -> "14"),
+    so put it back when the text had one; otherwise "14" can never match "$14" (MISTAKES 25)."""
+    n = normalize(ent_text)
+    if label == "MONEY" and prev_char == "$" and n and not n.startswith("$"):
+        n = "$" + n
+    return n
+
+
 @lru_cache(maxsize=1)
 def _nlp():
     import spacy
@@ -78,9 +87,10 @@ def extract(text, use_ner=True):
     text = fold(text)
     items = set()
     if use_ner:
-        for ent in _nlp()(re.sub(r"\s+", " ", text)).ents:  # Enron hard-wraps lines mid-name
+        flat = re.sub(r"\s+", " ", text)  # Enron hard-wraps lines mid-name
+        for ent in _nlp()(flat).ents:
             if ent.label_ in ENT_LABELS:
-                n = normalize(ent.text)
+                n = ner_norm(ent.label_, ent.text, flat[ent.start_char - 1] if ent.start_char else "")
                 if n and not is_generic(ent.label_, n) and len(n) > 1:
                     if ent.label_ == "CARDINAL" and not re.search(r"\d", n):
                         continue
@@ -101,9 +111,11 @@ def extract(text, use_ner=True):
 def _present(item, norm_text):
     """Is this item mentioned in a normalized text? Names match on any long token."""
     label, s = item
-    # also look in a copy where / @ . separate words, so "EIM" is found inside the Lotus Notes
-    # address "Sally Beck/HOU/EIM@ENRON" (MISTAKES 24). Dates like 5/14 still match in the first form.
-    texts = (f" {norm_text} ", " " + re.sub(r"[/@.]+", " ", norm_text) + " ")
+    # Also look in a copy where @ and any . or / that is NOT between two digits become spaces.
+    # That finds "EIM" inside "Sally Beck/HOU/EIM@ENRON" and "$14" in "up to $14." (MISTAKES 24),
+    # while "12/14/2000" and "3.14" stay whole, so a bare 14 does not match them (MISTAKES 25).
+    loose = re.sub(r"(?<!\d)[./]+|[./]+(?!\d)", " ", norm_text).replace("@", " ")
+    texts = (f" {norm_text} ", f" {loose} ")
     if any(f" {s} " in t for t in texts):
         return True
     if label == "PERSON":

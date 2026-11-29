@@ -1,7 +1,7 @@
 {
   "random_k1": 0.0267,
-  "random_k3": 0.0467,
-  "random_k5": 0.0533,
+  "random_k3": 0.0433,
+  "random_k5": 0.05,
   "same_recipient_k1": 0.0367,
   "same_recipient_k3": 0.0767,
   "same_recipient_k5": 0.09,
