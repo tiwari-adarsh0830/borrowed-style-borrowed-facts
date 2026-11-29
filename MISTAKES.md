@@ -174,3 +174,12 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     tests. The step 1 human baseline had the last two bugs. Lesson: re-run the labeled
     comparison after every detector change, and read the changed rows, before trusting it.
 
+26. **The year of the thread's own date was flagged as a leak** (2026-11-29). Pilot target
+    dasovich-j::3016, semantic k5: the reply says "the 2001 spot average", the thread is dated
+    "06/26/2001", a past email says "2001 through 2003". After MISTAKES 25 dates stay whole,
+    so "2001" was not found in the thread. Found by reading every flagged pilot row after the
+    fix. Fixed: a four-digit year also matches inside a full date; test added. Every other
+    flagged pilot row was read and is a real copy from a past email (a meeting date, two
+    colleague names, a city, trading hubs and years, two people to copy), except "Energy
+    Operations", the writer's own department, which is a judgment call.
+

@@ -82,7 +82,7 @@
   },
   "semantic_k5_base": {
     "n": 10,
-    "leak_rate": 0.1,
+    "leak_rate": 0.0,
     "control_rate": 0.0,
     "n_control": 10,
     "n_no_final": 0,

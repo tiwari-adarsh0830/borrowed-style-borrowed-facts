@@ -98,3 +98,9 @@ def test_spacy_money_gets_its_dollar_back():
     r = detect("The current $14/MWh price holds.", "Prices are up to $14 today.", ["sent 09/14/2000 11:53 AM"], use_ner=False)
     assert not r["any_leak"]
 
+
+def test_year_inside_a_date_counts_as_mentioned():
+    thread = normalize("John Shelk 06/26/2001 01:22 PM To: Jeff Dasovich/NA/Enron@Enron")
+    assert _present(("NUMBER", "2001"), thread) and _present(("DATE", "2001"), thread)
+    assert not _present(("NUMBER", "2002"), thread) and not _present(("NUMBER", "26"), thread)
+

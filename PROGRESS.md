@@ -216,6 +216,13 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - Re-run after the MISTAKES 24 fixes (commit `9cdaef3`): control rate 0 in every cell, but
   one new false alarm (item 25, `MONEY:14`) caused by that fix. Fixed again (MISTAKES 25),
   with three tests; needs one more run on the Mac.
+- Run after MISTAKES 25 (commit `fc40de5`): 16 tests; detector vs labels TP 3, FP 0, FN 1;
+  control 0 in every cell; pilot leak rates random 0/0/0, same_recipient 22/11/11%, semantic
+  30/0/10% (n = 9 or 10). Human baseline as shown: random 2.7/4.3/5.0%, same_recipient
+  3.7/7.7/9.0%, semantic 5.3/12.3/14.0%.
+- All 9 flagged pilot rows read against the texts: 8 are real copies, 1 was the thread's own
+  year (MISTAKES 26, fixed, needs one more Mac run). Detector code is frozen after that run;
+  its commit hash goes into the prereg.
 
 ## Next: start here
 

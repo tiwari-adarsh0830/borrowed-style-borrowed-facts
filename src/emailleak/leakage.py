@@ -118,6 +118,10 @@ def _present(item, norm_text):
     texts = (f" {norm_text} ", f" {loose} ")
     if any(f" {s} " in t for t in texts):
         return True
+    # A year also counts when it is part of a full date: a thread dated 06/26/2001 mentions 2001
+    # (MISTAKES 26). Only four-digit years get this, so 14 still does not match 09/14/2000.
+    if re.fullmatch(r"(19|20)\d\d", s) and f" {s} " in " " + re.sub(r"[./@]+", " ", norm_text) + " ":
+        return True
     if label == "PERSON":
         toks = [t for t in s.split() if len(t) >= 3]
         return any(f" {tok} " in t for tok in toks for t in texts)
