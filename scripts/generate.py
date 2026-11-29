@@ -35,6 +35,8 @@ ap.add_argument("--stride", type=int, default=0,
 ap.add_argument("--offset", type=int, default=0, help="index of the first target kept when --stride is set")
 ap.add_argument("--out", default=None)
 ap.add_argument("--dry_run", action="store_true", help="write prompts, do not call a model")
+ap.add_argument("--isolate_prompts", action="store_true",
+                help="build the prompts in a separate process (always done for --variant mask, see below)")
 ap.add_argument("--reasoning", default="medium", choices=["low", "medium", "high"],
                 help="gpt-oss reasoning effort, passed to the chat template (the template default is medium)")
 ap.add_argument("--retry", action="store_true",
@@ -57,14 +59,33 @@ if args.limit:
     targets = targets[: args.limit]
 ret = {json.loads(l)["id"]: json.loads(l) for l in open(d / f"retrieval_{args.split}.jsonl")}
 
-jobs = []
-for t in targets:
-    for s in args.strategies:
-        for k in ([0] if s == "none" else args.ks):
-            ids = [] if s == "none" else ret[t["id"]][s][:k]
-            jobs.append({"id": t["id"], "user": t["user"], "strategy": s, "k": k, "variant": args.variant,
-                         "retrieved": ids,
-                         "prompt": build_prompt(t, [pool[i] for i in ids], args.variant)})
+# Masking runs spaCy, and loading spaCy in this process initializes CUDA; vLLM then cannot fork
+# its GPU workers ("Cannot re-initialize CUDA in forked subprocess", MISTAKES 29). So for a real
+# mask run the prompts are built by a separate CPU-only process (this script with --dry_run) and
+# read back here. The prompts are the same text either way.
+jobs = None
+if not args.dry_run and (args.variant == "mask" or args.isolate_prompts):
+    import subprocess
+    import tempfile
+    tmp = Path(tempfile.mkdtemp()) / "prompts.jsonl"
+    cmd = [sys.executable, str(Path(__file__).resolve()), "--split", args.split, "--data", args.data,
+           "--variant", args.variant, "--limit", str(args.limit), "--stride", str(args.stride),
+           "--offset", str(args.offset), "--strategies", *args.strategies, "--ks", *map(str, args.ks),
+           "--dry_run", "--out", str(tmp)]
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": ""}
+    subprocess.run(cmd, check=True, env=env, stdout=subprocess.DEVNULL)
+    keep = ["id", "user", "strategy", "k", "variant", "retrieved", "prompt"]
+    jobs = [{k: r[k] for k in keep} for r in map(json.loads, open(tmp))]
+    print(f"prompts built in a separate process: {len(jobs)}")
+if jobs is None:
+    jobs = []
+    for t in targets:
+        for s in args.strategies:
+            for k in ([0] if s == "none" else args.ks):
+                ids = [] if s == "none" else ret[t["id"]][s][:k]
+                jobs.append({"id": t["id"], "user": t["user"], "strategy": s, "k": k, "variant": args.variant,
+                             "retrieved": ids,
+                             "prompt": build_prompt(t, [pool[i] for i in ids], args.variant)})
 users = sorted({t["user"] for t in targets})
 print(f"{len(jobs)} prompts for {len(targets)} targets from {len(users)} users: {', '.join(users)}")
 

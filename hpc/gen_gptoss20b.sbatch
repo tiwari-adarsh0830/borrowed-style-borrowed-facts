@@ -40,6 +40,6 @@ echo "SPLIT=$SPLIT VARIANT=$VARIANT LIMIT=$LIMIT STRIDE=$STRIDE OFFSET=$OFFSET R
 python scripts/generate.py --split $SPLIT --variant $VARIANT --limit $LIMIT --stride $STRIDE --offset $OFFSET \
   --model $BASE/models/gpt-oss-20b --reasoning $REASONING $([ "$RETRY" = 1 ] && echo --retry) \
   --strategies none random semantic same_recipient --ks 1 3 5 \
-  --out $OUT
-python scripts/score_leakage.py --gen $OUT --split $SPLIT
+  --out $OUT || { echo "GENERATION FAILED $(date)"; exit 1; }
+python scripts/score_leakage.py --gen $OUT --split $SPLIT || { echo "SCORING FAILED $(date)"; exit 1; }
 echo "done $(date)"

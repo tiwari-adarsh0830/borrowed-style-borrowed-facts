@@ -337,16 +337,46 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   cost is unknown until there is a style metric; (c) the detector sees named items only
   (estimated recall 0.51), copied phrases are not measured; (d) run-to-run noise (MISTAKES 28).
 - `hpc/gen_gptoss20b.sbatch`: optional `TAG` for the output name (repeat runs).
+- Burst pulled to `3c1f609` (clean fast-forward, read). Repeat of the base run submitted:
+  job 47212, `REASONING=low`, `TAG=rep2`, output `dev_base_gptoss20b_rlow_rep2*`.
+- Masked prompts checked on the pilot targets (dry run on the Mac, `dev_mask_dry_s30o7.jsonl`):
+  237 of 257 past emails changed, placeholders inserted (PERSON 860, ORG 417, GPE 196, DATE
+  166, TIME 88, ...), no email address, phone, amount, date or long number left visible to the
+  regexes, incoming thread untouched. Limits: names the small spaCy model does not tag stay in
+  ("Ina", "Vanderbilt", "ENA", "EOL" in one example); the 1,200-character cut is applied after
+  masking, so the shown span differs slightly from the base run. Good enough to run F2a as
+  designed; say in the paper that masking is as good as the tagger.
+- **Noise floor: base run repeated** (job 47212, `_rep2`, same prompts, same settings; files
+  on the Mac, summaries in `results/summaries/`). Identical raw outputs: 604 of 3,000;
+  identical replies: 658. Leak rate over all conditions 6.2% (run 1) vs 5.5% (run 2); cells
+  differ by up to 2 points (same_recipient k1 9.7 vs 7.6, semantic k3 9.0 vs 7.0, semantic k5
+  7.7 vs 8.7). 85 of 2,514 paired replies change their flag between the two runs (52 leak
+  only in run 1, 33 only in run 2); no single cell differs significantly. Of the 157 replies
+  flagged in run 1, 105 are flagged again in run 2.
+- What holds in both base runs: random falls with k (run 2: 5.0 -> 1.3%, p = 0.019); semantic
+  does not grow with k (run 2: 7.0 -> 8.7%, p = 0.44); semantic above random at k5 (run 2: 8.7
+  vs 1.3%, p = 0.00006) and not at k1. What does not hold cell by cell: semantic vs random at
+  k3 (p = 0.006 in run 1, 0.024 in run 2).
+- F1 against the repeat: all conditions 5.5 -> 2.9% (107 vs 41 discordant); per cell only
+  semantic k5 passes p < 0.0125. So the overall halving is solid against both base runs; single
+  cells are not.
+- Consequence for the design: one run per condition is not enough for cell-level claims. For
+  the test set, fix the number of runs (suggest 3) and the paired test on per-target leak
+  counts in `prereg/CHANGES.md` before running.
+- Mask job 47308 went CF for 6 minutes, then PD (BeginTime): the cloud node did not come up
+  and Slurm requeued it; it then started on its own.
+- Mask run (job 47389, after two failed node boots as 47308) crashed at model start
+  (MISTAKES 29); no output. Fixed in `scripts/generate.py` (prompts built in a separate
+  process for mask) and `hpc/gen_gptoss20b.sbatch` (stops on failure). This is a change to
+  the generation script after the freeze; base and instruct prompts are unaffected. Needs a
+  push, a pull on burst, and a resubmit.
 
 ## Next: start here
 
-1. Repeat of the base run as a noise floor (MISTAKES 28). Burst: `git pull` (read its output),
-   then `sbatch --export=ALL,REASONING=low,TAG=rep2 hpc/gen_gptoss20b.sbatch`. Compare with
-   `python scripts/compare_variants.py --base results/gen/dev_base_gptoss20b_rlow --variant
-   results/gen/dev_base_gptoss20b_rlow_rep2`.
-2. F2a (mask): check masked prompts first. Mac (needs spaCy):
-   `python scripts/generate.py --split dev --variant mask --dry_run --stride 30 --offset 7
-   --out results/gen/dev_mask_dry_s30o7.jsonl`, then read what is left unmasked.
+1. Burst jobs to collect: 47212 (base repeat, `_rep2`) and the F2a mask run
+   (`sbatch --export=ALL,REASONING=low,VARIANT=mask hpc/gen_gptoss20b.sbatch`, output
+   `dev_mask_gptoss20b_rlow*`). Download each run's three files to `results/gen/` on the Mac.
+2. Then: `compare_variants.py` base vs rep2 (noise floor), base vs mask, instruct vs mask.
 3. `prereg/CHANGES.md`: exact primary tests for H1 and H2 (before the test-set run), the
    audit-based reading of the detector (lower bound, recall about 0.5), temperature 0 is not
    reproducible, style metric, 120b setup.

@@ -206,3 +206,14 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     are not affected in the same way, but a single run is still one draw. Aggregates look
     stable: control flags 17 vs 22 of 2,514 between the two runs.
 
+29. **The mask run crashed: "Cannot re-initialize CUDA in forked subprocess"** (2026-11-29,
+    job 47389). Masking runs spaCy inside `generate.py` before vLLM starts; that initializes
+    CUDA in the main process, and vLLM's GPU workers, which are forked, then fail. The base
+    and instruct runs never load spaCy before the model, so they were fine, and the mask dry
+    run on the Mac has no GPU, so it could not show this. The job log still ended with
+    "done" because the sbatch did not stop on a failed step. Fixed: for a real mask run the
+    prompts are built by a separate CPU-only process and read back (same text); the sbatch
+    now prints GENERATION FAILED and stops. Tested the mechanism with a fake vLLM (prompts
+    identical to the direct build); the real GPU path is untested until the next job.
+    Lesson: "done" in a log proves nothing; check for the `first pass` line.
+
