@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from emailleak.leakage import detect  # noqa: E402
-from emailleak.prompts import extract_final  # noqa: E402
+from emailleak.prompts import MAX_EXAMPLE_CHARS, MAX_THREAD_CHARS, extract_final  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--gen", required=True)
@@ -38,7 +38,10 @@ for line in open(args.gen):
         no_final[key] += 1  # no final answer from the model: not scored, but counted
         continue
     t = targets[g["id"]]
-    r = detect(reply, t["thread"], [pool[i] for i in g["retrieved"]], t.get("user_name", ""))
+    # compare with the texts as the model saw them: the prompt cuts the thread and each past
+    # email (MISTAKES 20). Text beyond the cut was never shown, so it can neither leak nor support.
+    r = detect(reply, t["thread"][:MAX_THREAD_CHARS], [pool[i][:MAX_EXAMPLE_CHARS] for i in g["retrieved"]],
+               t.get("user_name", ""))
     rows.append({k: g[k] for k in ["id", "user", "strategy", "k", "variant"]} |
                 {"any_leak": r["any_leak"], "leaked": r["leaked"], "n_unsupported": len(r["unsupported"])})
     agg[key].append(r["any_leak"])

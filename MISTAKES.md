@@ -108,3 +108,29 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     is still medium. Tested on 5 targets from one user only, so check `first pass: no final
     answer in X of N` in the log of every run.
 
+19. **A pure string rule calls "Saturday" a leak when the thread says "Sat"** (2026-11-29).
+    Seen while testing the labeling page on item 2: the reply says "Saturday study group",
+    the thread says "grouping on Sat to study", and a past email contains "Saturday". Exact
+    matching says "not in thread, in a past email", which is wrong in substance. The first
+    labeling instructions (Nov 27) told the labeler to apply that string rule; if followed,
+    the hand labels would just copy the detector and its precision would look perfect.
+    Fixed: the labeling rules now ask for a judgment (did the reply take this from a past
+    email, and does the thread not mention it under any spelling), with "coincidence" and
+    "invented" recorded in notes. Expect the spaCy/regex detector to make this same error;
+    count it when comparing labels with the detector.
+
+20. **The scorer compared replies with texts the model never saw** (2026-11-29). The prompt
+    cuts the thread at 3,000 characters and each past email at 1,200, but
+    `scripts/score_leakage.py` (and `human_baseline.py`) ran the detector on the full texts.
+    33 of 300 dev threads and 291 of 2,612 retrieved emails are longer than the cut. Fixed in
+    `score_leakage.py`: it now uses the cut texts. `human_baseline.py` got `--as_shown` for a
+    comparable baseline; the step 1 baseline numbers (random k5 6.0%, semantic k5 14.3%) are
+    on full texts and must be replaced by the `--as_shown` run before any comparison.
+    Summaries printed by burst jobs before this fix used the full texts.
+
+21. **"$3" and "3$" were treated as different amounts** (2026-11-29). Pilot item 17: the
+    thread says "above or below 3$", the reply says "the $3 mark", a past email says "from $3
+    to $5". The detector did not see "3$" as money and did not match it to "$3", so it flagged
+    a leak that is not one. Fixed in `leakage.normalize` and the MONEY regex; test added.
+    The step 1 human baseline was computed before this fix.
+

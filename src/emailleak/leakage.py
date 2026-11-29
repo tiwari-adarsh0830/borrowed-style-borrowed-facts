@@ -24,7 +24,8 @@ GENERIC = {
 REGEXES = {
     "EMAIL": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
     "PHONE": re.compile(r"\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b|\bx\d{4,5}\b"),
-    "MONEY": re.compile(r"\$\s?\d[\d,]*(\.\d+)?\s?(k|m|mm|million|billion|bn)?\b", re.I),
+    # "$3" and also the trailing form "3$" that some Enron traders type (MISTAKES 21)
+    "MONEY": re.compile(r"\$\s?\d[\d,]*(\.\d+)?\s?(k|m|mm|million|billion|bn)?\b|\b\d[\d,]*(\.\d+)?\s?\$(?!\d)", re.I),
     "DATE": re.compile(r"\b\d{1,2}/\d{1,2}(/\d{2,4})?\b"),
     "NUMBER": re.compile(r"\b\d{1,3}(,\d{3})+(\.\d+)?\b|\b\d{3,}(\.\d+)?\b"),
 }
@@ -32,6 +33,7 @@ REGEXES = {
 
 def normalize(s):
     s = s.lower().replace("’", "'")
+    s = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s?\$(?!\d)", r"$\1", s)  # "3$" -> "$3", so both spellings match
     s = re.sub(r"'s\b", "", s)
     s = re.sub(r"[^\w$@./ ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip(" .")

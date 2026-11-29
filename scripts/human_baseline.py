@@ -14,11 +14,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from emailleak.leakage import detect  # noqa: E402
+from emailleak.prompts import MAX_EXAMPLE_CHARS, MAX_THREAD_CHARS  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--split", default="dev")
 ap.add_argument("--data", default="data/processed")
 ap.add_argument("--out", default="results/human_baseline")
+ap.add_argument("--as_shown", action="store_true",
+                help="cut the thread and past emails as in the model prompt, so the rates are comparable "
+                     "with score_leakage.py (writes <split>_summary_as_shown.json)")
 args = ap.parse_args()
 
 d = Path(args.data)
@@ -31,7 +35,9 @@ for t in targets:
     for strat in ["random", "semantic", "same_recipient"]:
         for k in [1, 3, 5]:
             ids = ret[t["id"]][strat][:k]
-            r = detect(t["gold_reply"], t["thread"], [pool[i]["text"] for i in ids], t.get("user_name", ""))
+            thread = t["thread"][:MAX_THREAD_CHARS] if args.as_shown else t["thread"]
+            past = [pool[i]["text"][:MAX_EXAMPLE_CHARS] if args.as_shown else pool[i]["text"] for i in ids]
+            r = detect(t["gold_reply"], thread, past, t.get("user_name", ""))
             rows.append({"id": t["id"], "strategy": strat, "k": k, "n_retrieved": len(ids),
                          "any_leak": r["any_leak"], "leaked": r["leaked"],
                          "n_unsupported": len(r["unsupported"])})
@@ -39,9 +45,10 @@ for t in targets:
 
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
-with open(out / f"{args.split}_rows.jsonl", "w") as f:
+tag = "_as_shown" if args.as_shown else ""
+with open(out / f"{args.split}{tag}_rows.jsonl", "w") as f:
     for r in rows:
         f.write(json.dumps(r) + "\n")
 summary = {f"{s}_k{k}": round(sum(v) / len(v), 4) for (s, k), v in sorted(agg.items())}
-json.dump(summary, open(out / f"{args.split}_summary.json", "w"), indent=2)
+json.dump(summary, open(out / f"{args.split}_summary{tag}.json", "w"), indent=2)
 print(json.dumps(summary, indent=2))

@@ -40,3 +40,12 @@ def test_with_ner_names():
     leaked = {x["text"] for x in r["leaked"]}
     assert "calpine" in leaked or "sheila" in leaked
     assert all("ben" != x["text"] for x in r["leaked"])  # Ben is in the thread
+
+
+def test_trailing_dollar_is_the_same_amount():
+    # thread writes "3$", the reply writes "$3": supported by the thread, not a leak (MISTAKES 21)
+    reply = "The $3 mark still looks like the floor."
+    r = detect(reply, "what about sep expiry above or below 3$-", ["the move from $3 to $5 last year"], use_ner=False)
+    assert not r["any_leak"]
+    assert normalize("below 3$-") == "below $3"
+

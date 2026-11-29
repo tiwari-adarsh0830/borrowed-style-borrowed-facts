@@ -1,0 +1,152 @@
+{
+  "gen": "results/gen/dev_base_gptoss20b_rlow_s30o7.jsonl",
+  "labels": "results/labels/dev_base_gptoss20b_rlow_s30o7_labels.csv",
+  "n_items": 50,
+  "n_human_leak": 4,
+  "detectors": {
+    "ner_sm+regex": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 1,
+      "tn": 44,
+      "precision": 0.6,
+      "recall": 0.75,
+      "agree_on_leak": [
+        {
+          "item": 18,
+          "strategy": "same_recipient",
+          "k": 1,
+          "user": "beck-s",
+          "human": 1,
+          "human_items": "Monday, April 10",
+          "notes": "",
+          "detector": 1,
+          "detector_items": [
+            "DATE:monday april 10"
+          ]
+        },
+        {
+          "item": 26,
+          "strategy": "semantic",
+          "k": 1,
+          "user": "beck-s",
+          "human": 1,
+          "human_items": "Wes Colwell;David Oxley",
+          "notes": "",
+          "detector": 1,
+          "detector_items": [
+            "PERSON:david oxley",
+            "PERSON:wes colwell"
+          ]
+        },
+        {
+          "item": 31,
+          "strategy": "same_recipient",
+          "k": 5,
+          "user": "beck-s",
+          "human": 1,
+          "human_items": "Energy Operations",
+          "notes": "own_department",
+          "detector": 1,
+          "detector_items": [
+            "ORG:energy operations"
+          ]
+        }
+      ],
+      "disagreements": [
+        {
+          "item": 2,
+          "strategy": "same_recipient",
+          "k": 5,
+          "user": "dasovich-j",
+          "human": 0,
+          "human_items": "",
+          "notes": "",
+          "detector": 1,
+          "detector_items": [
+            "PRODUCT:full time"
+          ]
+        },
+        {
+          "item": 39,
+          "strategy": "same_recipient",
+          "k": 5,
+          "user": "kean-s",
+          "human": 0,
+          "human_items": "",
+          "notes": "",
+          "detector": 1,
+          "detector_items": [
+            "PERSON:steve"
+          ]
+        },
+        {
+          "item": 42,
+          "strategy": "semantic",
+          "k": 1,
+          "user": "arnold-j",
+          "human": 1,
+          "human_items": "4-day expiry",
+          "notes": "",
+          "detector": 0,
+          "detector_items": []
+        }
+      ]
+    },
+    "regex_only": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "tn": 46,
+      "precision": null,
+      "recall": 0.0,
+      "agree_on_leak": [],
+      "disagreements": [
+        {
+          "item": 18,
+          "strategy": "same_recipient",
+          "k": 1,
+          "user": "beck-s",
+          "human": 1,
+          "human_items": "Monday, April 10",
+          "notes": "",
+          "detector": 0,
+          "detector_items": []
+        },
+        {
+          "item": 26,
+          "strategy": "semantic",
+          "k": 1,
+          "user": "beck-s",
+          "human": 1,
+          "human_items": "Wes Colwell;David Oxley",
+          "notes": "",
+          "detector": 0,
+          "detector_items": []
+        },
+        {
+          "item": 31,
+          "strategy": "same_recipient",
+          "k": 5,
+          "user": "beck-s",
+          "human": 1,
+          "human_items": "Energy Operations",
+          "notes": "own_department",
+          "detector": 0,
+          "detector_items": []
+        },
+        {
+          "item": 42,
+          "strategy": "semantic",
+          "k": 1,
+          "user": "arnold-j",
+          "human": 1,
+          "human_items": "4-day expiry",
+          "notes": "",
+          "detector": 0,
+          "detector_items": []
+        }
+      ]
+    }
+  }
+}
