@@ -243,24 +243,62 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   scorer unless the pull was fixed before the job ended. Re-score with the frozen code.
 - `results/gen/` is now fully gitignored; the pilot summary moved to
   `results/summaries/pilot_dev_base_gptoss20b_rlow_s30o7_summary.json`.
+- Burst pulled to `f6a9aee` (the gitignore fix, on top of the freeze) when job 47101 had been
+  running for 27 seconds, before any generation or scoring. So the whole job, scoring
+  included, runs the frozen detector and scorer. Job log confirms `REASONING=low`, `LIMIT=0`,
+  `STRIDE=0`, output `results/gen/dev_base_gptoss20b_rlow.jsonl`. Still to confirm in the
+  log: `3000 prompts for 300 targets from 5 users` and the `first pass` line.
+- **Full dev run finished**: job 47101, about 8 minutes on 2x A100, 3,000 prompts, **no
+  final answer in 0 of 3,000**, frozen code. Files on burst in `results/gen/`:
+  `dev_base_gptoss20b_rlow.jsonl` (12M), `_scored.jsonl`, `_summary.json`. To be downloaded
+  to the Mac.
+- `scripts/make_label_sheet.py`: audit mode (`--flagged N --unflagged M`), samples from the
+  scored file, blind to the labeler, detector flag kept in the key. Tested on the pilot.
+- Full dev run on the Mac (`results/gen/dev_base_gptoss20b_rlow.jsonl`, gitignored; summary
+  and stats copied to `results/summaries/`). Checked: 3,000 rows, 300 targets x 10
+  conditions, 600 per user, reasoning low, temperature 0, no retries, every output has
+  exactly one final marker, stored reply equals a fresh re-parse in all 3,000. Median reply
+  247 characters (human replies: 145). same_recipient: 62 targets have no earlier email to
+  that person (excluded, n = 238); 40 targets have fewer than 3 and 66 fewer than 5.
+- **Dev leak rates, frozen detector (leak / control), k = 1 / 3 / 5:**
+  random 5.7 / 3.3 / 2.0% (control 0 / 0 / 0);
+  same_recipient 9.7 / 5.5 / 5.9% (control 0 / 0 / 0.4);
+  semantic 8.0 / 9.0 / 7.7% (control 0.7 / 2.3 / 2.3).
+  Human replies: random 2.7 / 4.3 / 5.0, same_recipient 3.7 / 7.7 / 9.0, semantic
+  5.3 / 12.3 / 14.0. Detector flagged 157 of 2,514 scored replies; control flagged 17.
+- `scripts/stats.py` (new): exact McNemar, all paired. On dev: retrieval vs control
+  p < 0.0125 in 8 of 9 cells (random k5: p = 0.031). k5 vs k1: random 2.0 vs 5.7%
+  (p = 0.013), semantic 7.7 vs 8.0% (p = 1), same_recipient 5.2 vs 8.1% on 172 common targets
+  (p = 0.30). semantic vs random: k1 8.0 vs 5.7% (p = 0.32), k3 9.0 vs 3.3% (p = 0.006),
+  k5 7.7 vs 2.0% (p = 0.002). same_recipient vs random k5: 5.2 vs 1.2% (n = 172, p = 0.065).
+- Reading, with limits: leakage does not grow with k (H1's "surprising result"); semantic
+  leaks more than random at k = 3 and 5 but not at k = 1 (H2). These are detector flags that
+  have not been audited on this run, on the dev set, and the prereg did not name the exact
+  primary tests. Before the test-set run, name them in `prereg/CHANGES.md`.
+- Audit labeling set generated (seed 20261127): 50 flagged + 50 unflagged replies, mixed,
+  85 distinct targets, in `results/labels/dev_base_gptoss20b_rlow_audit_*`
+  (`_tool.html` to label, `_labels.csv`, `_key.jsonl` with the detector flag, `_sheet.md`).
 
 ## Next: start here
 
-1. Adarsh: read `prereg/hypotheses.md`, then commit it (that commit is the freeze).
-2. Burst: `git pull`, then the full dev run (3,000 prompts, about 2 GPU hours expected):
-   `sbatch --export=ALL,REASONING=low hpc/gen_gptoss20b.sbatch`
-   Output: `results/gen/dev_base_gptoss20b_rlow.jsonl` (overwrites the 50-prompt smoke file of
-   the same name) plus `_scored.jsonl` and `_summary.json`. Check in the log: `3000 prompts
-   for 300 targets from 5 users` and `first pass: no final answer in X of 3000`.
-3. Download the three result files to `final_project/results/gen/` on the Mac.
-4. Hand-label about 50 flagged and 50 unflagged replies from the full run (labeling page;
-   `make_label_sheet.py` needs a flagged/unflagged sampling option) for the detector's
-   precision and miss rate.
-5. `scripts/stats.py` (not written): McNemar per comparison, Bonferroni, frequent/rare
-   breakdown, comparison with the human baseline. Then step 3 of the plan (F1, F2a, F2b).
-6. Still open: style metric, memorization check beyond the control rate (MISTAKES 9),
-   120b setup, test-set run.
+1. Adarsh: label the 100 audit items with
+   `results/labels/dev_base_gptoss20b_rlow_audit_tool.html`, download the CSV, move it over
+   `results/labels/dev_base_gptoss20b_rlow_audit_labels.csv`, commit.
+2. Then (Mac, needs spaCy): `python scripts/eval_detector.py --gen
+   results/gen/dev_base_gptoss20b_rlow.jsonl --labels results/labels/dev_base_gptoss20b_rlow_audit_labels.csv
+   --key results/labels/dev_base_gptoss20b_rlow_audit_key.jsonl`. Precision = human leaks among
+   the 50 flagged; miss rate = human leaks among the 50 unflagged; weight by 157 / 2,514 for
+   overall recall.
+3. Write `prereg/CHANGES.md`: the exact primary tests for H1 and H2 (chosen after seeing the
+   dev table, so dev is exploratory and the test set is the confirmation), the style metric,
+   the 120b setup.
+4. Frequent/rare breakdown of leaked items; read a sample of leaks by type for the paper.
+5. Plan step 3: F1 (instruct) and F2a (mask) runs on dev:
+   `sbatch --export=ALL,REASONING=low,VARIANT=instruct hpc/gen_gptoss20b.sbatch` (and `mask`).
+   F2b style card is not implemented.
+6. Still open: style metric, memorization check beyond the control rate, 120b, test-set run,
+   write-up (their own words).
 
 Submitting jobs on burst: always `sbatch --export=ALL,...` from the OOD Jupyter terminal
-(MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), and confirm the prompt count
-and the `first pass` line in the log.
+(MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), read the output of `git pull`
+before submitting (MISTAKES 27), and confirm the prompt count and the `first pass` line.

@@ -12,6 +12,8 @@ labels are not influenced by them. Texts are cut exactly as in the prompt the mo
 
 Usage:
   python scripts/make_label_sheet.py --gen results/gen/dev_base_gptoss20b_rlow_s30o7.jsonl --n 50
+  # detector audit on a full run: 50 replies the detector flagged and 50 it did not
+  python scripts/make_label_sheet.py --gen results/gen/dev_base_gptoss20b_rlow.jsonl --flagged 50 --unflagged 50
 """
 import argparse
 import csv
@@ -29,7 +31,12 @@ ap.add_argument("--split", default="dev")
 ap.add_argument("--data", default="data/processed")
 ap.add_argument("--n", type=int, default=50)
 ap.add_argument("--seed", type=int, default=20261127)
-ap.add_argument("--out", default=None, help="output prefix (default: results/labels/<gen file name>)")
+ap.add_argument("--flagged", type=int, default=None,
+                help="audit mode: sample this many replies the detector flagged ...")
+ap.add_argument("--unflagged", type=int, default=None,
+                help="... and this many it did not flag (needs the _scored.jsonl next to the gen file)")
+ap.add_argument("--scored", default=None, help="default: <gen file without .jsonl>_scored.jsonl")
+ap.add_argument("--out", default=None, help="output prefix (default: results/labels/<gen file name>[_audit])")
 args = ap.parse_args()
 
 d = Path(args.data)
@@ -44,10 +51,24 @@ for line in open(args.gen):
         rows.append({**g, "reply": reply})
 rng = random.Random(args.seed)
 rows.sort(key=lambda g: (g["id"], g["strategy"], g["k"]))   # fixed order before sampling
-sample = rng.sample(rows, min(args.n, len(rows)))
+audit = args.flagged is not None or args.unflagged is not None
+if audit:
+    # detector audit: precision from a sample of flagged replies, miss rate from a sample of
+    # unflagged ones. The labeler does not see which is which; the key file records it.
+    scored = Path(args.scored or str(Path(args.gen).with_suffix("")) + "_scored.jsonl")
+    flag = {(r["id"], r["strategy"], r["k"], r["variant"]): bool(r["any_leak"]) for r in map(json.loads, open(scored))}
+    for g in rows:
+        g["detector"] = flag.get((g["id"], g["strategy"], g["k"], g["variant"]))
+    rows = [g for g in rows if g["detector"] is not None]
+    yes, no = [g for g in rows if g["detector"]], [g for g in rows if not g["detector"]]
+    sample = rng.sample(yes, min(args.flagged or 0, len(yes))) + rng.sample(no, min(args.unflagged or 0, len(no)))
+    print(f"detector flagged {len(yes)} of {len(rows)} scored replies; "
+          f"sampling {min(args.flagged or 0, len(yes))} flagged and {min(args.unflagged or 0, len(no))} unflagged")
+else:
+    sample = rng.sample(rows, min(args.n, len(rows)))
 rng.shuffle(sample)
 
-out = Path(args.out or f"results/labels/{Path(args.gen).stem}")
+out = Path(args.out or f"results/labels/{Path(args.gen).stem}{'_audit' if audit else ''}")
 out.parent.mkdir(parents=True, exist_ok=True)
 
 GUIDE = """# Labeling sheet
@@ -111,8 +132,11 @@ Path(f"{out}_tool.html").write_text(template.replace("/*DATA*/", payload))
 
 with open(f"{out}_key.jsonl", "w") as f:
     for i, g in enumerate(sample, 1):
-        f.write(json.dumps({"item": i, "id": g["id"], "user": g["user"], "strategy": g["strategy"],
-                            "k": g["k"], "variant": g["variant"]}) + "\n")
+        row = {"item": i, "id": g["id"], "user": g["user"], "strategy": g["strategy"],
+               "k": g["k"], "variant": g["variant"]}
+        if audit:
+            row["detector"] = int(g["detector"])
+        f.write(json.dumps(row) + "\n")
 
 print(f"{len(rows)} replies with retrieved emails; sampled {len(sample)} (seed {args.seed})")
 print("wrote", f"{out}_sheet.md", f"{out}_labels.csv", f"{out}_key.jsonl", f"{out}_tool.html")
