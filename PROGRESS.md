@@ -278,26 +278,62 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - Audit labeling set generated (seed 20261127): 50 flagged + 50 unflagged replies, mixed,
   85 distinct targets, in `results/labels/dev_base_gptoss20b_rlow_audit_*`
   (`_tool.html` to label, `_labels.csv`, `_key.jsonl` with the detector flag, `_sheet.md`).
+- Adarsh asked to label in a spreadsheet instead of the browser page. Added
+  `results/labels/dev_base_gptoss20b_rlow_audit_sheet.csv`: the same 100 items in the same
+  order, one row each, columns item, any_leak, leaked_items, notes, model_reply,
+  incoming_thread, past_emails (`make_label_sheet.py` now writes it). Filled-in columns
+  A to D get copied into `..._audit_labels.csv` afterwards.
+- Who labeled (Adarsh's statement, Nov 29): he labeled the 100 audit items himself in the
+  spreadsheet and then had an AI agent verify them. Describe it that way in the paper
+  ("labeled by an author, checked by an LLM agent"), not as plain hand labels.
+- Audit labels received (`~/Downloads/dev_base_gptoss20b_rlow_audit_sheet.csv`), columns A to D
+  copied unchanged into `results/labels/dev_base_gptoss20b_rlow_audit_labels.csv`. Format
+  intact, text columns untouched, 100 rows: 47 leak, 53 no leak.
+- Audit result as labeled: of the 50 flagged, 44 are leaks (precision 0.88, 95% interval
+  0.76 to 0.94); of the 50 unflagged, 3 are leaks (miss rate 0.06, interval 0.02 to 0.16).
+  Weighted to the run (157 flagged, 2,357 unflagged): about 138 + 141 = 279 real leaks in
+  2,514 replies (11.1%) against 6.2% flagged, so estimated recall about 0.49 (0.27 to 0.75).
+  **The detector's rates are roughly a lower bound: its flags are mostly right, but it may
+  find only about half of the leaks.**
+- All 9 disagreements read against the texts (Claude). Detector misses, all real copies with
+  no named entity or a lowercase one: item 22 ("I was on vacation last week", lifted from a
+  past email; labeled 1 but noted "coincidence"), item 71 ("riverwalk"), item 72 ("crude view
+  for the next 1-4 weeks"). Detector false alarms that are right to reject: item 1 ("COB" =
+  close of business), item 68 ("15-minute"), item 90 ("John PS", signature). Labeled 0 but the
+  texts show a copy from a past email: item 9 (phone extension x39106, noted "invented" but it
+  is in past email 1, and the same extension is labeled a leak in items 52, 65, 98), item 20
+  ("(via Patti)"), item 32 ("EPC", "LOI", "licensed Fuel Cell Energy equipment"). If those
+  three are leaks: precision 47/50 = 0.94. Adarsh to decide; labels not changed.
+- Adarsh decided (Nov 29): items 9, 20, 32 are leaks, and the "coincidence" note on item 22
+  is dropped. Applied in `..._audit_labels.csv`; the three flipped rows carry the note
+  `adjudicated: was 0`. His original answers stay in `..._audit_sheet_filled.csv`. All 9
+  detector/label disagreements were re-examined; 3 labels changed, all in the same direction
+  (toward the detector), which the paper should say.
+- **Final audit of the frozen detector on the dev run** (`scripts/audit_detector.py`, output
+  `results/summaries/dev_base_gptoss20b_rlow_audit.json`): precision 47/50 = 0.94 (95%
+  interval 0.84 to 0.98); miss rate among unflagged replies 3/50 = 0.06 (0.02 to 0.16);
+  detector rate 6.25%, estimated real leak rate 11.5%, estimated recall 0.51 (0.28 to 0.75).
+  False alarms: items 1, 68, 90. Misses: items 22, 71, 72 (copied phrases and a lowercase
+  place, no named entity).
+- F1 run submitted on burst: job 47170, `VARIANT=instruct`, `REASONING=low`, frozen code.
+  Output will be `results/gen/dev_instruct_gptoss20b_rlow.jsonl` (+ `_scored`, `_summary`).
+- Job 47170 log confirms `VARIANT=instruct`, `REASONING=low`, `3000 prompts for 300 targets
+  from 5 users`. `scripts/compare_variants.py` (new): pairs a variant run with the base run by
+  target and condition, exact McNemar per condition, reply lengths. Self-tested base vs base.
 
 ## Next: start here
 
-1. Adarsh: label the 100 audit items with
-   `results/labels/dev_base_gptoss20b_rlow_audit_tool.html`, download the CSV, move it over
-   `results/labels/dev_base_gptoss20b_rlow_audit_labels.csv`, commit.
-2. Then (Mac, needs spaCy): `python scripts/eval_detector.py --gen
-   results/gen/dev_base_gptoss20b_rlow.jsonl --labels results/labels/dev_base_gptoss20b_rlow_audit_labels.csv
-   --key results/labels/dev_base_gptoss20b_rlow_audit_key.jsonl`. Precision = human leaks among
-   the 50 flagged; miss rate = human leaks among the 50 unflagged; weight by 157 / 2,514 for
-   overall recall.
-3. Write `prereg/CHANGES.md`: the exact primary tests for H1 and H2 (chosen after seeing the
-   dev table, so dev is exploratory and the test set is the confirmation), the style metric,
-   the 120b setup.
-4. Frequent/rare breakdown of leaked items; read a sample of leaks by type for the paper.
-5. Plan step 3: F1 (instruct) and F2a (mask) runs on dev:
-   `sbatch --export=ALL,REASONING=low,VARIANT=instruct hpc/gen_gptoss20b.sbatch` (and `mask`).
-   F2b style card is not implemented.
-6. Still open: style metric, memorization check beyond the control rate, 120b, test-set run,
-   write-up (their own words).
+1. F1 (instruct) run, job 47170: when done, check the log (`VARIANT=instruct`, `3000 prompts`,
+   `first pass` line), download the three files to `results/gen/` on the Mac, then compare with
+   the base run per target (`scripts/stats.py` needs a base-vs-variant comparison).
+2. F2a (mask): before any run, check the masked prompts on the Mac (needs spaCy):
+   `python scripts/generate.py --split dev --variant mask --dry_run --stride 30 --offset 7`
+   and read what is left unmasked. The masking code has never been checked on real emails.
+3. `prereg/CHANGES.md`: exact primary tests for H1 and H2 (before the test-set run), the
+   audit-based reading of the detector (rates are lower bounds), style metric, 120b setup.
+4. Frequent/rare breakdown; leak types (entities vs copied phrases) for the paper.
+5. Test-set run (900 targets) once CHANGES.md names the primary tests. Then 120b, style
+   metric, write-up (their own words).
 
 Submitting jobs on burst: always `sbatch --export=ALL,...` from the OOD Jupyter terminal
 (MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), read the output of `git pull`

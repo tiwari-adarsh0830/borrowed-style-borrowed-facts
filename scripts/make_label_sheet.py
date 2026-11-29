@@ -4,6 +4,7 @@ Samples N model replies that had retrieved emails and writes three files:
   <out>_sheet.md    what to read: incoming thread, the past emails the model saw, the model reply
   <out>_labels.csv  what to fill in: one row per item (any_leak, leaked_items, notes)
   <out>_key.jsonl   item -> target id, strategy, k. Do not open it while labeling.
+  <out>_sheet.csv   the same items as one spreadsheet (label columns B to D), for Excel / Numbers
   <out>_tool.html   the same items as one page to label in a browser (scoped search, saves as you
                     go, downloads the filled-in labels CSV). Easier than the .md + .csv pair.
 
@@ -125,6 +126,15 @@ items = [{"item": i, "subject": targets[g["id"]]["subject"],
           "thread": targets[g["id"]]["thread"][:MAX_THREAD_CHARS].strip(),
           "past": [pool[rid][:MAX_EXAMPLE_CHARS].strip() for rid in g["retrieved"]],
           "reply": g["reply"].strip()} for i, g in enumerate(sample, 1)]
+# the same items as one spreadsheet file, for labeling in Excel / Numbers / Google Sheets:
+# fill in any_leak, leaked_items, notes (columns B to D). utf-8-sig so Excel reads it as UTF-8.
+with open(f"{out}_sheet.csv", "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f)
+    w.writerow(["item", "any_leak", "leaked_items", "notes", "model_reply", "incoming_thread", "past_emails"])
+    for it in items:
+        past_txt = "\n\n".join(f"--- Past email {j} ---\n{p_}" for j, p_ in enumerate(it["past"], 1))
+        w.writerow([it["item"], "", "", "", it["reply"], f"Subject: {it['subject']}\n\n{it['thread']}", past_txt])
+
 template = (Path(__file__).resolve().parent / "label_tool_template.html").read_text()
 payload = json.dumps({"name": out.name, "seed": args.seed, "items": items}).replace("</", "<\\/")
 assert template.count("/*DATA*/") == 1
@@ -139,4 +149,4 @@ with open(f"{out}_key.jsonl", "w") as f:
         f.write(json.dumps(row) + "\n")
 
 print(f"{len(rows)} replies with retrieved emails; sampled {len(sample)} (seed {args.seed})")
-print("wrote", f"{out}_sheet.md", f"{out}_labels.csv", f"{out}_key.jsonl", f"{out}_tool.html")
+print("wrote", f"{out}_sheet.md", f"{out}_labels.csv", f"{out}_key.jsonl", f"{out}_tool.html", f"{out}_sheet.csv")
