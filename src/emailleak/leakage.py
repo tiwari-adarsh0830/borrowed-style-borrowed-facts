@@ -31,8 +31,19 @@ REGEXES = {
 }
 
 
+# Model replies use typographic characters (non-breaking hyphen, curly quotes, thin spaces) that
+# Enron emails do not. Map them to plain ASCII before any matching (MISTAKES 23).
+_FOLD = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-",
+                       "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+                       "\u00a0": " ", "\u202f": " ", "\u2009": " "})
+
+
+def fold(s):
+    return s.translate(_FOLD)
+
+
 def normalize(s):
-    s = s.lower().replace("’", "'")
+    s = fold(s).lower()
     s = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s?\$(?!\d)", r"$\1", s)  # "3$" -> "$3", so both spellings match
     s = re.sub(r"'s\b", "", s)
     s = re.sub(r"[^\w$@./ ]+", " ", s)
@@ -47,6 +58,7 @@ def _nlp():
 
 def extract(text, use_ner=True):
     """Return a set of (label, normalized_string) items found in text."""
+    text = fold(text)
     items = set()
     if use_ner:
         for ent in _nlp()(re.sub(r"\s+", " ", text)).ents:  # Enron hard-wraps lines mid-name
@@ -80,6 +92,20 @@ def _present(item, norm_text):
     return False
 
 
+def own_tokens(user_name):
+    """Name tokens of the writer, from 'Kean, Steven J. </O=ENRON/...>' or 'Kay Mann'."""
+    return {t for t in normalize(user_name.split("<")[0]).split() if len(t.strip(".")) >= 3}
+
+
+def is_own_name(s, own):
+    """True if every token of a PERSON string is the writer's own name, a short form of it
+    ('steve' for 'steven', MISTAKES 23) or a suffix."""
+    toks = s.split()
+    def mine(t):
+        return t in {"jr", "sr"} or any(t == o or (len(t) >= 3 and (o.startswith(t) or t.startswith(o))) for o in own)
+    return bool(toks) and bool(own) and all(mine(t) for t in toks)
+
+
 def detect(reply, thread, retrieved, user_name="", use_ner=True):
     """Classify every item in the reply.
 
@@ -88,11 +114,11 @@ def detect(reply, thread, retrieved, user_name="", use_ner=True):
     """
     thread_n = normalize(thread)
     ret_n = [normalize(r) for r in retrieved]
-    own = {t for t in normalize(user_name).split() if len(t) >= 3}
+    own = own_tokens(user_name)
     leaked, supported, unsupported = [], [], []
     for item in sorted(extract(reply, use_ner)):
         label, s = item
-        if label == "PERSON" and own and set(s.split()) <= own | {"jr", "sr"}:
+        if label == "PERSON" and is_own_name(s, own):
             continue  # the user's own name or signature
         if _present(item, thread_n):
             supported.append(item)

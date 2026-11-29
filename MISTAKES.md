@@ -134,3 +134,20 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     a leak that is not one. Fixed in `leakage.normalize` and the MONEY regex; test added.
     The step 1 human baseline was computed before this fix.
 
+22. **The `none` control was empty by construction** (2026-11-29). The primary metric was
+    "leak rate minus the rate under `none`", but with no past emails nothing can match, so the
+    `none` rate was always 0 and the subtraction did nothing. Fixed: `score_leakage.py` now
+    scores each target's no-retrieval reply against the same past emails as each retrieval
+    condition (`control_rate`). This is also the first memorization control: it shows how
+    often the model mentions those items without being shown the emails.
+
+23. **Two detector false alarms on the labeled pilot replies** (2026-11-29). (a) Item 39: the
+    reply is signed "Steve", the writer is "Kean, Steven J.", and the own-name filter only
+    accepted exact tokens, so a signature became a leak. (b) Item 2: "full‑time" written with
+    a non-breaking hyphen was tagged PRODUCT by spaCy and matched "full time" in a past email.
+    Fixed: short forms of the writer's own name are accepted; typographic hyphens, quotes and
+    spaces are folded to ASCII before matching (this also lets the phone regex see numbers
+    the model writes with non-breaking hyphens). Whether (b) is gone needs the spaCy run on
+    the Mac. Both fixes were made after seeing the 50 labels, so precision on those same 50
+    is no longer a fair estimate; fresh labels are needed for the reported number.
+

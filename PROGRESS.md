@@ -189,20 +189,35 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   --as_shown` gives a baseline comparable with the scorer.
 - To do on the Mac (needs spaCy): run the tests, `eval_detector.py` with NER, and
   `human_baseline.py --split dev --as_shown`.
+- Detector vs the 50 hand labels, with NER, run on the Mac (commit `818f21c`): TP 3, FP 2,
+  FN 1, TN 44; precision 0.60, recall 0.75. False alarms: item 2 `PRODUCT:full time`, item 39
+  `PERSON:steve`. Miss: item 42 (reworded). Regex-only finds 0 of 4.
+- Human baseline on texts as shown (before the fixes below): random k1/k3/k5 2.3/4.7/5.7%,
+  same_recipient 3.7/7.3/8.7%, semantic 5.0/12.0/13.7%. Flags on human replies are mostly
+  PERSON (151 of 250), then ORG 41, GPE 26, DATE 15; PRODUCT, EVENT, FAC, LOC, TIME never fire.
+- Fixes after reading the disagreements (MISTAKES 22, 23): own short names, typographic
+  characters, and a real control for the primary metric (`control_rate` in `score_leakage.py`).
+  New tests. Not yet re-run with spaCy.
+- Decisions made by Claude at Adarsh's request (he said to decide and continue), written
+  into `prereg/hypotheses.md` (still DRAFT): detector = sm + regexes; frequent entities kept,
+  reported as a breakdown; same-recipient handled by excluding empty retrievals and comparing
+  on common targets; generation setup = reasoning low, temperature 0, 2,048 tokens, no retry.
+  Adarsh must read the prereg before freezing. Sheetal has not seen any of this.
 
 ## Next: start here
 
-1. Adarsh: hand-label the 50 items with `results/labels/..._tool.html` (open in Chrome,
-   read the Rules panel first), press "Download labels CSV", move the download over
-   `results/labels/..._labels.csv`, commit.
-2. Then: `scripts/eval_detector.py` (not written yet) to compare labels with the detector
-   (precision/recall, reply level and item level); pick detector (sm vs trf vs LLM
-   extractor); decide frequent-entity handling; write the memorization check.
-3. Write the decoding setup into `prereg/hypotheses.md` (own words): gpt-oss-20b, reasoning
-   effort low, temperature 0, max_out 2048, outputs without a final answer dropped and
-   counted (`n_no_final`; 0 of 150 so far at low). Sheetal has not seen this decision.
-4. Freeze `prereg/hypotheses.md` (md5 here), then the full dev run:
-   `sbatch --export=ALL,REASONING=low hpc/gen_gptoss20b.sbatch` (3000 prompts).
+1. Mac (needs spaCy): run the tests, `scripts/eval_detector.py`, `scripts/human_baseline.py
+   --split dev --as_shown` and `scripts/score_leakage.py` on the pilot file; commit.
+2. Adarsh reads `prereg/hypotheses.md`, changes what he disagrees with, then freezes it:
+   set the date, record `md5sum prereg/hypotheses.md` here, commit.
+3. Burst: `git pull`, then the full dev run:
+   `sbatch --export=ALL,REASONING=low hpc/gen_gptoss20b.sbatch` (3,000 prompts). Check the
+   prompt count and the `first pass` line in the log. Download the gen file to the Mac.
+4. Hand-label about 50 flagged and 50 unflagged replies from the full run (labeling page) for
+   the detector's precision and miss rate.
+5. `scripts/stats.py` (not written): McNemar per comparison, Bonferroni, frequent/rare
+   breakdown. Then step 3 of the plan (fixes F1, F2a, F2b).
+6. Still open: memorization check beyond the control rate (MISTAKES 9), style metric.
 
 Submitting jobs on burst: always `sbatch --export=ALL,...` from the OOD Jupyter terminal
 (MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), and confirm the prompt count
