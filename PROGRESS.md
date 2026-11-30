@@ -443,6 +443,10 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   and same-recipient leak more than random; masking brings the detector's rate down to about
   the control.
 - Still to do for the test set: detector audit (50 flagged + 50 unflagged from base run1).
+- Test-set results pushed (`5fb02a0`). Test-set audit set generated (seed 20261127): 50 flagged
+  + 50 unflagged replies from base run1, blind, in
+  `results/labels/test_base_gptoss20b_rlow_run1_audit_*` (`_sheet.csv` to fill in columns B to D,
+  or `_tool.html`). To be labeled by Adarsh.
 
 ## Next: start here
 
