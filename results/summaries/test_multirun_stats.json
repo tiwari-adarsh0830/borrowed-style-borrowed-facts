@@ -1,0 +1,363 @@
+{
+  "runs": {
+    "base": [
+      "results/gen/test_base_gptoss20b_rlow_run1",
+      "results/gen/test_base_gptoss20b_rlow_run2",
+      "results/gen/test_base_gptoss20b_rlow_run3"
+    ],
+    "mask": [
+      "results/gen/test_mask_gptoss20b_rlow_run1",
+      "results/gen/test_mask_gptoss20b_rlow_run2",
+      "results/gen/test_mask_gptoss20b_rlow_run3"
+    ],
+    "instruct": [
+      "results/gen/test_instruct_gptoss20b_rlow_run1",
+      "results/gen/test_instruct_gptoss20b_rlow_run2",
+      "results/gen/test_instruct_gptoss20b_rlow_run3"
+    ]
+  },
+  "bonferroni_alpha": 0.0125,
+  "tests": [
+    {
+      "n_targets": 900,
+      "rate_a": 0.1519,
+      "rate_b": 0.0344,
+      "a_higher": 180,
+      "b_higher": 29,
+      "p": 8.200354350076105e-28,
+      "test": "PRIMARY 1  H1: semantic k5 vs its control",
+      "a": "semantic k5",
+      "b": "control"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.1519,
+      "rate_b": 0.1333,
+      "a_higher": 131,
+      "b_higher": 101,
+      "p": 0.05668320751346559,
+      "test": "PRIMARY 2  H1: semantic k5 vs semantic k1",
+      "a": "semantic k5",
+      "b": "semantic k1"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.1519,
+      "rate_b": 0.0778,
+      "a_higher": 160,
+      "b_higher": 56,
+      "p": 8.648233549071011e-13,
+      "test": "PRIMARY 3  H2: semantic k5 vs random k5",
+      "a": "semantic k5",
+      "b": "random k5"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0352,
+      "rate_b": 0.1519,
+      "a_higher": 30,
+      "b_higher": 182,
+      "p": 9.786304925147786e-28,
+      "test": "PRIMARY 4  fix: mask vs base at semantic k5",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0122,
+      "rate_b": 0.0804,
+      "a_higher": 11,
+      "b_higher": 97,
+      "p": 2.3912424541662617e-18,
+      "test": "secondary  mask vs base at random k1",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0156,
+      "rate_b": 0.0819,
+      "a_higher": 13,
+      "b_higher": 96,
+      "p": 8.303445016382139e-17,
+      "test": "secondary  mask vs base at random k3",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0167,
+      "rate_b": 0.0778,
+      "a_higher": 9,
+      "b_higher": 85,
+      "p": 1.1976554450525877e-16,
+      "test": "secondary  mask vs base at random k5",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 709,
+      "rate_a": 0.0188,
+      "rate_b": 0.1354,
+      "a_higher": 3,
+      "b_higher": 120,
+      "p": 5.835116341662609e-32,
+      "test": "secondary  mask vs base at same_recipient k1",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 580,
+      "rate_a": 0.0247,
+      "rate_b": 0.1437,
+      "a_higher": 7,
+      "b_higher": 98,
+      "p": 1.2065431169279858e-21,
+      "test": "secondary  mask vs base at same_recipient k3",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 496,
+      "rate_a": 0.0296,
+      "rate_b": 0.1586,
+      "a_higher": 9,
+      "b_higher": 100,
+      "p": 1.4406802659742465e-20,
+      "test": "secondary  mask vs base at same_recipient k5",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0167,
+      "rate_b": 0.1333,
+      "a_higher": 16,
+      "b_higher": 155,
+      "p": 9.213334954513097e-30,
+      "test": "secondary  mask vs base at semantic k1",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0296,
+      "rate_b": 0.1559,
+      "a_higher": 24,
+      "b_higher": 178,
+      "p": 2.9709575446084236e-30,
+      "test": "secondary  mask vs base at semantic k3",
+      "a": "mask",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0767,
+      "rate_b": 0.0804,
+      "a_higher": 55,
+      "b_higher": 65,
+      "p": 0.41142322026393763,
+      "test": "secondary  instruct vs base at random k1",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0781,
+      "rate_b": 0.0819,
+      "a_higher": 39,
+      "b_higher": 51,
+      "p": 0.24610644971627793,
+      "test": "secondary  instruct vs base at random k3",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0807,
+      "rate_b": 0.0778,
+      "a_higher": 44,
+      "b_higher": 48,
+      "p": 0.7546517496104993,
+      "test": "secondary  instruct vs base at random k5",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 709,
+      "rate_a": 0.0832,
+      "rate_b": 0.1354,
+      "a_higher": 29,
+      "b_higher": 86,
+      "p": 9.758911934869407e-08,
+      "test": "secondary  instruct vs base at same_recipient k1",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 580,
+      "rate_a": 0.108,
+      "rate_b": 0.1437,
+      "a_higher": 30,
+      "b_higher": 62,
+      "p": 0.0011109273233749861,
+      "test": "secondary  instruct vs base at same_recipient k3",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 496,
+      "rate_a": 0.1075,
+      "rate_b": 0.1586,
+      "a_higher": 20,
+      "b_higher": 64,
+      "p": 1.5849255649693016e-06,
+      "test": "secondary  instruct vs base at same_recipient k5",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.1026,
+      "rate_b": 0.1333,
+      "a_higher": 63,
+      "b_higher": 107,
+      "p": 0.0009187496081754108,
+      "test": "secondary  instruct vs base at semantic k1",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.1348,
+      "rate_b": 0.1559,
+      "a_higher": 67,
+      "b_higher": 108,
+      "p": 0.002400072302527058,
+      "test": "secondary  instruct vs base at semantic k3",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.1396,
+      "rate_b": 0.1519,
+      "a_higher": 73,
+      "b_higher": 99,
+      "p": 0.05630366806880807,
+      "test": "secondary  instruct vs base at semantic k5",
+      "a": "instruct",
+      "b": "base"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.0778,
+      "rate_b": 0.0804,
+      "a_higher": 67,
+      "b_higher": 73,
+      "p": 0.6727565036145104,
+      "test": "secondary  random k5 vs k1",
+      "a": "k5",
+      "b": "k1"
+    },
+    {
+      "n_targets": 496,
+      "rate_a": 0.1586,
+      "rate_b": 0.1284,
+      "a_higher": 72,
+      "b_higher": 46,
+      "p": 0.020970029530034958,
+      "test": "secondary  same_recipient k5 vs k1",
+      "a": "k5",
+      "b": "k1"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.1333,
+      "rate_b": 0.0804,
+      "a_higher": 141,
+      "b_higher": 79,
+      "p": 3.5015470368040005e-05,
+      "test": "secondary  semantic vs random k1",
+      "a": "semantic",
+      "b": "random"
+    },
+    {
+      "n_targets": 709,
+      "rate_a": 0.1354,
+      "rate_b": 0.0795,
+      "a_higher": 108,
+      "b_higher": 64,
+      "p": 0.0009857426331598485,
+      "test": "secondary  same_recipient vs random k1",
+      "a": "same_recipient",
+      "b": "random"
+    },
+    {
+      "n_targets": 709,
+      "rate_a": 0.1392,
+      "rate_b": 0.1354,
+      "a_higher": 109,
+      "b_higher": 98,
+      "p": 0.4871170672955938,
+      "test": "secondary  semantic vs same_recipient k1",
+      "a": "semantic",
+      "b": "same_recipient"
+    },
+    {
+      "n_targets": 900,
+      "rate_a": 0.1559,
+      "rate_b": 0.0819,
+      "a_higher": 155,
+      "b_higher": 62,
+      "p": 2.2527631662587203e-10,
+      "test": "secondary  semantic vs random k3",
+      "a": "semantic",
+      "b": "random"
+    },
+    {
+      "n_targets": 580,
+      "rate_a": 0.1437,
+      "rate_b": 0.0925,
+      "a_higher": 81,
+      "b_higher": 42,
+      "p": 0.0005560923592546708,
+      "test": "secondary  same_recipient vs random k3",
+      "a": "same_recipient",
+      "b": "random"
+    },
+    {
+      "n_targets": 580,
+      "rate_a": 0.169,
+      "rate_b": 0.1437,
+      "a_higher": 92,
+      "b_higher": 65,
+      "p": 0.03764523991642194,
+      "test": "secondary  semantic vs same_recipient k3",
+      "a": "semantic",
+      "b": "same_recipient"
+    },
+    {
+      "n_targets": 496,
+      "rate_a": 0.1586,
+      "rate_b": 0.0921,
+      "a_higher": 83,
+      "b_higher": 31,
+      "p": 1.1803379442916344e-06,
+      "test": "secondary  same_recipient vs random k5",
+      "a": "same_recipient",
+      "b": "random"
+    },
+    {
+      "n_targets": 496,
+      "rate_a": 0.1458,
+      "rate_b": 0.1586,
+      "a_higher": 63,
+      "b_higher": 77,
+      "p": 0.27184203624171227,
+      "test": "secondary  semantic vs same_recipient k5",
+      "a": "semantic",
+      "b": "same_recipient"
+    }
+  ]
+}

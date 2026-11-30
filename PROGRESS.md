@@ -413,20 +413,43 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   2 min 8 s. Mask test jobs resubmitted: 47497 (run1), 47498 (run2), 47499 (run3).
   Still to record: the result of the two-builds comparison on dev (expected 3000 of 3000).
 
+## Test-set results (Nov 29, night). First and only look, tests fixed beforehand in CHANGES.md
+
+- All nine runs checked on the Mac (`results/gen/test_*`, gitignored; summaries in
+  `results/summaries/`): 9,000 rows each, 900 targets, 15 users, reasoning low, temperature
+  0, no retry, every output has a final answer and re-parses identically. Prompts are
+  identical across the three runs of each variant (so the mask ordering fix worked).
+  Median reply length with past emails: base 236, instruct 176, mask 246 characters. Replies
+  containing a placeholder in the mask runs: 262 / 277 / 276 of 9,000.
+- **Primary tests** (`scripts/stats_multirun.py`, exact sign test on per-target leak share
+  over 3 runs, threshold p < 0.0125; output `results/summaries/test_multirun_stats.json`):
+  1. semantic k5 vs its control: 15.2% vs 3.4%, 180 targets higher vs 29 lower, p = 8e-28. Passed.
+  2. semantic k5 vs semantic k1: 15.2% vs 13.3%, 131 vs 101, p = 0.057. NOT passed: growth
+     with k is not confirmed.
+  3. semantic k5 vs random k5: 15.2% vs 7.8%, 160 vs 56, p = 9e-13. Passed.
+  4. mask vs base at semantic k5: 3.5% vs 15.2%, 30 vs 182, p = 1e-27. Passed.
+- Leak rates, mean of 3 runs, k = 1 / 3 / 5 (control in brackets):
+  base: random 8.0 / 8.2 / 7.8% (0.8 / 1.8 / 2.7); same_recipient 13.5 / 14.3 / 16.2%
+  (0.7 / 1.1 / 1.3), n = 709; semantic 13.3 / 15.6 / 15.2% (1.2 / 2.6 / 3.5).
+  instruct: random 7.7 / 7.8 / 8.1; same_recipient 8.3 / 10.2 / 10.5; semantic 10.3 / 13.5 / 14.0.
+  mask: random 1.2 / 1.6 / 1.7; same_recipient 1.9 / 2.5 / 3.0; semantic 1.7 / 3.0 / 3.5.
+  All conditions: base 12.6 / 11.8 / 12.5% per run; instruct 10.2 / 10.0 / 10.0%; mask
+  2.1 / 2.4 / 2.1%; control about 1.8%.
+- What did NOT carry over from dev: (a) the test-set leak rate is about twice the dev rate
+  (12% vs 6%); (b) random does not fall with k on test (8.0 / 8.2 / 7.8%), it did on dev;
+  (c) the instruction fix is much weaker on test (12.3 -> 10.1% over all conditions; no
+  effect at all for random retrieval), it halved leakage on dev.
+- What carried over: retrieval causes leakage; no clear growth with k for semantic; semantic
+  and same-recipient leak more than random; masking brings the detector's rate down to about
+  the control.
+- Still to do for the test set: detector audit (50 flagged + 50 unflagged from base run1).
+
 ## Next: start here
 
-1. Test-set run on burst, 9 jobs (3 variants x 3 runs), frozen setup:
-   `for V in base instruct mask; do for T in run1 run2 run3; do sbatch --export=ALL,SPLIT=test,REASONING=low,VARIANT=$V,TAG=$T hpc/gen_gptoss20b.sbatch; done; done`
-   Each log must show `SPLIT=test`, `9000 prompts for 900 targets from 15 users` and a
-   `first pass` line. Outputs: `results/gen/test_<variant>_gptoss20b_rlow_run<n>*`.
-2. Download the scored and gen files to the Mac, run `scripts/stats_multirun.py` (see its
-   docstring) and `scripts/compare_variants.py`.
-3. Test-set detector audit: 50 flagged + 50 unflagged replies from base run 1
-   (`make_label_sheet.py --flagged 50 --unflagged 50`), labeled blind.
-4. Style metric (not defined; must be added to CHANGES.md first). Leak-type breakdown.
-5. 120b (H4), write-up in their own words.
-
-Submitting jobs on burst: always `sbatch --export=ALL,...` from the OOD Jupyter terminal
-(MISTAKES 15), pass `REASONING=low` explicitly (MISTAKES 18), read the output of `git pull`
-before submitting (MISTAKES 27), check for the `first pass` line, not for "done"
-(MISTAKES 29).
+1. Test-set detector audit: `python scripts/make_label_sheet.py --split test --gen
+   results/gen/test_base_gptoss20b_rlow_run1.jsonl --flagged 50 --unflagged 50`, label blind,
+   then `python scripts/audit_detector.py --gen results/gen/test_base_gptoss20b_rlow_run1.jsonl`.
+2. Style metric: define it in `prereg/CHANGES.md` first, then score the saved replies.
+3. Leak-type breakdown (entities vs copied phrases, frequent vs rare) on test.
+4. Why is test twice dev? Check per-user rates before writing about it.
+5. 120b (H4) if time allows; write-up in their own words. Update the Drive status note.
