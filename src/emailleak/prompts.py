@@ -7,6 +7,7 @@ variant:
   (style_card  F2b: added in step 3)
 """
 import re
+from functools import lru_cache
 
 from .leakage import extract
 
@@ -19,9 +20,16 @@ INSTRUCT_LINE = ("Use the example emails only to match the writer's tone, length
                  "facts must come from the incoming email.")
 
 
+@lru_cache(maxsize=None)
 def mask_entities(text):
-    """Replace detected items with [LABEL] placeholders, longest first."""
-    items = sorted(extract(text), key=lambda x: -len(x[1]))
+    """Replace detected items with [LABEL] placeholders, longest first.
+
+    The order is fully fixed (length, then text, then label). Sorting by length alone left ties
+    in set order, which changes from one Python process to the next, so the same email could be
+    masked as [PERSON] in one run and [ORG] in another (MISTAKES 31). Cached because the same
+    past email appears in several conditions.
+    """
+    items = sorted(extract(text), key=lambda x: (-len(x[1]), x[1], x[0]))
     low = text
     for label, s in items:
         # case-insensitive replace on the original text

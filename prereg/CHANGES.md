@@ -79,4 +79,11 @@ Detector, scorer and prompt text are unchanged since commit `41e1983`.
   them with the prompts of the dev mask run. The result is recorded in PROGRESS.md.
 - The six finished test-set runs (base and instruct, run1 to run3) were not opened before this
   change was made.
+- Second change to the mask code, same evening, found by the check above: rebuilding the dev
+  mask prompts gave only 2,508 of 3,000 identical to the dev mask run. Cause: when two detected
+  items have the same length, the order in which they were replaced depended on Python's
+  per-process set order, so the placeholder label for the same text could differ between runs.
+  The masker now uses a fixed order (length, text, label). Consequence: the dev mask run used
+  one arbitrary ordering and is not exactly reproducible; the three test-set mask runs use the
+  fixed ordering and identical prompts.
 

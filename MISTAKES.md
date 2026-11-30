@@ -225,3 +225,10 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     split (CPU, no GPU hours) before submitting would have caught this. The dry check that was
     run used `--limit 2` with the base variant, which never touches the masker.
 
+31. **Masked prompts were not the same from one process to the next** (2026-11-29). Found by
+    rebuilding the dev mask prompts: 2,508 of 3,000 matched the dev mask run. `mask_entities`
+    sorted the detected items by length only; ties came out in set order, which Python
+    randomizes per process (same root cause as MISTAKES 1). Fixed with a full sort key. The
+    dev mask run (1.6% leak rate) used one arbitrary ordering. Lesson: any `sorted(...)` over
+    a set needs a key that breaks every tie; build prompts twice and compare before a run.
+
