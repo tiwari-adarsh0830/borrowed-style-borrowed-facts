@@ -408,6 +408,10 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   FAILED line. Mask run1-3 (47436-38) failed while building prompts (MISTAKES 30). Fix in
   `src/emailleak/prompts.py`, recorded in `prereg/CHANGES.md` section 5. No test-set result
   file has been opened.
+- Mask fixes pushed and pulled on burst (MISTAKES 30, 31; CHANGES.md section 5). Test-split
+  mask prompts built on the CPU without error: `9000 prompts for 900 targets from 15 users`,
+  2 min 8 s. Mask test jobs resubmitted: 47497 (run1), 47498 (run2), 47499 (run3).
+  Still to record: the result of the two-builds comparison on dev (expected 3000 of 3000).
 
 ## Next: start here
 
