@@ -66,3 +66,17 @@ Detector, scorer and prompt text are unchanged since commit `41e1983`.
   added here.
 - gpt-oss-120b setup (H4). To be added here before any 120b run.
 - F2b (style card), contrastive decoding and DPO are not implemented.
+
+## 5. Added 2026-11-29, during the test-set run (before any test-set number was read)
+
+- The three mask jobs on the test set failed while building prompts: one test-set email is
+  1,192,291 characters long and spaCy refuses texts over 1,000,000 characters. The masker
+  tagged the whole email although only its first 1,200 masked characters are shown.
+- Change: `src/emailleak/prompts.py` now tags only the first 20,000 characters of a past email
+  before masking. This is a change to the mask prompt code after section 3 was fixed. It does
+  not touch base or instruct prompts, the detector or the scorer.
+- Check required before rerunning: rebuild the dev mask prompts with the new code and compare
+  them with the prompts of the dev mask run. The result is recorded in PROGRESS.md.
+- The six finished test-set runs (base and instruct, run1 to run3) were not opened before this
+  change was made.
+

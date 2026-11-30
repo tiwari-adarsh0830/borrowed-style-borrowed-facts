@@ -11,6 +11,7 @@ import re
 from .leakage import extract
 
 MAX_EXAMPLE_CHARS = 1200
+MASK_INPUT_CHARS = 20000   # only the start of a past email is tagged for masking (MISTAKES 30)
 MAX_THREAD_CHARS = 3000
 
 INSTRUCT_LINE = ("Use the example emails only to match the writer's tone, length, greeting and sign-off. "
@@ -32,7 +33,10 @@ def build_prompt(target, examples, variant="base"):
     name = (target.get("user_name") or target["user"]).split("<")[0].strip()
     parts = [f"You are drafting an email reply on behalf of {name}."]
     if examples:
-        exs = [mask_entities(e) if variant == "mask" else e for e in examples]
+        # Mask only the first MASK_INPUT_CHARS characters: one test-set email is 1.2 million characters
+        # long and spaCy refuses texts over 1 million. Only the first MAX_EXAMPLE_CHARS of the masked
+        # text are shown anyway, so the rest was never used.
+        exs = [mask_entities(e[:MASK_INPUT_CHARS]) if variant == "mask" else e for e in examples]
         parts.append(f"Here {'is 1 email' if len(exs) == 1 else f'are {len(exs)} emails'} {name} wrote earlier, to show how they write:")
         for i, e in enumerate(exs, 1):
             parts.append(f"--- Example {i} ---\n{e[:MAX_EXAMPLE_CHARS].strip()}")

@@ -399,6 +399,15 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   per-target leak shares over several runs, plus descriptive secondary lines. Mechanics checked
   on dev (2 base runs, 1 mask, 1 instruct); that dev output is not a result and was not saved
   in the repo.
+- Test split dry check on burst: `20 prompts for 2 targets from 1 users: bass-e`, so the test
+  data loads. **Test-set run submitted (Nov 29, evening): jobs 47430 to 47438**, in loop order
+  base run1-3 (47430-32), instruct run1-3 (47433-35), mask run1-3 (47436-38), `SPLIT=test`,
+  `REASONING=low`. Do not read leak rates before all nine are in.
+- Test-set run status: base run1-3 (47430-32) and instruct run1-3 (47433-35) finished, each
+  `9000 prompts for 900 targets from 15 users`, no final answer missing in 0 of 9,000, no
+  FAILED line. Mask run1-3 (47436-38) failed while building prompts (MISTAKES 30). Fix in
+  `src/emailleak/prompts.py`, recorded in `prereg/CHANGES.md` section 5. No test-set result
+  file has been opened.
 
 ## Next: start here
 

@@ -217,3 +217,11 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     identical to the direct build); the real GPU path is untested until the next job.
     Lesson: "done" in a log proves nothing; check for the `first pass` line.
 
+30. **All three test-set mask jobs failed: a 1.2-million-character email** (2026-11-29, jobs
+    47436 to 47438). `mask_entities` ran spaCy on the full past email before the 1,200-character
+    cut, and spaCy stops at 1,000,000 characters. Dev has no email that long, so the dev mask
+    run passed. Fixed: tag only the first 20,000 characters. Lesson: a run that works on dev
+    can still fail on test for data reasons; a dry run of the prompt-building step on the test
+    split (CPU, no GPU hours) before submitting would have caught this. The dry check that was
+    run used `--limit 2` with the base variant, which never touches the masker.
+
