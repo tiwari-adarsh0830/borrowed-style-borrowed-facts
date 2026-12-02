@@ -201,4 +201,9 @@ downloaded and before any 120b prompt was run.
   20b behaviour is unchanged. Prompts, decoding and scoring are untouched. Check to make on the
   first 120b run: no prompt is rejected for length (the number of rows written equals the
   number of prompts).
+- Second smoke job (52914), same day: 0.97 was refused at startup because only 37.9 of 39.52
+  GiB per card is free (ceiling 0.959). Memory use for 120b is set to 0.955. If the cache is
+  still too small, CUDA graphs are switched off (`EAGER=1`), which changes speed and memory
+  only. The values actually used are printed in each job log and written here once a smoke
+  job passes.
 

@@ -30,7 +30,11 @@ export HF_HOME=$BASE/.hf HF_HUB_OFFLINE=1
 # was left for the KV cache and the engine refused to start. 97% use gives about 2 GiB more per
 # card. Context window 8,192 tokens: the longest prompt in any run is 9,457 characters, far
 # below 8,192 - 2,048 tokens. Neither setting changes what the model is asked or how it decodes.
-export TP=2 MAXLEN=8192 GPU_UTIL=0.97
+# Smoke job 52914: 0.97 was refused, only 37.9 of 39.52 GiB per card is free at startup
+# (ceiling 0.959). Default is now 0.955. GPU_UTIL, MAXLEN and EAGER can be set at submission:
+# EAGER=1 runs without CUDA graphs (slower, frees about 0.85 GiB per card).
+export TP=2 MAXLEN=${MAXLEN:-8192} GPU_UTIL=${GPU_UTIL:-0.955} EAGER=${EAGER:-0}
+echo "TP=$TP MAXLEN=$MAXLEN GPU_UTIL=$GPU_UTIL EAGER=$EAGER"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
 SPLIT=${SPLIT:-dev}

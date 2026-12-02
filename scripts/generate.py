@@ -100,7 +100,8 @@ else:
     from vllm import LLM, SamplingParams  # imported only on the GPU node
     llm = LLM(model=args.model, tensor_parallel_size=int(os.environ.get("TP", "2")),
               max_model_len=int(os.environ.get("MAXLEN", "16384")),
-              gpu_memory_utilization=float(os.environ.get("GPU_UTIL", "0.92")))
+              gpu_memory_utilization=float(os.environ.get("GPU_UTIL", "0.92")),
+              enforce_eager=os.environ.get("EAGER", "0") == "1")
 
     def ask(js, temperature, seed):
         sp = SamplingParams(temperature=temperature, max_tokens=args.max_out,

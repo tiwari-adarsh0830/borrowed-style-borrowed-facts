@@ -591,6 +591,13 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   smoke test finishes. If 0.97 fails with CUDA out of memory, the next and last option is
   running without CUDA graphs (`enforce_eager`), which frees about 0.85 GiB per card.
 
+- 120b smoke job 52914 FAILED at startup: "Free memory on device cuda:0 (37.9/39.52 GiB) on
+  startup is less than desired GPU memory utilization (0.97, 38.33 GiB)". Ceiling is 0.959.
+  My 0.97 was picked from the card's nominal 40 GB without knowing 1.6 GiB is taken at startup.
+  Now: default `GPU_UTIL=0.955`; `GPU_UTIL`, `MAXLEN`, `EAGER` can be passed at submission, so
+  the next adjustment needs no commit. `generate.py` reads `EAGER` (default off). Expected
+  cache at 0.955: about 0.12 + (0.955 - 0.92) x 39.52 = 1.5 GiB per card.
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
