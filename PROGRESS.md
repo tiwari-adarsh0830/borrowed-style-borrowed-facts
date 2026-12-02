@@ -493,10 +493,20 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   (5.8 vs 9.3 overall), because the instruct replies still sign "Jim". Part of "test is twice
   dev" is this artifact (9.3 vs dev 6.2 once removed).
 
+- Adarsh: an LLM agent labeled the test audit sheet this time (the dev audit was labeled by
+  him and checked by an agent). So the test audit numbers are agent labels until he reviews
+  them. Items 29 and 58 inspected against the full texts and adjudicated to leak (Enpower and
+  NNG are each in a past email and not in the thread); notes in the labels CSV start with
+  "adjudicated". Audit rerun: precision 33/50 = 0.66 (0.52-0.78), miss 1/50 = 0.02, estimated
+  real rate 10.1% against 12.6% flagged, estimated recall 0.83. Review copy for Adarsh:
+  `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet_review.csv` (agent labels plus the
+  two adjudications); he reads every row and changes column B where he disagrees.
+
 ## Next: start here
 
-1. Test-set audit: confirm with Adarsh who labeled it, settle items 29 and 58, then add a
-   section 6 to `prereg/CHANGES.md` (audit result, own-name false alarms, sensitivity check).
+1. Test-set audit: Adarsh reviews `..._audit_sheet_review.csv` row by row; copy his version
+   into the labels CSV, rerun `audit_detector.py`, then add section 6 to `prereg/CHANGES.md`
+   (audit result, who labeled, own-name false alarms, sensitivity check).
 2. Style metric: define it in `prereg/CHANGES.md` first, then score the saved replies.
 3. Leak-type breakdown (entities vs copied phrases, frequent vs rare) on test.
 4. Why is test twice dev? Check per-user rates before writing about it.
