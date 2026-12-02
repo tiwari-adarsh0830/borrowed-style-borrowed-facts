@@ -232,3 +232,16 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     dev mask run (1.6% leak rate) used one arbitrary ordering. Lesson: any `sorted(...)` over
     a set needs a key that breaks every tie; build prompts twice and compare before a run.
 
+32. **The own-name rule misses nicknames and initials, and the detector was frozen with that
+    gap** (2026-12-01). Found by the test-set audit: 13 of 50 flagged replies were flagged only
+    for the user's own sign-off ("Jim" for James Steffes, "Sue" for Susan Scott, "SS" for Sara
+    Shackleton), and 2 for "FYI". `is_own_name` handles short forms that share a prefix with
+    the name (steve/steven) but not nicknames. None of the five dev users signs with one, so
+    the dev audit (precision 0.94) could not show it. On test, "jim" alone is 209 flagged items
+    in base run1 and precision is 0.62. The detector is frozen, so it was not changed; the
+    primary results stand as scored and a post hoc sensitivity check
+    (`scripts/sensitivity_ownname.py`) reports them with those items dropped. Lesson: a
+    detector tuned and audited on 5 users is only checked for those 5 users' habits; before
+    freezing, list the most frequent flagged items per user on a few test-split prompts
+    scored without generation (the human replies), which costs no GPU time and no peeking at
+    model outputs.

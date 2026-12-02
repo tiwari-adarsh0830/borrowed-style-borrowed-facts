@@ -448,11 +448,55 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   `results/labels/test_base_gptoss20b_rlow_run1_audit_*` (`_sheet.csv` to fill in columns B to D,
   or `_tool.html`). To be labeled by Adarsh.
 
+## Dec 1
+
+- A second filled copy of the DEV audit sheet appeared in Downloads (Dec 1, 20:18), saved
+  unchanged as `results/labels/dev_base_gptoss20b_rlow_audit_sheet_filled_v2_dec1.csv`. It is
+  not the test-set audit (that one is still blank). Against the first pass: 36 rows differ,
+  mostly longer lists of copied phrases; labels are 53 leak / 47 no leak (first pass 47 / 53).
+  Against the adjudicated labels of record, five 0/1 labels differ: items 1, 68, 74, 90 now
+  leak; item 20 now no leak. NOT applied: the dev audit numbers in CHANGES.md (precision 0.94,
+  miss 0.06) stay as they are until Adarsh says what this second pass is and who made it.
+- Adarsh: the Dec 1 file is his own redo of the dev sheet; he understood the request to label
+  the test-set audit as a request to label again. Decision: Nov 29 labels (adjudicated) stay
+  the dev audit of record; the Dec 1 pass is kept as a second pass by the same labeler.
+  Agreement pass 1 (as first filled) vs pass 2 on the 0/1 label: 94 of 100, kappa 0.88 (items 1, 9, 32, 68, 74, 90 differ); record vs pass 2: 95 of 100, kappa 0.90. Under pass 2 the dev
+  audit would read 49/50 flagged are leaks and 4/50 unflagged are leaks.
+
+- TEST-SET DETECTOR AUDIT processed (labels arrived in Downloads 21:02 as
+  `test_base_gptoss20b_rlow_run1_audit_sheet_labeled.csv`; text columns identical to the sheet;
+  32 leak / 68 no leak; no format problems). Kept unchanged as
+  `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet_filled.csv`; columns A-D copied to
+  `..._audit_labels.csv`. WHO LABELED IS NOT CONFIRMED: the file came back about 20 minutes
+  after the sheet was pointed out, and an earlier message read like an agent's. Ask Adarsh
+  before the report describes this audit.
+  Result (`results/summaries/test_base_gptoss20b_rlow_run1_audit.json`): precision 31/50 = 0.62
+  (0.48-0.74), miss rate 1/50 = 0.02 (0.004-0.105), estimated real leak rate 9.6% against 12.6%
+  flagged, estimated recall 0.82 (0.46-0.96). Dev audit was 0.94 / 0.06.
+  The 19 false alarms, read against the texts: 12 are the user's own sign-off as a nickname
+  ("Jim" x10 for steffes-j, "Sue" x2 for scott-s), 1 is initials ("SS", shackleton-s), 2 are
+  "FYI" tagged as an organization, and 4 are judgment calls (FERC x2, Enpower, NNG). Two label
+  inconsistencies to settle with Adarsh, not changed: item 29 (Enpower, labeled no leak) against
+  item 2 (Enpower, labeled leak, same situation); item 58 (NNG noted "invented" but it is in
+  past email 1). If both became leaks precision would be 33/50. No `phrase` notes were used,
+  so phrase-only leaks cannot be split out from this pass.
+- Own-name false alarms, whole run (MISTAKES 32): in base run1, "jim" for steffes-j is 209 of
+  the flagged items; 947 flagged replies become 713 when jim / sue / ss / fyi are dropped.
+  The detector stays frozen and the primary results stay as reported. Added a post hoc
+  sensitivity check, `scripts/sensitivity_ownname.py` ->
+  `results/summaries/test_sensitivity_ownname.json`. With those four items dropped (3 runs):
+  overall base 9.3% (was 12.3), instruct 5.8% (was 10.1), mask 2.1% (was 2.2), control 1.8%.
+  Primary tests: (1) semantic k5 vs control 12.0 vs 3.4, p=4e-20; (2) semantic k5 vs k1 12.0 vs
+  11.7, p=0.50; (3) semantic k5 vs random k5 12.0 vs 4.4, p=5e-14; (4) mask vs base at semantic
+  k5 3.5 vs 12.0, p=4e-20. Same three pass, same one fails. Two readings do change: random now
+  falls with k (5.8 / 4.6 / 4.4) as on dev, and the instruction fix looks much stronger
+  (5.8 vs 9.3 overall), because the instruct replies still sign "Jim". Part of "test is twice
+  dev" is this artifact (9.3 vs dev 6.2 once removed).
+
 ## Next: start here
 
-1. Test-set detector audit: `python scripts/make_label_sheet.py --split test --gen
-   results/gen/test_base_gptoss20b_rlow_run1.jsonl --flagged 50 --unflagged 50`, label blind,
-   then `python scripts/audit_detector.py --gen results/gen/test_base_gptoss20b_rlow_run1.jsonl`.
+1. Test-set audit: confirm with Adarsh who labeled it, settle items 29 and 58, then add a
+   section 6 to `prereg/CHANGES.md` (audit result, own-name false alarms, sensitivity check).
 2. Style metric: define it in `prereg/CHANGES.md` first, then score the saved replies.
 3. Leak-type breakdown (entities vs copied phrases, frequent vs rare) on test.
 4. Why is test twice dev? Check per-user rates before writing about it.

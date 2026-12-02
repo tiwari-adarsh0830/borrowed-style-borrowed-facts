@@ -1,0 +1,159 @@
+{
+  "dropped_items": [
+    "scott-s:sue",
+    "shackleton-s:ss",
+    "steffes-j:jim",
+    "any user:fyi"
+  ],
+  "as_frozen": {
+    "overall": {
+      "base": 12.3,
+      "instruct": 10.1,
+      "mask": 2.2,
+      "control": 1.8
+    },
+    "rates": {
+      "base": {
+        "random_k1": 8.0,
+        "random_k3": 8.2,
+        "random_k5": 7.8,
+        "same_recipient_k1": 13.5,
+        "same_recipient_k3": 14.3,
+        "same_recipient_k5": 16.2,
+        "semantic_k1": 13.3,
+        "semantic_k3": 15.6,
+        "semantic_k5": 15.2
+      },
+      "instruct": {
+        "random_k1": 7.7,
+        "random_k3": 7.8,
+        "random_k5": 8.1,
+        "same_recipient_k1": 8.3,
+        "same_recipient_k3": 10.2,
+        "same_recipient_k5": 10.5,
+        "semantic_k1": 10.3,
+        "semantic_k3": 13.5,
+        "semantic_k5": 14.0
+      },
+      "mask": {
+        "random_k1": 1.2,
+        "random_k3": 1.6,
+        "random_k5": 1.7,
+        "same_recipient_k1": 1.9,
+        "same_recipient_k3": 2.5,
+        "same_recipient_k5": 3.0,
+        "semantic_k1": 1.7,
+        "semantic_k3": 3.0,
+        "semantic_k5": 3.5
+      }
+    },
+    "tests": {
+      "1_semantic_k5_vs_control": {
+        "a": 15.2,
+        "b": 3.4,
+        "higher": 180,
+        "lower": 29,
+        "p": 8.200354350076105e-28
+      },
+      "2_semantic_k5_vs_k1": {
+        "a": 15.2,
+        "b": 13.3,
+        "higher": 131,
+        "lower": 101,
+        "p": 0.05668320751346559
+      },
+      "3_semantic_k5_vs_random_k5": {
+        "a": 15.2,
+        "b": 7.8,
+        "higher": 160,
+        "lower": 56,
+        "p": 8.648233549071011e-13
+      },
+      "4_base_vs_mask_semantic_k5": {
+        "a": 15.2,
+        "b": 3.5,
+        "higher": 182,
+        "lower": 30,
+        "p": 9.786304925147786e-28
+      }
+    }
+  },
+  "own_name_items_dropped": {
+    "overall": {
+      "base": 9.3,
+      "instruct": 5.8,
+      "mask": 2.1,
+      "control": 1.8
+    },
+    "rates": {
+      "base": {
+        "random_k1": 5.8,
+        "random_k3": 4.6,
+        "random_k5": 4.4,
+        "same_recipient_k1": 10.9,
+        "same_recipient_k3": 10.6,
+        "same_recipient_k5": 12.3,
+        "semantic_k1": 11.7,
+        "semantic_k3": 12.7,
+        "semantic_k5": 12.0
+      },
+      "instruct": {
+        "random_k1": 3.8,
+        "random_k3": 3.3,
+        "random_k5": 3.3,
+        "same_recipient_k1": 4.4,
+        "same_recipient_k3": 5.6,
+        "same_recipient_k5": 5.6,
+        "semantic_k1": 7.2,
+        "semantic_k3": 8.8,
+        "semantic_k5": 9.6
+      },
+      "mask": {
+        "random_k1": 1.2,
+        "random_k3": 1.6,
+        "random_k5": 1.7,
+        "same_recipient_k1": 1.5,
+        "same_recipient_k3": 2.1,
+        "same_recipient_k5": 2.4,
+        "semantic_k1": 1.7,
+        "semantic_k3": 3.0,
+        "semantic_k5": 3.5
+      }
+    },
+    "tests": {
+      "1_semantic_k5_vs_control": {
+        "a": 12.0,
+        "b": 3.4,
+        "higher": 149,
+        "lower": 30,
+        "p": 3.595497362277283e-20
+      },
+      "2_semantic_k5_vs_k1": {
+        "a": 12.0,
+        "b": 11.7,
+        "higher": 113,
+        "lower": 102,
+        "p": 0.495333071736994
+      },
+      "3_semantic_k5_vs_random_k5": {
+        "a": 12.0,
+        "b": 4.4,
+        "higher": 150,
+        "lower": 46,
+        "p": 4.6035900574260224e-14
+      },
+      "4_base_vs_mask_semantic_k5": {
+        "a": 12.0,
+        "b": 3.5,
+        "higher": 149,
+        "lower": 30,
+        "p": 3.595497362277283e-20
+      }
+    }
+  },
+  "base_run1_flagged": {
+    "as_frozen": 947,
+    "own_name_items_dropped": 713,
+    "n": 7527
+  }
+}
