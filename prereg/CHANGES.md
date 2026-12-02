@@ -192,4 +192,13 @@ downloaded and before any 120b prompt was run.
   of the 20b runs, `c24m170-a100-2` (2 A100 cards, 40 GB each), with tensor parallel 2. Nothing
   about prompts, decoding or scoring changes. If the model does not fit on two cards, H4 is
   reported as not testable on the compute the course account can use.
+- Change on 2026-12-02, still before any 120b output: the smoke job (52677) loaded the weights
+  (34.4 GiB on each 40 GiB card) and then stopped, because 0.12 GiB was left for the KV cache
+  and 0.56 GiB is needed for a 16,384-token window. Two serving settings change for 120b only:
+  GPU memory use 0.97 (20b: 0.92) and context window 8,192 tokens (20b: 16,384). The longest
+  prompt in any run is 9,457 characters, so prompt plus 2,048 output tokens stays well inside
+  8,192. `scripts/generate.py` now reads the memory setting from `GPU_UTIL`, default 0.92, so
+  20b behaviour is unchanged. Prompts, decoding and scoring are untouched. Check to make on the
+  first 120b run: no prompt is rejected for length (the number of rows written equals the
+  number of prompts).
 

@@ -579,6 +579,18 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   Open risk: 61 GB of weights on 80 GB of cards at 92% use leaves about 12 GB for everything
   else. If it does not load, H4 is not testable on this account.
 
+## Dec 2
+
+- 120b smoke job 52677 (c24m170-a100-2, node b-20-18, 2x A100-SXM4-40GB): accepted, weights
+  loaded in 86 s at 34.38 GiB per card, then FAILED at engine start: "Available KV cache
+  memory: 0.12 GiB", 0.56 GiB needed for max_model_len 16384, "estimated maximum model length
+  is 3360". So the model fits; the cache did not. Fix: `GPU_UTIL=0.97` and `MAXLEN=8192` in the
+  120b job file; `generate.py` reads `GPU_UTIL` (default 0.92). Longest prompt over all runs:
+  9,457 characters. Expected cache at 0.97: roughly 2 GiB per card, enough for about ten
+  replies at a time, so 120b runs will be much slower than 20b. Timing unknown until the
+  smoke test finishes. If 0.97 fails with CUDA out of memory, the next and last option is
+  running without CUDA graphs (`enforce_eager`), which frees about 0.85 GiB per card.
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).

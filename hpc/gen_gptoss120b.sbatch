@@ -26,7 +26,11 @@ export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
 export LD_PRELOAD=$CONDA_PREFIX/lib/libstdc++.so.6
 export VLLM_USE_FLASHINFER_SAMPLER=0
 export HF_HOME=$BASE/.hf HF_HUB_OFFLINE=1
-export TP=2 MAXLEN=16384
+# Memory (smoke job 52677, Dec 2): each card holds 34.4 GiB of weights; at 92% use only 0.12 GiB
+# was left for the KV cache and the engine refused to start. 97% use gives about 2 GiB more per
+# card. Context window 8,192 tokens: the longest prompt in any run is 9,457 characters, far
+# below 8,192 - 2,048 tokens. Neither setting changes what the model is asked or how it decodes.
+export TP=2 MAXLEN=8192 GPU_UTIL=0.97
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
 SPLIT=${SPLIT:-dev}
