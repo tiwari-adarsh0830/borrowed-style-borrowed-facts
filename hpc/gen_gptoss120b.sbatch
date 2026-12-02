@@ -1,19 +1,19 @@
 #!/bin/bash
-# H4: generate replies with gpt-oss-120b on 4x A100 (partition a100-4-std on NYU HPC Cloud
-# Bursting). Same script, prompts, decoding and scorer as hpc/gen_gptoss20b.sbatch; only the
-# model, the partition and the number of GPUs differ. Setup fixed in prereg/CHANGES.md section 8.
-# Partition facts (burst, Dec 1 2026): `sinfo` lists a100-4-std with gpu:a100:4, 48 cpus,
-# 342 GB; `scontrol show partition` says AllowAccounts=ALL. GPU memory per card is not known
-# until the first job prints it (nvidia-smi line below). Weights: about 61 GB, need 4 cards
-# if they are 40 GB each.
+# H4: generate replies with gpt-oss-120b on 2x A100 40GB (partition c24m170-a100-2 on NYU HPC
+# Cloud Bursting, the same partition as the 20b runs). Same script, prompts, decoding and scorer
+# as hpc/gen_gptoss20b.sbatch; only the model differs. Setup: prereg/CHANGES.md section 8.
+# The 4-card partition a100-4-std rejects the NLP account at submission (Dec 1 2026: "please
+# validate account ... or partition"), although scontrol lists AllowAccounts=ALL.
+# Weights are 61 GB; two 40 GB cards give 80 GB, of which vLLM uses 92%. Whether that leaves
+# enough room is only known from the first job.
 # Submit from the repo root on burst, always with --export (MISTAKES 15), e.g.
 #   sbatch --export=ALL,LIMIT=5,REASONING=low --time=01:00:00 hpc/gen_gptoss120b.sbatch
 #SBATCH --job-name=fp_gen120b
 #SBATCH --account=ds_ga_1011-2026fa
-#SBATCH --partition=a100-4-std
-#SBATCH --gres=gpu:4
-#SBATCH --cpus-per-task=32
-#SBATCH --mem=300G
+#SBATCH --partition=c24m170-a100-2
+#SBATCH --gres=gpu:2
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=150G
 #SBATCH --time=06:00:00
 #SBATCH --output=/scratch/%u/nlp_fp/logs/gen120b_%j.out
 #SBATCH --error=/scratch/%u/nlp_fp/logs/gen120b_%j.out
@@ -26,7 +26,7 @@ export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
 export LD_PRELOAD=$CONDA_PREFIX/lib/libstdc++.so.6
 export VLLM_USE_FLASHINFER_SAMPLER=0
 export HF_HOME=$BASE/.hf HF_HUB_OFFLINE=1
-export TP=4 MAXLEN=16384
+export TP=2 MAXLEN=16384
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
 SPLIT=${SPLIT:-dev}

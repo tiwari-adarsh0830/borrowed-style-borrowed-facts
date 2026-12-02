@@ -571,6 +571,14 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   NOT VERIFIED: that vLLM 0.30.0 loads gpt-oss-120b, that it fits with TP=4, and how long a
   run takes. The smoke test answers all three.
 
+- 120b: weights downloaded on burst (61G, 26 files, 10 min), `/scratch/at7095/nlp_fp/models/
+  gpt-oss-120b`. First smoke submission REJECTED: "please validate account 'ds_ga_1011-2026fa'
+  or partition 'a100-4-std'". `scontrol` showing AllowAccounts=ALL did not mean the account is
+  accepted (the note of Nov 27 said only a job would prove it). Job file changed to
+  `c24m170-a100-2`, 2 GPUs, TP=2, 16 cpus, 150G; section 8 of CHANGES.md records the change.
+  Open risk: 61 GB of weights on 80 GB of cards at 92% use leaves about 12 GB for everything
+  else. If it does not load, H4 is not testable on this account.
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).

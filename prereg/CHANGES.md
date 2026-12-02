@@ -186,5 +186,10 @@ downloaded and before any 120b prompt was run.
   median reply length; the same comparison with the own-name items of section 6 dropped
   (post hoc, labeled so); style distance from `scripts/style_metric.py` (descriptive).
 - Not done: no detector audit on 120b replies. Precision and miss rate are assumed to carry
-  over from the 20b audit; that is a stated limit.
+  over from the 20b audit; that is a stated limit.- Change on 2026-12-01, before any 120b output: the first smoke submission was rejected at
+  submission ("please validate account 'ds_ga_1011-2026fa' or partition 'a100-4-std'"). The
+  course account is not accepted on the 4-card partition. The job file now uses the partition
+  of the 20b runs, `c24m170-a100-2` (2 A100 cards, 40 GB each), with tensor parallel 2. Nothing
+  about prompts, decoding or scoring changes. If the model does not fit on two cards, H4 is
+  reported as not testable on the compute the course account can use.
 
