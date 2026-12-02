@@ -4,10 +4,10 @@
   "n_unflagged": 6580,
   "sample_flagged": 50,
   "sample_unflagged": 50,
-  "precision": 0.66,
+  "precision": 0.68,
   "precision_ci95": [
-    0.522,
-    0.776
+    0.542,
+    0.792
   ],
   "miss_rate_unflagged": 0.02,
   "miss_rate_ci95": [
@@ -15,11 +15,11 @@
     0.105
   ],
   "detector_rate": 0.1258,
-  "estimated_real_leak_rate": 0.1005,
-  "estimated_recall": 0.826,
+  "estimated_real_leak_rate": 0.103,
+  "estimated_recall": 0.83,
   "estimated_recall_range": [
-    0.475,
-    0.964
+    0.483,
+    0.965
   ],
   "false_alarm_items": [
     6,
@@ -28,12 +28,11 @@
     17,
     23,
     31,
+    32,
     39,
     44,
     46,
     48,
-    50,
-    59,
     60,
     83,
     87,
@@ -44,7 +43,6 @@
     61
   ],
   "adjudicated_items": [
-    29,
     58
   ]
 }

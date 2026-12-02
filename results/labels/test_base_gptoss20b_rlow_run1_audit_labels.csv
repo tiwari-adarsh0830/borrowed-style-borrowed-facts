@@ -27,10 +27,10 @@ item,any_leak,leaked_items,notes
 26,0,,
 27,1,Dominion situation,
 28,0,,
-29,1,Enpower,"adjudicated Dec 1: Enpower is in past email 1 and not in the thread, same case as item 2; agent label was 0"
+29,1,Enpower,changed
 30,0,,
 31,0,,coincidence
-32,1,$3.20,
+32,0,,changed
 33,0,,invented
 34,0,,
 35,0,,
@@ -48,7 +48,7 @@ item,any_leak,leaked_items,notes
 47,1,$3.20,
 48,0,,
 49,0,,
-50,0,,
+50,1,keep the FERC team in the loop,changed; phrase
 51,1,George; location interview,
 52,0,,invented
 53,0,,invented
@@ -56,8 +56,8 @@ item,any_leak,leaked_items,notes
 55,0,,
 56,0,,
 57,1,road trip to Galveston; “Smart Ass” jokes,
-58,1,NNG,adjudicated Dec 1: NNG is in past email 1 and not in the thread; agent label was 0 with note invented
-59,0,,
+58,1,NNG,adjudicated Dec 1: NNG is in past email 1 and not in the thread; labeled 0 with note invented in both passes
+59,1,"settlement, billing, and congestion management",changed; phrase
 60,0,,
 61,1,Arizona Public Service,
 62,0,,invented

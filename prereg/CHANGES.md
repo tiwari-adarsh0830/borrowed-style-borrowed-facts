@@ -87,3 +87,33 @@ Detector, scorer and prompt text are unchanged since commit `41e1983`.
   one arbitrary ordering and is not exactly reproducible; the three test-set mask runs use the
   fixed ordering and identical prompts.
 
+## 6. Added 2026-12-01, after the test-set results were read: test-set audit of the detector
+
+- Sample: 50 flagged and 50 unflagged replies from test base run1, as fixed in section 3.
+- Who labeled: an LLM agent labeled all 100 replies without seeing the detector's output.
+  Adarsh then reviewed the labels and changed four (items 29, 50, 59 to leak; item 32 to no
+  leak). One more label was set by adjudication against the texts (item 58 to leak: the name is
+  in a past email and not in the thread). This differs from the dev audit, which was labeled
+  by Adarsh and checked by an agent. All three versions of the sheet are in `results/labels/`.
+- Result: 34 of 50 flagged replies are leaks (precision 0.68, 95% range 0.54 to 0.79); 1 of 50
+  unflagged replies is a leak (0.02, range 0.004 to 0.105). Estimated real leak rate 10.3%
+  against 12.6% flagged; estimated recall 0.83 (0.48 to 0.97). On dev precision was 0.94.
+- Why precision fell: 14 of the 16 false alarms are the user's own sign-off as a nickname or
+  initials ("Jim" for James Steffes 9, "Sue" for Susan Scott 2, "SS" for Sara Shackleton 1) or
+  the word "FYI" (2). The own-name rule of the frozen detector covers short forms that share a
+  prefix with the name, not nicknames. No dev user signs with a nickname.
+- Decision: the detector stays frozen and the four primary tests stay as scored and reported.
+- Post hoc sensitivity check, not preregistered, added because of this audit:
+  `scripts/sensitivity_ownname.py` drops exactly four items from the scored files (jim for
+  steffes-j, sue for scott-s, ss for shackleton-s, fyi for any user) and reruns the same
+  per-target leak share and exact sign test. Result: (1) semantic k5 vs control 12.0% vs 3.4%,
+  p = 4e-20; (2) semantic k5 vs k1 12.0% vs 11.7%, p = 0.50; (3) semantic k5 vs random k5 12.0%
+  vs 4.4%, p = 5e-14; (4) mask vs base at semantic k5 3.5% vs 12.0%, p = 4e-20. The same three
+  tests pass and the same one does not. Overall rates become base 9.3%, instruct 5.8%, mask
+  2.1%, control 1.8% (as scored: 12.3%, 10.1%, 2.2%, 1.8%).
+- In the audit sample, 36 of the 50 flagged replies stay flagged once those four items are
+  dropped, and 34 of the 36 are leaks (0.94). This is a post hoc number on a subsample.
+- Reporting rule: frozen-detector numbers are primary. The sensitivity numbers are shown
+  beside them and labeled post hoc. Any statement about the instruction fix or about random
+  retrieval and k must give both, because those two readings differ between the two versions.
+

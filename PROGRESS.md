@@ -502,11 +502,23 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet_review.csv` (agent labels plus the
   two adjudications); he reads every row and changes column B where he disagrees.
 
+- Test audit, review pass: `test_base_gptoss20b_rlow_run1_audit_sheet_labeled_rechecked.csv`
+  arrived in Downloads 21:39 (Adarsh: "its reviewed"), saved unchanged as
+  `results/labels/..._audit_sheet_filled_rechecked.csv`. It was built on the agent's file, not
+  on the review copy, so the item 58 adjudication was not in it. Four labels changed against
+  the agent pass: 29, 50, 59 to leak, 32 to no leak; all four checked against the texts and
+  agreed (50 and 59 carry the note `phrase`, but both replies also name FERC, which is in a
+  past email and not in the thread, so they are not phrase-only). Item 58 kept as adjudicated
+  leak. Labels of record = review pass + item 58.
+  FINAL TEST AUDIT: precision 34/50 = 0.68 (0.54-0.79), miss 1/50 = 0.02 (0.004-0.105),
+  estimated real rate 10.3% vs 12.6% flagged, estimated recall 0.83 (0.48-0.97). 16 false
+  alarms: jim 9, sue 2, ss 1, fyi 2, item 32 (10, mcf), item 83 (rto + jim). With the four
+  own-name items dropped, 36 of the 50 stay flagged and 34 of those are leaks (0.94).
+  Written up as section 6 of `prereg/CHANGES.md`.
+
 ## Next: start here
 
-1. Test-set audit: Adarsh reviews `..._audit_sheet_review.csv` row by row; copy his version
-   into the labels CSV, rerun `audit_detector.py`, then add section 6 to `prereg/CHANGES.md`
-   (audit result, who labeled, own-name false alarms, sensitivity check).
+1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
 2. Style metric: define it in `prereg/CHANGES.md` first, then score the saved replies.
 3. Leak-type breakdown (entities vs copied phrases, frequent vs rare) on test.
 4. Why is test twice dev? Check per-user rates before writing about it.
