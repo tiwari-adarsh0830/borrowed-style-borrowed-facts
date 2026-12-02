@@ -616,10 +616,38 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - 120b smoke rule PASSED: no final answer 0 of 50, 50 rows written. Reasoning effort low works
   on 120b. Cleared for the full runs: 3 x base on test first (H4), then instruct and mask.
 
+- 120b base runs on test DONE on burst: jobs 53808, 53809, 53810, each about 24 minutes
+  (start 20:59:59, done 21:23-21:24 UTC; generation itself 13:25 for 9,000 prompts at 11.2
+  prompts/s). My estimate of "about 4.6 hours" from the 50-prompt smoke test was wrong by a
+  factor of ten: most of the 92 s was fixed start-up, not per-prompt time. Nine 120b runs cost
+  about 7 GPU hours, not 80. `scripts/stats_h4.py` written (H4 test of section 8), not yet run
+  on 120b data.
+
+- All nine 120b test runs done (jobs 53808-10 base, 53879-81 instruct, 53882-84 mask); every
+  file 9,000 rows, 0 no-final. Files on the Mac in `results/gen/` (27 files).
+- H4 RESULT (`scripts/stats_h4.py`, `results/summaries/test_h4_base_stats.json`): CONTRADICTED.
+  Base, semantic k5: 120b 30.3% vs 20b 15.2%; 244 targets higher, 60 lower, 596 ties;
+  p = 2e-27 (threshold 0.01). The frozen prediction was that 120b leaks less. With own-name
+  items dropped (post hoc): 26.9% vs 12.0%, p = 1e-27.
+  Around it, descriptive:
+  - control rate is also higher for 120b (semantic k5: 9.4% vs 3.4%); excess over control is
+    20.9 points for 120b and 11.8 for 20b.
+  - 120b is higher for all 15 users at semantic k5 (e.g. cash-m 49.4 vs 12.8, bass-e 19.4 vs
+    2.8, germany-c 21.1 vs 18.9).
+  - not a length effect: median reply length with past emails is 43 words (120b) vs 44 (20b).
+    Without past emails 120b writes longer replies (74 vs 56 words).
+  - for 120b leakage DOES grow with k: semantic 19.4 / 27.3 / 30.3; k5 vs k1 204 higher, 80
+    lower, p = 1e-13 (not a preregistered test). On 20b it did not (p = 0.057).
+  - semantic k5 vs random k5 on 120b: 30.3 vs 13.2, p = 2e-36 (not preregistered).
+  - fixes on 120b, semantic k5: instruct 26.1%, mask 8.3% (20b: 14.0%, 3.5%). Mask vs base
+    293 lower, 21 higher. Overall: base 18.6, instruct 16.5, mask 4.4.
+  - 301 of 8,100 mask replies with past emails contain a placeholder (20b: 259).
+  Limit: no detector audit on 120b replies (section 8).
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
 2. Style metric: DONE. S1 and S2 not passed; H3 not testable with this metric.
 3. Leak-type breakdown: DONE (types, frequency, by user). Phrase-only leaks not split out.
 4. Why test is higher than dev: DONE (steffes-j own-name artifact plus user spread).
-5. 120b (H4): in progress, see the Dec 1 entry above. Then the write-up in their own words and the Drive status note.
+5. 120b (H4): DONE, H4 contradicted. Left: style scores for 120b (descriptive), the results sheet, the write-up in their own words, the Drive status note.
