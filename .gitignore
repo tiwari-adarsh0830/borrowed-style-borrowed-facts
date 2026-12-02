@@ -22,3 +22,5 @@ fp.pdf
 *.bbl
 *.blg
 *.synctex.gz
+# per-reply style scores are rebuilt by scripts/style_metric.py --score (about 10 MB)
+results/style/*_style.jsonl

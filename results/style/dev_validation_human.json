@@ -1,0 +1,10 @@
+{
+  "split": "dev",
+  "n_targets": 300,
+  "n_users": 5,
+  "chance": 0.2,
+  "top1_author_accuracy": 0.547,
+  "mean_distance_own": 0.606,
+  "mean_distance_other_users": 0.663,
+  "share_closer_to_own_than_mean_other": 0.827
+}

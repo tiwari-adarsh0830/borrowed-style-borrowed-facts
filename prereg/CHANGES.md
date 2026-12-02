@@ -117,3 +117,45 @@ Detector, scorer and prompt text are unchanged since commit `41e1983`.
   beside them and labeled post hoc. Any statement about the instruction fix or about random
   retrieval and k must give both, because those two readings differ between the two versions.
 
+## 7. Added 2026-12-01: style metric and style tests (fixed before any style number on a model reply)
+
+Timing, stated plainly: this is written after the test-set leak results were read (sections 3
+and 6) and before any style score was computed for any model reply, dev or test. The only
+number seen while choosing the metric is the validity check below, which uses human emails only.
+
+- What it measures: form, not content. 30 features of one email: length (log words), words per
+  sentence, words per line, paragraphs per 100 words, greeting line, sign-off line, name on the
+  last line, rates per 100 words of commas, periods, exclamation marks, question marks, dashes,
+  ellipses, parentheses, colons and semicolons, contractions, all-caps words and markup; share
+  of sentences starting in lower case; mean word length; share of list lines; and rates of nine
+  word groups (I, we, you, articles, prepositions, auxiliaries, conjunctions, polite words,
+  negations). No names, numbers or topic words. Typographic quotes and dashes are folded to
+  plain ones first. Code: `scripts/style_metric.py`.
+- Score: each feature is standardized over all 10,119 human emails in the pool and clipped to
+  [-3, 3]. A user's profile is the mean over that user's pool emails, leaving out the target
+  and every email retrieved for that target under any strategy. Distance = mean absolute
+  difference between the reply and the profile over the 30 features. Lower is closer.
+- Style gain of a condition = distance of the base no-retrieval reply minus distance of the
+  condition's reply, same target. Per target, distances are averaged over the three runs.
+- Reference point: the distance of the real reply the user wrote (`gold_reply`).
+- Validity check, human text only (`results/style/dev_validation_human.json`): for the 300 dev
+  targets, the real reply is closest to its own author's profile among the 5 dev users in
+  54.7% of cases (chance 20%), and closer to its own author than to the average other user in
+  82.7%. This was the first version of the features; nothing was tuned after seeing it.
+- Tests on the test set, 900 targets, code `scripts/stats_style.py`:
+  - S1 (style half of H1): base semantic k=5 against base no retrieval, exact sign test on the
+    per-target distance. Prediction: retrieval moves replies closer.
+  - S2 (H3): retained share = mean gain with masked examples (mask, semantic k=5) divided by
+    mean gain with raw examples (base, semantic k=5), with a bootstrap 95% interval over
+    targets (10,000 draws, seed 20261201). H3 is supported if the whole interval is above 0.5,
+    contradicted if the whole interval is below 0.5, and undecided otherwise. Also reported:
+    the sign test of mask semantic k=5 against no retrieval. If S1 shows no gain, the share is
+    not defined and H3 cannot be tested with this metric; that is then the reported result.
+  - Threshold p < 0.025 for each of the two sign tests (Bonferroni over 2). These are separate
+    from the four leak tests of section 3.
+- Reported alongside, descriptive: mean distance for every variant, strategy and k; gain for
+  instruct; gain by user.
+- Limits: the metric sees form only, not tone or word choice; it identifies the author about
+  half the time among five, so it is a coarse instrument; replies from the mask variant that
+  contain a placeholder are scored as written; outputs with no final answer are skipped.
+

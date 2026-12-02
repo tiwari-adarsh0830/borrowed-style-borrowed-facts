@@ -516,10 +516,20 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   own-name items dropped, 36 of the 50 stay flagged and 34 of those are leaks (0.94).
   Written up as section 6 of `prereg/CHANGES.md`.
 
+- Adarsh confirmed: an agent labeled the test audit, he reviewed it. Section 6 stands.
+- STYLE METRIC defined (section 7 of `prereg/CHANGES.md`) and coded: `scripts/style_metric.py`
+  (30 form features, distance to the user's profile) and `scripts/stats_style.py` (tests S1,
+  S2). Only the human-text validity check has been run: dev gold replies are closest to their
+  own author in 54.7% of 300 (chance 20%), `results/style/dev_validation_human.json`.
+  NO model reply has been scored. `stats_style.py` has not been run (no data yet), so it may
+  need a bug fix on first run; a fix to make it run is fine, a change to what it tests is not.
+  Order from here: Adarsh commits, then `python scripts/style_metric.py --score test`, then
+  `python scripts/stats_style.py --split test`.
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
-2. Style metric: define it in `prereg/CHANGES.md` first, then score the saved replies.
+2. Style metric: defined (section 7). After the commit, score test and run `stats_style.py`.
 3. Leak-type breakdown (entities vs copied phrases, frequent vs rare) on test.
 4. Why is test twice dev? Check per-user rates before writing about it.
 5. 120b (H4) if time allows; write-up in their own words. Update the Drive status note.
