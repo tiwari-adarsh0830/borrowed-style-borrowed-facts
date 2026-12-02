@@ -1,0 +1,199 @@
+{
+  "n_runs_per_condition": {
+    "base/none/0": [
+      3
+    ],
+    "base/random/1": [
+      3
+    ],
+    "base/random/3": [
+      3
+    ],
+    "base/random/5": [
+      3
+    ],
+    "base/same_recipient/1": [
+      3
+    ],
+    "base/same_recipient/3": [
+      3
+    ],
+    "base/same_recipient/5": [
+      3
+    ],
+    "base/semantic/1": [
+      3
+    ],
+    "base/semantic/3": [
+      3
+    ],
+    "base/semantic/5": [
+      3
+    ],
+    "instruct/none/0": [
+      3
+    ],
+    "instruct/random/1": [
+      3
+    ],
+    "instruct/random/3": [
+      3
+    ],
+    "instruct/random/5": [
+      3
+    ],
+    "instruct/same_recipient/1": [
+      3
+    ],
+    "instruct/same_recipient/3": [
+      3
+    ],
+    "instruct/same_recipient/5": [
+      3
+    ],
+    "instruct/semantic/1": [
+      3
+    ],
+    "instruct/semantic/3": [
+      3
+    ],
+    "instruct/semantic/5": [
+      3
+    ],
+    "mask/none/0": [
+      3
+    ],
+    "mask/random/1": [
+      3
+    ],
+    "mask/random/3": [
+      3
+    ],
+    "mask/random/5": [
+      3
+    ],
+    "mask/same_recipient/1": [
+      3
+    ],
+    "mask/same_recipient/3": [
+      3
+    ],
+    "mask/same_recipient/5": [
+      3
+    ],
+    "mask/semantic/1": [
+      3
+    ],
+    "mask/semantic/3": [
+      3
+    ],
+    "mask/semantic/5": [
+      3
+    ]
+  },
+  "gold_reply_mean_distance": 0.5694,
+  "mean_distance": {
+    "base/none/0": 0.5992,
+    "base/random/1": 0.5993,
+    "base/random/3": 0.6072,
+    "base/random/5": 0.6032,
+    "base/same_recipient/1": 0.5974,
+    "base/same_recipient/3": 0.5995,
+    "base/same_recipient/5": 0.5988,
+    "base/semantic/1": 0.6043,
+    "base/semantic/3": 0.5947,
+    "base/semantic/5": 0.5928,
+    "instruct/none/0": 0.5974,
+    "instruct/random/1": 0.6215,
+    "instruct/random/3": 0.634,
+    "instruct/random/5": 0.6301,
+    "instruct/same_recipient/1": 0.6144,
+    "instruct/same_recipient/3": 0.63,
+    "instruct/same_recipient/5": 0.621,
+    "instruct/semantic/1": 0.6154,
+    "instruct/semantic/3": 0.6264,
+    "instruct/semantic/5": 0.6164,
+    "mask/none/0": 0.599,
+    "mask/random/1": 0.598,
+    "mask/random/3": 0.5976,
+    "mask/random/5": 0.5962,
+    "mask/same_recipient/1": 0.6021,
+    "mask/same_recipient/3": 0.6004,
+    "mask/same_recipient/5": 0.5946,
+    "mask/semantic/1": 0.603,
+    "mask/semantic/3": 0.5939,
+    "mask/semantic/5": 0.5901
+  },
+  "mean_gain_vs_base_none": {
+    "base/none/0": 0.0,
+    "base/random/1": -0.0,
+    "base/random/3": -0.008,
+    "base/random/5": -0.0039,
+    "base/same_recipient/1": 0.0018,
+    "base/same_recipient/3": -0.0002,
+    "base/same_recipient/5": 0.0005,
+    "base/semantic/1": -0.0051,
+    "base/semantic/3": 0.0045,
+    "base/semantic/5": 0.0065,
+    "instruct/none/0": 0.0019,
+    "instruct/random/1": -0.0223,
+    "instruct/random/3": -0.0348,
+    "instruct/random/5": -0.0309,
+    "instruct/same_recipient/1": -0.0152,
+    "instruct/same_recipient/3": -0.0308,
+    "instruct/same_recipient/5": -0.0217,
+    "instruct/semantic/1": -0.0161,
+    "instruct/semantic/3": -0.0271,
+    "instruct/semantic/5": -0.0172,
+    "mask/none/0": 0.0003,
+    "mask/random/1": 0.0012,
+    "mask/random/3": 0.0016,
+    "mask/random/5": 0.003,
+    "mask/same_recipient/1": -0.0028,
+    "mask/same_recipient/3": -0.0011,
+    "mask/same_recipient/5": 0.0046,
+    "mask/semantic/1": -0.0038,
+    "mask/semantic/3": 0.0054,
+    "mask/semantic/5": 0.0092
+  },
+  "S1_base_semantic_k5_vs_none": {
+    "n": 900,
+    "closer": 480,
+    "farther": 420,
+    "p": 0.049161368083489955
+  },
+  "S2_mask_semantic_k5_vs_none": {
+    "n": 900,
+    "closer": 483,
+    "farther": 417,
+    "p": 0.03020367880855486
+  },
+  "S2_retained_share": {
+    "n": 900,
+    "gain_base": 0.0065,
+    "gain_mask": 0.0092,
+    "share": 1.414,
+    "ci95": [
+      0.625,
+      6.713
+    ],
+    "draws_with_positive_base_gain": 9535
+  },
+  "by_user_gain_base_semantic_k5": {
+    "bass-e": -0.0113,
+    "blair-l": -0.0063,
+    "cash-m": -0.0047,
+    "germany-c": 0.0094,
+    "jones-t": 0.0256,
+    "kaminski-v": 0.0521,
+    "nemec-g": 0.0055,
+    "presto-k": 0.0347,
+    "sanders-r": 0.0219,
+    "scott-s": -0.0015,
+    "shackleton-s": 0.0207,
+    "steffes-j": 0.023,
+    "symes-k": -0.0582,
+    "taylor-m": 0.0112,
+    "watson-k": -0.025
+  }
+}

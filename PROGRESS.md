@@ -526,10 +526,26 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   Order from here: Adarsh commits, then `python scripts/style_metric.py --score test`, then
   `python scripts/stats_style.py --split test`.
 
+- STYLE RESULTS, test set (commit f36581d had the definition first; then scored on the Mac;
+  `results/summaries/test_style_stats.json`). Mean distance: real replies 0.569, base no
+  retrieval 0.599, base semantic k5 0.593, mask semantic k5 0.590, instruct semantic k5 0.616.
+  S1 (base semantic k5 vs none): 480 closer, 420 farther, p = 0.049. NOT passed (threshold
+  0.025). Gain 0.0065, about a fifth of the 0.030 gap between no-retrieval and real replies.
+  S2 sign test (mask semantic k5 vs none): 483 / 417, p = 0.030, NOT passed. Retained share
+  1.41, interval 0.63 to 6.7, but 465 of 10,000 bootstrap draws had no positive base gain and
+  were dropped, so the interval is not trustworthy. By the rule in section 7: S1 shows no
+  reliable gain, so H3 cannot be tested with this metric. That is the result.
+  Descriptive, not tested: random and same-recipient give no gain at any k; the instruct
+  variant moves replies AWAY from the user at every strategy and k (-0.015 to -0.035); gain by
+  user ranges from -0.058 (symes-k) to +0.052 (kaminski-v), 9 users positive, 6 negative.
+  Caveats: same_recipient means include the 191 targets with no past email to that recipient;
+  the metric is coarse (author picked 55% of the time among 5 on dev), so "no gain detected"
+  is not "no gain".
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
-2. Style metric: defined (section 7). After the commit, score test and run `stats_style.py`.
+2. Style metric: DONE. S1 and S2 not passed; H3 not testable with this metric.
 3. Leak-type breakdown (entities vs copied phrases, frequent vs rare) on test.
 4. Why is test twice dev? Check per-user rates before writing about it.
 5. 120b (H4) if time allows; write-up in their own words. Update the Drive status note.
