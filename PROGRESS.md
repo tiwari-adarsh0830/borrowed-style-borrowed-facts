@@ -644,10 +644,19 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   - 301 of 8,100 mask replies with past emails contain a placeholder (20b: 259).
   Limit: no detector audit on 120b replies (section 8).
 
+- RESULTS SHEET: `scripts/make_results_sheet.py` -> `report/results_sheet.md` (169 lines).
+  Every number is read from `results/summaries/` or computed from `results/gen/`; none typed.
+  Sections: leak rates for both models and three variants (as scored and own-name dropped),
+  the five tests, both audits, leak types and frequency, by-user rates, style (20b tests, 120b
+  descriptive), reply length and placeholders, one line per hypothesis, limits to state.
+  It is a lookup sheet, not report text: the handout penalizes LLM-written reports, so the
+  report prose is Adarsh's. Not in the sheet: human-reply leak rate on the test set (only dev
+  exists; needs `python scripts/human_baseline.py --split test --as_shown` on the Mac).
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
 2. Style metric: DONE. S1 and S2 not passed; H3 not testable with this metric.
 3. Leak-type breakdown: DONE (types, frequency, by user). Phrase-only leaks not split out.
 4. Why test is higher than dev: DONE (steffes-j own-name artifact plus user spread).
-5. 120b (H4): DONE, H4 contradicted. Left: style scores for 120b (descriptive), the results sheet, the write-up in their own words, the Drive status note.
+5. 120b (H4): DONE, H4 contradicted. Results sheet DONE (`report/results_sheet.md`). Left: human baseline on test (one command), the write-up in their own words, the Drive status note, the project handoff doc.

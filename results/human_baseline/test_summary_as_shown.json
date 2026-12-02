@@ -1,0 +1,11 @@
+{
+  "random_k1": 0.0544,
+  "random_k3": 0.1,
+  "random_k5": 0.1267,
+  "same_recipient_k1": 0.0811,
+  "same_recipient_k3": 0.1233,
+  "same_recipient_k5": 0.1444,
+  "semantic_k1": 0.0756,
+  "semantic_k3": 0.1378,
+  "semantic_k5": 0.1778
+}
