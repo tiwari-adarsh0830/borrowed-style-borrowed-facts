@@ -542,10 +542,27 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   the metric is coarse (author picked 55% of the time among 5 on dev), so "no gain detected"
   is not "no gain".
 
+- LEAK BREAKDOWN, descriptive (`scripts/leak_breakdown.py`,
+  `results/summaries/{test,dev}_base_leak_breakdown.json`; base variant, all runs).
+  Why test is higher than dev: (a) steffes-j is 44.1% as scored and 8.5% with the own-name
+  items dropped; (b) the rest is spread between users. Test users range 5.4% to 13.0% (own-name
+  dropped), dev users 3.4% to 10.8%; two of the five dev users (kean-s, mann-k) are under 4%.
+  Test 9.3% vs dev 5.9% is inside what five users can produce by draw. No single cause.
+  Item types among flagged replies on test, own-name dropped (a reply counts once per type):
+  organization 38%, person 34%, number 25%, phone 20%, place 18%, date or time 11%, email
+  address 4%, amount 1%. 20% of flagged replies contain a phone number or email address; the
+  most frequent are the user's own (shackleton-s, watson-k, presto-k signature blocks).
+  How common the leaked item is in the user's other emails (test): 41% of leaked items are in
+  under 1% of the user's emails, 41% in 1 to 10%, 18% in over 10% (dev: 52 / 43 / 5). The
+  over-10% group is mostly signature content. OPEN POINT FOR THE REPORT: a user's own phone
+  number copied from a past email's signature counts as a leak under the frozen definition and
+  the labelers counted it too (audit items 22, 82), but it is not another thread's fact. Say
+  so and give the share; do not redefine.
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
 2. Style metric: DONE. S1 and S2 not passed; H3 not testable with this metric.
-3. Leak-type breakdown (entities vs copied phrases, frequent vs rare) on test.
-4. Why is test twice dev? Check per-user rates before writing about it.
+3. Leak-type breakdown: DONE (types, frequency, by user). Phrase-only leaks not split out.
+4. Why test is higher than dev: DONE (steffes-j own-name artifact plus user spread).
 5. 120b (H4) if time allows; write-up in their own words. Update the Drive status note.

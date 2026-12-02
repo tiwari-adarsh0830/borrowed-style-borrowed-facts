@@ -1,0 +1,59 @@
+{
+  "split": "dev",
+  "variant": "base",
+  "n_replies": 5028,
+  "flagged": 295,
+  "flagged_own_name_dropped": 295,
+  "rate": 5.9,
+  "rate_own_name_dropped": 5.9,
+  "by_user_rate": {
+    "arnold-j": {
+      "as_scored": 5.0,
+      "own_name_dropped": 5.0
+    },
+    "beck-s": {
+      "as_scored": 10.8,
+      "own_name_dropped": 10.8
+    },
+    "dasovich-j": {
+      "as_scored": 6.4,
+      "own_name_dropped": 6.4
+    },
+    "kean-s": {
+      "as_scored": 3.6,
+      "own_name_dropped": 3.6
+    },
+    "mann-k": {
+      "as_scored": 3.4,
+      "own_name_dropped": 3.4
+    }
+  },
+  "flagged_replies_by_item_type_pct": {
+    "person": 30.8,
+    "organization": 30.5,
+    "phone": 18.0,
+    "date or time": 15.9,
+    "number": 15.3,
+    "place": 15.3,
+    "amount": 3.7,
+    "email address": 3.4,
+    "other": 1.4
+  },
+  "flagged_replies_by_item_type_pct_own_name_dropped": {
+    "person": 30.8,
+    "organization": 30.5,
+    "phone": 18.0,
+    "date or time": 15.9,
+    "number": 15.3,
+    "place": 15.3,
+    "amount": 3.7,
+    "email address": 3.4,
+    "other": 1.4
+  },
+  "flagged_replies_with_phone_or_email_pct_own_name_dropped": 19.7,
+  "leaked_items_by_frequency_pct_own_name_dropped": {
+    "in under 1% of the user's emails": 52.4,
+    "in 1% to 10%": 42.9,
+    "in over 10%": 4.8
+  }
+}

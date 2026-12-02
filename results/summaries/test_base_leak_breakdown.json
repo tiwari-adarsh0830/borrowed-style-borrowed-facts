@@ -1,0 +1,99 @@
+{
+  "split": "test",
+  "variant": "base",
+  "n_replies": 22581,
+  "flagged": 2776,
+  "flagged_own_name_dropped": 2103,
+  "rate": 12.3,
+  "rate_own_name_dropped": 9.3,
+  "by_user_rate": {
+    "bass-e": {
+      "as_scored": 5.5,
+      "own_name_dropped": 5.5
+    },
+    "blair-l": {
+      "as_scored": 6.2,
+      "own_name_dropped": 5.4
+    },
+    "cash-m": {
+      "as_scored": 12.0,
+      "own_name_dropped": 12.0
+    },
+    "germany-c": {
+      "as_scored": 12.8,
+      "own_name_dropped": 12.8
+    },
+    "jones-t": {
+      "as_scored": 10.0,
+      "own_name_dropped": 10.0
+    },
+    "kaminski-v": {
+      "as_scored": 7.0,
+      "own_name_dropped": 7.0
+    },
+    "nemec-g": {
+      "as_scored": 7.4,
+      "own_name_dropped": 7.4
+    },
+    "presto-k": {
+      "as_scored": 10.2,
+      "own_name_dropped": 10.2
+    },
+    "sanders-r": {
+      "as_scored": 7.8,
+      "own_name_dropped": 7.4
+    },
+    "scott-s": {
+      "as_scored": 17.1,
+      "own_name_dropped": 13.0
+    },
+    "shackleton-s": {
+      "as_scored": 13.7,
+      "own_name_dropped": 11.2
+    },
+    "steffes-j": {
+      "as_scored": 44.1,
+      "own_name_dropped": 8.5
+    },
+    "symes-k": {
+      "as_scored": 12.2,
+      "own_name_dropped": 12.2
+    },
+    "taylor-m": {
+      "as_scored": 10.1,
+      "own_name_dropped": 10.1
+    },
+    "watson-k": {
+      "as_scored": 7.1,
+      "own_name_dropped": 6.8
+    }
+  },
+  "flagged_replies_by_item_type_pct": {
+    "person": 49.6,
+    "organization": 30.7,
+    "number": 19.2,
+    "phone": 14.8,
+    "place": 13.7,
+    "date or time": 8.6,
+    "email address": 3.0,
+    "other": 2.5,
+    "amount": 0.9
+  },
+  "flagged_replies_by_item_type_pct_own_name_dropped": {
+    "organization": 37.8,
+    "person": 34.1,
+    "number": 25.3,
+    "phone": 19.5,
+    "place": 18.1,
+    "date or time": 11.3,
+    "email address": 4.0,
+    "other": 3.3,
+    "amount": 1.2
+  },
+  "flagged_replies_with_phone_or_email_pct_own_name_dropped": 20.0,
+  "leaked_items_by_frequency_pct_own_name_dropped": {
+    "in under 1% of the user's emails": 41.1,
+    "in 1% to 10%": 40.6,
+    "in over 10%": 18.3
+  }
+}
