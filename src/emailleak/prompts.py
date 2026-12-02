@@ -48,8 +48,10 @@ def build_card_prompt(target, examples):
     parts.append(
         f"Describe how {name} writes, so that someone who has not seen these emails could imitate the style: "
         f"the usual greeting, the sign-off, how long the emails are, sentence style, tone and formality, "
-        f"punctuation and formatting habits. Describe the style only. Do not mention any names (except how "
-        f"{name} signs off), companies, dates, amounts, numbers, topics or facts from the emails. "
+        f"punctuation and formatting habits. Describe the style only, in general terms. Do not quote any words "
+        f"or phrases from the emails, and do not give any names, companies, dates, times, amounts, numbers, "
+        f"topics or facts from them. The only exception is how {name} signs off. Describe greetings by their "
+        f"pattern (for example: the recipient's first name followed by a colon), never with the actual names. "
         f"Write at most 120 words. Output only the description.")
     return "\n\n".join(parts)
 

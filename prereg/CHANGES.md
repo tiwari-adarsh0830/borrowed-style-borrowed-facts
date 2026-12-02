@@ -272,4 +272,13 @@ any card-based reply was generated. Plan v2 (Nov 13) listed this fix as core.
 - Open before the data: whether a description carries any style at all. With the form metric
   of section 7 this may again be undetectable; the faithfulness and judge-based style
   measures planned next are defined in their own sections before they are run.
+- Card prompt revised on 2026-12-02 after the first smoke test (job 53959, dev, 5 targets), as
+  the rule above provides. Mechanics passed: 39 card calls (6 of the 45 prompts had no
+  retrieved email), 0 without a final answer; 50 reply calls, 0 without a final answer. Of the
+  first 10 cards, 5 contained material from the emails: recipients' names inside quoted
+  greetings ("Steve:", "Per:", "Cliff:", "Ben:") and quoted phrases, two of them with a time or
+  a number ("call anytime after 4:00", "I have 4 tix"). The instruction now also forbids
+  quoting any words from the emails and asks for greetings to be described by their pattern.
+  Only dev cards were read. The smoke test is repeated with the revised prompt before any
+  test-set run; the first smoke outputs are not used for anything else.
 

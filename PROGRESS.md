@@ -717,6 +717,25 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   (20 of 20 identical to the dev base run), card no-retrieval prompt equals base.
   NOT verified: the two-call path on a GPU. The smoke test does that.
 
+- Style card smoke 1 (job 53959, 20b, dev, LIMIT=5, commit 49ad0dc): two-call path works on the
+  GPU. 39 cards asked, 0 without final; 50 replies, 0 without final. Reading the first 10
+  cards: 5 contain recipients' names in quoted greetings or quoted phrases with a time or
+  number. Per the section 10 rule the card prompt was revised (no quoting; greetings described
+  by pattern) and the reason recorded there. Smoke 2 needed.
+- Mask check sheet came back in Downloads 13 minutes after the sheet was created
+  (`test_maskcheck_gptoss20b_sheet_labeled.csv`, 23:07 UTC; sheet written 22:54 UTC). 90 items
+  with a thread and five past emails each cannot be read by a person in that time, and the
+  file name follows the earlier agent-labeled files. Saved unchanged as
+  `results/labels/test_maskcheck_gptoss20b_sheet_filled_pass1.csv`; NOT copied into the labels
+  CSV; who labeled is to be confirmed. What that pass says, as a first look only:
+  30 targets with a detector-flagged base reply: carry-over in 27 base replies and 17 masked
+  replies (base only 11, mask only 1); 15 unflagged targets: 2 and 2. The detector flags 0 of
+  the 45 masked replies. 13 items carry the note `phrase`, 8 `placeholder`. Eight masked
+  replies were marked carry-over with the note `placeholder`, which section 9 says is not
+  carry-over by itself, so those need a careful read. If a human read confirms anything like
+  17 of 30, the masking result changes: masking removes named items and leaves phrases,
+  signature layout and reworded facts.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates; Adarsh sets the pace). Waiting on Adarsh:
