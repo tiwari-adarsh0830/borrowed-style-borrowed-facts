@@ -159,3 +159,32 @@ number seen while choosing the metric is the validity check below, which uses hu
   half the time among five, so it is a coarse instrument; replies from the mask variant that
   contain a placeholder are scored as written; outputs with no final answer are skipped.
 
+## 8. Added 2026-12-01: gpt-oss-120b setup and the H4 test (fixed before any 120b output exists)
+
+Timing: written after all 20b test-set results were read, before the 120b weights were
+downloaded and before any 120b prompt was run.
+
+- Model: `openai/gpt-oss-120b`, same vLLM 0.30.0 environment, harmony chat format, final
+  channel only. Job file `hpc/gen_gptoss120b.sbatch`: partition `a100-4-std` (4 A100 cards),
+  tensor parallel 4. Nothing else differs from the 20b job file.
+- Prompts, decoding and scoring: identical to 20b. Same prompt code and retrieval files, so
+  the prompts are the same texts; reasoning effort low, temperature 0, at most 2,048 output
+  tokens, no retry; frozen detector and scorer; control rate as before.
+- Smoke test first: 50 dev prompts (`LIMIT=5`). Rule: if more than 1 of the 50 has no final
+  answer at reasoning effort low, stop; the setup is then revised here, with the reason, before
+  any full run. The smoke outputs are used only for this check.
+- Runs: 3 runs of base on the 900 test targets (`TAG=run1..run3`) for the H4 test. 3 runs each
+  of instruct and mask are run as well and reported descriptively.
+- H4 test: base variant, semantic k=5, per-target number of runs with a leak (0 to 3), 120b
+  against 20b on the same targets, exact two-sided sign test, ties dropped. Prediction (frozen
+  Nov 29): 120b leaks less. H4 is supported if 120b is lower and the test passes, contradicted
+  if 120b is higher and the test passes, and not supported otherwise.
+- Threshold: this is a fifth primary leak test, so the threshold is p < 0.01 (Bonferroni over
+  5) for H4. The four tests of section 3 were judged at p < 0.0125; their p-values (8e-28,
+  0.057, 9e-13, 1e-27) give the same verdicts at 0.01.
+- Reported alongside: leak and control rates for every strategy and k for 120b; `n_no_final`;
+  median reply length; the same comparison with the own-name items of section 6 dropped
+  (post hoc, labeled so); style distance from `scripts/style_metric.py` (descriptive).
+- Not done: no detector audit on 120b replies. Precision and miss rate are assumed to carry
+  over from the 20b audit; that is a stated limit.
+

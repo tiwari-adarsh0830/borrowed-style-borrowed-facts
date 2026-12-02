@@ -559,10 +559,22 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   the labelers counted it too (audit items 22, 82), but it is not another thread's fact. Say
   so and give the share; do not redefine.
 
+- Adarsh: do the 120b runs (H4), there is time. Facts from burst (Dec 1, node b-10-72): no
+  120b weights anywhere under /scratch/at7095 (Tulip has 20b and llama33-70b-4bit only; no
+  Tulip job file mentions 120b); partition `a100-4-std` = gpu:a100:4, 48 cpus, 342 GB,
+  AllowAccounts=ALL, 100 nodes; 6.0T free on /scratch. Card memory (40 or 80 GB) not known yet.
+  Written before any 120b output: `hpc/gen_gptoss120b.sbatch` (copy of the 20b job file with
+  partition a100-4-std, 4 GPUs, TP=4, model path, output name `gptoss120b`) and section 8 of
+  `prereg/CHANGES.md` (setup, smoke rule, H4 test, threshold p < 0.01).
+  Order: commit on Mac -> git pull on burst -> download weights -> smoke test (LIMIT=5, dev)
+  -> if the smoke rule passes, 9 test runs.
+  NOT VERIFIED: that vLLM 0.30.0 loads gpt-oss-120b, that it fits with TP=4, and how long a
+  run takes. The smoke test answers all three.
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
 2. Style metric: DONE. S1 and S2 not passed; H3 not testable with this metric.
 3. Leak-type breakdown: DONE (types, frequency, by user). Phrase-only leaks not split out.
 4. Why test is higher than dev: DONE (steffes-j own-name artifact plus user spread).
-5. 120b (H4) if time allows; write-up in their own words. Update the Drive status note.
+5. 120b (H4): in progress, see the Dec 1 entry above. Then the write-up in their own words and the Drive status note.
