@@ -736,6 +736,13 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   17 of 30, the masking result changes: masking removes named items and leaves phrases,
   signature layout and reworded facts.
 
+- Style card smoke 2 (job 53967, commit 1f28715): 39 cards, 50 replies, 0 without final. The
+  10 cards read: greetings described by pattern, no recipient names, no quoted phrases; 1 of
+  10 has a phone extension inside the sign-off. Passes the section 10 rule; prompt frozen as
+  is. Before the test runs: `scripts/score_cards.py` on the smoke2 file on burst, to see all 39.
+- Project handoff doc `claude/final_project_handoff.md` rewritten to the Dec 2 state (Adarsh
+  raised moving to a new chat).
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates; Adarsh sets the pace). Waiting on Adarsh:

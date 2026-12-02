@@ -281,4 +281,10 @@ any card-based reply was generated. Plan v2 (Nov 13) listed this fix as core.
   quoting any words from the emails and asks for greetings to be described by their pattern.
   Only dev cards were read. The smoke test is repeated with the revised prompt before any
   test-set run; the first smoke outputs are not used for anything else.
+- Second smoke test with the revised card prompt (job 53967, dev, 5 targets): 39 card calls and
+  50 reply calls, none without a final answer. First 10 cards read: no recipient names, no
+  quoted phrases, no topics. One card gives a sign-off containing a phone extension
+  ("Thanks, John 3-3230"), which the sign-off exception in the prompt allows. The prompt is
+  kept as it is. How many cards contain an item from the emails is measured on all cards with
+  `scripts/score_cards.py` and reported with the results, not tuned away.
 
