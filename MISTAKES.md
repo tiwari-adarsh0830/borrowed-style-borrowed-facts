@@ -245,3 +245,23 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     freezing, list the most frequent flagged items per user on a few test-split prompts
     scored without generation (the human replies), which costs no GPU time and no peeking at
     model outputs.
+
+33. **A robustness check that did not check what I said it did** (2026-12-02). To show the
+    120b gap was not signature blocks I counted replies flagged by "something other than a
+    phone number or email address" (25.1% vs 11.5%). Signature blocks also contain street,
+    city, zip and building items, which that count kept, so it did not isolate signatures.
+    The proper check drops items found in 10% or more of the user's own emails: 24.8% vs
+    11.3%, same conclusion. Lesson: before quoting a check, list what the filter leaves in.
+
+34. **"Leak rates are lower bounds" was carried from dev to test without re-checking**
+    (2026-12-02). CHANGES section 2 and the handoff say it, from the dev audit (precision
+    0.94, misses 6%). The test audit gives precision 0.68, so on test the flagged rate (12.6%)
+    is above the estimated real rate (10.3%). The statement is true for copied phrases and
+    false for named items on test. Lesson: a claim about the detector holds only for the split
+    it was audited on.
+
+35. **Estimated 120b run time at 4.6 hours; it was 24 minutes** (2026-12-02). Scaled a 92 s
+    smoke job of 50 prompts linearly; almost all of it was fixed start-up. And on Dec 1 I
+    advised dropping 120b for lack of time. Lesson: time the generation step from the progress
+    line, not the whole job, and do not turn an unmeasured cost into advice to cut scope.
+

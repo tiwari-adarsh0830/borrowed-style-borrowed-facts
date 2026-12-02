@@ -38,6 +38,16 @@ the thread. Same-recipient cells use the 709 targets that have an earlier email 
 | gpt-oss-120b | mask | 2.6 | 2.7 | 2.7 | 2.6 | 3.9 | 3.9 | 4.1 | 6.9 | 8.1 | 4.2 |
 | gpt-oss-120b | control | 2.1 | 4.7 | 6.2 | 1.6 | 3.3 | 3.9 | 2.8 | 7.1 | 9.4 | 4.7 |
 
+### Reference: the real replies the users wrote, same detector, as scored
+
+|  | rand k1 | rand k3 | rand k5 | same k1 | same k3 | same k5 | sema k1 | sema k3 | sema k5 |
+|---|---|---|---|---|---|---|---|---|---|
+| human replies | 5.4 | 10.0 | 12.7 | 8.1 | 12.3 | 14.4 | 7.6 | 13.8 | 17.8 |
+
+This is how often a person's own reply mentions an item that is in the retrieved emails and not in the
+thread. The person knows those facts, so it is a reference for how much overlap is natural, not a leak rate.
+It includes own sign-offs the detector flags (no own-name-dropped version was computed).
+
 Control = the no-retrieval reply of the same run scored against the same past emails.
 
 ## 2. Primary tests (exact two-sided sign test on per-target leak counts over three runs)

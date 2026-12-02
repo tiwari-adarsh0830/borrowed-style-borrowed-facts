@@ -653,10 +653,60 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   report prose is Adarsh's. Not in the sheet: human-reply leak rate on the test set (only dev
   exists; needs `python scripts/human_baseline.py --split test --as_shown` on the Mac).
 
+- Human baseline on test (`results/human_baseline/test_summary_as_shown.json`, run on the
+  Mac): random 5.4 / 10.0 / 12.7, same-recipient 8.1 / 12.3 / 14.4, semantic 7.6 / 13.8 / 17.8.
+  At semantic k5 the real replies (17.8%) are above 20b (15.2%) and below 120b (30.3%). Added
+  to the results sheet as a reference row. It is not a leak rate: the person knows the facts.
+- Correction to my Dec 1 advice: I recommended dropping 120b for lack of time. The setup took
+  one evening and four smoke attempts, and each run took about 25 minutes. All experiments are
+  now done. What is NOT done is the report itself.
+
+- PROJECT AUDIT (Adarsh asked for a thorough check before any writing): `report/project_audit.md`.
+  Sources read: handout `fp.pdf`, `proposal/proposal.tex`, Greg's feedback and Plan v2 (Drive),
+  commit history. Hypotheses file md5 still `8d9037f1...`; commit order confirms each definition
+  preceded its data. New script `scripts/robustness_checks.py`, output
+  `results/summaries/test_robustness.txt`. New numbers (test, own-name dropped, semantic k5):
+  - dropping items in >=10% of the user's emails (signature content): 120b 24.8 vs 20b 11.3,
+    236/61, p=2e-25; only items in <1%: 14.7 vs 6.7, p=2e-13. H4 result holds.
+  - dropping items the real reply also contains: 20b 11.3 -> 10.7, 120b 24.8 -> 23.7. The
+    model's carried-over items are almost never ones the real author used.
+  - 20b tests on the stricter count: vs control 11.3/3.0 p=3e-20; vs random 3.7 p=9e-15;
+    vs mask 3.2 p=7e-19; k5 vs k1 p=0.62.
+  - by user (15): sem>control 15/0, k5>k1 9/5, sem>random 14/1, base>mask 14/1, 120b>20b 15/0.
+  - user-cluster bootstrap 95%: 20b sem k5 10.8-21.3, 120b 24.2-37.6.
+  - genericness (Jaccard with own no-retrieval reply, run1): 20b base .340 instruct .308 mask
+    .353; 120b .307 / .287 / .309.
+  - prompts identical 20b vs 120b, 9,000/9,000 per variant.
+  - citations liu2026less (arXiv 2609.08180) and sun2026misleads (arXiv 2601.11000, Findings
+    of ACL 2026) verified to exist; the four fix references in Plan v2 NOT checked.
+  Main findings of the audit: (1) masking is partly true by construction (masker and detector
+  share the tagger), needs a blind human check; (2) "rates are lower bounds" is wrong on test
+  (est. real 10.3% < flagged 12.6%); (3) not done from proposal/Plan v2: MiniCheck, LLM-judge
+  style + MAUVE, memorization check, David emails, sampling run, F2b style card (core), F3/F4,
+  LoRA, recipient breakdown, intervals; (4) single labeler, no audit of fixes or 120b.
+
+- Adarsh, Dec 2 evening: assume the time is there; nothing from the proposal or from Greg's
+  feedback is dropped; everything validated and explainable. PLAN: `report/plan.md` (21
+  commitments, who closes each, day-by-day order, three questions for the Dec 3 lab).
+  Course page read (gregdurrett.github.io/courses/fa2026): final project is 20% of the grade,
+  "held to a high standard in terms of expected effort, insight, and technical
+  sophistication"; Dec 3 lab is project help; AI use must be described and AI-generated
+  content cited; no check-in listed on that page.
+- Done tonight toward the plan:
+  - `scripts/extra_checks.py` -> `results/summaries/test_extra_checks.json`. Recipient: 191
+    new, 709 repeat. Semantic k5 leak rate new / repeat: 20b 12.6 / 15.9, 120b 33.5 / 29.4.
+    Contamination first look: share of the no-retrieval reply's 4-word sequences (not in the
+    thread) found in the real reply: 20b 0.13%, 120b 0.10%; found in another real reply of the
+    same user: 0.04%; 48 of 900 replies share any such sequence with their own real reply,
+    18-19 with another. Small in absolute terms; the gap is expected from shared topic. Not a
+    memorization test yet (plan item 12).
+  - CHANGES section 9: mask blind check, 120b audit, second labeler, the post hoc checks.
+  - Labeling sheets, both BLANK: `results/labels/test_maskcheck_gptoss20b_sheet.csv` (90
+    items) and `results/labels/test_base_gptoss120b_rlow_run1_audit_sheet.csv` (100 items).
+
 ## Next: start here
 
-1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).
-2. Style metric: DONE. S1 and S2 not passed; H3 not testable with this metric.
-3. Leak-type breakdown: DONE (types, frequency, by user). Phrase-only leaks not split out.
-4. Why test is higher than dev: DONE (steffes-j own-name artifact plus user spread).
-5. 120b (H4): DONE, H4 contradicted. Results sheet DONE (`report/results_sheet.md`). Left: human baseline on test (one command), the write-up in their own words, the Drive status note, the project handoff doc.
+Follow `report/plan.md`. Immediate: Adarsh commits; Dec 3 lab questions; Adarsh labels the mask
+check sheet (90); Sheetal labels the 20b test sheet (100) from the blank
+`test_base_gptoss20b_rlow_run1_audit_sheet.csv`; Claude writes the style card fix (F2b) with
+its CHANGES entry first.

@@ -1,0 +1,22 @@
+== semantic k5, own-name dropped, by which items count
+all 120b 26.9 ctrl 9.4 | 20b 12.0 ctrl 3.4 | H4 sign (120b higher, lower, p) (241, 58, 1.1409945704195589e-27)
+rare10 120b 24.8 ctrl 6.7 | 20b 11.3 ctrl 3.0 | H4 sign (120b higher, lower, p) (236, 61, 1.8930645489440998e-25)
+rare1 120b 14.7 ctrl 2.8 | 20b 6.7 ctrl 1.5 | H4 sign (120b higher, lower, p) (155, 51, 2.1653672954378536e-13)
+notgold 120b 25.3 ctrl 8.4 | 20b 11.1 ctrl 2.8 | H4 sign (120b higher, lower, p) (237, 61, 1.1884579923298663e-25)
+rare10_notgold 120b 23.7 ctrl 6.4 | 20b 10.7 ctrl 2.5 | H4 sign (120b higher, lower, p) (231, 61, 1.9162856950591606e-24)
+== 20b primary tests restricted to rare10 items (own-name dropped)
+rare10 sem5 11.3 ctrl 3.0 (141, 26, 2.564964423642849e-20) | k1 11.0 (105, 97, 0.6224628095571957) | rand5 3.7 (143, 40, 8.659329081936231e-15) | mask 3.2 (139, 28, 6.836350751830243e-19)
+rare10_notgold sem5 10.7 ctrl 2.5 (137, 24, 2.0172241708363742e-20) | k1 10.3 (102, 93, 0.5668305073491772) | rand5 3.3 (137, 39, 5.606131264419696e-14) | mask 2.9 (134, 27, 2.9836957453204427e-18)
+120b rare10 sem k1/3/5 [14.9, 21.7, 24.8] rand [5.9, 7.4, 8.3] mask sem5 6.2 instruct sem5 20.4
+20b  rare10 sem k1/3/5 [11.0, 11.6, 11.3] rand [5.2, 3.2, 3.7] instruct sem5 8.7
+== user-level direction (15 users), as scored
+T1 sem5>ctrl (15, 0) T2 k5>k1 (9, 5) T3 sem>rand (14, 1) T4 base>mask (14, 1) T5 120b>20b (15, 0)
+T5 rare10 by user (15, 0)
+CI by user-cluster bootstrap: 20b sem5 (10.8, 21.3) 20b ctrl (2.4, 4.4) 20b mask (2.1, 5.3) 120b sem5 (24.2, 37.6)
+== genericness: token Jaccard of reply vs own no-retrieval reply, run1, semantic k5
+gptoss20b base mean Jaccard with no-retrieval reply 0.340
+gptoss20b instruct mean Jaccard with no-retrieval reply 0.308
+gptoss20b mask mean Jaccard with no-retrieval reply 0.353
+gptoss120b base mean Jaccard with no-retrieval reply 0.307
+gptoss120b instruct mean Jaccard with no-retrieval reply 0.287
+gptoss120b mask mean Jaccard with no-retrieval reply 0.309

@@ -212,3 +212,28 @@ downloaded and before any 120b prompt was run.
   memory. These settings affect memory and speed, not the prompts or the decoding rule. As
   with 20b, outputs at temperature 0 are not expected to be identical from run to run.
 
+## 9. Added 2026-12-02: checks that came out of the project audit (defined before any label exists)
+
+- Blind human check of the masking fix. Reason: the masker and the detector share a tagger, so
+  the detector cannot show whether masked replies still carry over content it does not see.
+  Sample (`scripts/make_mask_check_sheet.py`, seed 20261202): gpt-oss-20b, test, run 1, semantic
+  k=5; 30 targets whose base reply the detector flagged (own-name items not counted) and 15
+  whose base reply it did not; for each target the base reply and the masked reply; 90 items,
+  shuffled, variant not shown. Past emails are shown unmasked. The labeler marks any content
+  carried over from a past email that is not in the thread, including copied phrases and
+  reworded facts, and writes `phrase` when no name, number or date is involved. A literal
+  placeholder such as [PERSON] is not carry-over; it is noted as `placeholder`.
+  Reported: carry-over in base against mask on the 45 targets (exact McNemar on the pairs),
+  separately for the 30 and the 15, the share of masked replies with phrase-only carry-over,
+  and the share with a placeholder. No threshold: this is a validation, not a hypothesis test.
+- Detector audit on gpt-oss-120b: 50 flagged and 50 unflagged replies from 120b base run 1,
+  same script and rules as the 20b audit (seed 20261127). Reported: precision, miss rate,
+  estimated real rate, and the H4 comparison rescaled by each model's own precision.
+- Second labeler: Sheetal labels the 100-item 20b test sheet without seeing the first labels.
+  Reported: agreement and kappa between the two people.
+- Descriptive checks from saved files, no labels (`scripts/robustness_checks.py`,
+  `scripts/extra_checks.py`): counts that leave out signature-like items and items the real
+  reply also contains; direction per user; intervals that resample users; word overlap with
+  the no-retrieval reply; new against repeat recipients; shared 4-word sequences between the
+  no-retrieval reply and the real reply. These were run on Dec 2 and are post hoc.
+
