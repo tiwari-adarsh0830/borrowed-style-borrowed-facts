@@ -206,4 +206,9 @@ downloaded and before any 120b prompt was run.
   still too small, CUDA graphs are switched off (`EAGER=1`), which changes speed and memory
   only. The values actually used are printed in each job log and written here once a smoke
   job passes.
+- Serving settings that passed (smoke job 53792, 2026-12-02), used for every 120b run: tensor
+  parallel 2 on 2 A100 40 GiB cards, GPU memory use 0.93, context window 8,192 tokens, CUDA
+  graphs off. The third smoke job (0.955 with CUDA graphs) had started and then run out of
+  memory. These settings affect memory and speed, not the prompts or the decoding rule. As
+  with 20b, outputs at temperature 0 are not expected to be identical from run to run.
 

@@ -598,6 +598,24 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   the next adjustment needs no commit. `generate.py` reads `EAGER` (default off). Expected
   cache at 0.955: about 0.12 + (0.955 - 0.92) x 39.52 = 1.5 GiB per card.
 
+- 120b smoke job 52945 (GPU_UTIL=0.955, MAXLEN=8192, EAGER=0): engine STARTED ("Available KV
+  cache memory: 1.5 GiB", 43,629 tokens, concurrency 5.33x at 8,192), then CUDA out of memory
+  one minute later: process at 39.44 of 39.52 GiB, 36.80 GiB allocated by PyTorch. So about
+  2.5 GiB per card is used outside vLLM's budget, more than the 1.8 GiB that 0.955 leaves.
+  Next and last try, no commit needed: `EAGER=1,GPU_UTIL=0.93` at submission. Arithmetic:
+  budget 36.75 GiB, weights 34.38, about 1.0 GiB peak activations, no CUDA graphs -> about
+  1.3 GiB cache, and 2.77 GiB left outside the budget. If this fails, H4 is reported as not
+  testable on the course account (2x A100 40GB is the largest it can use).
+
+- 120b smoke job 53792 PASSED (EAGER=1, GPU_UTIL=0.93, MAXLEN=8192): cache 1.38 GiB, 40,176
+  tokens, no out-of-memory line, log ends "done". Engine ready 20:38:43, done 20:40:15 UTC, so
+  50 prompts plus scoring took 92 s. Scaled naively that is about 4.6 hours for 9,000 prompts;
+  real time unknown. Job file defaults are now those settings and the time limit is 10 hours.
+  Still to read before any full run: total `n_no_final` of the smoke run (rule: at most 1 of 50).
+
+- 120b smoke rule PASSED: no final answer 0 of 50, 50 rows written. Reasoning effort low works
+  on 120b. Cleared for the full runs: 3 x base on test first (H4), then instruct and mask.
+
 ## Next: start here
 
 1. Test-set audit is DONE (section 6 of `prereg/CHANGES.md`).

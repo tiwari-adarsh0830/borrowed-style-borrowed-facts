@@ -14,7 +14,7 @@
 #SBATCH --gres=gpu:2
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=150G
-#SBATCH --time=06:00:00
+#SBATCH --time=10:00:00
 #SBATCH --output=/scratch/%u/nlp_fp/logs/gen120b_%j.out
 #SBATCH --error=/scratch/%u/nlp_fp/logs/gen120b_%j.out
 
@@ -33,7 +33,10 @@ export HF_HOME=$BASE/.hf HF_HUB_OFFLINE=1
 # Smoke job 52914: 0.97 was refused, only 37.9 of 39.52 GiB per card is free at startup
 # (ceiling 0.959). Default is now 0.955. GPU_UTIL, MAXLEN and EAGER can be set at submission:
 # EAGER=1 runs without CUDA graphs (slower, frees about 0.85 GiB per card).
-export TP=2 MAXLEN=${MAXLEN:-8192} GPU_UTIL=${GPU_UTIL:-0.955} EAGER=${EAGER:-0}
+# Smoke job 52945: 0.955 with CUDA graphs started and then ran out of memory (about 2.5 GiB per
+# card is used outside vLLM's budget). Smoke job 53792 PASSED with 0.93 and no CUDA graphs
+# (EAGER=1): 1.38 GiB cache, 40,176 tokens. Those are the defaults now.
+export TP=2 MAXLEN=${MAXLEN:-8192} GPU_UTIL=${GPU_UTIL:-0.93} EAGER=${EAGER:-1}
 echo "TP=$TP MAXLEN=$MAXLEN GPU_UTIL=$GPU_UTIL EAGER=$EAGER"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
