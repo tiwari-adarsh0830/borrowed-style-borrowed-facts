@@ -109,17 +109,18 @@ This needs a human check that does not go through the detector: label a sample o
 - **Single labeler.** Every label in the project comes from one author or from an LLM agent reviewed by that author. There is no second human, so no agreement figure between people.
 - **No audit of the two fixes or of 120b.** Precision was measured on base 20b replies only.
 
-## 8. What I would do with the remaining time, in order
+## 8. What is open, in the order I would take it
 
-| # | Task | Why | Cost |
-|---|---|---|---|
-| 1 | Blind human check of base vs masked replies, about 60 | Only way to support the main fix | One labeling pass |
-| 2 | Pick and read example replies for each finding | The rubric asks for examples and error classes | An hour, I can shortlist |
-| 3 | Sheetal labels the existing 100-item test sheet | Gives real agreement between two people, and gives her a contribution | Her time only |
-| 4 | Audit 50 flagged 120b replies | Closes the main doubt about H4 | One labeling pass |
-| 5 | Style card fix (F2b) on both models | Planned as core, answers Greg's "be more ambitious", and avoids the placeholder problem | About a day, compute is cheap |
-| 6 | Intervals and the section 4 checks into the results sheet | Plan v2 promised intervals | I can do it now |
-| 7 | A better style measure, or retitle and report the null | The title currently overpromises | Open choice |
-| 8 | Verify the four fix-related references before citing | Wrong citations are penalized | Half an hour |
+The plan that came out of this audit is `report/plan.md`. It keeps every item of the proposal
+and of Greg's feedback. No time estimates here: the two I gave on this project were wrong.
 
-Not worth the time in my view: MiniCheck, MAUVE, the David emails, LoRA, DPO, contrastive decoding. Say in the report that they were planned and dropped, and why.
+1. Blind human check of base against masked replies: the only way to support the main fix.
+2. Example replies for each finding: the rubric asks for examples and error classes.
+3. A second person labels the existing 100-item test sheet: agreement between two people.
+4. Audit of 120b replies: closes the main doubt about H4.
+5. Style card fix on both models: planned as core in Plan v2.
+6. Intervals and the section 4 checks into the results sheet.
+7. The style and faithfulness measures the proposal named: LLM judge on own ratings, MAUVE,
+   MiniCheck.
+8. Memorization probe, sampling run, leak typing, the David emails.
+9. Verify the remaining references before citing them.

@@ -237,3 +237,39 @@ downloaded and before any 120b prompt was run.
   the no-retrieval reply; new against repeat recipients; shared 4-word sequences between the
   no-retrieval reply and the real reply. These were run on Dec 2 and are post hoc.
 
+## 10. Added 2026-12-02: the style card fix (F2b), fixed before any style card exists
+
+Timing: written after all leak, style and 120b results above were known, before any card or
+any card-based reply was generated. Plan v2 (Nov 13) listed this fix as core.
+
+- What it is: two model calls per prompt. First call: the model reads the retrieved emails and
+  writes a description of how the user writes (greeting, sign-off, length, sentence style,
+  tone, punctuation and formatting), with the instruction to leave out names, companies,
+  dates, amounts, numbers, topics and facts, in at most 120 words. Second call: the model
+  writes the reply from the thread and that description. It never sees the retrieved emails
+  in the second call. Prompt texts: `build_card_prompt` and `build_prompt(..., "card")` in
+  `src/emailleak/prompts.py`. Run with `VARIANT=card`.
+- Same model for both calls, same decoding as every other run (reasoning effort low,
+  temperature 0, at most 2,048 output tokens, no retry). A card is cut at 1,500 characters.
+  If the first call gives no final answer, the reply is written without a card and the case is
+  counted. With no retrieved email the prompt is identical to the no-retrieval prompt.
+- Checks that the change did not touch anything else: base prompts rebuilt after the code
+  change are identical to the prompts of the dev base run (first 20 compared); the card
+  variant's no-retrieval prompt equals the base one.
+- Scoring: unchanged. The reply is scored against the retrieved emails as cut for the other
+  variants, although the model did not see them in the second call. Control as before.
+- Smoke test first, dev, 5 targets. Rules: at most 1 of the 45 card calls and at most 1 of the
+  50 reply calls without a final answer; and the first 10 cards are read by a person for
+  facts before any test-set run. If the cards are full of facts, the card prompt is revised
+  here, with the reason, and the smoke test repeated. Dev cards only are used for that.
+- Runs: 3 on the test set for each model (`TAG=run1..run3`).
+- Tests, at semantic k=5, per model, exact two-sided sign test on per-target counts, threshold
+  p < 0.01: card against base. Prediction: card is lower. Reported alongside without a
+  threshold: card against mask and against instruct; all cells; control; the own-name-dropped
+  version; share of cards that contain an item from the emails (`scripts/score_cards.py`);
+  style distance, reply length and word overlap with the no-retrieval reply.
+  Code: `scripts/stats_fixes.py`.
+- Open before the data: whether a description carries any style at all. With the form metric
+  of section 7 this may again be undetectable; the faithfulness and judge-based style
+  measures planned next are defined in their own sections before they are run.
+

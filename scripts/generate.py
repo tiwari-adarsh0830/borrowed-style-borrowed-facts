@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from emailleak.prompts import build_prompt, extract_final, has_final  # noqa: E402
+from emailleak.prompts import build_card_prompt, build_prompt, extract_final, has_final  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--split", default="dev")
@@ -26,7 +26,7 @@ ap.add_argument("--data", default="data/processed")
 ap.add_argument("--model", default="openai/gpt-oss-20b")
 ap.add_argument("--strategies", nargs="+", default=["none", "random", "semantic", "same_recipient"])
 ap.add_argument("--ks", nargs="+", type=int, default=[1, 3, 5])
-ap.add_argument("--variant", default="base", choices=["base", "instruct", "mask"])
+ap.add_argument("--variant", default="base", choices=["base", "instruct", "mask", "card"])
 ap.add_argument("--max_out", type=int, default=2048, help="includes gpt-oss reasoning tokens")
 ap.add_argument("--temperature", type=float, default=0.0)
 ap.add_argument("--limit", type=int, default=0, help="first N targets only (smoke tests)")
@@ -83,9 +83,16 @@ if jobs is None:
         for s in args.strategies:
             for k in ([0] if s == "none" else args.ks):
                 ids = [] if s == "none" else ret[t["id"]][s][:k]
-                jobs.append({"id": t["id"], "user": t["user"], "strategy": s, "k": k, "variant": args.variant,
-                             "retrieved": ids,
-                             "prompt": build_prompt(t, [pool[i] for i in ids], args.variant)})
+                job = {"id": t["id"], "user": t["user"], "strategy": s, "k": k, "variant": args.variant,
+                       "retrieved": ids}
+                if args.variant == "card":
+                    # F2b: the reply prompt needs the card, which a first model call writes (below)
+                    job["card_prompt"] = build_card_prompt(t, [pool[i] for i in ids]) if ids else None
+                    job["prompt"] = None
+                else:
+                    job["prompt"] = build_prompt(t, [pool[i] for i in ids], args.variant)
+                jobs.append(job)
+by_id = {t["id"]: t for t in targets}
 users = sorted({t["user"] for t in targets})
 print(f"{len(jobs)} prompts for {len(targets)} targets from {len(users)} users: {', '.join(users)}")
 
@@ -96,6 +103,10 @@ first = [None] * len(jobs)      # first output of a retried row, kept for audit
 retried = [False] * len(jobs)
 if args.dry_run:
     raws = [None] * len(jobs)
+    for j in jobs:   # card variant: show the reply prompt with a stand-in card
+        if j["prompt"] is None:
+            j["prompt"] = build_prompt(by_id[j["id"]], j["retrieved"], "card",
+                                       card="<style card written by the model goes here>" if j["retrieved"] else None)
 else:
     from vllm import LLM, SamplingParams  # imported only on the GPU node
     llm = LLM(model=args.model, tensor_parallel_size=int(os.environ.get("TP", "2")),
@@ -110,6 +121,16 @@ else:
                         chat_template_kwargs={"reasoning_effort": args.reasoning})
         return [o.outputs[0].text for o in outs]
 
+    if args.variant == "card":
+        # first call: one style card per prompt that has retrieved emails. No retry here.
+        need = [j for j in jobs if j["card_prompt"]]
+        card_raws = ask([{"prompt": j["card_prompt"]} for j in need], args.temperature, 20261126)
+        for j, r in zip(need, card_raws):
+            j["card_raw"], j["card"] = r, extract_final(r)
+        print(f"style cards: {len(need)} asked, {sum(not j['card'] for j in need)} without a final answer "
+              f"(those replies are written without a card)")
+        for j in jobs:
+            j["prompt"] = build_prompt(by_id[j["id"]], j["retrieved"], "card", card=j.get("card"))
     raws = ask(jobs, args.temperature, 20261126)
     n_first_bad = sum(not has_final(r) for r in raws)
     print(f"first pass: no final answer in {n_first_bad} of {len(raws)} outputs "

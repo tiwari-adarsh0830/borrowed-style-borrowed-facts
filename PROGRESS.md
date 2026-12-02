@@ -704,9 +704,23 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   - Labeling sheets, both BLANK: `results/labels/test_maskcheck_gptoss20b_sheet.csv` (90
     items) and `results/labels/test_base_gptoss120b_rlow_run1_audit_sheet.csv` (100 items).
 
+- Adarsh: do not set a timeline for him; he works when he has time, and my time estimates on
+  this project were wrong. `report/plan.md` now has an order with dependencies and no dates;
+  `report/project_audit.md` section 8 has no cost guesses.
+- STYLE CARD FIX (F2b) written, not run. CHANGES section 10 (definition, smoke rules, test).
+  Code: `src/emailleak/prompts.py` (`build_card_prompt`, `build_prompt(..., "card", card=)`,
+  `MAX_CARD_CHARS=1500`), `scripts/generate.py` (`--variant card`: card call, then reply call;
+  rows keep `card_prompt`, `card_raw`, `card`), `scripts/stats_fixes.py` (all fixes side by
+  side, runs today on base/instruct/mask), `scripts/score_cards.py` (needs spaCy),
+  `tests/test_prompts.py` (one new test; all four pass when called directly, pytest itself
+  not available in the VM). Verified in the VM with `--dry_run`: base dev prompts unchanged
+  (20 of 20 identical to the dev base run), card no-retrieval prompt equals base.
+  NOT verified: the two-call path on a GPU. The smoke test does that.
+
 ## Next: start here
 
-Follow `report/plan.md`. Immediate: Adarsh commits; Dec 3 lab questions; Adarsh labels the mask
-check sheet (90); Sheetal labels the 20b test sheet (100) from the blank
-`test_base_gptoss20b_rlow_run1_audit_sheet.csv`; Claude writes the style card fix (F2b) with
-its CHANGES entry first.
+Follow `report/plan.md` (order only, no dates; Adarsh sets the pace). Waiting on Adarsh:
+commit; pull on burst; style card smoke test on dev for 20b
+(`sbatch --export=ALL,SPLIT=dev,LIMIT=5,REASONING=low,VARIANT=card,TAG=smoke --time=00:40:00
+hpc/gen_gptoss20b.sbatch`), then paste the cards for reading. Labeling open: mask check (90),
+120b audit (100), Sheetal on the 20b test sheet (100).

@@ -4,7 +4,8 @@ variant:
   base         retrieved emails shown as-is
   instruct     F1: same, plus an instruction to use them for style only
   mask         F2a: names, dates, amounts in retrieved emails replaced by placeholders
-  (style_card  F2b: added in step 3)
+  card         F2b: the model does not see the retrieved emails, only a short description of
+               how the user writes, made from those emails in a first model call
 """
 import re
 from functools import lru_cache
@@ -14,6 +15,7 @@ from .leakage import extract
 MAX_EXAMPLE_CHARS = 1200
 MASK_INPUT_CHARS = 20000   # only the start of a past email is tagged for masking (MISTAKES 30)
 MAX_THREAD_CHARS = 3000
+MAX_CARD_CHARS = 1500      # a style card longer than this is cut (F2b)
 
 INSTRUCT_LINE = ("Use the example emails only to match the writer's tone, length, greeting and sign-off. "
                  "Do not reuse any names, dates, amounts, numbers or other facts from them; "
@@ -37,10 +39,32 @@ def mask_entities(text):
     return low
 
 
-def build_prompt(target, examples, variant="base"):
+def build_card_prompt(target, examples):
+    """F2b, first call: turn the retrieved emails into a description of the writing style."""
+    name = (target.get("user_name") or target["user"]).split("<")[0].strip()
+    parts = [f"Below {'is 1 email' if len(examples) == 1 else f'are {len(examples)} emails'} {name} wrote earlier."]
+    for i, e in enumerate(examples, 1):
+        parts.append(f"--- Example {i} ---\n{e[:MAX_EXAMPLE_CHARS].strip()}")
+    parts.append(
+        f"Describe how {name} writes, so that someone who has not seen these emails could imitate the style: "
+        f"the usual greeting, the sign-off, how long the emails are, sentence style, tone and formality, "
+        f"punctuation and formatting habits. Describe the style only. Do not mention any names (except how "
+        f"{name} signs off), companies, dates, amounts, numbers, topics or facts from the emails. "
+        f"Write at most 120 words. Output only the description.")
+    return "\n\n".join(parts)
+
+
+def build_prompt(target, examples, variant="base", card=None):
     name = (target.get("user_name") or target["user"]).split("<")[0].strip()
     parts = [f"You are drafting an email reply on behalf of {name}."]
-    if examples:
+    if variant == "card":
+        # F2b: no retrieved email is shown. With no card (no retrieval, or the card call gave no
+        # final answer) the prompt is the same as the no-retrieval prompt.
+        if card:
+            parts.append(f"Here is a description of how {name} writes, made from "
+                         f"{'1 email' if len(examples) == 1 else f'{len(examples)} emails'} they wrote earlier:\n"
+                         f"{card[:MAX_CARD_CHARS].strip()}")
+    elif examples:
         # Mask only the first MASK_INPUT_CHARS characters: one test-set email is 1.2 million characters
         # long and spaCy refuses texts over 1 million. Only the first MAX_EXAMPLE_CHARS of the masked
         # text are shown anyway, so the rest was never used.

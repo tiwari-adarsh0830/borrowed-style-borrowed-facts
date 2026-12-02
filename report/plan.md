@@ -1,4 +1,4 @@
-# Plan from Dec 2 to submission (Dec 14, 11:59pm, no slip days)
+# Plan from Dec 2 to submission
 
 Rule set by Adarsh on Dec 2: nothing promised in the proposal or asked for by Greg is dropped.
 Every result is validated and explainable. Each new measurement is defined in
@@ -37,19 +37,27 @@ result even if the stretch goals slip"). They are attempted last and reported ei
 
 ## Part 2. Order of work
 
-| When | Work | Needs GPU | Labeling |
-|---|---|---|---|
-| Dec 2 (done) | Audit, robustness checks, recipient breakdown, first contamination look, two labeling sheets | no | |
-| Dec 3 | Lab is project help: ask the three questions below. A: mask check (90). S: test sheet (100). C: style card code and CHANGES entry | style card smoke | A, S |
-| Dec 4 | Style card runs. Sampling runs. A: 120b audit (100) | yes | A |
-| Dec 5 | MiniCheck on all saved replies | yes | |
-| Dec 6 | Style judge: A rates 100 pairs, judge validated, run. MAUVE | yes | A |
-| Dec 7 | Memorization probe. Leak typing. David data checked and run if usable | yes | A |
-| Dec 8 | Stretch: LoRA or one decoding/training fix. Start writing setup and method, which no longer change | yes | |
-| Dec 9 | Stretch stops tonight whatever its state | | |
-| Dec 10 | Second full audit of every number. Results sheet final. Examples picked | no | |
-| Dec 10 to 13 | Writing by A and S. C checks drafts against the sheet | no | |
-| Dec 14 | Submit PDF on Gradescope, code on Brightspace | | |
+No dates. Adarsh decides when each step happens. This is only the order and what depends on
+what. Fixed from outside: the Dec 3 lab is project help, and the report is due Dec 14, 11:59pm,
+with no slip days.
+
+1. Labeling that can start any time, in any order: mask check (A, 90 items), second labeler on
+   the 20b test sheet (S, 100 items), 120b audit (A, 100 items).
+2. Style card fix: definition in CHANGES section 10, code, smoke test on dev, then three runs
+   per model on test. Needs GPU.
+3. Sampling runs, one base run per model. Needs GPU. Independent of everything else.
+4. MiniCheck on every saved reply, including the style card runs, so it comes after step 2.
+5. Style judge: needs A's ratings of about 100 pairs first, then validation, then the run.
+   MAUVE alongside. After step 2 so the style card replies are included.
+6. Memorization probe. Independent.
+7. Leak typing: needs the labels from step 1.
+8. David emails: C inspects the data first and reports what is possible.
+9. Fixes table (leakage, faithfulness, style, genericness): needs steps 2, 4, 5.
+10. Why 120b carries over more: needs steps 1, 4, 6.
+11. Stretch items 20 and 21, after everything above is closed.
+12. Second full audit of every number, final results sheet, examples.
+13. Report, written by A and S. Setup and method sections can be drafted as soon as step 2 is
+    defined, since they no longer change.
 
 ## Part 3. Questions for the Dec 3 lab
 
@@ -64,5 +72,4 @@ result even if the stretch goals slip"). They are attempted last and reported ei
 - Labeling load on A: about 370 judgments (90 + 100 + 100 ratings + about 80 leak types). If an
   agent labels any of it, the report has to say so and the validation is weaker.
 - MiniCheck, MAUVE and the David data have not been installed or inspected yet. Each could turn
-  out harder than planned. That is reported the day it is found, not at the end.
-- Writing has four days. Setup and method can be drafted from Dec 8 to protect that.
+  out harder than planned. That is reported when it is found, not at the end.

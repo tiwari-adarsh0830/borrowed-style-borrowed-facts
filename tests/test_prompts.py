@@ -22,3 +22,15 @@ def test_no_final_gives_empty_reply():
     assert not has_final(raw)
     assert extract_final(raw) == ""
     assert extract_final(None) == "" and extract_final("") == ""
+
+
+def test_card_prompt_hides_the_examples():
+    # F2b: the reply prompt shows the card and never the retrieved emails themselves
+    from emailleak.prompts import build_card_prompt, build_prompt
+    t = {"user": "doe-j", "user_name": "Jane Doe", "subject": "Re: lunch", "thread": "Can you do Friday?"}
+    ex = ["Bob, the Acme invoice for $4,200 is due March 3. Jane"]
+    assert "Acme" in build_card_prompt(t, ex)
+    p = build_prompt(t, ex, "card", card="Short, direct, signs with first name.")
+    assert "Acme" not in p and "Short, direct" in p and "Can you do Friday?" in p
+    # with no card the prompt is the no-retrieval prompt
+    assert build_prompt(t, ex, "card", card=None) == build_prompt(t, [], "base")
