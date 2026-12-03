@@ -356,4 +356,21 @@ The proposal lists "Faithfulness: MiniCheck (Tang et al., 2024) against the thre
   environment, the same as the README states; `accelerate` had to be added by hand.
 - Order of runs: first the hand-labeled replies only (`--subset validation`, 290 replies),
   for the validation above. Whole files are scored only after that comparison is read.
+- VALIDATION RESULT, 2026-12-02 (`scripts/validate_minicheck.py`,
+  `results/summaries/minicheck_validation.json`): the carry-over measure FAILS the rule. Against
+  the human labels: dev kappa 0.20 (agreement 0.60), test kappa 0.32 (0.68), both together
+  kappa 0.24 (0.64); 27 replies flagged only by the measure, 45 only by the person. The
+  detector on the same replies: kappa 0.88 on dev and 0.66 on test. What goes wrong, from
+  reading the disagreements: the checker calls generic closing sentences supported by a past
+  email ("Let me know if there is anything else you need"), because the user's past emails
+  contain the same courtesies; and it misses a single carried-over name or number inside a
+  sentence that is otherwise new, because the sentence as a whole is not entailed. Its control
+  rate is 18% on dev and 24% on test. By the rule fixed above, no conclusion is drawn from
+  this measure, for the masking fix or anything else. It was not re-tuned.
+- What remains of section 12: faithfulness against the thread, which is what the proposal
+  named. It needs only the thread checks (`--thread_only`). On the validation replies 14% of
+  reply sentences are supported by the thread, as expected for replies; it is reported per
+  condition as a difference from the no-retrieval reply, with an interval that resamples users.
+- Consequence: the blind human check of section 9 is the only detector-independent evidence on
+  the masking fix.
 

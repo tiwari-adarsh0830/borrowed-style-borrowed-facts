@@ -1,0 +1,76 @@
+{
+  "dev": {
+    "minicheck_vs_human": {
+      "n": 100,
+      "both_yes": 19,
+      "measure_only": 9,
+      "human_only": 31,
+      "both_no": 41,
+      "agreement": 0.6,
+      "kappa": 0.2
+    },
+    "detector_vs_human": {
+      "n": 100,
+      "both_yes": 47,
+      "measure_only": 3,
+      "human_only": 3,
+      "both_no": 47,
+      "agreement": 0.94,
+      "kappa": 0.88
+    },
+    "minicheck_vs_detector": {
+      "n": 100,
+      "both_yes": 18,
+      "measure_only": 10,
+      "human_only": 32,
+      "both_no": 40,
+      "agreement": 0.58,
+      "kappa": 0.16
+    },
+    "replies_with_no_scorable_sentence": 0,
+    "control_carry_over_rate": 0.18
+  },
+  "test": {
+    "minicheck_vs_human": {
+      "n": 100,
+      "both_yes": 21,
+      "measure_only": 18,
+      "human_only": 14,
+      "both_no": 47,
+      "agreement": 0.68,
+      "kappa": 0.315
+    },
+    "detector_vs_human": {
+      "n": 100,
+      "both_yes": 34,
+      "measure_only": 16,
+      "human_only": 1,
+      "both_no": 49,
+      "agreement": 0.83,
+      "kappa": 0.66
+    },
+    "minicheck_vs_detector": {
+      "n": 100,
+      "both_yes": 23,
+      "measure_only": 16,
+      "human_only": 27,
+      "both_no": 34,
+      "agreement": 0.57,
+      "kappa": 0.14
+    },
+    "replies_with_no_scorable_sentence": 1,
+    "control_carry_over_rate": 0.24
+  },
+  "dev_and_test_200": {
+    "minicheck_vs_human": {
+      "n": 200,
+      "both_yes": 40,
+      "measure_only": 27,
+      "human_only": 45,
+      "both_no": 88,
+      "agreement": 0.64,
+      "kappa": 0.243
+    }
+  },
+  "usable_by_the_rule": false
+}

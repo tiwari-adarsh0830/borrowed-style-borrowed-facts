@@ -813,6 +813,19 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   test file = 162,811 pairs. Eight run-1 files would be about 1.3 million pairs; speed on the
   GPU is unknown until the validation job prints its pairs-per-second line.
 
+- MINICHECK VALIDATION (290 hand-labeled replies scored on burst; files in
+  `results/minicheck/validation_*`; `scripts/validate_minicheck.py` ->
+  `results/summaries/minicheck_validation.json`): the carry-over-by-entailment measure FAILS
+  the pre-set rule. Kappa with the human label: dev 0.20, test 0.32, pooled 0.24 (rule: 0.4).
+  Detector on the same replies: 0.88 / 0.66. Failure modes: generic courtesies count as
+  "supported by a past email"; single carried-over names inside new sentences are missed.
+  Control rate 18-24%. Not re-tuned; no conclusion drawn from it. Recorded in CHANGES
+  section 12. On the mask-check targets it gives base 23/45, mask 17/45, control 11-14/45,
+  which is not interpretable given the failed validation.
+  Kept: faithfulness against the thread (the proposal's item). `score_minicheck.py
+  --thread_only` writes `*_faith.jsonl`; one test file = 29,496 pairs instead of 162,811.
+  STILL UNKNOWN: pairs per second on the GPU (Adarsh did not paste the job log).
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:

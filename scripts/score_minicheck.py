@@ -27,6 +27,9 @@ ap.add_argument("--split", default="test")
 ap.add_argument("--subset", default=None, choices=["validation"])
 ap.add_argument("--batch_size", type=int, default=64)
 ap.add_argument("--dry_run", action="store_true", help="count the pairs, do not load the model")
+ap.add_argument("--thread_only", action="store_true",
+                help="faithfulness only: check sentences against the thread, not against the retrieved emails "
+                     "(used after the carry-over measure failed its validation, CHANGES section 12)")
 a = ap.parse_args()
 OUT = Path("results/minicheck")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -81,6 +84,8 @@ for name, split, pick, allrows in jobs:
         thread = f"Subject: {t['subject']}\n{t['thread'][:MAX_THREAD_CHARS].strip()}"
         past = [pool[i][:MAX_EXAMPLE_CHARS].strip() for i in r["retrieved"]]
         sents, ctrl = sentences(r["reply"]), (none.get(r["id"], []) if r["retrieved"] else [])
+        if a.thread_only:
+            past, ctrl = [], []
         for s in sents:
             pairs[key(thread, s)] = (thread, s)
             for p in past:
@@ -130,7 +135,7 @@ for name, r, thread, past, sents, ctrl in plan:
            "ctrl_n_sentences": len(ctrl), "ctrl_carry_over": bool(cc)}
     files.setdefault(name, []).append(row)
 for name, rws in files.items():
-    with open(OUT / f"{name}_mc.jsonl", "w") as f:
+    with open(OUT / f"{name}_{'faith' if a.thread_only else 'mc'}.jsonl", "w") as f:
         for row in rws:
             f.write(json.dumps(row) + "\n")
-    print("wrote", OUT / f"{name}_mc.jsonl", len(rws))
+    print("wrote", OUT / f"{name}_{'faith' if a.thread_only else 'mc'}.jsonl", len(rws))
