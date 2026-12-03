@@ -21,7 +21,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 9 | Style: LLM judge checked on about 100 own ratings | Proposal | Done (CHANGES 13). Validated on 100 pairs rated by A, then run on the test set | Nothing | |
 | 10 | Style: MAUVE | Proposal | Done (CHANGES 14) | Nothing | |
 | 11 | One nucleus-sampling run | Proposal | Done, one per model (CHANGES 11) | Nothing | |
-| 12 | Memorization check | Proposal | Probe built and committed (CHANGES 15). Smoke jobs submitted Dec 3 | Read the control result, then the two test-set jobs, then read every hit | A runs, C reads |
+| 12 | Memorization check | Proposal | Probe built (CHANGES 15). It failed its own control on both models in two smoke runs, so it cannot show that the emails are not memorized | Run the two test-set jobs once for the record, read every hit, state the limit in the report | A runs, C reads |
 | 13 | Repeat on Panza's "David" emails | Proposal | Not started; the data has not been inspected | C inspects the data and reports what is possible | C first |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
 | 15 | Leak types counted in a random sample | Proposal | Not done | Type the true leaks found in the audits | A labels |
@@ -47,7 +47,7 @@ judge with its human check, MAUVE, mask reading check, 120b audit, quoted-messag
 
 What is left, in order:
 
-1. Memorization probe: smoke result, then the two test-set jobs, then reading the hits.
+1. Memorization probe: the two test-set jobs once, for the record, then reading the hits.
 2. Leak typing (item 15) and example replies (item 16), from the labeled sheets.
 3. David emails: C inspects the data first and reports what is possible.
 4. Genericness for the style card and the single fixes table (item 7).
@@ -74,7 +74,7 @@ Can happen at any point: S labels the second-labeler sheet (item 3).
   human pass. Item 3 is the only way to get agreement between two people.
 - The David data has not been inspected. It could turn out harder than planned or unusable.
   That is reported when it is found, not at the end.
-- The memorization probe has a way of asking (plain text, no chat format) that has not been
-  run on burst yet. If both ways fail the control on a model, the probe cannot be used as
-  evidence for that model, and the report says so.
+- The memorization probe failed its validity check. The report has no direct test of
+  memorization and has to say so; the argument that carried-over items come from retrieval
+  rests on the control condition and on masking.
 - The Dec 3 lab questions in Part 3 have no recorded answers.

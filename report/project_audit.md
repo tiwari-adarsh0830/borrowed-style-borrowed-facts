@@ -31,7 +31,7 @@ When a model writes an email reply and we show it some of the user's past emails
 - **The masking result is partly built in.** The tool that hides names in the past emails and the tool that looks for names in the reply are the same tool. So masking removes exactly what the detector can see. A separate check by reading 90 replies suggests that many masked replies still carry over phrases and signature layouts that the detector misses. That check was labeled by an AI agent and reviewed by one author.
 - **The audit of the larger model was not a blind human pass.** The detector was checked on 100 replies of each model. Precision is about two in three on both (0.68 and 0.66). The two test-set sheets were labeled by an AI agent and reviewed by one author.
 - **Some past emails are not only the user's own words.** The dataset builder missed one quoting format, so 7.7% of the stored past emails still have the other person's message attached, and so do 10 of the 900 real replies. We found this on Dec 3, after every run. We reran the leak tests on the targets that see no such email and every verdict is the same. Almost all flagged items (over 96%) sit in the user's own text. The report must describe the past emails accurately.
-- **No memorization test yet.** The models know some Enron facts. A probe is built and has not been run.
+- **No valid memorization test.** The models know some Enron facts. We built a probe that asks a model to continue the first 50 words of a text. It failed its own check on famous public texts: the smaller model gets most of them wrong, and the larger one refuses speeches and almost every email. So we cannot say the emails are not memorized. What we can say is that the no-retrieval replies rarely contain the flagged details, and that hiding the details in the past emails removes most flags.
 - **All human judgments come from one person.** There is no second labeler, so we cannot report agreement between two people. Three of the labeling passes were done by an AI agent and reviewed by that person.
 - **"Carried over" is not the same as "wrong".** We show that details move from past emails into replies. We do not show that those details are false for the new thread.
 - **Two measures we tried did not work.** A fact-checking model could not tell carried-over sentences from ordinary ones, so we do not use it for that. A simple style score based on length and punctuation was too coarse and disagreed with the judge.
@@ -50,7 +50,7 @@ When a model writes an email reply and we show it some of the user's past emails
 | Style judged by a model and checked against our own ratings | Done |
 | Breakdown by type of detail, how common it is, and recipient | Done |
 | MAUVE | Done: every variant is closer to real replies than no retrieval |
-| Memorization check | Probe built and defined, not yet run |
+| Memorization check | Probe built; it failed its validity check on both models |
 | Types of leak counted in a sample | Not done |
 | Example replies for each finding | Not done |
 | Second human labeler | Not done |

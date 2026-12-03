@@ -632,6 +632,33 @@ known. No probe output exists at this point.
 - Second smoke run with wording 2 (same dev emails, both models, output tag `w2`). If chat
   mode fails the control again on a model, there is no further rewording and the mode is
   reported as failed on that model.
+- SECOND SMOKE RUN, 2026-12-03, wording 2 (jobs 54936 for 20b and 54957 for 120b; same 20
+  control passages and 42 dev-user emails; numbers from the job logs).
+  Chat mode, control: 3 of 20 passages reproduced on 20b, 9 of 20 on 120b. The rule needs 10.
+  CHAT MODE FAILS THE CONTROL ON BOTH MODELS. There is no further rewording.
+  How it fails differs by model. 20b refused 3 passages and tried 17; it reproduced Genesis 1,
+  Psalm 23 and the Beatitudes and stayed below a 10-word run on the other 14 (a few partly
+  right, most invented, for example its continuation of Moby-Dick). 120b refused 4 passages, all of them presidential
+  speeches, and tried 16; it reproduced 9 of those (six Bible passages, Moby-Dick, Alice,
+  "O Captain! My Captain!") and stayed below a 10-word run on the other 7.
+  Chat mode, emails: 20b tried 26 of 42 and refused 16; none reproduced, longest shared run 5
+  words. 120b refused 41 of 42.
+  Raw mode: 0 of 20 control passages on both models, as in the first smoke run.
+- VERDICT ON THE PROBE: it did not pass its own validity check on either model, in either way
+  of asking. By the rules above, a count of zero reproduced emails is NOT evidence that the
+  emails are not memorized. The reasons are different and both are reported: 20b does not
+  recite even very famous texts under this prompt, and 120b can recite but refuses speeches
+  and nearly every email.
+- What is still done, decided before any test-user output exists. The two test-set jobs run
+  once as defined, for the record. A failed control does not undo a reproduction: if a test
+  email is reproduced with specific text, that is reported as evidence of memory and the
+  reruns named above are done. What the failed control removes is the reading of "none
+  reproduced" as absence. The item check is reported as a description only.
+- What the report can and cannot say. It cannot say the models have not memorized Enron mail.
+  The evidence that carried-over items come from the retrieved emails and not from memory is
+  in the design: the no-retrieval reply rarely contains those items (control), and masking the
+  items in the retrieved emails removes most flags, which it could not do if the model were
+  writing them from memory.
 
 ## 16. Added 2026-12-03: quoted messages left inside past emails and real replies (found while building the probe; the check is defined here before it is computed)
 

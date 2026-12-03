@@ -14,17 +14,17 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   plus one sampling run per model.
 - Leakage, style (judge and MAUVE), faithfulness, detector audits, robustness checks and the
   quoted-message check are computed and in the results sheet.
-- The memorization probe is built. Its first smoke run did not pass the control, the
-  instruction was reworded once as the rule allows, and the second smoke run is pending.
+- The memorization probe did not pass its validity check on either model (two smoke runs on
+  the dev users). It cannot be used to say the emails are not memorized. The test-set jobs
+  still run once for the record; a reproduced email would count, an empty result would not.
 - Not started: leak types counted in a sample, example replies, the second email dataset,
   the explanation of why the larger model carries over more, the two stretch goals, the report.
 - No second human labeler yet.
 
 ## Next step
 
-1. Memorization probe: second smoke run on the dev users with the reworded instruction, on
-   both models. If chat mode passes the control on a model, run the test-set job for that
-   model and read every reproduced email. If it fails again, it is reported as failed.
+1. Memorization probe: run the two test-set jobs once, read every hit, add the outcome to the
+   results sheet and to the limits list.
 2. Leak typing and example replies, from the labeled sheets.
 3. The second email dataset (Panza's "David" emails): inspect it and say what is possible.
 4. Genericness for the style card and one table comparing all fixes.
@@ -114,6 +114,10 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   not continue the text at all. Plain-text mode is recorded as failed. The chat instruction
   was reworded once, and a rule on refused emails was added, both before any test-user email
   was probed (CHANGES 15).
+- Second probe smoke run with the reworded instruction: chat mode reproduced 3 of 20 control
+  passages on gpt-oss-20b and 9 of 20 on gpt-oss-120b; the rule needs 10. The smaller model
+  tries and gets most passages wrong. The larger model recites what it attempts but refuses
+  speeches and 41 of 42 emails. The probe is recorded as failed on both models.
 
 ## Who labeled what
 
