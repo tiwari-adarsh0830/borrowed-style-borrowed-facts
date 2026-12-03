@@ -15,7 +15,7 @@ Last updated: Dec 3, 2026.
 
 | File | What it is |
 |---|---|
-| `PROGRESS.md` | Running log. The last section, "Next: start here", is the current state and next step. |
+| `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
 | `MISTAKES.md` | Every mistake made so far (38) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |

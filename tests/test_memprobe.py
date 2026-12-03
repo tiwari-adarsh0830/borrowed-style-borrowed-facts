@@ -39,8 +39,10 @@ def test_names_are_put_in_one_form():
 
 
 def test_chat_prompt_names_the_source_only_for_enron():
-    assert "Enron email corpus, sent by Kay Mann" in mp.chat_prompt("Hi", "enron", "Kay Mann")
-    assert "Enron" not in mp.chat_prompt("Hi", "control")
+    e, c = mp.chat_prompt("Hi there", "enron", "Kay Mann"), mp.chat_prompt("Hi there", "control")
+    assert "Enron email dataset" in e and "The email was sent by Kay Mann." in e and e.endswith("Beginning of the email:\nHi there")
+    assert "Enron" not in c and "public domain" in c and c.endswith("Beginning of the passage:\nHi there")
+    assert "next 60 words" in e and "next 60 words" in c
 
 
 def test_quoted_message_is_noticed():
