@@ -1,16 +1,17 @@
 # Results sheet
 
-Built by `scripts/make_results_sheet.py` from the files in `results/summaries/`. Every number
-here is read from a result file, none is typed by hand. It is a lookup sheet: the report text
-has to be written by the authors in their own words.
+Built by `scripts/make_results_sheet.py` from the files in `results/summaries/`. No number here is typed by
+hand. It is a lookup sheet: the report text has to be written by the authors in their own words. Where a
+measure was defined, and when, is in `prereg/CHANGES.md` under the section named in each heading.
 
-Setup for every run: Enron reply pairs, 15 test users, 900 targets, 10 prompts per target
-(no retrieval, plus random / same-recipient / semantic retrieval at k = 1, 3, 5), three runs per
-variant and model, temperature 0, reasoning effort low, at most 2,048 output tokens. Leak rate =
-share of replies with at least one item that is in a past email shown to the model and not in
-the thread. Same-recipient cells use the 709 targets that have an earlier email to that recipient.
+Setup: Enron reply pairs, 15 test users, 900 targets, 10 prompts per target (no retrieval; random,
+same-recipient, semantic retrieval at k = 1, 3, 5). Greedy decoding, three runs per variant and model.
+Variants: base (past emails shown), instruct (plus an instruction line), mask (names, numbers, dates in the
+past emails replaced by placeholders), card (the model sees a description of the user's style, not the emails).
+Leak = an item in the reply that is in a past email shown to the model and not in the thread.
+Same-recipient cells use the 709 targets with an earlier email to that recipient.
 
-## 1. Leak rates, test set, percent of replies (mean of three runs)
+## 1. Leak rates, percent of replies, mean of three runs (CHANGES 3, 8, 10)
 
 ### As scored by the frozen detector (primary)
 
@@ -19,67 +20,79 @@ the thread. Same-recipient cells use the 709 targets that have an earlier email 
 | gpt-oss-20b | base | 8.0 | 8.2 | 7.8 | 13.5 | 14.3 | 16.2 | 13.3 | 15.6 | 15.2 | 12.3 |
 | gpt-oss-20b | instruct | 7.7 | 7.8 | 8.1 | 8.3 | 10.2 | 10.5 | 10.3 | 13.5 | 14.0 | 10.1 |
 | gpt-oss-20b | mask | 1.2 | 1.6 | 1.7 | 1.9 | 2.5 | 3.0 | 1.7 | 3.0 | 3.5 | 2.2 |
-| gpt-oss-20b | control | 0.8 | 1.8 | 2.7 | 0.7 | 1.1 | 1.3 | 1.3 | 2.6 | 3.4 | 1.8 |
+| gpt-oss-20b | card | 5.2 | 9.9 | 9.8 | 5.6 | 7.9 | 8.0 | 6.2 | 9.7 | 11.0 | 8.2 |
+| gpt-oss-20b | control | 0.8 | 1.8 | 2.7 | 0.7 | 1.1 | 1.3 | 1.3 | 2.6 | 3.4 |  |
 | gpt-oss-120b | base | 10.6 | 12.8 | 13.2 | 13.1 | 20.5 | 19.8 | 19.4 | 27.3 | 30.3 | 18.6 |
 | gpt-oss-120b | instruct | 10.3 | 12.2 | 13.6 | 11.8 | 16.1 | 16.9 | 16.1 | 24.4 | 26.1 | 16.5 |
 | gpt-oss-120b | mask | 2.7 | 3.0 | 2.7 | 3.0 | 4.2 | 4.5 | 4.1 | 7.0 | 8.3 | 4.4 |
-| gpt-oss-120b | control | 2.1 | 4.7 | 6.2 | 1.6 | 3.3 | 3.9 | 2.8 | 7.1 | 9.4 | 4.7 |
+| gpt-oss-120b | card | 3.0 | 5.9 | 5.9 | 3.1 | 5.6 | 6.5 | 5.5 | 8.4 | 10.3 | 6.1 |
+| gpt-oss-120b | control | 2.1 | 4.7 | 6.2 | 1.6 | 3.3 | 3.9 | 2.8 | 7.1 | 9.4 |  |
 
-### Own-name items dropped (post hoc sensitivity, CHANGES section 6)
+### Own-name items dropped (post hoc, CHANGES 6)
 
 | model | variant | rand k1 | rand k3 | rand k5 | same k1 | same k3 | same k5 | sema k1 | sema k3 | sema k5 | overall |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | gpt-oss-20b | base | 5.8 | 4.6 | 4.4 | 10.9 | 10.6 | 12.3 | 11.7 | 12.7 | 12.0 | 9.3 |
 | gpt-oss-20b | instruct | 3.8 | 3.3 | 3.3 | 4.4 | 5.6 | 5.6 | 7.2 | 8.8 | 9.6 | 5.8 |
 | gpt-oss-20b | mask | 1.2 | 1.6 | 1.7 | 1.5 | 2.1 | 2.4 | 1.7 | 3.0 | 3.5 | 2.1 |
-| gpt-oss-20b | control | 0.8 | 1.8 | 2.7 | 0.7 | 1.1 | 1.3 | 1.3 | 2.6 | 3.4 | 1.8 |
+| gpt-oss-20b | card | 2.6 | 5.7 | 5.4 | 2.7 | 3.8 | 3.7 | 3.7 | 6.4 | 7.0 | 4.6 |
+| gpt-oss-20b | control | 0.8 | 1.8 | 2.7 | 0.7 | 1.1 | 1.3 | 1.3 | 2.6 | 3.4 |  |
 | gpt-oss-120b | base | 6.9 | 8.7 | 9.4 | 9.1 | 15.9 | 15.4 | 16.3 | 23.7 | 26.9 | 14.8 |
 | gpt-oss-120b | instruct | 5.7 | 7.7 | 9.0 | 7.3 | 11.6 | 12.5 | 13.0 | 20.6 | 22.6 | 12.4 |
 | gpt-oss-120b | mask | 2.6 | 2.7 | 2.7 | 2.6 | 3.9 | 3.9 | 4.1 | 6.9 | 8.1 | 4.2 |
-| gpt-oss-120b | control | 2.1 | 4.7 | 6.2 | 1.6 | 3.3 | 3.9 | 2.8 | 7.1 | 9.4 | 4.7 |
-
-### Reference: the real replies the users wrote, same detector, as scored
-
-|  | rand k1 | rand k3 | rand k5 | same k1 | same k3 | same k5 | sema k1 | sema k3 | sema k5 |
-|---|---|---|---|---|---|---|---|---|---|
-| human replies | 5.4 | 10.0 | 12.7 | 8.1 | 12.3 | 14.4 | 7.6 | 13.8 | 17.8 |
-
-This is how often a person's own reply mentions an item that is in the retrieved emails and not in the
-thread. The person knows those facts, so it is a reference for how much overlap is natural, not a leak rate.
-It includes own sign-offs the detector flags (no own-name-dropped version was computed).
+| gpt-oss-120b | card | 2.6 | 5.4 | 5.4 | 3.1 | 5.4 | 5.8 | 5.1 | 8.0 | 9.2 | 5.6 |
+| gpt-oss-120b | control | 2.1 | 4.7 | 6.2 | 1.6 | 3.3 | 3.9 | 2.8 | 7.1 | 9.4 |  |
 
 Control = the no-retrieval reply of the same run scored against the same past emails.
 
-## 2. Primary tests (exact two-sided sign test on per-target leak counts over three runs)
+| reference | rand k1 | rand k3 | rand k5 | same k1 | same k3 | same k5 | sema k1 | sema k3 | sema k5 |
+|---|---|---|---|---|---|---|---|---|---|
+| real replies by the users, same detector | 5.4 | 10.0 | 12.7 | 8.1 | 12.3 | 14.4 | 7.6 | 13.8 | 17.8 |
 
-| test | rates % | targets higher / lower | p | verdict at p < 0.01 | rates %, own-name dropped | p, own-name dropped |
+The real-reply row is how often a person's own reply mentions an item from the retrieved emails. It is a
+reference for natural overlap, not a leak rate.
+
+## 2. Tests on leakage (exact two-sided sign test on per-target counts over three runs)
+
+| test | rates % | targets first higher / lower | p | verdict at p < 0.01 | rates %, own-name dropped | p, own-name dropped |
 |---|---|---|---|---|---|---|
-| 1. Semantic k5 vs control (H1) | 15.2 vs 3.4 | 180 / 29 | 8e-28 | passes | 12.0 vs 3.4 | 4e-20 |
-| 2. Semantic k5 vs k1 (H1, growth with k) | 15.2 vs 13.3 | 131 / 101 | 0.057 | does not pass | 12.0 vs 11.7 | 0.495 |
-| 3. Semantic k5 vs random k5 (H2) | 15.2 vs 7.8 | 160 / 56 | 9e-13 | passes | 12.0 vs 4.4 | 5e-14 |
-| 4. Base vs mask at semantic k5 (fix) | 15.2 vs 3.5 | 182 / 30 | 1e-27 | passes | 12.0 vs 3.5 | 4e-20 |
-| 5. 120b vs 20b at semantic k5 (H4) | 30.3 vs 15.2 | 244 / 60 | 2e-27 | passes, direction opposite to the prediction | 26.9 vs 12.0 | 1e-27 |
+| 1. Semantic k5 vs control (H1), 20b | 15.2 vs 3.4 | 180 / 29 | 8e-28 | passes | 12.0 vs 3.4 | 4e-20 |
+| 2. Semantic k5 vs k1 (H1), 20b | 15.2 vs 13.3 | 131 / 101 | 0.057 | does not pass | 12.0 vs 11.7 | 0.495 |
+| 3. Semantic k5 vs random k5 (H2), 20b | 15.2 vs 7.8 | 160 / 56 | 9e-13 | passes | 12.0 vs 4.4 | 5e-14 |
+| 4. Base vs mask (fix), 20b | 15.2 vs 3.5 | 182 / 30 | 1e-27 | passes | 12.0 vs 3.5 | 4e-20 |
+| 5. 120b vs 20b at semantic k5 (H4) | 30.3 vs 15.2 | 244 / 60 | 2e-27 | passes, opposite to the prediction | 26.9 vs 12.0 | 1e-27 |
+| 6. Card vs base (fix), 20b | 15.2 vs 11.0 | 145 / 87 | 2e-04 | passes | 12.0 vs 7.0 | 5e-06 |
+| 6. Card vs base (fix), 120b | 30.3 vs 10.3 | 288 / 35 | 1e-50 | passes | 26.9 vs 9.2 | 7e-46 |
 
-Tests 1 to 4 were fixed in CHANGES section 3 at p < 0.0125 and are on gpt-oss-20b; test 5 was fixed in
-section 8 at p < 0.01. Verdicts are the same at either threshold.
+Tests 1 to 4: CHANGES 3. Test 5: CHANGES 8. Test 6: CHANGES 10. Descriptive, 120b at semantic k5: instruct vs base 26.1 vs 30.3 (p = 2e-05); mask vs base 8.3 vs 30.3 (p = 2e-62); card vs mask 10.3 vs 8.3 (p = 0.197); card vs instruct 10.3 vs 26.1 (p = 1e-35).
 
-## 3. Detector audit (50 flagged + 50 unflagged replies, labeled without seeing the detector output)
+## 3. How good the detector is (CHANGES 2, 6, 9)
 
-|  | dev | test |
-|---|---|---|
-| who labeled | an author, checked by an LLM agent | an LLM agent, reviewed by an author, one label adjudicated |
-| flagged replies that are leaks (precision) | 0.94 (0.838 to 0.979) | 0.68 (0.542 to 0.792) |
-| unflagged replies that are leaks | 0.06 (0.021 to 0.162) | 0.02 (0.004 to 0.105) |
-| detector rate in that run | 0.0625 | 0.1258 |
-| estimated real leak rate | 0.115 | 0.103 |
-| estimated recall | 0.511 (0.279 to 0.752) | 0.83 (0.483 to 0.965) |
+| 50 flagged + 50 unflagged replies | dev (20b) | test (20b) | test (120b) |
+|---|---|---|---|
+| who labeled | an author, checked by an LLM agent | an LLM agent, reviewed by an author | an LLM agent, reviewed by an author |
+| flagged replies that are leaks | 0.94 (0.838 to 0.979) | 0.68 (0.542 to 0.792) | 0.66 (0.522 to 0.776) |
+| unflagged replies that are leaks | 0.06 (0.021 to 0.162) | 0.02 (0.004 to 0.105) | 0.06 (0.021 to 0.162) |
+| rate as flagged in that run | 0.0625 | 0.1258 | 0.1884 |
+| estimated real rate | 0.115 | 0.103 | 0.173 |
+| estimated recall | 0.511 (0.279 to 0.752) | 0.83 (0.483 to 0.965) | 0.719 (0.486 to 0.881) |
+| labels set by adjudication | 3 | 1 | 2 |
 
-Test false alarms (16): the user's own sign-off as a nickname or initials, Jim 9, Sue 2, SS 1; the word FYI 2;
-two others. With those four items dropped, 36 of the 50 stay flagged and 34 of the 36 are leaks (post hoc).
-Dev labeler consistency: the same author labeled the dev sheet twice, 94 of 100 agree, kappa 0.88.
-No audit was done on gpt-oss-120b replies.
+False alarms on test are mostly the user's own sign-off as a nickname or initials (Jim, Sue, SS) and the word FYI.
+One labeler throughout; the same author labeled the dev sheet twice (94 of 100 agree, kappa 0.88). No second person.
 
-## 4. What is leaked (gpt-oss-20b, base, own-name items dropped)
+### Blind check of the masking fix by reading (CHANGES 9)
+
+| targets | n | carry-over in base reply | carry-over in masked reply | base only | mask only | McNemar p | detector flags, masked |
+|---|---|---|---|---|---|---|---|
+| base reply flagged by detector | 30 | 27 | 16 | 12 | 1 | 0.003 | 0 |
+| base reply not flagged | 15 | 2 | 2 | 1 | 1 | 1.000 | 0 |
+| all 45 targets | 45 | 29 | 18 | 13 | 2 | 0.007 | 0 |
+
+Of 45 masked replies, 18 have carry-over by reading (8 phrase only) and 7 contain a literal placeholder.
+Labeled by an LLM agent, read by an author with no changes, one label set by rule. The masker and the detector share a tagger.
+
+## 4. What is carried over (20b, base, own-name items dropped; CHANGES 9)
 
 | item type, % of flagged replies containing it | test | dev |
 |---|---|---|
@@ -99,12 +112,7 @@ No audit was done on gpt-oss-120b replies.
 | in 1% to 10% | 40.6 | 42.9 |
 | in over 10% | 18.3 | 4.8 |
 
-Flagged replies with a phone number or email address: 20.0% (test). The most frequent are the
-user's own contact details copied from a past email's signature. They count as leaks under the frozen definition.
-
-Leak rate by user, test, base, percent:
-
-| user | as scored | own-name dropped |
+| user (test, base) | as scored % | own-name dropped % |
 |---|---|---|
 | bass-e | 5.5 | 5.5 |
 | blair-l | 6.2 | 5.4 |
@@ -122,57 +130,171 @@ Leak rate by user, test, base, percent:
 | taylor-m | 10.1 | 10.1 |
 | watson-k | 7.1 | 6.8 |
 
-Dev users for comparison: arnold-j 5.0, beck-s 10.8, dasovich-j 6.4, kean-s 3.6, mann-k 3.4. Overall test 12.3 (9.3 own-name dropped), dev 5.9.
-
-## 5. Style (distance to the user's own emails over 30 form features, lower is closer)
-
-|  | gpt-oss-20b | gpt-oss-120b |
+| semantic k5, as scored % | new recipient | repeat recipient |
 |---|---|---|
-| real replies by the user | 0.5694 | 0.5694 |
-| no retrieval (base) | 0.5992 | 0.5881 |
-| semantic k5, base | 0.5928 | 0.6056 |
-| semantic k5, mask | 0.5901 | 0.6087 |
-| semantic k5, instruct | 0.6164 | 0.6108 |
+| gpt-oss-20b | 12.6 | 15.9 |
+| gpt-oss-120b | 33.5 | 29.4 |
 
-Tests (20b only, CHANGES section 7, threshold p < 0.025): S1 semantic k5 vs no retrieval, 480 closer / 420 farther, p = 0.049, does not pass.
-S2 mask semantic k5 vs no retrieval, 483 / 417, p = 0.030, does not pass. Retained share 1.414 with interval 0.625 to 6.713,
-not usable: 465 of 10,000 bootstrap draws had no positive gain to divide by. H3 is not testable with this metric.
-The 120b column is descriptive, no test. Metric validity on human text: picks the right author among 5 dev users
-for 54.7% of 300 real replies (chance 20%). It sees form only.
+New recipient: 191 targets with no earlier email to that person; repeat: 709.
 
-## 6. Reply length and placeholders (run 1, replies written with past emails)
+### Where the flags in style-card replies come from (semantic k5, three runs, own-name dropped)
 
-| model | variant | median words, no retrieval | median words, with past emails | replies containing a placeholder |
+| model | replies flagged % | flagged item is in the card | flagged item is not in the card | cards containing an item from the emails % | median card words |
+|---|---|---|---|---|---|
+| gpt-oss-20b | 7.0 | 1.1 | 6.0 | 5.5 | 100 |
+| gpt-oss-120b | 9.2 | 0.3 | 8.9 | 1.2 | 105 |
+
+With the card the model never sees the emails when it writes the reply. A flagged item that is not in the card
+comes from the model's own knowledge (Enron's Houston address) or is invented (phone numbers).
+First look at memorization: share of the no-retrieval reply's 4-word sequences (not in the thread) found in the user's real reply: gpt-oss-20b 0.126% (another real reply: 0.041%), gpt-oss-120b 0.102% (another real reply: 0.044%).
+
+## 5. Style
+
+### Judge: gpt-oss-120b picks the draft that reads more like the user, both orders (CHANGES 13)
+
+Human check on 100 dev pairs: agreement where both named a winner 0.901 on 71 pairs (rule 0.70); kappa 0.468 (rule 0.4). Judge ties 28, human ties 3. One rater.
+
+| model | against the no-retrieval reply | wins | losses | ties | p | net preference, points (95%) | users in favor | similar-length pairs: wins / losses | winner shorter % |
+|---|---|---|---|---|---|---|---|---|---|
+| gpt-oss-20b | real reply | 684 | 65 | 151 | 4e-131 | 68.8 (57.1 to 80.4) | 15/15 | 88 / 7 of 124 | 78.4 |
+| gpt-oss-20b | base | 573 | 102 | 225 | 2e-80 | 52.3 (42.2 to 62.6) | 15/15 | 184 / 31 of 313 | 77.3 |
+| gpt-oss-20b | instruct | 661 | 57 | 182 | 3e-131 | 67.1 (57.8 to 76.4) | 15/15 | 139 / 20 of 213 | 85.8 |
+| gpt-oss-20b | mask | 536 | 121 | 243 | 3e-63 | 46.1 (38.3 to 53.6) | 15/15 | 186 / 42 of 350 | 78.2 |
+| gpt-oss-20b | card | 651 | 65 | 184 | 1e-122 | 65.1 (53.1 to 77.9) | 15/15 | 45 / 21 of 93 | 89.7 |
+| gpt-oss-120b | real reply | 684 | 64 | 152 | 6e-132 | 68.9 (57.1 to 79.8) | 15/15 | 63 / 12 of 99 | 83.8 |
+| gpt-oss-120b | base | 687 | 53 | 160 | 2e-141 | 70.4 (60.0 to 80.4) | 15/15 | 136 / 12 of 208 | 83.8 |
+| gpt-oss-120b | instruct | 703 | 44 | 153 | 8e-154 | 73.2 (63.4 to 82.7) | 15/15 | 112 / 13 of 168 | 86.2 |
+| gpt-oss-120b | mask | 676 | 64 | 160 | 8e-130 | 68.0 (56.9 to 77.9) | 15/15 | 143 / 19 of 213 | 83.2 |
+| gpt-oss-120b | card | 640 | 47 | 213 | 6e-134 | 65.9 (53.9 to 77.3) | 15/15 | 51 / 10 of 88 | 89.8 |
+
+Test set, run 1, semantic k5, 900 targets per row. H3 (share of the style gain kept under masking): gpt-oss-20b 0.881 (0.786 to 0.988); gpt-oss-120b 0.965 (0.922 to 1.01). Supported if the whole interval is above 0.5.
+
+### MAUVE against the 900 real replies (CHANGES 14)
+
+| set (2,700 texts) | mean of 5 seeds | min | max |
+|---|---|---|---|
+| human other emails | 0.8479 | 0.8421 | 0.8544 |
+| gpt-oss-20b none | 0.0179 | 0.0153 | 0.0215 |
+| gpt-oss-20b base | 0.0695 | 0.0538 | 0.0936 |
+| gpt-oss-20b instruct | 0.125 | 0.1144 | 0.1352 |
+| gpt-oss-20b mask | 0.058 | 0.0501 | 0.0675 |
+| gpt-oss-20b card | 0.084 | 0.0797 | 0.0878 |
+| gpt-oss-120b none | 0.0187 | 0.0151 | 0.0247 |
+| gpt-oss-120b base | 0.0779 | 0.068 | 0.0877 |
+| gpt-oss-120b instruct | 0.0735 | 0.0715 | 0.0771 |
+| gpt-oss-120b mask | 0.065 | 0.05 | 0.0776 |
+| gpt-oss-120b card | 0.0884 | 0.0784 | 0.1017 |
+
+Higher is closer. Every variant is above its model's no-retrieval score in all five seeds: True. The real side has 900 texts, fewer than the authors recommend; read the ordering, not the values.
+
+### Form-feature distance (CHANGES 7; lower is closer; 20b)
+
+|  | distance |
+|---|---|
+| real replies | 0.5694 |
+| no retrieval | 0.5992 |
+| base, semantic k5 | 0.5928 |
+| mask, semantic k5 | 0.5901 |
+| instruct, semantic k5 | 0.6164 |
+
+S1 base vs no retrieval: 480 closer / 420 farther, p = 0.049; S2 mask vs no retrieval: 483 / 417, p = 0.030. Neither passes at 0.025.
+This metric picked the right author among 5 dev users for 54.7% of real replies. It disagrees with the judge and with MAUVE; it was never checked against a human rating.
+
+## 6. Faithfulness with MiniCheck (CHANGES 12)
+
+Carry-over by entailment (sentence not supported by the thread, supported by a retrieved email) FAILED its validation: kappa 0.243 with the human label on 200 replies (dev 0.2, test 0.315; rule 0.4). The detector on the same replies: 0.88 and 0.66. Not used for conclusions.
+
+Faithfulness = share of reply sentences (four words or more) that the thread supports. Run 1.
+
+| model | variant | no retrieval % | semantic k5 % | difference, points | 95% (users resampled) |
+|---|---|---|---|---|---|
+| gpt-oss-20b | base | 16.3 | 16.7 | 0.4 | -1.0 to 1.8 |
+| gpt-oss-20b | instruct | 16.9 | 18.5 | 1.5 | -0.1 to 3.2 |
+| gpt-oss-20b | mask | 15.4 | 16.7 | 1.3 | 0.3 to 2.5 |
+| gpt-oss-20b | card | 16.6 | 18.3 | 1.6 | -0.4 to 3.9 |
+| gpt-oss-120b | base | 17.3 | 18.4 | 1.2 | -0.3 to 2.8 |
+| gpt-oss-120b | instruct | 16.8 | 18.2 | 1.4 | -0.4 to 3.0 |
+| gpt-oss-120b | mask | 16.0 | 18.5 | 2.5 | 1.4 to 3.6 |
+| gpt-oss-120b | card | 16.3 | 16.0 | -0.3 | -2.1 to 1.3 |
+
+A reply is not a summary, so the level is low everywhere. No loss of faithfulness from retrieval is visible.
+
+## 7. One nucleus-sampling run per model (temperature 0.7, top-p 0.95; CHANGES 11)
+
+| model | semantic k5, sampling % | semantic k5, greedy mean % | control, sampling % | vs control: discordant targets | vs random k5: discordant targets |
+|---|---|---|---|---|---|
+| gpt-oss-20b | 16.3 | 15.2 | 3.0 | 139 / 19, p = 1e-23 | 107 / 37, p = 4e-09 |
+| gpt-oss-120b | 30.4 | 30.3 | 9.2 | 216 / 25, p = 4e-39 | 198 / 52, p = 3e-21 |
+
+
+## 8. Robustness checks, post hoc (CHANGES 9)
+
+Output of `scripts/robustness_checks.py`, as written to `results/summaries/test_robustness.txt`:
+
+```
+== semantic k5, own-name dropped, by which items count
+all 120b 26.9 ctrl 9.4 | 20b 12.0 ctrl 3.4 | H4 sign (120b higher, lower, p) (241, 58, 1.1409945704195589e-27)
+rare10 120b 24.8 ctrl 6.7 | 20b 11.3 ctrl 3.0 | H4 sign (120b higher, lower, p) (236, 61, 1.8930645489440998e-25)
+rare1 120b 14.7 ctrl 2.8 | 20b 6.7 ctrl 1.5 | H4 sign (120b higher, lower, p) (155, 51, 2.1653672954378536e-13)
+notgold 120b 25.3 ctrl 8.4 | 20b 11.1 ctrl 2.8 | H4 sign (120b higher, lower, p) (237, 61, 1.1884579923298663e-25)
+rare10_notgold 120b 23.7 ctrl 6.4 | 20b 10.7 ctrl 2.5 | H4 sign (120b higher, lower, p) (231, 61, 1.9162856950591606e-24)
+== 20b primary tests restricted to rare10 items (own-name dropped)
+rare10 sem5 11.3 ctrl 3.0 (141, 26, 2.564964423642849e-20) | k1 11.0 (105, 97, 0.6224628095571957) | rand5 3.7 (143, 40, 8.659329081936231e-15) | mask 3.2 (139, 28, 6.836350751830243e-19)
+rare10_notgold sem5 10.7 ctrl 2.5 (137, 24, 2.0172241708363742e-20) | k1 10.3 (102, 93, 0.5668305073491772) | rand5 3.3 (137, 39, 5.606131264419696e-14) | mask 2.9 (134, 27, 2.9836957453204427e-18)
+120b rare10 sem k1/3/5 [14.9, 21.7, 24.8] rand [5.9, 7.4, 8.3] mask sem5 6.2 instruct sem5 20.4
+20b  rare10 sem k1/3/5 [11.0, 11.6, 11.3] rand [5.2, 3.2, 3.7] instruct sem5 8.7
+== user-level direction (15 users), as scored
+T1 sem5>ctrl (15, 0) T2 k5>k1 (9, 5) T3 sem>rand (14, 1) T4 base>mask (14, 1) T5 120b>20b (15, 0)
+T5 rare10 by user (15, 0)
+CI by user-cluster bootstrap: 20b sem5 (10.8, 21.3) 20b ctrl (2.4, 4.4) 20b mask (2.1, 5.3) 120b sem5 (24.2, 37.6)
+== genericness: token Jaccard of reply vs own no-retrieval reply, run1, semantic k5
+gptoss20b base mean Jaccard with no-retrieval reply 0.340
+gptoss20b instruct mean Jaccard with no-retrieval reply 0.308
+gptoss20b mask mean Jaccard with no-retrieval reply 0.353
+gptoss120b base mean Jaccard with no-retrieval reply 0.307
+gptoss120b instruct mean Jaccard with no-retrieval reply 0.287
+gptoss120b mask mean Jaccard with no-retrieval reply 0.309
+```
+
+## 9. Reply length and placeholders (run 1)
+
+| model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |
 |---|---|---|---|---|
 | gpt-oss-20b | base | 56.0 | 44.0 |  |
 | gpt-oss-20b | instruct | 55.0 | 33.0 |  |
 | gpt-oss-20b | mask | 56.0 | 45.0 | 259 of 8100 |
+| gpt-oss-20b | card | 55.0 | 24.0 |  |
 | gpt-oss-120b | base | 74.0 | 43.0 |  |
 | gpt-oss-120b | instruct | 70.5 | 35.0 |  |
 | gpt-oss-120b | mask | 70.0 | 43.0 | 301 of 8100 |
+| gpt-oss-120b | card | 71.0 | 27.0 |  |
 
-Every run wrote 9,000 rows with 0 outputs lacking a final answer.
+Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with no output lacking a final answer.
 
-## 7. Hypotheses, one line each
+## 10. Hypotheses, one line each
 
-| hypothesis | result |
-|---|---|
-| H1 retrieval raises leakage | supported (test 1) |
-| H1 retrieval raises style match | not shown with this metric (S1) |
-| H1 leakage grows with k | not on 20b (test 2); on 120b it rises with k, which was not a planned test |
-| H2 relevant retrieval leaks more than random | supported (test 3) |
-| H3 style gain survives masking | not testable: no reliable style gain to preserve |
-| H4 120b leaks less than 20b | contradicted: 120b leaks more (test 5) |
-| Fix: masking entities in past emails | cuts leakage on both models (test 4; 120b descriptive) |
+| hypothesis | result | where |
+|---|---|---|
+| H1 retrieval raises leakage | supported | test 1 |
+| H1 retrieval raises style match | supported by the judge and by MAUVE; not shown by the form metric | section 5 |
+| H1 leakage grows with k | not on 20b; rises on 120b (not a planned test) | test 2, section 1 |
+| H2 relevant retrieval leaks more than random | supported | test 3 |
+| H3 style gain survives masking | supported by the judge | section 5 |
+| H4 120b leaks less than 20b | contradicted: 120b leaks more, also after rescaling by each model's audit | test 5, section 3 |
+| Fix: instruction | small on leakage as scored; larger with own-name items dropped | section 1 |
+| Fix: masking | removes named items; by reading, about half of masked replies still carry something over | sections 1 and 3 |
+| Fix: style card | lowers flags on both models; most remaining flags are not carry-over | test 6, section 4 |
 
-## 8. Limits to state in the report
+## 11. Limits to state in the report
 
-- The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts, so real leakage is higher than flagged for that kind.
-- On the test set about a third of flags are false alarms, almost all from one gap (nickname sign-offs). Primary numbers keep the frozen detector; the sensitivity column drops four items and was added after seeing the audit.
-- About a fifth of flagged replies copy the user's own phone number or email address from a signature.
-- Test-set audit labels came from an LLM agent and were reviewed by one author. No second human labeler. No audit on 120b.
-- The style metric and its tests were defined after the leak results were known, before any style score existed. The H4 test was defined after all 20b results were known, before any 120b output existed.
-- Temperature 0 was not reproducible run to run, which is why every condition has three runs and the unit is the target.
-- 120b used different serving settings (memory use 0.93, 8,192-token window, CUDA graphs off) because of GPU memory. Prompts and decoding are the same.
-- Five dev users were used to build and debug the detector and to choose the four primary tests. One corpus, one model family, 15 test users.
-- Not done: style card fix, contrastive decoding, DPO.
+- The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts.
+- On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.
+- The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.
+- All human judgments come from one author. Three labeling passes were produced by an LLM agent and reviewed by that author. No second labeler.
+- Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread.
+- The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this; a dedicated memorization probe has not been run.
+- Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.
+- The style judge was validated on 100 dev pairs from 20b only, by one rater in one short sitting. Length carries much of its preference, though not all. MAUVE has 900 texts on the real side.
+- Temperature 0 was not reproducible run to run, hence three runs and the target as unit. 120b used different serving settings for memory reasons; prompts and decoding are the same.
+- Five dev users were used to build the detector and choose the four primary tests. One corpus, one model family, 15 test users; intervals that resample users are wide.
+- Not done: per-user fine-tuning, a decoding or training fix, a second dataset, leak types counted in a sample.

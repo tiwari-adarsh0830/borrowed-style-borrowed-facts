@@ -242,8 +242,8 @@ downloaded and before any 120b prompt was run.
   same script and rules as the 20b audit (seed 20261127). Reported: precision, miss rate,
   estimated real rate, and the H4 comparison rescaled by each model's own precision.
 - 120b AUDIT RESULT, 2026-12-03 (`results/summaries/test_base_gptoss120b_rlow_run1_audit.json`).
-  Labels: an LLM agent labeled the 100 items (file saved about 25 minutes after the sheet was
-  explained; not confirmed whether an author read it); two labels adjudicated against the
+  Labels: an LLM agent labeled the 100 items and Adarsh reviewed them (his statement, Dec 3;
+  the file was saved about 25 minutes after the sheet was explained); two labels adjudicated against the
   texts for consistency with the 20b audit (items 36 and 43: a system name that is in a past
   email and not in the thread, the Enpower case).
   Precision 0.66 (0.522 to 0.776); unflagged replies that leak 0.06 (0.021 to 0.162);

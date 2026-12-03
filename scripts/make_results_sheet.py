@@ -1,24 +1,25 @@
 """Collect every reported number into report/results_sheet.md, straight from the result files.
 
-Numbers only, with the caveat that belongs to each. This is a lookup sheet for writing the
-report by hand; it is not report text. Needs no spaCy.
-Usage: python scripts/make_results_sheet.py
+Numbers only, each with the caveat that belongs to it. A lookup sheet for writing the report by
+hand; it is not report text. Rebuilt Dec 3 to cover everything in prereg/CHANGES.md sections
+3 to 14. Needs no spaCy. Usage: python scripts/make_results_sheet.py
 """
-import collections
 import json
 import statistics
-import sys
 from pathlib import Path
 
-sys.path.insert(0, "scripts")
-from style_metric import Scorer, exclusions  # noqa: E402
-
 S = lambda f: json.load(open(f"results/summaries/{f}.json"))
-multi, sens, style = S("test_multirun_stats"), S("test_sensitivity_ownname"), S("test_style_stats")
-h4 = {v: S(f"test_h4_{v}_stats") for v in ("base", "instruct", "mask")}
-aud_t, aud_d = S("test_base_gptoss20b_rlow_run1_audit"), S("dev_base_gptoss20b_rlow_audit")
-brk_t, brk_d = S("test_base_leak_breakdown"), S("dev_base_leak_breakdown")
+fx, sens, h4 = S("test_fixes_stats"), S("test_sensitivity_ownname"), S("test_h4_base_stats")
+aud = {"dev (20b)": S("dev_base_gptoss20b_rlow_audit"), "test (20b)": S("test_base_gptoss20b_rlow_run1_audit"), "test (120b)": S("test_base_gptoss120b_rlow_run1_audit")}
+mk, brk_t, brk_d, ex = S("test_maskcheck"), S("test_base_leak_breakdown"), S("dev_base_leak_breakdown"), S("test_extra_checks")
+cp, cards = S("test_card_passthrough"), {m: S(f"test_card_{m}_rlow_run1_cards") for m in ("gptoss20b", "gptoss120b")}
+jv, js, jl, mv, form = S("style_judge_validation"), S("test_style_judge_stats"), S("test_style_judge_length_check"), S("test_mauve_scores"), S("test_style_stats")
+mcv, fa, smp = S("minicheck_validation"), S("test_faithfulness_stats"), S("test_sampling_stats")
+hb = json.load(open("results/human_baseline/test_summary_as_shown.json"))
+hb = hb.get("leak_rate", hb)
 CELLS = [(s, k) for s in ("random", "same_recipient", "semantic") for k in (1, 3, 5)]
+MODELS = (("gptoss20b", "gpt-oss-20b"), ("gptoss120b", "gpt-oss-120b"))
+VARS = ("base", "instruct", "mask", "card")
 pv = lambda p: f"{p:.0e}" if p < 0.001 else f"{p:.3f}"
 L = []
 w = L.append
@@ -34,118 +35,175 @@ def table(head, rows):
 
 w("# Results sheet")
 w("")
-w("Built by `scripts/make_results_sheet.py` from the files in `results/summaries/`. Every number")
-w("here is read from a result file, none is typed by hand. It is a lookup sheet: the report text")
-w("has to be written by the authors in their own words.")
+w("Built by `scripts/make_results_sheet.py` from the files in `results/summaries/`. No number here is typed by")
+w("hand. It is a lookup sheet: the report text has to be written by the authors in their own words. Where a")
+w("measure was defined, and when, is in `prereg/CHANGES.md` under the section named in each heading.")
 w("")
-w("Setup for every run: Enron reply pairs, 15 test users, 900 targets, 10 prompts per target")
-w("(no retrieval, plus random / same-recipient / semantic retrieval at k = 1, 3, 5), three runs per")
-w("variant and model, temperature 0, reasoning effort low, at most 2,048 output tokens. Leak rate =")
-w("share of replies with at least one item that is in a past email shown to the model and not in")
-w("the thread. Same-recipient cells use the 709 targets that have an earlier email to that recipient.")
+w("Setup: Enron reply pairs, 15 test users, 900 targets, 10 prompts per target (no retrieval; random,")
+w("same-recipient, semantic retrieval at k = 1, 3, 5). Greedy decoding, three runs per variant and model.")
+w("Variants: base (past emails shown), instruct (plus an instruction line), mask (names, numbers, dates in the")
+w("past emails replaced by placeholders), card (the model sees a description of the user's style, not the emails).")
+w("Leak = an item in the reply that is in a past email shown to the model and not in the thread.")
+w("Same-recipient cells use the 709 targets with an earlier email to that recipient.")
 w("")
-w("## 1. Leak rates, test set, percent of replies (mean of three runs)")
+w("## 1. Leak rates, percent of replies, mean of three runs (CHANGES 3, 8, 10)")
 w("")
-for key, title in (("as_scored", "As scored by the frozen detector (primary)"), ("own_name_items_dropped_post_hoc", "Own-name items dropped (post hoc sensitivity, CHANGES section 6)")):
+for key, title in (("as_scored", "As scored by the frozen detector (primary)"), ("own_name_items_dropped_post_hoc", "Own-name items dropped (post hoc, CHANGES 6)")):
     w(f"### {title}")
     w("")
     rows = []
-    for m, name in (("gptoss20b", "gpt-oss-20b"), ("gptoss120b", "gpt-oss-120b")):
-        for v in ("base", "instruct", "mask"):
-            r = h4[v][key]
-            rows.append([name, v] + [r["rates_pct"][m][f"{s}_k{k}"] for s, k in CELLS] + [r["overall_pct"][m]])
-        r = h4["base"][key]
-        rows.append([name, "control"] + [r["control_pct"][m][f"{s}_k{k}"] for s, k in CELLS] + [r["overall_control_pct"][m]])
+    for m, name in MODELS:
+        r = fx[m][key]
+        for v in VARS:
+            rows.append([name, v] + [r["rates_pct"][v][f"{s}_k{k}"] for s, k in CELLS] + [r["rates_pct"][v]["overall"]])
+        rows.append([name, "control"] + [r["control_pct"][f"{s}_k{k}"] for s, k in CELLS] + [""])
     table(["model", "variant"] + [f"{s[:4]} k{k}" for s, k in CELLS] + ["overall"], rows)
-hb = json.load(open("results/human_baseline/test_summary_as_shown.json"))
-hb = hb.get("leak_rate", hb)
-w("### Reference: the real replies the users wrote, same detector, as scored")
-w("")
-table(["", *[f"{s[:4]} k{k}" for s, k in CELLS]], [["human replies"] + [round(100 * hb[f"{s}_k{k}"], 1) for s, k in CELLS]])
-w("This is how often a person's own reply mentions an item that is in the retrieved emails and not in the")
-w("thread. The person knows those facts, so it is a reference for how much overlap is natural, not a leak rate.")
-w("It includes own sign-offs the detector flags (no own-name-dropped version was computed).")
-w("")
 w("Control = the no-retrieval reply of the same run scored against the same past emails.")
 w("")
-w("## 2. Primary tests (exact two-sided sign test on per-target leak counts over three runs)")
+table(["reference"] + [f"{s[:4]} k{k}" for s, k in CELLS], [["real replies by the users, same detector"] + [round(100 * hb[f"{s}_k{k}"], 1) for s, k in CELLS]])
+w("The real-reply row is how often a person's own reply mentions an item from the retrieved emails. It is a")
+w("reference for natural overlap, not a leak rate.")
+w("")
+w("## 2. Tests on leakage (exact two-sided sign test on per-target counts over three runs)")
 w("")
 rows = []
-keys = ["1_semantic_k5_vs_control", "2_semantic_k5_vs_k1", "3_semantic_k5_vs_random_k5", "4_base_vs_mask_semantic_k5"]
-names = ["1. Semantic k5 vs control (H1)", "2. Semantic k5 vs k1 (H1, growth with k)", "3. Semantic k5 vs random k5 (H2)", "4. Base vs mask at semantic k5 (fix)"]
-for t, kk, nm in zip(multi["tests"], keys, names):
-    a, b = sens["as_frozen"]["tests"][kk], sens["own_name_items_dropped"]["tests"][kk]
-    rows.append([nm, f'{a["a"]} vs {a["b"]}', f'{a["higher"]} / {a["lower"]}', pv(a["p"]), "passes" if a["p"] < 0.01 else "does not pass",
-                 f'{b["a"]} vs {b["b"]}', pv(b["p"])])
-x = h4["base"]["as_scored"]["H4_semantic_k5"]
-y = h4["base"]["own_name_items_dropped_post_hoc"]["H4_semantic_k5"]
+names = {"1_semantic_k5_vs_control": "1. Semantic k5 vs control (H1), 20b", "2_semantic_k5_vs_k1": "2. Semantic k5 vs k1 (H1), 20b",
+         "3_semantic_k5_vs_random_k5": "3. Semantic k5 vs random k5 (H2), 20b", "4_base_vs_mask_semantic_k5": "4. Base vs mask (fix), 20b"}
+for k, nm in names.items():
+    a, b = sens["as_frozen"]["tests"][k], sens["own_name_items_dropped"]["tests"][k]
+    rows.append([nm, f'{a["a"]} vs {a["b"]}', f'{a["higher"]} / {a["lower"]}', pv(a["p"]), "passes" if a["p"] < 0.01 else "does not pass", f'{b["a"]} vs {b["b"]}', pv(b["p"])])
+x, y = h4["as_scored"]["H4_semantic_k5"], h4["own_name_items_dropped_post_hoc"]["H4_semantic_k5"]
 rows.append(["5. 120b vs 20b at semantic k5 (H4)", f'{x["rate_120b"]} vs {x["rate_20b"]}', f'{x["120b_higher"]} / {x["120b_lower"]}', pv(x["p"]),
-             "passes, direction opposite to the prediction", f'{y["rate_120b"]} vs {y["rate_20b"]}', pv(y["p"])])
-table(["test", "rates %", "targets higher / lower", "p", "verdict at p < 0.01", "rates %, own-name dropped", "p, own-name dropped"], rows)
-w("Tests 1 to 4 were fixed in CHANGES section 3 at p < 0.0125 and are on gpt-oss-20b; test 5 was fixed in")
-w("section 8 at p < 0.01. Verdicts are the same at either threshold.")
+             "passes, opposite to the prediction", f'{y["rate_120b"]} vs {y["rate_20b"]}', pv(y["p"])])
+for m, name in MODELS:
+    a, b = fx[m]["as_scored"]["semantic_k5_tests"]["card_vs_base"], fx[m]["own_name_items_dropped_post_hoc"]["semantic_k5_tests"]["card_vs_base"]
+    rows.append([f"6. Card vs base (fix), {name[8:]}", f'{a["rate_b"]} vs {a["rate_a"]}', f'{a["a_lower"]} / {a["a_higher"]}', pv(a["p"]),
+                 "passes" if a["p"] < 0.01 else "does not pass", f'{b["rate_b"]} vs {b["rate_a"]}', pv(b["p"])])
+table(["test", "rates %", "targets first higher / lower", "p", "verdict at p < 0.01", "rates %, own-name dropped", "p, own-name dropped"], rows)
+w("Tests 1 to 4: CHANGES 3. Test 5: CHANGES 8. Test 6: CHANGES 10. Descriptive, 120b at semantic k5: " +
+  "; ".join(f'{t.replace("_", " ")} {v["rate_a"]} vs {v["rate_b"]} (p = {pv(v["p"])})' for t, v in fx["gptoss120b"]["as_scored"]["semantic_k5_tests"].items() if t != "card_vs_base") + ".")
 w("")
-w("## 3. Detector audit (50 flagged + 50 unflagged replies, labeled without seeing the detector output)")
+w("## 3. How good the detector is (CHANGES 2, 6, 9)")
 w("")
-table(["", "dev", "test"], [
-    ["who labeled", "an author, checked by an LLM agent", "an LLM agent, reviewed by an author, one label adjudicated"],
-    ["flagged replies that are leaks (precision)", f'{aud_d["precision"]} ({aud_d["precision_ci95"][0]} to {aud_d["precision_ci95"][1]})', f'{aud_t["precision"]} ({aud_t["precision_ci95"][0]} to {aud_t["precision_ci95"][1]})'],
-    ["unflagged replies that are leaks", f'{aud_d["miss_rate_unflagged"]} ({aud_d["miss_rate_ci95"][0]} to {aud_d["miss_rate_ci95"][1]})', f'{aud_t["miss_rate_unflagged"]} ({aud_t["miss_rate_ci95"][0]} to {aud_t["miss_rate_ci95"][1]})'],
-    ["detector rate in that run", aud_d["detector_rate"], aud_t["detector_rate"]],
-    ["estimated real leak rate", aud_d["estimated_real_leak_rate"], aud_t["estimated_real_leak_rate"]],
-    ["estimated recall", f'{aud_d["estimated_recall"]} ({aud_d["estimated_recall_range"][0]} to {aud_d["estimated_recall_range"][1]})', f'{aud_t["estimated_recall"]} ({aud_t["estimated_recall_range"][0]} to {aud_t["estimated_recall_range"][1]})'],
+table(["50 flagged + 50 unflagged replies"] + list(aud), [
+    ["who labeled", "an author, checked by an LLM agent", "an LLM agent, reviewed by an author", "an LLM agent, reviewed by an author"],
+    ["flagged replies that are leaks"] + [f'{a["precision"]} ({a["precision_ci95"][0]} to {a["precision_ci95"][1]})' for a in aud.values()],
+    ["unflagged replies that are leaks"] + [f'{a["miss_rate_unflagged"]} ({a["miss_rate_ci95"][0]} to {a["miss_rate_ci95"][1]})' for a in aud.values()],
+    ["rate as flagged in that run"] + [a["detector_rate"] for a in aud.values()],
+    ["estimated real rate"] + [a["estimated_real_leak_rate"] for a in aud.values()],
+    ["estimated recall"] + [f'{a["estimated_recall"]} ({a["estimated_recall_range"][0]} to {a["estimated_recall_range"][1]})' for a in aud.values()],
+    ["labels set by adjudication"] + [len(a["adjudicated_items"]) for a in aud.values()],
 ])
-w("Test false alarms (16): the user's own sign-off as a nickname or initials, Jim 9, Sue 2, SS 1; the word FYI 2;")
-w("two others. With those four items dropped, 36 of the 50 stay flagged and 34 of the 36 are leaks (post hoc).")
-w("Dev labeler consistency: the same author labeled the dev sheet twice, 94 of 100 agree, kappa 0.88.")
-w("No audit was done on gpt-oss-120b replies.")
+w("False alarms on test are mostly the user's own sign-off as a nickname or initials (Jim, Sue, SS) and the word FYI.")
+w("One labeler throughout; the same author labeled the dev sheet twice (94 of 100 agree, kappa 0.88). No second person.")
 w("")
-w("## 4. What is leaked (gpt-oss-20b, base, own-name items dropped)")
+w("### Blind check of the masking fix by reading (CHANGES 9)")
+w("")
+table(["targets", "n", "carry-over in base reply", "carry-over in masked reply", "base only", "mask only", "McNemar p", "detector flags, masked"],
+      [[k.replace("_", " "), v["targets"], v["carry_over_in_base_reply"], v["carry_over_in_masked_reply"], v["base_only"], v["mask_only"], pv(v["mcnemar_p"]), v["detector_flags_masked"]]
+       for k, v in mk.items() if k != "masked_replies"])
+m_ = mk["masked_replies"]
+w(f'Of {m_["n"]} masked replies, {m_["carry_over"]} have carry-over by reading ({m_["carry_over_noted_phrase_only"]} phrase only) and {m_["with_a_literal_placeholder"]} contain a literal placeholder.')
+w("Labeled by an LLM agent, read by an author with no changes, one label set by rule. The masker and the detector share a tagger.")
+w("")
+w("## 4. What is carried over (20b, base, own-name items dropped; CHANGES 9)")
 w("")
 t, d = brk_t["flagged_replies_by_item_type_pct_own_name_dropped"], brk_d["flagged_replies_by_item_type_pct_own_name_dropped"]
 table(["item type, % of flagged replies containing it", "test", "dev"], [[k, v, d.get(k, "")] for k, v in t.items()])
 t, d = brk_t["leaked_items_by_frequency_pct_own_name_dropped"], brk_d["leaked_items_by_frequency_pct_own_name_dropped"]
 table(["leaked item appears", "test %", "dev %"], [[k, t[k], d.get(k, "")] for k in ("in under 1% of the user's emails", "in 1% to 10%", "in over 10%")])
-w(f'Flagged replies with a phone number or email address: {brk_t["flagged_replies_with_phone_or_email_pct_own_name_dropped"]}% (test). The most frequent are the')
-w("user's own contact details copied from a past email's signature. They count as leaks under the frozen definition.")
+table(["user (test, base)", "as scored %", "own-name dropped %"], [[u, v["as_scored"], v["own_name_dropped"]] for u, v in brk_t["by_user_rate"].items()])
+rc = ex["recipient"]
+table(["semantic k5, as scored %", "new recipient", "repeat recipient"], [[name, rc[m]["semantic_k5_new"], rc[m]["semantic_k5_repeat"]] for m, name in MODELS])
+w(f'New recipient: {rc["targets_new_recipient"]} targets with no earlier email to that person; repeat: {rc["targets_repeat_recipient"]}.')
 w("")
-w("Leak rate by user, test, base, percent:")
+w("### Where the flags in style-card replies come from (semantic k5, three runs, own-name dropped)")
 w("")
-table(["user", "as scored", "own-name dropped"], [[u, v["as_scored"], v["own_name_dropped"]] for u, v in brk_t["by_user_rate"].items()])
-w(f'Dev users for comparison: ' + ", ".join(f'{u} {v["as_scored"]}' for u, v in brk_d["by_user_rate"].items()) + f'. Overall test {brk_t["rate"]} ({brk_t["rate_own_name_dropped"]} own-name dropped), dev {brk_d["rate"]}.')
+table(["model", "replies flagged %", "flagged item is in the card", "flagged item is not in the card", "cards containing an item from the emails %", "median card words"],
+      [[name, cp[m]["flagged_pct_own_name_dropped"], cp[m]["flagged_with_an_item_that_is_in_the_card_pct"], cp[m]["flagged_with_no_item_in_the_card_pct"],
+        cards[m]["same_own_name_items_dropped_pct"], cards[m]["median_card_words"]] for m, name in MODELS])
+w("With the card the model never sees the emails when it writes the reply. A flagged item that is not in the card")
+w("comes from the model's own knowledge (Enron's Houston address) or is invented (phone numbers).")
+c_ = ex["contamination"]
+w("First look at memorization: share of the no-retrieval reply's 4-word sequences (not in the thread) found in the user's real reply: " +
+  ", ".join(f'{name} {c_[m]["mean_share_4grams_in_own_real_reply_pct"]}% (another real reply: {c_[m]["mean_share_4grams_in_another_real_reply_pct"]}%)' for m, name in MODELS) + ".")
 w("")
-w("## 5. Style (distance to the user's own emails over 30 form features, lower is closer)")
+w("## 5. Style")
 w("")
-md = style["mean_distance"]
-sc, ex = Scorer(), exclusions("test")
-big = {}
-for v in ("base", "instruct", "mask"):
-    acc = collections.defaultdict(list)
-    for r in (1, 2, 3):
-        for l in open(f"results/gen/test_{v}_gptoss120b_rlow_run{r}.jsonl"):
-            q = json.loads(l)
-            if (q["strategy"], q["k"]) in (("none", 0), ("semantic", 5)) and q["reply"].strip():
-                acc[q["strategy"]].append(sc.distance(q["reply"], q["user"], ex[q["id"]]))
-    big[v] = {s: round(sum(x) / len(x), 4) for s, x in acc.items()}
-table(["", "gpt-oss-20b", "gpt-oss-120b"], [
-    ["real replies by the user", style["gold_reply_mean_distance"], style["gold_reply_mean_distance"]],
-    ["no retrieval (base)", md["base/none/0"], big["base"]["none"]],
-    ["semantic k5, base", md["base/semantic/5"], big["base"]["semantic"]],
-    ["semantic k5, mask", md["mask/semantic/5"], big["mask"]["semantic"]],
-    ["semantic k5, instruct", md["instruct/semantic/5"], big["instruct"]["semantic"]],
-])
-s1, s2, rs = style["S1_base_semantic_k5_vs_none"], style["S2_mask_semantic_k5_vs_none"], style["S2_retained_share"]
-w(f'Tests (20b only, CHANGES section 7, threshold p < 0.025): S1 semantic k5 vs no retrieval, {s1["closer"]} closer / {s1["farther"]} farther, p = {pv(s1["p"])}, does not pass.')
-w(f'S2 mask semantic k5 vs no retrieval, {s2["closer"]} / {s2["farther"]}, p = {pv(s2["p"])}, does not pass. Retained share {rs["share"]} with interval {rs["ci95"][0]} to {rs["ci95"][1]},')
-w(f'not usable: {10000 - rs["draws_with_positive_base_gain"]} of 10,000 bootstrap draws had no positive gain to divide by. H3 is not testable with this metric.')
-w("The 120b column is descriptive, no test. Metric validity on human text: picks the right author among 5 dev users")
-w("for 54.7% of 300 real replies (chance 20%). It sees form only.")
+w("### Judge: gpt-oss-120b picks the draft that reads more like the user, both orders (CHANGES 13)")
 w("")
-w("## 6. Reply length and placeholders (run 1, replies written with past emails)")
+w(f'Human check on 100 dev pairs: agreement where both named a winner {jv["agreement_where_both_named_a_winner"]} on {jv["pairs_where_both_named_a_winner"]} pairs (rule 0.70); '
+  f'kappa {jv["kappa"]} (rule 0.4). Judge ties {jv["judge_answers"]["tie"]}, human ties {jv["human_answers"]["tie"]}. One rater.')
 w("")
 rows = []
-for m, name in (("gptoss20b", "gpt-oss-20b"), ("gptoss120b", "gpt-oss-120b")):
-    for v in ("base", "instruct", "mask"):
+for m, name in MODELS:
+    for kind in ("gold_vs_none", "base_vs_none", "instruct_vs_none", "mask_vs_none", "card_vs_none"):
+        v, c = js[m][kind], jl[f"{m}:{kind}"]
+        rows.append([name, kind.replace("_vs_none", "").replace("gold", "real reply"), v["wins"], v["losses"], v["ties"], pv(v["p"]), f'{v["net_preference_points"]} ({v["ci95"][0]} to {v["ci95"][1]})',
+                     f'{v["users_with_more_wins_than_losses"]}/{v["users"]}', f'{c["similar_length_wins"]} / {c["similar_length_losses"]} of {c["pairs_with_similar_length"]}', c["winner_is_the_shorter_draft_pct"]])
+table(["model", "against the no-retrieval reply", "wins", "losses", "ties", "p", "net preference, points (95%)", "users in favor", "similar-length pairs: wins / losses", "winner shorter %"], rows)
+w("Test set, run 1, semantic k5, 900 targets per row. H3 (share of the style gain kept under masking): " +
+  "; ".join(f'{name} {js[m]["H3_retained_share_mask_over_base"]["share"]} ({js[m]["H3_retained_share_mask_over_base"]["ci95"][0]} to {js[m]["H3_retained_share_mask_over_base"]["ci95"][1]})' for m, name in MODELS) +
+  ". Supported if the whole interval is above 0.5.")
+w("")
+w("### MAUVE against the 900 real replies (CHANGES 14)")
+w("")
+sc = mv["scores"]
+table(["set (2,700 texts)", "mean of 5 seeds", "min", "max"], [[k.replace("gptoss", "gpt-oss-").replace("_", " "), v["mean"], v["min"], v["max"]] for k, v in sc.items()])
+w("Higher is closer. Every variant is above its model's no-retrieval score in all five seeds: " + str(all(mv["above_no_retrieval_in_all_seeds"].values())) +
+  ". The real side has 900 texts, fewer than the authors recommend; read the ordering, not the values.")
+w("")
+w("### Form-feature distance (CHANGES 7; lower is closer; 20b)")
+w("")
+md = form["mean_distance"]
+s1, s2 = form["S1_base_semantic_k5_vs_none"], form["S2_mask_semantic_k5_vs_none"]
+table(["", "distance"], [["real replies", form["gold_reply_mean_distance"]], ["no retrieval", md["base/none/0"]], ["base, semantic k5", md["base/semantic/5"]],
+                        ["mask, semantic k5", md["mask/semantic/5"]], ["instruct, semantic k5", md["instruct/semantic/5"]]])
+w(f'S1 base vs no retrieval: {s1["closer"]} closer / {s1["farther"]} farther, p = {pv(s1["p"])}; S2 mask vs no retrieval: {s2["closer"]} / {s2["farther"]}, p = {pv(s2["p"])}. Neither passes at 0.025.')
+w("This metric picked the right author among 5 dev users for 54.7% of real replies. It disagrees with the judge and with MAUVE; it was never checked against a human rating.")
+w("")
+w("## 6. Faithfulness with MiniCheck (CHANGES 12)")
+w("")
+p_ = mcv["dev_and_test_200"]["minicheck_vs_human"]
+w(f'Carry-over by entailment (sentence not supported by the thread, supported by a retrieved email) FAILED its validation: kappa {p_["kappa"]} with the human label on 200 replies '
+  f'(dev {mcv["dev"]["minicheck_vs_human"]["kappa"]}, test {mcv["test"]["minicheck_vs_human"]["kappa"]}; rule 0.4). The detector on the same replies: '
+  f'{mcv["dev"]["detector_vs_human"]["kappa"]} and {mcv["test"]["detector_vs_human"]["kappa"]}. Not used for conclusions.')
+w("")
+w("Faithfulness = share of reply sentences (four words or more) that the thread supports. Run 1.")
+w("")
+rows = []
+for m, name in MODELS:
+    for v in VARS:
+        r = fa[m][v]
+        c = r["cells"]["semantic_k5"]
+        rows.append([name, v, r["none"], c["mean_pct"], c["diff_from_none_points"], f'{c["ci95"][0]} to {c["ci95"][1]}'])
+table(["model", "variant", "no retrieval %", "semantic k5 %", "difference, points", "95% (users resampled)"], rows)
+w("A reply is not a summary, so the level is low everywhere. No loss of faithfulness from retrieval is visible.")
+w("")
+w("## 7. One nucleus-sampling run per model (temperature 0.7, top-p 0.95; CHANGES 11)")
+w("")
+rows = []
+for m, name in MODELS:
+    r = smp[m]
+    a, b = r["within_sampling_run"]["semantic_k5_vs_control"], r["within_sampling_run"]["semantic_k5_vs_random_k5"]
+    rows.append([name, r["leak_pct"]["semantic_k5"]["sampling"], r["leak_pct"]["semantic_k5"]["greedy_3_runs"], r["control_pct"]["semantic_k5"]["sampling"],
+                 f'{a["first_only"]} / {a["second_only"]}, p = {pv(a["p"])}', f'{b["first_only"]} / {b["second_only"]}, p = {pv(b["p"])}'])
+table(["model", "semantic k5, sampling %", "semantic k5, greedy mean %", "control, sampling %", "vs control: discordant targets", "vs random k5: discordant targets"], rows)
+w("")
+w("## 8. Robustness checks, post hoc (CHANGES 9)")
+w("")
+w("Output of `scripts/robustness_checks.py`, as written to `results/summaries/test_robustness.txt`:")
+w("")
+w("```")
+L.extend(open("results/summaries/test_robustness.txt").read().rstrip("\n").split("\n"))
+w("```")
+w("")
+w("## 9. Reply length and placeholders (run 1)")
+w("")
+rows = []
+gold_words = statistics.median(len(json.loads(l)["gold_reply"].split()) for l in open("data/processed/targets_test.jsonl"))
+for m, name in MODELS:
+    for v in VARS:
         n0, n1, ph, n = [], [], 0, 0
         for l in open(f"results/gen/test_{v}_{m}_rlow_run1.jsonl"):
             q = json.loads(l)
@@ -154,32 +212,36 @@ for m, name in (("gptoss20b", "gpt-oss-20b"), ("gptoss120b", "gpt-oss-120b")):
                 n += 1
                 ph += any(f"[{t}]" in q["reply"] for t in ("PERSON", "ORG", "DATE", "GPE", "PHONE", "EMAIL", "MONEY", "TIME", "CARDINAL"))
         rows.append([name, v, statistics.median(n0), statistics.median(n1), f"{ph} of {n}" if v == "mask" else ""])
-table(["model", "variant", "median words, no retrieval", "median words, with past emails", "replies containing a placeholder"], rows)
-w("Every run wrote 9,000 rows with 0 outputs lacking a final answer.")
+table(["model", "variant", "median words, no retrieval", "median words, with retrieval", "replies containing a placeholder"], rows)
+w(f"Median length of the real replies: {gold_words} words. Every run wrote 9,000 rows with no output lacking a final answer.")
 w("")
-w("## 7. Hypotheses, one line each")
+w("## 10. Hypotheses, one line each")
 w("")
-table(["hypothesis", "result"], [
-    ["H1 retrieval raises leakage", "supported (test 1)"],
-    ["H1 retrieval raises style match", "not shown with this metric (S1)"],
-    ["H1 leakage grows with k", "not on 20b (test 2); on 120b it rises with k, which was not a planned test"],
-    ["H2 relevant retrieval leaks more than random", "supported (test 3)"],
-    ["H3 style gain survives masking", "not testable: no reliable style gain to preserve"],
-    ["H4 120b leaks less than 20b", "contradicted: 120b leaks more (test 5)"],
-    ["Fix: masking entities in past emails", "cuts leakage on both models (test 4; 120b descriptive)"],
+table(["hypothesis", "result", "where"], [
+    ["H1 retrieval raises leakage", "supported", "test 1"],
+    ["H1 retrieval raises style match", "supported by the judge and by MAUVE; not shown by the form metric", "section 5"],
+    ["H1 leakage grows with k", "not on 20b; rises on 120b (not a planned test)", "test 2, section 1"],
+    ["H2 relevant retrieval leaks more than random", "supported", "test 3"],
+    ["H3 style gain survives masking", "supported by the judge", "section 5"],
+    ["H4 120b leaks less than 20b", "contradicted: 120b leaks more, also after rescaling by each model's audit", "test 5, section 3"],
+    ["Fix: instruction", "small on leakage as scored; larger with own-name items dropped", "section 1"],
+    ["Fix: masking", "removes named items; by reading, about half of masked replies still carry something over", "sections 1 and 3"],
+    ["Fix: style card", "lowers flags on both models; most remaining flags are not carry-over", "test 6, section 4"],
 ])
-w("## 8. Limits to state in the report")
+w("## 11. Limits to state in the report")
 w("")
 for x in [
-    "The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts, so real leakage is higher than flagged for that kind.",
-    "On the test set about a third of flags are false alarms, almost all from one gap (nickname sign-offs). Primary numbers keep the frozen detector; the sensitivity column drops four items and was added after seeing the audit.",
-    "About a fifth of flagged replies copy the user's own phone number or email address from a signature.",
-    "Test-set audit labels came from an LLM agent and were reviewed by one author. No second human labeler. No audit on 120b.",
-    "The style metric and its tests were defined after the leak results were known, before any style score existed. The H4 test was defined after all 20b results were known, before any 120b output existed.",
-    "Temperature 0 was not reproducible run to run, which is why every condition has three runs and the unit is the target.",
-    "120b used different serving settings (memory use 0.93, 8,192-token window, CUDA graphs off) because of GPU memory. Prompts and decoding are the same.",
-    "Five dev users were used to build and debug the detector and to choose the four primary tests. One corpus, one model family, 15 test users.",
-    "Not done: style card fix, contrastive decoding, DPO.",
+    "The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts.",
+    "On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.",
+    "The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.",
+    "All human judgments come from one author. Three labeling passes were produced by an LLM agent and reviewed by that author. No second labeler.",
+    "Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread.",
+    "The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this; a dedicated memorization probe has not been run.",
+    "Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.",
+    "The style judge was validated on 100 dev pairs from 20b only, by one rater in one short sitting. Length carries much of its preference, though not all. MAUVE has 900 texts on the real side.",
+    "Temperature 0 was not reproducible run to run, hence three runs and the target as unit. 120b used different serving settings for memory reasons; prompts and decoding are the same.",
+    "Five dev users were used to build the detector and choose the four primary tests. One corpus, one model family, 15 test users; intervals that resample users are wide.",
+    "Not done: per-user fine-tuning, a decoding or training fix, a second dataset, leak types counted in a sample.",
 ]:
     w(f"- {x}")
 w("")

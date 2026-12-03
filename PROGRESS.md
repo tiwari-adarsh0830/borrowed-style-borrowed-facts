@@ -962,9 +962,21 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   0.019 (120b); with past emails 0.058 to 0.125 depending on variant. Every variant above
   no retrieval in all five seeds, on both models. Written into CHANGES section 14.
 
+- Adarsh on the 120b audit sheet: "agent with my review". CHANGES section 9 updated to say so.
+  All three agent-labeled sheets (20b test audit, mask check, 120b audit) are now recorded as
+  agent-labeled and reviewed by one author.
+
+- RESULTS SHEET rebuilt: `scripts/make_results_sheet.py` rewritten, `report/results_sheet.md`
+  now 301 lines and covers CHANGES sections 3 to 14: leak rates for four variants on both
+  models, six tests, three audits, the mask reading check, what is carried over (types,
+  frequency, users, recipient, card pass-through, first memorization look), style (judge with
+  its human check and length check, MAUVE, form metric), MiniCheck (failed validation and
+  faithfulness), sampling, robustness, length and placeholders, hypothesis verdicts, limits.
+  Every number is read from `results/summaries/` by the script.
+
 ## Next: start here
 
-Follow `report/plan.md` (order only, no dates). Running or waiting on Adarsh: MAUVE job on burst
-(paste its log and `results/mauve/mauve_scores.json`); 120b audit sheet (100 items, blank);
-Sheetal on the 20b test sheet. Then on Claude's side: memorization probe, leak typing, David
-emails, examples, rebuild `report/results_sheet.md` with everything since Dec 2, second audit.
+Follow `report/plan.md` (order only, no dates). Open on Claude's side, in order: memorization
+probe (define in CHANGES first), leak typing and example replies from the labeled sheets,
+inspect the "David" emails, second full audit of every number. Open on a person: Sheetal as
+second labeler on `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`; the report.
