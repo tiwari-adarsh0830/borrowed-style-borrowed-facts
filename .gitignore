@@ -34,3 +34,5 @@ results/style_judge/test_pairs.jsonl
 results/style_judge/*_judged.jsonl
 # MAUVE features and scores are written on burst
 results/mauve/
+# memorization probe outputs are written on burst and hold email text (CHANGES section 15)
+results/probe/

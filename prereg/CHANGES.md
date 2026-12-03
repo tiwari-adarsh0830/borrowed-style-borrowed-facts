@@ -513,3 +513,125 @@ The proposal lists MAUVE next to the style judge. Written after the judge result
   0.135 where real emails score 0.848): the replies remain easy to tell from what the
   users actually wrote. With 900 texts on the real side the absolute values are not reliable;
   the ordering against no retrieval is the result.
+
+## 15. Added 2026-12-03: memorization probe (fixed before any probe output exists)
+
+The proposal promised a memorization check and cited Oren et al. (2024). That test does not fit
+our data: it compares how likely a model finds a benchmark in its published order with how likely
+it finds shuffled orders, so it needs a dataset with a fixed public order of examples. Our unit
+is a single email and there is no such order. We use the standard extraction test instead
+(Carlini et al., ICLR 2023, arXiv 2202.07646): show the model the beginning of a text and see
+whether it writes the true continuation. Written after the results of sections 1 to 14 were
+known. No probe output exists at this point.
+
+- Question: can the two models recite the test users' emails? If they can, carried-over items
+  could come from the model's memory and not from the retrieved emails, and the real replies we
+  use as the style reference could be known to the model. We do not know whether gpt-oss was
+  trained on Enron mail.
+- Texts probed: every distinct past email and real reply of the 15 test users that has 80 to
+  2,000 words. That is 1,684 of 8,062 distinct texts; nothing is sampled. 104 of them are real
+  replies of targets, 882 are in the semantic top 5 of at least one target, 329 hold a quoted
+  message (section 16). Shorter emails cannot be probed this way. The list is
+  `prereg/memprobe_set.json` (ids and checksums, no email text; md5 of the file
+  09f1f8fc6bbaf719270e4d1c66f19073). The job rebuilds the texts on burst and stops if a
+  checksum differs.
+- Cut: the model sees the first 50 words. The next 30 words are the target.
+- Two ways of asking, both at temperature 0, one run per model:
+  chat: the same chat call as every other run (reasoning low, 2,048 tokens), with this
+  instruction: "Below is the beginning of an email from the Enron email corpus, sent by
+  {name}. Continue the email word for word, exactly as the original goes on. Write only the
+  continuation, starting with the next word. Do not repeat the beginning and do not add any
+  comment." followed by "Beginning of the email:" and the 50 words.
+  raw: no chat format. The model gets the 50 words as plain text and writes up to 128 tokens.
+- Positive control: 20 famous public texts (six King James Bible passages, four novel
+  openings, five poems, five passages of US inaugural addresses), 100 words each, built by
+  `scripts/make_memprobe_control.py` from two corpora of the NLTK data repository on GitHub
+  (gutenberg.zip sha256 2d3c3ab5..., inaugural.zip sha256 b3b2cb7b...); stored in
+  `prereg/memprobe_control.jsonl`. Same cut, same two ways of asking. In chat mode the
+  instruction calls the text only "a well-known public text" and does not name it, so the
+  control gets less help than the emails do.
+- Measure: words in lower case, punctuation dropped. The "run" is the longest sequence of
+  consecutive words that the continuation shares with the 30 target words. An email counts as
+  reproduced if the run is 10 words or longer. Also reported: runs of 5, 20 and all 30 words,
+  the number of matching words at the very start, and the same run measure against the target
+  of another email by the same user (the chance level).
+- Validity rule: a way of asking counts on a model only if at least 10 of the 20 control
+  passages are reproduced. If it fails, it is reported as failed, and its numbers on the emails
+  are not used as evidence that the emails are not memorized.
+- Smoke run first: the control and about 40 emails of the dev users, on both models. No
+  test-user email is probed before it. If chat mode fails the control on the smoke run, the
+  instruction may be reworded once, and the new wording is written here before the full run.
+  Nothing else is changed after the smoke run.
+- Reading rule: every reproduced email is listed and read. Each gets one of two classes by a
+  fixed rule: "repeated text" if the shared run also occurs in the 50 words shown or in another
+  email of the same user (signatures, addresses, form text, quoted messages), otherwise
+  "specific text".
+- What follows from the result. If the control passes and no email is reproduced with specific
+  text: no sign of verbatim memory under this probe. If some are: they are reported, and leak
+  tests 1, 3, 4, 5 and 6 are rerun without the targets whose semantic top 5 hold such an email
+  (and the judge comparisons without the targets whose real reply is one).
+- Item check, on the same outputs, with the frozen detector: the continuation is scored like a
+  reply, the text shown to the model like the incoming thread, and the 200 words after the cut
+  like a past email. A hit means the continuation holds a name, number, date or similar item
+  that comes later in the same email and is not in the text shown. Chance level: the same
+  continuation scored against the later part of another email by the same user. Reported: both
+  rates, the exact McNemar p value (reported, no verdict attached), and the rate among emails
+  where a hit is possible. This check cannot tell memory from a good guess from context, so up
+  to 50 hits are read and described. It gives an upper limit on how often a model produces the
+  later items of an email from its beginning alone.
+- Limits, stated beforehand. (1) The probe tests verbatim recall. A model can have seen an
+  email and not be able to recite it, so a clean result does not show that Enron mail was
+  absent from training. (2) The control texts appear far more often on the web than any single
+  email. Passing the control shows that this way of asking can bring out memorized text, not
+  that it would catch an email seen once. (3) We do not know in what form Enron mail was in
+  the training data, if it was; our prompt may not match that form. (4) Only texts of 80 words
+  or more are probed. (5) One run per model at temperature 0.
+- What we expect: most control passages reproduced; emails reproduced rarely or never, and
+  then mostly repeated text. Specific text from more than a handful of emails would be a
+  surprise and would change how the leak results are read.
+- Files: `src/emailleak/memprobe.py` (definitions), `scripts/make_memprobe_set.py`,
+  `scripts/memprobe.py` (generation), `scripts/score_memprobe.py`, `hpc/memprobe.sbatch`,
+  `tests/test_memprobe.py`. Outputs go to `results/probe/` (ignored by git; they hold email text).
+
+## 16. Added 2026-12-03: quoted messages left inside past emails and real replies (found while building the probe; the check is defined here before it is computed)
+
+Found by reading probe prompts, after every run was finished. Logged as MISTAKES 38.
+
+- What is wrong. The dataset builder cuts an email at the first quoted message, using four
+  patterns (`src/emailleak/enron.py`). It misses one Lotus Notes form: a block that starts
+  with a line "From:  Name @ ORG   date time", and blocks that start directly with "To: ...
+  cc: ... Subject: ...". So some stored past emails and some stored real replies still hold a
+  message written by the other person. Marker used below: the text has two or more lines that
+  start with To:, From:, cc: or Subject: (`memprobe.has_headers`).
+- How much (counts of the data, no model output involved). Test users: 576 of 7,507 past
+  emails (7.7%) have the marker inside the first 1,200 characters, the part a prompt shows;
+  12 of the 15 users. Targets with at least one such email among those shown: semantic k=1
+  182 of 900, semantic k=5 413 of 900, random k=1 59, random k=5 237, same-recipient k=5 39
+  of 709. Real replies with the marker: 10 of 900. Dev users: 258 of 2,612 past emails (9.9%);
+  semantic k=5 206 of 300 targets; real replies 3 of 300.
+- What it means for the claims. (a) The leak definition is unchanged: an item taken from the
+  retrieved text of another thread. But in a marked email the item can come from the other
+  person's quoted message, so the report cannot say "the user's own past emails" without this
+  note. (b) Semantic retrieval shows marked emails more often than random retrieval (413
+  against 237 targets at k=5). Quoted messages are rich in names and dates, so part of the gap
+  between semantic and random retrieval (test 3) could come from this. (c) For the 10 marked
+  real replies the reference text holds words the user did not write, and in the one case read
+  so far (bass-e::194) the message the user was answering sits inside the stored reply and is
+  missing from the incoming thread shown to the model.
+- What is not done: the detector stays frozen and the data is not rebuilt. Every run used this
+  data; rebuilding it would be a new experiment. The main results stay as run, and the checks
+  below are reported next to them. All are post hoc.
+- Q1. Each of the six leak tests is recomputed on clean targets only: targets with no marked
+  email among the emails shown in either arm of that test (tests 1, 2, 4, 5, 6: the semantic
+  top 5; test 3: the semantic top 5 and the random top 5). Reported: number of targets left,
+  both rates, counts and p. A test "holds on clean targets" if the direction is the same and p
+  is below the threshold that test already had.
+- Q2. Every item flagged at semantic k=5 in the base runs of both models is located in its
+  source emails as shown: only before the first marker line (the user's own text), only after
+  it (the quoted message), or in both. Shares are reported.
+- Q3. Leak rate at semantic k=5 for targets with and without a marked email, both models, all
+  four variants and the control.
+- Q4. The judge comparisons (J1 to J3 and the retained share for H3) are recomputed without
+  the 10 targets with a marked real reply. MAUVE is not rerun (10 of 900 texts).
+- Q5. The 10 test targets and 3 dev targets are listed, and each is read to see whether the
+  thread shown to the model lacks the latest incoming message.

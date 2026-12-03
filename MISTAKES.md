@@ -282,3 +282,15 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     runs (`results/gen/`, `results/gen_sample/`, `results/minicheck/`); only files under
     `results/summaries/` and `results/labels/` are committed.
 
+
+38. **The dataset builder leaves quoted messages inside some past emails and real replies, and
+    nobody measured it until every run was done** (found 2026-12-03 while reading probe
+    prompts). `split_reply` in `src/emailleak/enron.py` cuts at four quote patterns and misses
+    the Lotus Notes block "From:  Name @ ORG   date time" and blocks starting with "To: ... cc:
+    ... Subject:". On the test users 7.7% of past emails carry such a block in the part shown
+    to the model, 413 of 900 targets see at least one at semantic k=5, and 10 of 900 real
+    replies carry one. The audits read model replies; the stored emails themselves were never
+    checked for leftover quotes. Not fixed in the data (all runs used it). Sensitivity checks
+    are defined in CHANGES section 16. Lesson: after building a dataset with a splitter, count
+    what the splitter should have removed in its own output (header lines, quote markers)
+    before the first model run.

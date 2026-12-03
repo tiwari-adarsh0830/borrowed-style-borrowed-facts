@@ -974,9 +974,41 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   faithfulness), sampling, robustness, length and placeholders, hypothesis verdicts, limits.
   Every number is read from `results/summaries/` by the script.
 
+- MEMORIZATION PROBE defined, nothing run yet (CHANGES section 15). Every distinct past email
+  and real reply of the 15 test users with 80 to 2,000 words is a probe: 1,684 texts, listed
+  in `prereg/memprobe_set.json` (ids and checksums only). The model sees the first 50 words
+  and the next 30 are the target; asked two ways (chat instruction, plain text). Positive
+  control: 20 famous public texts in `prereg/memprobe_control.jsonl`, built by script from
+  NLTK's Gutenberg and inaugural corpora. A way of asking counts only if 10 of 20 control
+  passages are reproduced. Item check with the frozen detector on the same outputs.
+  New files: `src/emailleak/memprobe.py`, `scripts/make_memprobe_set.py`,
+  `scripts/make_memprobe_control.py`, `scripts/memprobe.py`, `scripts/score_memprobe.py`,
+  `hpc/memprobe.sbatch`, `tests/test_memprobe.py` (7 tests pass in plain Python);
+  `results/probe/` added to `.gitignore` before any job. Checked without a GPU: dry run on dev
+  and test builds all prompts and every text matches its checksum; the scorer was run on a
+  made-up answer file. NOT checked: whether vLLM's plain-text call (`llm.generate`) works with
+  gpt-oss on burst. The smoke run shows that.
+  Reference checked: Carlini et al., "Quantifying Memorization Across Neural Language Models",
+  ICLR 2023, arXiv 2202.07646 exists and defines the extraction test used here.
+
+- FOUND while reading probe prompts (MISTAKES 38, CHANGES section 16): the dataset builder
+  leaves quoted messages inside some stored emails. Test users: 576 of 7,507 past emails
+  (7.7%) in the part shown to the model; 413 of 900 targets see at least one at semantic k=5
+  (random k=5: 237); 10 of 900 real replies. Dev: 258 of 2,612; 206 of 300 targets at semantic
+  k=5; 3 of 300 real replies. Data and detector are left as they are. Five post hoc checks
+  (Q1 to Q5) are defined in section 16 and NOT computed yet; they run from saved files once
+  the definition is committed.
+
 ## Next: start here
 
-Follow `report/plan.md` (order only, no dates). Open on Claude's side, in order: memorization
-probe (define in CHANGES first), leak typing and example replies from the labeled sheets,
-inspect the "David" emails, second full audit of every number. Open on a person: Sheetal as
-second labeler on `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`; the report.
+Follow `report/plan.md` (order only, no dates).
+1. Memorization probe: Adarsh commits, pulls on burst, submits the two smoke jobs
+   (`MODEL=20b` and `MODEL=120b`, `SPLIT=dev`, `LIMIT=40`). Claude reads the control result;
+   if chat mode fails it, the instruction is reworded once in CHANGES section 15. Then the two
+   full jobs (`SPLIT=test`), then the hits file is read.
+2. Quoted-message checks Q1 to Q5 (CHANGES section 16): Claude computes them from saved files
+   after the definition is committed. Results go into the results sheet and its limits list.
+3. Then, as before: leak typing and example replies from the labeled sheets, the "David"
+   emails, why 120b carries over more, the four unverified fix references, second full audit.
+Open on a person: Sheetal as second labeler on
+`results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`; the report.

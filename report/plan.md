@@ -21,7 +21,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 9 | Style: LLM judge checked on about 100 own ratings | Proposal | Not done | A rates 100 pairs, judge validated, then run | A rates |
 | 10 | Style: MAUVE | Proposal | Not done | Model replies vs real replies per condition | C builds, A runs |
 | 11 | One nucleus-sampling run | Proposal | Not done | One base run per model | A runs |
-| 12 | Memorization check | Proposal | First look done | Prefix-completion probe on Enron emails | C builds, A runs |
+| 12 | Memorization check | Proposal | Defined Dec 3 (CHANGES section 15), not run | Prefix-completion probe on 1,684 test-user emails with a positive control; smoke run on dev first | C built, A runs |
 | 13 | Repeat on Panza's "David" emails | Proposal | Not done | Depends on what that data contains, not yet checked | C checks first |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done today | In the sheet | C |
 | 15 | Leak types counted in a random sample | Proposal | Not done | A types the true leaks found in the audits | A labels |
@@ -31,6 +31,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 19 | References verified | Handout | 2 of 13 checked | Open each one | C |
 | 20 | Per-user LoRA model | Proposal stretch | Not done | Attempt after 1 to 19 | later |
 | 21 | Contrastive decoding or DPO | Plan v2 stretch | Not done | Attempt after 20, one of the two | later |
+| 22 | Quoted messages left inside past emails and real replies (MISTAKES 38) | Found Dec 3 | Check defined (CHANGES section 16), not computed | Recompute the six leak tests on clean targets, locate every flagged item, redo judge stats without 10 targets | C, from saved files |
 
 Items 20 and 21 were written as stretch goals in the proposal and in Plan v2 ("so there is a
 result even if the stretch goals slip"). They are attempted last and reported either way.
