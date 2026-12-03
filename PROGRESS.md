@@ -931,12 +931,40 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   whether "read" means every row checked; no new file in Downloads or in results/labels (the
   120b audit sheet is still blank, mask check labels CSV still empty). Asked him.
 
+- Adarsh (Dec 3, 12:54): he read the mask check sheet, went through it and found nothing to
+  change ("I just might not be knowledgeable enough"); the 120b audit sheet is NOT done; by
+  "humanize" he meant `report/project_audit.md`.
+- MASK CHECK closed (plan item 4): labels of record = agent pass + item 4 set to 0 by the
+  placeholder rule (the other seven `placeholder` rows have real content from a past email:
+  checked against the texts). `scripts/mask_check.py` -> `results/summaries/test_maskcheck.json`;
+  full numbers written into CHANGES section 9 by script. Flagged-base targets: base 27/30,
+  masked 16/30, McNemar p = 0.0034; detector flags 0 of 45 masked replies.
+  Masking helps but much less than the detector reports.
+- `report/project_audit.md` replaced by the plain version, updated to the Dec 3 results (the
+  Dec 2 version is in git history).
+- Drive: new status note for Sheetal created (see chat); the Nov 29 note is superseded.
+
+- 120b AUDIT (plan item 2) processed. `test_base_gptoss120b_rlow_run1_audit_sheet_labeled.csv`
+  arrived in Downloads at 18:30:08 UTC (Adarsh: "gpt os file labeled"), about 25 minutes after
+  the sheet was explained to him and while he was also doing the MAUVE steps; same file-name
+  pattern as the earlier agent passes. Recorded as an agent pass; asked him to confirm. Saved
+  unchanged as `..._audit_sheet_filled.csv`. 34 leak / 66 no leak, no format problems. Items
+  36 (Unify) and 43 (EnronOnline) adjudicated to leak (in a past email, not in the thread;
+  checked in the texts). Result written into CHANGES section 9 from the json: precision
+  0.66, miss 0.06, estimated real rate 17.3% vs 18.8% flagged; 20b: 0.68, 0.02,
+  10.3% vs 12.6%. Ratio 120b/20b 1.68 after rescaling. H4 stands.
+- MAUVE job submitted by Adarsh (running at 13:30 local).
+
+- MAUVE done (plan item 10): job finished 18:42:40 UTC, 12 feature sets, no error; the first
+  run of an untested script worked. Scores transcribed from Adarsh's paste into
+  `results/summaries/test_mauve_scores.json` (per-seed values checked against the pasted
+  means by the script). Real emails vs real replies 0.848; no retrieval 0.018 (20b) and
+  0.019 (120b); with past emails 0.058 to 0.125 depending on variant. Every variant above
+  no retrieval in all five seeds, on both models. Written into CHANGES section 14.
+
 ## Next: start here
 
-Follow `report/plan.md` (order only, no dates). Waiting on Adarsh: (1) rate the 100 style pairs
-in `results/style_judge/validation_sheet.csv` (A, B or T), blind; (2) his own read of the mask
-check sheet; (3) the 120b audit sheet; (4) Sheetal on the 20b test sheet. Ready to run on
-burst: the judge on the validation pairs (`sbatch --export=ALL,PAIRS=results/style_judge/
-validation_pairs.jsonl --time=01:00:00 hpc/judge_120b.sbatch`); its output is compared with his
-ratings only after he has rated. Then: MAUVE, memorization probe, leak typing, David emails,
-results sheet update, second audit, report.
+Follow `report/plan.md` (order only, no dates). Running or waiting on Adarsh: MAUVE job on burst
+(paste its log and `results/mauve/mauve_scores.json`); 120b audit sheet (100 items, blank);
+Sheetal on the 20b test sheet. Then on Claude's side: memorization probe, leak typing, David
+emails, examples, rebuild `report/results_sheet.md` with everything since Dec 2, second audit.

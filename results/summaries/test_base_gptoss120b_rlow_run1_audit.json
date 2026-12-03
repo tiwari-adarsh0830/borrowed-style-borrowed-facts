@@ -1,0 +1,52 @@
+{
+  "n_scored": 7527,
+  "n_flagged": 1418,
+  "n_unflagged": 6109,
+  "sample_flagged": 50,
+  "sample_unflagged": 50,
+  "precision": 0.66,
+  "precision_ci95": [
+    0.522,
+    0.776
+  ],
+  "miss_rate_unflagged": 0.06,
+  "miss_rate_ci95": [
+    0.021,
+    0.162
+  ],
+  "detector_rate": 0.1884,
+  "estimated_real_leak_rate": 0.173,
+  "estimated_recall": 0.719,
+  "estimated_recall_range": [
+    0.486,
+    0.881
+  ],
+  "false_alarm_items": [
+    14,
+    16,
+    28,
+    31,
+    41,
+    42,
+    47,
+    48,
+    51,
+    60,
+    62,
+    69,
+    71,
+    79,
+    82,
+    86,
+    93
+  ],
+  "missed_items": [
+    25,
+    73,
+    92
+  ],
+  "adjudicated_items": [
+    36,
+    43
+  ]
+}

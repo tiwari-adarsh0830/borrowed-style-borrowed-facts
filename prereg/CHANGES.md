@@ -226,9 +226,39 @@ downloaded and before any 120b prompt was run.
   Reported: carry-over in base against mask on the 45 targets (exact McNemar on the pairs),
   separately for the 30 and the 15, the share of masked replies with phrase-only carry-over,
   and the share with a placeholder. No threshold: this is a validation, not a hypothesis test.
+- MASK CHECK RESULT, 2026-12-03 (`scripts/mask_check.py`, `results/summaries/test_maskcheck.json`).
+  Labels: an LLM agent labeled the 90 items; Adarsh read the sheet and changed nothing; one
+  label was set by the placeholder rule above (item 4, whose only entry was "[PERSON]").
+  On the 30 targets whose base reply the detector flagged: carry-over in 27 base replies and
+  in 16 masked replies (12 base only, 1 mask only; exact McNemar p = 0.0034). On the 15
+  targets whose base reply was not flagged: 2 and 2. All 45 together: 29 against 18
+  (p = 0.0074). The detector flags 0 of the 45 masked replies. Of the 18 masked replies
+  with carry-over, 8 are noted as phrase only; 7 masked replies contain a literal placeholder.
+  Reading: masking lowers carry-over as a reader sees it, but far less than the detector
+  says. On detector-flagged targets about half of the masked replies still bring something
+  over: copied phrases, reworded facts, and signature blocks rebuilt around placeholders. The
+  detector's "3.5% against 15.2%" measures the removal of named items only.
 - Detector audit on gpt-oss-120b: 50 flagged and 50 unflagged replies from 120b base run 1,
   same script and rules as the 20b audit (seed 20261127). Reported: precision, miss rate,
   estimated real rate, and the H4 comparison rescaled by each model's own precision.
+- 120b AUDIT RESULT, 2026-12-03 (`results/summaries/test_base_gptoss120b_rlow_run1_audit.json`).
+  Labels: an LLM agent labeled the 100 items (file saved about 25 minutes after the sheet was
+  explained; not confirmed whether an author read it); two labels adjudicated against the
+  texts for consistency with the 20b audit (items 36 and 43: a system name that is in a past
+  email and not in the thread, the Enpower case).
+  Precision 0.66 (0.522 to 0.776); unflagged replies that leak 0.06 (0.021 to 0.162);
+  estimated real rate 17.3% against 18.8% flagged. For 20b the same audit gave precision 0.68,
+  miss rate 0.02, estimated real rate 10.3% against 12.6% flagged.
+  The detector is about as accurate on 120b replies as on 20b replies, and its false alarms
+  are of the same kind (17 in the sample: own sign-off "Jim" 11, "FYI" 2, the user's own email
+  address 2, and 2 where the reply's Houston details were judged invented). The H4 comparison
+  rescaled by each model's own audit: 17.3% against 10.3% (all cells, run 1), a ratio of
+  1.68; as flagged the ratio is 1.50. The gap between the
+  models remains after rescaling; the audit samples are small (50 + 50 per model), so the
+  rescaled rates are rough.
+  Noted inconsistency, not changed: here the user's own email address in a sign-off was
+  labeled no leak (the labeling rule exempts the sign-off); on the 20b test audit two replies
+  with a whole own signature block (items 22 and 82) were labeled leak.
 - Second labeler: Sheetal labels the 100-item 20b test sheet without seeing the first labels.
   Reported: agreement and kappa between the two people.
 - Descriptive checks from saved files, no labels (`scripts/robustness_checks.py`,
@@ -470,4 +500,16 @@ The proposal lists MAUVE next to the style judge. Written after the judge result
 - Reading rule: a variant is "closer to the real replies than no retrieval" on a model if its
   MAUVE is higher than that model's no-retrieval MAUVE for all five seeds. No test, no
   threshold; descriptive.
-
+- MAUVE RESULT, 2026-12-03 (`results/summaries/test_mauve_scores.json`; mean over five seeds,
+  range in brackets). Real replies against other real emails by the same users: 0.848
+  (0.842 to 0.854).
+  gpt-oss-20b: no retrieval 0.018 (0.015 to 0.021); base 0.070 (0.054 to 0.094);
+  instruct 0.125 (0.114 to 0.135); mask 0.058 (0.050 to 0.068); card 0.084 (0.080 to 0.088).
+  gpt-oss-120b: no retrieval 0.019 (0.015 to 0.025); base 0.078 (0.068 to 0.088);
+  instruct 0.073 (0.071 to 0.077); mask 0.065 (0.050 to 0.078); card 0.088 (0.078 to 0.102).
+  Reading rule: every variant on both models is above its no-retrieval score in all five
+  seeds. Two things follow. Retrieval in any form moves the replies toward real replies, which
+  agrees with the judge. And every set of model replies stays very far from real text (at most
+  0.135 where real emails score 0.848): the replies remain easy to tell from what the
+  users actually wrote. With 900 texts on the real side the absolute values are not reliable;
+  the ordering against no retrieval is the result.

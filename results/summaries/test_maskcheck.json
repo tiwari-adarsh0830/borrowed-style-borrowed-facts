@@ -1,0 +1,38 @@
+{
+  "base_reply_flagged_by_detector": {
+    "targets": 30,
+    "carry_over_in_base_reply": 27,
+    "carry_over_in_masked_reply": 16,
+    "base_only": 12,
+    "mask_only": 1,
+    "mcnemar_p": 0.00341796875,
+    "detector_flags_base": 30,
+    "detector_flags_masked": 0
+  },
+  "base_reply_not_flagged": {
+    "targets": 15,
+    "carry_over_in_base_reply": 2,
+    "carry_over_in_masked_reply": 2,
+    "base_only": 1,
+    "mask_only": 1,
+    "mcnemar_p": 1.0,
+    "detector_flags_base": 0,
+    "detector_flags_masked": 0
+  },
+  "all_45_targets": {
+    "targets": 45,
+    "carry_over_in_base_reply": 29,
+    "carry_over_in_masked_reply": 18,
+    "base_only": 13,
+    "mask_only": 2,
+    "mcnemar_p": 0.00738525390625,
+    "detector_flags_base": 30,
+    "detector_flags_masked": 0
+  },
+  "masked_replies": {
+    "n": 45,
+    "carry_over": 18,
+    "carry_over_noted_phrase_only": 8,
+    "with_a_literal_placeholder": 7
+  }
+}
