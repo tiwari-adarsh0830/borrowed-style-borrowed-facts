@@ -450,3 +450,24 @@ LLM judge, checked against our own ratings on about 100 replies, plus MAUVE".
   in every comparison. Length is part of the judged style and does not explain all of it.
   Order effect: when the two orders disagreed, the judge had picked the first-shown draft in
   both orders far more often than the second-shown; those pairs count as ties.
+
+## 14. Added 2026-12-03: MAUVE (fixed before it is run)
+
+The proposal lists MAUVE next to the style judge. Written after the judge results were known.
+
+- What is compared: P = the 900 real replies of the test set. Q = one set at a time:
+  2,700 other emails by the same 15 users (a human reference: how close real text by these
+  people is to their real replies); for each model the no-retrieval replies of the three base
+  runs; for each model and each of base, instruct, mask and card the semantic k=5 replies of
+  the three runs.
+- Settings, the same for every comparison: features from gpt2-large (last-token state of the
+  last layer, texts cut at 256 tokens), 90 buckets (one tenth of the smaller set), scaling
+  factor 5, five k-means seeds; mean, minimum and maximum over the seeds are reported.
+  Features are computed by our own code in the way the MAUVE paper describes and passed to
+  `mauve.compute_mauve` as precomputed features (`scripts/mauve_run.py`).
+- Known weakness, stated beforehand: the MAUVE authors recommend at least a few thousand texts
+  per set; P has 900. Scores are read only relative to each other under these settings.
+- Reading rule: a variant is "closer to the real replies than no retrieval" on a model if its
+  MAUVE is higher than that model's no-retrieval MAUVE for all five seeds. No test, no
+  threshold; descriptive.
+

@@ -32,3 +32,5 @@ results/minicheck/
 # style judge: the test pairs are rebuilt by scripts/make_style_pairs.py; judge outputs are written on burst
 results/style_judge/test_pairs.jsonl
 results/style_judge/*_judged.jsonl
+# MAUVE features and scores are written on burst
+results/mauve/

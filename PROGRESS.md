@@ -918,6 +918,19 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   20b only (no card, instruct or 120b pairs in the human check); judge and tests defined after
   the leak results; length carries much of the preference though not all.
 
+- MAUVE defined, not run (plan item 10, CHANGES section 14). From the MAUVE README (read Dec
+  3): `pip install mauve-text`; `mauve.compute_mauve` accepts precomputed features; default
+  feature model gpt2-large; at least a few thousand texts per set recommended; buckets about
+  a tenth of the sample count; scores comparable only under identical settings.
+  `scripts/mauve_run.py` (own featurizer, then scores with five seeds) and `hpc/mauve.sbatch`
+  written; NOT tested (no torch in the VM). Sets counted in the VM: 900 real replies (898
+  distinct texts), 7,164 other human emails available for the reference set.
+  `results/mauve/` is gitignored before the first job.
+- Adarsh, Dec 3 12:41: "i have read masking sheet and audit sheet, it feels fine, maybe
+  humanize it a bit and keep it simple and academically sound". Not clear which files and
+  whether "read" means every row checked; no new file in Downloads or in results/labels (the
+  120b audit sheet is still blank, mask check labels CSV still empty). Asked him.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Waiting on Adarsh: (1) rate the 100 style pairs
