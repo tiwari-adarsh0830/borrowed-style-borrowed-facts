@@ -26,3 +26,6 @@ fp.pdf
 results/style/*_style.jsonl
 # the one nucleus-sampling run per model (CHANGES section 11)
 results/gen_sample/
+# MiniCheck job outputs and caches are written on burst; a tracked file here blocks `git pull`
+# there (MISTAKES 27 and 37). Summaries worth keeping go to results/summaries/.
+results/minicheck/

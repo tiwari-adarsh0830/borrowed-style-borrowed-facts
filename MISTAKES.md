@@ -273,3 +273,12 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     as a rule from now on: a log line that contains a number is written in a separate step
     after the output is on screen, or is filled in by the script from the result file.
 
+37. **Repeated MISTAKES 27: committed files that a burst job had written, and the next pull on
+    burst aborted** (2026-12-02). The four `results/minicheck/validation_*_mc.jsonl` files were
+    produced on burst, downloaded, and committed from the Mac; burst still had its own untracked
+    copies, so `git pull` refused to overwrite them. Adarsh read the pull output and stopped,
+    so no job ran on old code. Fixed: `results/minicheck/` is ignored and untracked. Lesson,
+    stated as a rule: every folder a burst job writes into is gitignored before the first job
+    runs (`results/gen/`, `results/gen_sample/`, `results/minicheck/`); only files under
+    `results/summaries/` and `results/labels/` are committed.
+
