@@ -834,6 +834,21 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   all of them, so the eight faithfulness jobs can run side by side. `scripts/
   stats_faithfulness.py` written (prints `{}` until the `_faith.jsonl` files exist).
 
+- Faithfulness jobs, first round (54316-54323, one worker on one of two cards): four were
+  CANCELLED by the system after 26:03, 27:03, 26:33 and 26:34 (sacct: `CANCELLED+`, exit 0:0),
+  each with 16,000 pairs saved; the other four were requeued after node boot failures and
+  resumed from the cache (totals shrank, e.g. 19,516 to do where the file needs 23,776).
+  Measured rate again 11.6 to 12.2 pairs per second. Likely cause of the cancellations, NOT
+  confirmed: an idle-GPU rule. Evidence: four jobs on four nodes ended within a minute of the
+  same elapsed time; the job held two cards and used one; the package scores one pair per
+  step, so even the used card is lightly loaded; NYU's HPC documentation states that jobs with
+  low GPU utilization are cancelled automatically (found for Torch; not checked for burst).
+  The 15-minute validation job finished before that point. No email about it in his inbox.
+  Change: `score_minicheck.py --shard i/n` and `hpc/minicheck.sbatch` now start 8 workers per
+  job, alternating over both cards, each with its own cache file, then a last call writes the
+  per-reply files. NOT verified: that 8 workers are faster, and that this avoids the
+  cancellation. All saved decisions are reused on resubmission.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:

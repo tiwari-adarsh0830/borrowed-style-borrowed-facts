@@ -27,6 +27,9 @@ ap.add_argument("--split", default="test")
 ap.add_argument("--subset", default=None, choices=["validation"])
 ap.add_argument("--batch_size", type=int, default=64)
 ap.add_argument("--dry_run", action="store_true", help="count the pairs, do not load the model")
+ap.add_argument("--shard", default=None,
+                help="i/n: score only the i-th of n shares of the pairs and stop (several workers per job, "
+                     "one cache file each); a last call without --shard writes the per-reply files")
 ap.add_argument("--thread_only", action="store_true",
                 help="faithfulness only: check sentences against the thread, not against the retrieved emails "
                      "(used after the carry-over measure failed its validation, CHANGES section 12)")
@@ -35,7 +38,8 @@ OUT = Path("results/minicheck")
 OUT.mkdir(parents=True, exist_ok=True)
 # One cache file per job, so several jobs can run at the same time without writing into the
 # same file. Every cache file in the folder is read at the start.
-CACHE = OUT / ("pair_cache_%s.jsonl" % (a.subset or Path(a.gen).stem))
+SHARD = tuple(map(int, a.shard.split("/"))) if a.shard else None
+CACHE = OUT / ("pair_cache_%s%s.jsonl" % (a.subset or Path(a.gen).stem, "_s%d" % SHARD[0] if SHARD else ""))
 pool = {json.loads(l)["id"]: json.loads(l)["text"] for l in open("data/processed/pool_texts.jsonl")}
 
 
@@ -107,6 +111,9 @@ for cf in sorted(OUT.glob("pair_cache*.jsonl")):
         cache[d["k"]] = d["y"]
 todo = [k for k in pairs if k not in cache]
 print(f"{len(plan)} replies, {len(pairs)} distinct (document, sentence) pairs, {len(todo)} not yet scored")
+if SHARD:
+    todo = [k for k in todo if int(k[:8], 16) % SHARD[1] == SHARD[0]]
+    print(f"share {SHARD[0]} of {SHARD[1]}: {len(todo)} pairs")
 if a.dry_run:
     raise SystemExit
 
@@ -127,6 +134,10 @@ if todo:
             f.flush()
             done = i + len(ks)
             print(f"scored {done} of {len(todo)} pairs, {done / (time.time() - t0):.1f} pairs per second", flush=True)
+
+if SHARD:
+    print("share finished")
+    raise SystemExit
 
 # ---- per reply -----------------------------------------------------------------------------
 files = {}
