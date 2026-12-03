@@ -826,6 +826,14 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   --thread_only` writes `*_faith.jsonl`; one test file = 29,496 pairs instead of 162,811.
   STILL UNKNOWN: pairs per second on the GPU (Adarsh did not paste the job log).
 
+- MiniCheck speed, measured (job 54253, b-20-3, one A100, batch 64): 12.4 to 12.7 pairs per
+  second; 10,574 pairs between 01:51:30 and 02:06:28 UTC including model load. Thread-only
+  pair counts from dry runs: 29,496 (20b base run 1), 31,778 (120b mask run 1). Thread
+  documents are longer than single emails, so the rate for thread-only jobs may differ.
+  `score_minicheck.py` now writes one cache file per job (`pair_cache_<name>.jsonl`) and reads
+  all of them, so the eight faithfulness jobs can run side by side. `scripts/
+  stats_faithfulness.py` written (prints `{}` until the `_faith.jsonl` files exist).
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:

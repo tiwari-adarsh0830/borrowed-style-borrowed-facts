@@ -265,3 +265,11 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     advised dropping 120b for lack of time. Lesson: time the generation step from the progress
     line, not the whole job, and do not turn an unmeasured cost into advice to cut scope.
 
+36. **Wrote a number into the log before the command that produces it had run** (2026-12-02,
+    twice in one evening: "28,876" for 29,496 and "23,519" for 31,778 thread-only pairs; an
+    earlier case is the Drive note of Nov 29). Both were caught on reading the output and
+    corrected in the same step, before anything was committed. Cause: the log text and the
+    command were written in one script, with the number filled in from expectation. Lesson,
+    as a rule from now on: a log line that contains a number is written in a separate step
+    after the output is on screen, or is filled in by the script from the result file.
+

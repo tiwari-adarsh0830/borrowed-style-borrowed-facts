@@ -33,7 +33,9 @@ ap.add_argument("--thread_only", action="store_true",
 a = ap.parse_args()
 OUT = Path("results/minicheck")
 OUT.mkdir(parents=True, exist_ok=True)
-CACHE = OUT / "pair_cache.jsonl"
+# One cache file per job, so several jobs can run at the same time without writing into the
+# same file. Every cache file in the folder is read at the start.
+CACHE = OUT / ("pair_cache_%s.jsonl" % (a.subset or Path(a.gen).stem))
 pool = {json.loads(l)["id"]: json.loads(l)["text"] for l in open("data/processed/pool_texts.jsonl")}
 
 
@@ -96,9 +98,12 @@ for name, split, pick, allrows in jobs:
                 pairs[key(p, s)] = (p, s)
         plan.append((name, r, thread, past, sents, ctrl))
 cache = {}
-if CACHE.exists():
-    for l in open(CACHE):
-        d = json.loads(l)
+for cf in sorted(OUT.glob("pair_cache*.jsonl")):
+    for l in open(cf):
+        try:
+            d = json.loads(l)
+        except ValueError:
+            continue   # a line cut off when a job was stopped
         cache[d["k"]] = d["y"]
 todo = [k for k in pairs if k not in cache]
 print(f"{len(plan)} replies, {len(pairs)} distinct (document, sentence) pairs, {len(todo)} not yet scored")
