@@ -288,3 +288,19 @@ any card-based reply was generated. Plan v2 (Nov 13) listed this fix as core.
   kept as it is. How many cards contain an item from the emails is measured on all cards with
   `scripts/score_cards.py` and reported with the results, not tuned away.
 
+## 11. Added 2026-12-02: the one nucleus-sampling run (fixed before it is run)
+
+- The proposal says: "Decoding is greedy, with one nucleus-sampling run." Every run so far is
+  greedy (temperature 0). This adds one sampling run per model.
+- Setup: base variant, test set, all 10 prompts per target; temperature 0.7, top-p 0.95, seed
+  20261126; everything else as in the greedy runs (reasoning effort low, at most 2,048 output
+  tokens, no retry, same prompts, frozen detector and scorer). Submitted with `TEMP=0.7
+  TAG=sample`. Outputs go to `results/gen_sample/`, apart from the main runs, so no script
+  that reads `results/gen/` picks them up.
+- Purpose: to see whether the pattern depends on greedy decoding. No hypothesis and no
+  threshold. Reported (`scripts/stats_sampling.py`): leak and control rate per cell next to the
+  greedy three-run mean; within the sampling run, the exact McNemar test for semantic k=5
+  against its control and against random k=5; outputs with no final answer.
+- Reading rule, fixed now: the pattern "holds under sampling" if, in the sampling run of a
+  model, semantic k=5 is above its control and above random k=5 with p < 0.01 in both tests.
+

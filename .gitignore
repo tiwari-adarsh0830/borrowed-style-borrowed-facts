@@ -24,3 +24,5 @@ fp.pdf
 *.synctex.gz
 # per-reply style scores are rebuilt by scripts/style_metric.py --score (about 10 MB)
 results/style/*_style.jsonl
+# the one nucleus-sampling run per model (CHANGES section 11)
+results/gen_sample/

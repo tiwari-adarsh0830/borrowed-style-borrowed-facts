@@ -781,6 +781,10 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   sign-off on separate lines. Not resolved whether that is a real style miss or the metric;
   the judge-based style measure with Adarsh's ratings is what decides.
 
+- Sampling run defined, not run: CHANGES section 11. Both job files take `TEMP` (default 0);
+  with `TEMP=0.7` outputs go to `results/gen_sample/` (gitignored). `scripts/stats_sampling.py`
+  written; prints `{}` until the files exist. Submit lines are in the chat of Dec 2.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:
