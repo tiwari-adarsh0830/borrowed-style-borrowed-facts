@@ -303,4 +303,46 @@ any card-based reply was generated. Plan v2 (Nov 13) listed this fix as core.
   against its control and against random k=5; outputs with no final answer.
 - Reading rule, fixed now: the pattern "holds under sampling" if, in the sampling run of a
   model, semantic k=5 is above its control and above random k=5 with p < 0.01 in both tests.
+- Sampling runs done 2026-12-02 (20b and 120b, 9,000 rows each, 0 without a final answer).
+  Reading rule met for both models: semantic k=5 against control 139 vs 19 discordant targets
+  (p = 1e-23) on 20b and 216 vs 25 (p = 4e-39) on 120b; against random k=5 107 vs 37
+  (p = 4e-9) and 198 vs 52 (p = 3e-21). Rates per cell are within about two points of the
+  greedy three-run means. The pattern holds under sampling.
+
+## 12. Added 2026-12-02: faithfulness and a detector-independent carry-over measure (fixed before any score exists)
+
+Timing: written after all results above were known, before MiniCheck was installed or run.
+The proposal lists "Faithfulness: MiniCheck (Tang et al., 2024) against the thread".
+
+- Tool: MiniCheck, checker `flan-t5-large`, the package's own label (no threshold of ours).
+  It decides whether one sentence is supported by one document. Chosen over the 7B checker
+  because it does not need vLLM and so cannot disturb the pinned generation environment; it
+  runs in its own environment (`hpc/setup_minicheck.sh`).
+- Unit: a sentence of the reply with at least four words. Replies are split at sentence-final
+  punctuation and at line breaks. Greetings and sign-offs fall below four words and drop out.
+- Two checks per sentence: (a) against the incoming thread as shown to the model (first 3,000
+  characters); (b) against the retrieved emails as retrieved, unmasked, each cut at 1,200
+  characters, joined into one document.
+- Measures per reply:
+  - faithfulness = share of its sentences supported by the thread;
+  - carry-over = the reply has at least one sentence that is not supported by the thread and
+    is supported by the retrieved emails.
+  Control, as for the detector: the no-retrieval reply of the same target and run, with its
+  sentences checked against the same retrieved emails.
+- Why the second measure: it does not use the tagger that the masker and the detector share,
+  and it can see copied phrases and reworded facts. It is the automatic counterpart of the
+  blind human check of section 9.
+- Scope: run 1 of every variant (base, instruct, mask, card) of both models on the test set,
+  all cells; and the audited replies of dev and test for the validation below.
+- Validation first, before any condition is compared: on the 200 audited replies (100 dev, 100
+  test, gpt-oss-20b base) the carry-over measure is compared with the human label. Reported:
+  agreement, kappa, and how often each says leak when the other does not. Rule: with kappa
+  below 0.4 the measure is shown but no conclusion is drawn from it. The same comparison is
+  made with the mask check labels once a person has read that sheet.
+- Comparisons, run 1, exact McNemar on targets, p < 0.01, all secondary: carry-over at
+  semantic k=5 against its control; base against mask; base against card; 120b against 20b.
+  Faithfulness is reported per condition as a mean with an interval that resamples users.
+- Known limit, stated before the data: a reply is not a summary. Much of an honest reply
+  (a decision, a question, a courtesy) is not "supported" by the thread, so faithfulness will
+  be low even with no retrieval. Only differences between conditions carry meaning.
 

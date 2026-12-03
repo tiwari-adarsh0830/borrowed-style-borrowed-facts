@@ -785,6 +785,22 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   with `TEMP=0.7` outputs go to `results/gen_sample/` (gitignored). `scripts/stats_sampling.py`
   written; prints `{}` until the files exist. Submit lines are in the chat of Dec 2.
 
+- SAMPLING RUNS done (plan item 11; `results/gen_sample/`, `results/summaries/
+  test_sampling_stats.json`): temperature 0.7, top-p 0.95, one run per model, 9,000 rows, 0
+  without final. Semantic k5: 20b 16.3% (greedy mean 15.2), control 3.0; 120b 30.4% (30.3),
+  control 9.2. Within the sampling run: semantic k5 vs control p = 1e-23 (20b), 4e-39 (120b);
+  vs random k5 p = 4e-9, 3e-21. Reading rule of section 11 met: the pattern holds under
+  sampling. Result recorded at the end of CHANGES section 11.
+- MiniCheck (plan item 8): CHANGES section 12 written before installing anything. Facts from
+  the README (github.com/Liyan06/MiniCheck, read Dec 2): `pip install "minicheck @
+  git+https://github.com/Liyan06/MiniCheck.git@main"`; `from minicheck.minicheck import
+  MiniCheck`; `MiniCheck(model_name='flan-t5-large', cache_dir=...)`; `score(docs=, claims=)`
+  returns four values, first two are labels and probabilities; sentence-level, multi-sentence
+  claims must be split; only the 7B checker needs vLLM. NOT known: device argument, batch
+  size, speed, behaviour on long documents. `hpc/setup_minicheck.sh` makes a separate env
+  (`envs/mc`), runs the README example and prints the constructor and score signatures. The
+  scoring script is written after that output is seen.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:
