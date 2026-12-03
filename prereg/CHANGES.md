@@ -345,4 +345,15 @@ The proposal lists "Faithfulness: MiniCheck (Tang et al., 2024) against the thre
 - Known limit, stated before the data: a reply is not a summary. Much of an honest reply
   (a decision, a question, a courtesy) is not "supported" by the thread, so faithfulness will
   be low even with no retrieval. Only differences between conditions carry meaning.
+- Two implementation points fixed 2026-12-02 after the install test and before any reply was
+  scored (`scripts/score_minicheck.py`): (1) each sentence is checked against each retrieved
+  email separately, and counts as supported by the retrieved emails if any one of them
+  supports it. This replaces "joined into one document" above. Reason: a joined document is
+  longer than the checker's window and would be cut into chunks at arbitrary places; one email
+  is one natural chunk, and the retrieval sets are nested, so one pass serves k = 1, 3 and 5.
+  (2) The thread document is the subject line plus the thread as shown. Install facts: the
+  package's README example returns labels [1, 0] with probabilities 0.9806 and 0.0071 in our
+  environment, the same as the README states; `accelerate` had to be added by hand.
+- Order of runs: first the hand-labeled replies only (`--subset validation`, 290 replies),
+  for the validation above. Whole files are scored only after that comparison is read.
 

@@ -11,6 +11,8 @@ if [ ! -d $BASE/envs/mc ]; then
 fi
 conda activate $BASE/envs/mc
 pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"
+# the checker loads with device_map="auto", which needs accelerate; the package does not pull it in
+pip install accelerate
 export HF_HOME=$BASE/.hf
 python - <<'PY'
 import inspect, time

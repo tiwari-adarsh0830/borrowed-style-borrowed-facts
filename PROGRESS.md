@@ -801,6 +801,18 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   (`envs/mc`), runs the README example and prints the constructor and score signatures. The
   scoring script is written after that output is seen.
 
+- MiniCheck installed on burst in its own env `/scratch/at7095/nlp_fp/envs/mc` (torch
+  2.15.0+cu132, transformers 5.25.1); needed `pip install accelerate` by hand (now in
+  `hpc/setup_minicheck.sh`). README example reproduces: labels [1, 0], probabilities 0.9806 /
+  0.0071. Package facts: no device argument (device_map auto), `batch_size=16` default,
+  `score(docs, claims, chunk_size=None)` returns four values.
+- Written, not run: `scripts/score_minicheck.py` (sentence split, per-email checks, disk cache
+  of every pair so a stopped job resumes, `--subset validation` and `--gen`), and
+  `hpc/minicheck.sbatch`. Dry run in the VM: validation subset = 290 replies (100 dev audit,
+  100 test audit, 45 base + 45 mask from the mask check) = 10,574 distinct pairs; one full
+  test file = 162,811 pairs. Eight run-1 files would be about 1.3 million pairs; speed on the
+  GPU is unknown until the validation job prints its pairs-per-second line.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:
