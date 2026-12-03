@@ -1,0 +1,90 @@
+{
+  "file": "results/gen/test_card_gptoss120b_rlow_run1.jsonl",
+  "prompts_with_retrieval": 7527,
+  "no_card": 0,
+  "cards_with_an_item_from_the_emails_pct": 2.1,
+  "same_own_name_items_dropped_pct": 1.2,
+  "median_card_words": 105,
+  "most_frequent_items": [
+    [
+      "sara",
+      56
+    ],
+    [
+      "michelle",
+      6
+    ],
+    [
+      "ily",
+      5
+    ],
+    [
+      "enron capital trade resources corp",
+      3
+    ],
+    [
+      "richard b. sanders",
+      3
+    ],
+    [
+      "blackberry",
+      2
+    ],
+    [
+      "ps",
+      2
+    ],
+    [
+      "scott",
+      2
+    ],
+    [
+      "enron north america corp",
+      1
+    ],
+    [
+      "sherri",
+      1
+    ],
+    [
+      "enron messaging administration@enron",
+      1
+    ],
+    [
+      "kaminski",
+      1
+    ],
+    [
+      "presto",
+      1
+    ],
+    [
+      "esq",
+      1
+    ],
+    [
+      "susan m",
+      1
+    ],
+    [
+      "susan m. scott",
+      1
+    ],
+    [
+      "suebob",
+      1
+    ],
+    [
+      "susan m scott",
+      1
+    ],
+    [
+      "sas",
+      1
+    ],
+    [
+      "isda",
+      1
+    ]
+  ]
+}

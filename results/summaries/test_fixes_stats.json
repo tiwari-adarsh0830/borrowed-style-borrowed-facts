@@ -3,6 +3,7 @@
     "as_scored": {
       "variants": [
         "base",
+        "card",
         "instruct",
         "mask"
       ],
@@ -42,6 +43,18 @@
           "semantic_k3": 3.0,
           "semantic_k5": 3.5,
           "overall": 2.2
+        },
+        "card": {
+          "random_k1": 5.2,
+          "random_k3": 9.9,
+          "random_k5": 9.8,
+          "same_recipient_k1": 5.6,
+          "same_recipient_k3": 7.9,
+          "same_recipient_k5": 8.0,
+          "semantic_k1": 6.2,
+          "semantic_k3": 9.7,
+          "semantic_k5": 11.0,
+          "overall": 8.2
         }
       },
       "control_pct": {
@@ -71,12 +84,37 @@
           "a_lower": 182,
           "a_higher": 30,
           "p": 9.786304925147786e-28
+        },
+        "card_vs_base": {
+          "rate_a": 11.0,
+          "rate_b": 15.2,
+          "n_targets": 900,
+          "a_lower": 145,
+          "a_higher": 87,
+          "p": 0.00016984162448761988
+        },
+        "card_vs_mask": {
+          "rate_a": 11.0,
+          "rate_b": 3.5,
+          "n_targets": 900,
+          "a_lower": 45,
+          "a_higher": 136,
+          "p": 8.018755065567237e-12
+        },
+        "card_vs_instruct": {
+          "rate_a": 11.0,
+          "rate_b": 14.0,
+          "n_targets": 900,
+          "a_lower": 112,
+          "a_higher": 80,
+          "p": 0.025016096927259396
         }
       }
     },
     "own_name_items_dropped_post_hoc": {
       "variants": [
         "base",
+        "card",
         "instruct",
         "mask"
       ],
@@ -116,6 +154,18 @@
           "semantic_k3": 3.0,
           "semantic_k5": 3.5,
           "overall": 2.1
+        },
+        "card": {
+          "random_k1": 2.6,
+          "random_k3": 5.7,
+          "random_k5": 5.4,
+          "same_recipient_k1": 2.7,
+          "same_recipient_k3": 3.8,
+          "same_recipient_k5": 3.7,
+          "semantic_k1": 3.7,
+          "semantic_k3": 6.4,
+          "semantic_k5": 7.0,
+          "overall": 4.6
         }
       },
       "control_pct": {
@@ -145,6 +195,30 @@
           "a_lower": 149,
           "a_higher": 30,
           "p": 3.595497362277283e-20
+        },
+        "card_vs_base": {
+          "rate_a": 7.0,
+          "rate_b": 12.0,
+          "n_targets": 900,
+          "a_lower": 139,
+          "a_higher": 72,
+          "p": 4.645513202995901e-06
+        },
+        "card_vs_mask": {
+          "rate_a": 7.0,
+          "rate_b": 3.5,
+          "n_targets": 900,
+          "a_lower": 47,
+          "a_higher": 92,
+          "p": 0.00016852183862911795
+        },
+        "card_vs_instruct": {
+          "rate_a": 7.0,
+          "rate_b": 9.6,
+          "n_targets": 900,
+          "a_lower": 98,
+          "a_higher": 73,
+          "p": 0.0661429101428119
         }
       }
     }
@@ -153,6 +227,7 @@
     "as_scored": {
       "variants": [
         "base",
+        "card",
         "instruct",
         "mask"
       ],
@@ -192,6 +267,18 @@
           "semantic_k3": 7.0,
           "semantic_k5": 8.3,
           "overall": 4.4
+        },
+        "card": {
+          "random_k1": 3.0,
+          "random_k3": 5.9,
+          "random_k5": 5.9,
+          "same_recipient_k1": 3.1,
+          "same_recipient_k3": 5.6,
+          "same_recipient_k5": 6.5,
+          "semantic_k1": 5.5,
+          "semantic_k3": 8.4,
+          "semantic_k5": 10.3,
+          "overall": 6.1
         }
       },
       "control_pct": {
@@ -221,12 +308,37 @@
           "a_lower": 293,
           "a_higher": 21,
           "p": 1.7372326931859859e-62
+        },
+        "card_vs_base": {
+          "rate_a": 10.3,
+          "rate_b": 30.3,
+          "n_targets": 900,
+          "a_lower": 288,
+          "a_higher": 35,
+          "p": 1.2643733109658597e-50
+        },
+        "card_vs_mask": {
+          "rate_a": 10.3,
+          "rate_b": 8.3,
+          "n_targets": 900,
+          "a_lower": 78,
+          "a_higher": 96,
+          "p": 0.19733841594358562
+        },
+        "card_vs_instruct": {
+          "rate_a": 10.3,
+          "rate_b": 26.1,
+          "n_targets": 900,
+          "a_lower": 234,
+          "a_higher": 38,
+          "p": 1.3006607455830877e-35
         }
       }
     },
     "own_name_items_dropped_post_hoc": {
       "variants": [
         "base",
+        "card",
         "instruct",
         "mask"
       ],
@@ -266,6 +378,18 @@
           "semantic_k3": 6.9,
           "semantic_k5": 8.1,
           "overall": 4.2
+        },
+        "card": {
+          "random_k1": 2.6,
+          "random_k3": 5.4,
+          "random_k5": 5.4,
+          "same_recipient_k1": 3.1,
+          "same_recipient_k3": 5.4,
+          "same_recipient_k5": 5.8,
+          "semantic_k1": 5.1,
+          "semantic_k3": 8.0,
+          "semantic_k5": 9.2,
+          "overall": 5.6
         }
       },
       "control_pct": {
@@ -295,6 +419,30 @@
           "a_lower": 268,
           "a_higher": 21,
           "p": 9.676083525591588e-56
+        },
+        "card_vs_base": {
+          "rate_a": 9.2,
+          "rate_b": 26.9,
+          "n_targets": 900,
+          "a_lower": 264,
+          "a_higher": 33,
+          "p": 6.5008581316528224e-46
+        },
+        "card_vs_mask": {
+          "rate_a": 9.2,
+          "rate_b": 8.1,
+          "n_targets": 900,
+          "a_lower": 75,
+          "a_higher": 82,
+          "p": 0.6321848782933385
+        },
+        "card_vs_instruct": {
+          "rate_a": 9.2,
+          "rate_b": 22.6,
+          "n_targets": 900,
+          "a_lower": 206,
+          "a_higher": 38,
+          "p": 4.1554743459334425e-29
         }
       }
     }

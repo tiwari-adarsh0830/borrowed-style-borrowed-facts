@@ -1,0 +1,14 @@
+{
+  "gptoss20b": {
+    "semantic_k5_replies": 2700,
+    "flagged_pct_own_name_dropped": 7.0,
+    "flagged_with_an_item_that_is_in_the_card_pct": 1.1,
+    "flagged_with_no_item_in_the_card_pct": 6.0
+  },
+  "gptoss120b": {
+    "semantic_k5_replies": 2700,
+    "flagged_pct_own_name_dropped": 9.2,
+    "flagged_with_an_item_that_is_in_the_card_pct": 0.3,
+    "flagged_with_no_item_in_the_card_pct": 8.9
+  }
+}

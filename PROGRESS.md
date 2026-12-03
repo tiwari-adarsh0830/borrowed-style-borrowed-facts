@@ -743,10 +743,48 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
 - Project handoff doc `claude/final_project_handoff.md` rewritten to the Dec 2 state (Adarsh
   raised moving to a new chat).
 
+- `score_cards.py` on the smoke2 file (burst, dev, 39 cards): 2 cards (5.1%) contain an item
+  from the emails: the phone extension in a sign-off ("3230", "john 3 3230") and "frank"
+  (not read in context; may be the adjective). Median card 99 words. Cleared for the test
+  runs: 3 x 20b and 3 x 120b with `VARIANT=card`. Burst is at 1f28715, which has the frozen
+  card prompt (bf2757e changed docs only).
+
+- STYLE CARD RESULTS (F2b), test set, six runs done (3 x 20b, 3 x 120b; 9,000 rows each, 0
+  without final answer, 0 missing cards). `results/summaries/test_fixes_stats.json`.
+  Test of section 10, card vs base at semantic k5: 20b 11.0% vs 15.2%, 145 lower / 87 higher,
+  p = 2e-4, PASSES; 120b 10.3% vs 30.3%, 288 / 35, p = 1e-50, PASSES.
+  Own-name dropped: 20b 7.0 vs 12.0 (p = 5e-6); 120b 9.2 vs 26.9 (p = 7e-46).
+  Alongside, descriptive. Overall rates as scored: 20b base 12.3, instruct 10.1, card 8.2,
+  mask 2.2 (control 1.8); 120b base 18.6, instruct 16.5, card 6.1, mask 4.4 (control 4.7).
+  Card vs mask at semantic k5: 20b 11.0 vs 3.5 (card higher, p = 8e-12); 120b 10.3 vs 8.3
+  (p = 0.20). On 120b the card rate (10.3) is at the control level (9.4).
+  Cards themselves (`score_cards.py`, run 1): 20b 10.6% of cards contain an item from the
+  emails, 5.5% with own-name items dropped; 120b 2.1% / 1.2%. Nearly all are the user's own
+  full name in the sign-off ("richard b sanders", "susan m scott", "sara").
+  WHERE THE FLAGS COME FROM (`results/summaries/test_card_passthrough.json`, semantic k5, three
+  runs, own-name dropped): 20b 7.0% flagged, of which 1.1 points have a flagged item that is in the
+  card and 6.0 points do not; 120b 9.2% / 0.3 / 8.9. A flagged item that is not
+  in the card cannot have come from the emails: the model never saw them in the second call.
+  Checked example: for cash-m and shackleton-s no card contains "77002", yet 26 (20b) and 41
+  (120b) of 120 replies do, as part of a signature block the card only described ("full
+  contact block, including title, company, address, phone, and email"). The models write
+  Enron's Houston address from their own knowledge (120b also "1400 Smith Street") and invent
+  the rest ("Phone: (713) 555-1234"). So for the card variant most flags are prior knowledge
+  of Enron or invention, not carry-over. This is direct evidence that the models know Enron
+  facts (plan item 12) and a new error class: invented contact details.
+  Reply length with a card: median 24 words (20b) and 27 (120b); real replies 25.5; base 44;
+  no retrieval 55 / 71. Word overlap with the no-retrieval reply: 0.25 / 0.24 (base 0.34 /
+  0.31). Form-feature style distance at semantic k5: 0.734 (20b) and 0.712 (120b) against
+  0.599 / 0.588 with no retrieval, so FARTHER from the user by that metric although the length
+  now matches real replies. The features behind it are per-100-word rates (paragraphs,
+  periods, colons, greeting), which rise in very short replies that keep a greeting and a
+  sign-off on separate lines. Not resolved whether that is a real style miss or the metric;
+  the judge-based style measure with Adarsh's ratings is what decides.
+
 ## Next: start here
 
-Follow `report/plan.md` (order only, no dates; Adarsh sets the pace). Waiting on Adarsh:
-commit; pull on burst; style card smoke test on dev for 20b
-(`sbatch --export=ALL,SPLIT=dev,LIMIT=5,REASONING=low,VARIANT=card,TAG=smoke --time=00:40:00
-hpc/gen_gptoss20b.sbatch`), then paste the cards for reading. Labeling open: mask check (90),
-120b audit (100), Sheetal on the 20b test sheet (100).
+Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:
+Adarsh's own read of the mask check sheet (pass 1 is an agent pass, not applied); 120b audit
+sheet; Sheetal on the 20b test sheet; then plan steps 3 onward (sampling runs, MiniCheck, style
+judge and MAUVE, memorization probe, leak typing, David emails). Add the style card rows and
+the pass-through table to `scripts/make_results_sheet.py`.

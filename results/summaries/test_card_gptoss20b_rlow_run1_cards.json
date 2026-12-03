@@ -1,0 +1,90 @@
+{
+  "file": "results/gen/test_card_gptoss20b_rlow_run1.jsonl",
+  "prompts_with_retrieval": 7527,
+  "no_card": 0,
+  "cards_with_an_item_from_the_emails_pct": 10.6,
+  "same_own_name_items_dropped_pct": 5.5,
+  "median_card_words": 100,
+  "most_frequent_items": [
+    [
+      "richard b sanders",
+      97
+    ],
+    [
+      "susan m",
+      55
+    ],
+    [
+      "richard b. sanders",
+      47
+    ],
+    [
+      "scott",
+      38
+    ],
+    [
+      "susan m scott",
+      23
+    ],
+    [
+      "kevin m. presto",
+      21
+    ],
+    [
+      "mark e",
+      20
+    ],
+    [
+      "james d. steffes",
+      18
+    ],
+    [
+      "ily",
+      13
+    ],
+    [
+      "susan m. scott",
+      12
+    ],
+    [
+      "richard b",
+      11
+    ],
+    [
+      "mhc",
+      10
+    ],
+    [
+      "0977",
+      6
+    ],
+    [
+      "mark t",
+      6
+    ],
+    [
+      "mds",
+      5
+    ],
+    [
+      "shorty",
+      4
+    ],
+    [
+      "suebob",
+      4
+    ],
+    [
+      "jim steffes",
+      4
+    ],
+    [
+      "kimberly",
+      4
+    ],
+    [
+      "epb",
+      3
+    ]
+  ]
+}
