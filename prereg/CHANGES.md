@@ -417,4 +417,16 @@ LLM judge, checked against our own ratings on about 100 replies, plus MAUVE".
   undecided otherwise, and not defined if base shows no gain. Instruct is reported alongside.
 - These replace nothing: the form-feature results of section 7 stay in the report next to them.
 - MAUVE is defined in its own entry before it is run.
+- HUMAN CHECK RESULT, 2026-12-03 (`scripts/validate_judge.py`,
+  `results/summaries/style_judge_validation.json`): the judge PASSES the rule. On the
+  71 pairs where both named a winner it agrees with the human in 90.1% (rule: 70%); kappa over
+  the three answers is 0.468 (rule: 0.4). The judge says tie much more often (28 of 100
+  against 3), because it names a winner only when both orders agree.
+  Sanity line, real reply against the no-retrieval reply (30 pairs): human prefers the real
+  reply in 28, judge in 21 with 8 ties and 1 the other way.
+  Base against no retrieval (40 pairs): human base 30, none 9; judge base 26, none 5,
+  tie 9. Base against mask (30 pairs): human base 11, mask 17; judge base 10,
+  mask 9, tie 11.
+  Who rated: Adarsh, by his own statement, in one sitting of at most 13.5 minutes for the 100
+  pairs (file times). One rater. The judge now runs on the test set as defined above.
 

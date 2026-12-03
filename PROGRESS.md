@@ -882,6 +882,30 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   on validation and 10,214 on test. NOT verified: the judge on a GPU.
   The validation pairs file is committed so burst judges exactly the pairs on the sheet.
 
+## Dec 3
+
+- Judge on the 100 validation pairs ran on burst (log line pasted by Adarsh): 200 prompts,
+  verdicts a 30, b 42, tie 28, 0 unreadable answers, done 07:08:43 UTC. The judged file is
+  still on burst.
+- Adarsh's ratings: `validation_sheet_rated.csv` in Downloads, saved 05:39:12 UTC; the sheet
+  was created 05:25:38 UTC, so at most 13.5 minutes for 100 pairs (about 8 seconds a pair),
+  and he was still asking about the steps at 05:29 UTC. He states he rated it by hand. Saved
+  unchanged as `results/style_judge/validation_sheet_rated.csv`. Text columns identical to the
+  sheet; answers B 51, A 46, T 3; no notes. Against the key: real reply preferred over the
+  no-retrieval reply in 28 of 30; base preferred over no-retrieval in 30 of 40 (9 the other
+  way, 1 tie); base vs mask: base 11, mask 17, tie 2. The shorter draft was picked in 72 of
+  the 97 non-tie answers. So the ratings are not random and not a pure length rule; how
+  carefully the three reference emails were read in that time is not known. To be described
+  in the report as what it was.
+- `scripts/validate_judge.py` written (rule of section 13); not run, needs the judged file.
+
+- STYLE JUDGE VALIDATION: PASSES the section 13 rule (`results/summaries/
+  style_judge_validation.json`, written by Adarsh's run of `validate_judge.py`): agreement
+  where both named a winner 90.1% on 71 pairs; kappa 0.468; agreement over all three
+  answers 0.66. Judge ties 28, human ties 3. Result written into CHANGES section 13 by
+  script from the json. `scripts/stats_judge.py` written, not run. Next: build the test pairs
+  on burst and run the judge on them (9,000 pairs, 18,000 prompts).
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Waiting on Adarsh: (1) rate the 100 style pairs

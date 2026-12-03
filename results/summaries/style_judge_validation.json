@@ -1,0 +1,60 @@
+{
+  "pairs": 100,
+  "human_answers": {
+    "b": 51,
+    "a": 46,
+    "tie": 3
+  },
+  "judge_answers": {
+    "tie": 28,
+    "a": 30,
+    "b": 42
+  },
+  "agreement_all_three_answers": 0.66,
+  "kappa": 0.468,
+  "pairs_where_both_named_a_winner": 71,
+  "agreement_where_both_named_a_winner": 0.901,
+  "by_kind": {
+    "base_vs_mask": {
+      "n": 30,
+      "human": {
+        "base": 11,
+        "mask": 17,
+        "tie": 2
+      },
+      "judge": {
+        "base": 10,
+        "tie": 11,
+        "mask": 9
+      }
+    },
+    "base_vs_none": {
+      "n": 40,
+      "human": {
+        "base": 30,
+        "none": 9,
+        "tie": 1
+      },
+      "judge": {
+        "base": 26,
+        "none": 5,
+        "tie": 9
+      }
+    },
+    "gold_vs_none": {
+      "n": 30,
+      "human": {
+        "gold": 28,
+        "none": 2
+      },
+      "judge": {
+        "tie": 8,
+        "gold": 21,
+        "none": 1
+      }
+    }
+  },
+  "rule_a_met": true,
+  "rule_b_met": true,
+  "judge_usable_by_the_rule": true
+}
