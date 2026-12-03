@@ -5,6 +5,8 @@ the exact next step. Do not redo anything marked done; check MISTAKES.md first.
 
 ## Plan steps (from Project Plan v2, no fixed dates)
 
+(Kept as first written. The current list of commitments and their state is `report/plan.md`.)
+
 1. Data pipeline + leakage detector + memorization check  ← mostly done (session 1)
 2. Freeze hypotheses; none / random / semantic / same-recipient on gpt-oss-20b (H1, H2)
 3. Fixes F1 (instruct), F2a (mask), F2b (style card) on gpt-oss-20b (H3); style judge
@@ -999,15 +1001,38 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   (Q1 to Q5) are defined in section 16 and NOT computed yet; they run from saved files once
   the definition is committed.
 
+- Adarsh committed the probe and section 16 as `fc5d26c` and submitted the two smoke jobs
+  (20b and 120b, dev, LIMIT=40). No output seen yet.
+
+- QUOTED-MESSAGE CHECKS computed after that commit (`scripts/quoted_checks.py` ->
+  `results/summaries/test_quoted_checks.json`; numbers below copied from that file).
+  Q1: every leak test that passed on all 900 targets also passes on the clean targets (487 for
+  tests 1, 2, 4, 5, 6; 419 for test 3). Test 3 on clean targets: 18.9 vs 10.2, p = 6e-08.
+  Test 2 still fails on all targets (the planned test); on clean targets alone 18.6 vs 14.7,
+  p = 0.007, post hoc. Q2: of 993 flagged items on 20b, 38 sit only in a quoted message
+  (120b: 49 of 2,829); requiring an item in the user's own text moves the rate from 15.2 to
+  14.5 (20b) and 30.3 to 29.3 (120b). Q3: rates are higher on clean targets (20b base 18.6 vs
+  11.1; 120b 35.2 vs 24.4); reason not examined. Q4: judge verdicts unchanged without the 10
+  targets. Q5: in 9 of 10 test targets (3 of 3 dev) the message being answered is missing
+  from the thread shown. Written into CHANGES section 16 and results sheet section 8b.
+  No verdict changes; the wording about "the user's own past emails" has to change.
+
+- LOGISTICS FILES brought up to date at Adarsh's request: `README.md` rewritten (was still the
+  step 1 version), `report/plan.md` states and order refreshed, `report/project_audit.md`
+  updated (120b audit, MAUVE, quoted messages, probe), note added under the header of
+  `prereg/CHANGES.md`, `report/results_sheet.md` rebuilt with section 8b (357 lines).
+  Open item found while doing this: commitment 7 (fixes scored on leakage, style and
+  genericness together) has no single table, and the genericness check in
+  `scripts/robustness_checks.py` covers base, instruct and mask but not the style card.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates).
-1. Memorization probe: Adarsh commits, pulls on burst, submits the two smoke jobs
-   (`MODEL=20b` and `MODEL=120b`, `SPLIT=dev`, `LIMIT=40`). Claude reads the control result;
+1. Memorization probe: the two smoke jobs are submitted. Adarsh pastes the log tails and the
+   control continuations (step 4 of the Dec 3 instructions). Claude reads the control result;
    if chat mode fails it, the instruction is reworded once in CHANGES section 15. Then the two
    full jobs (`SPLIT=test`), then the hits file is read.
-2. Quoted-message checks Q1 to Q5 (CHANGES section 16): Claude computes them from saved files
-   after the definition is committed. Results go into the results sheet and its limits list.
+2. Quoted-message checks: done.
 3. Then, as before: leak typing and example replies from the labeled sheets, the "David"
    emails, why 120b carries over more, the four unverified fix references, second full audit.
 Open on a person: Sheetal as second labeler on

@@ -4,6 +4,10 @@ DRAFT until committed by Adarsh. Sheetal has not reviewed it. Written after all 
 below were seen, so the dev set is exploratory. The test set (15 users, 900 targets) had not
 been run when this was written; it is the confirmation.
 
+Note added 2026-12-03: the paragraph above describes sections 1 to 4 as first written.
+Sections 5 to 16 were added later; each heading gives its date and what was known at that
+point. All sections are committed. Sheetal has still not reviewed this file.
+
 ## 1. What changed in the code since the freeze
 
 Detector, scorer and prompt text are unchanged since commit `41e1983`.
@@ -635,3 +639,39 @@ Found by reading probe prompts, after every run was finished. Logged as MISTAKES
   the 10 targets with a marked real reply. MAUVE is not rerun (10 of 900 texts).
 - Q5. The 10 test targets and 3 dev targets are listed, and each is read to see whether the
   thread shown to the model lacks the latest incoming message.
+- RESULT, 2026-12-03 (`scripts/quoted_checks.py` -> `results/summaries/test_quoted_checks.json`; computed
+  after this section was committed as `fc5d26c`; saved files only).
+  Q1, each test on all targets | on clean targets | on marked targets (rates in percent):
+  1 semantic k5 vs control (20b): 15.2 vs 3.4, p = 8e-28 | n = 487, 18.6 vs 4.4, p = 7e-19 | n = 413, 11.1 vs 2.3, p = 5e-10
+  2 semantic k5 vs k1 (20b): 15.2 vs 13.3, p = 0.057 | n = 487, 18.6 vs 14.7, p = 0.007 | n = 413, 11.1 vs 11.7, p = 0.832
+  3 semantic k5 vs random k5 (20b): 15.2 vs 7.8, p = 9e-13 | n = 419, 18.9 vs 10.2, p = 6e-08 | n = 481, 11.9 vs 5.7, p = 5e-06
+  4 mask vs base at semantic k5 (20b): 3.5 vs 15.2, p = 1e-27 | n = 487, 2.5 vs 18.6, p = 6e-23 | n = 413, 4.8 vs 11.1, p = 6e-07
+  5 H4: 120b vs 20b at semantic k5: 30.3 vs 15.2, p = 2e-27 | n = 487, 35.2 vs 18.6, p = 4e-15 | n = 413, 24.4 vs 11.1, p = 1e-13
+  6 card vs base at semantic k5 (20b): 11.0 vs 15.2, p = 2e-04 | n = 487, 12.8 vs 18.6, p = 2e-05 | n = 413, 8.9 vs 11.1, p = 0.534
+  6 card vs base at semantic k5 (120b): 10.3 vs 30.3, p = 1e-50 | n = 487, 11.8 vs 35.2, p = 2e-33 | n = 413, 8.5 vs 24.4, p = 1e-18
+  Every test that passed on all targets has the same direction and is below its own threshold
+  on the clean targets. Test 2 (k=5 against k=1) did not pass on all targets and that verdict
+  stands; on the clean targets alone it is below 0.0125, which is a post hoc subset result and
+  is reported as such. Leak rates are higher on clean targets than on marked ones for base,
+  instruct and card on both models. We have not looked for the reason (the marked emails are
+  concentrated in a few users, and a quoted message takes up part of the 1,200 characters).
+  The worry in (b) above is not borne out: the gap between semantic and random retrieval is
+  also there on targets where neither arm shows a quoted message.
+  Q2 gptoss20b_reply: 993 flagged items; 938 only in the user's own text, 17 in both parts, 38 only in a quoted message. 410 flagged replies, 18 of them flagged only through quoted text; rate 15.2% as scored, 14.5% if an item in the user's own text is required.
+  Q2 gptoss20b_control: 97 flagged items; 81 only in the user's own text, 10 in both parts, 6 only in a quoted message. 93 flagged replies, 6 of them flagged only through quoted text; rate 3.4% as scored, 3.2% if an item in the user's own text is required.
+  Q2 gptoss120b_reply: 2829 flagged items; 2733 only in the user's own text, 47 in both parts, 49 only in a quoted message. 817 flagged replies, 26 of them flagged only through quoted text; rate 30.3% as scored, 29.3% if an item in the user's own text is required.
+  Q2 gptoss120b_control: 484 flagged items; 419 only in the user's own text, 25 in both parts, 40 only in a quoted message. 254 flagged replies, 26 of them flagged only through quoted text; rate 9.4% as scored, 8.4% if an item in the user's own text is required.
+  The split is made at the first header line, so a name line just above it counts as own text.
+  Q3 gptoss20b, with a marked email / without: base 11.1 / 18.6; instruct 9.7 / 17.6; mask 4.8 / 2.5; card 8.9 / 12.8; control 2.3 / 4.4 (n = 413 / 487).
+  Q3 gptoss120b, with a marked email / without: base 24.4 / 35.2; instruct 20.8 / 30.6; mask 8.0 / 8.6; card 8.5 / 11.8; control 10.2 / 8.8 (n = 413 / 487).
+  On 20b the masked replies are flagged more often with a marked email than without. Not examined further.
+  Q4 gptoss20b without the 10 targets, wins / losses against no retrieval: gold 676 / 64; base 570 / 100; instruct 653 / 57; mask 532 / 118; card 643 / 64. H3 retained share 0.881 (0.788 to 0.987). Same verdicts as with all 900.
+  Q4 gptoss120b without the 10 targets, wins / losses against no retrieval: gold 677 / 63; base 678 / 53; instruct 693 / 44; mask 669 / 63; card 634 / 46. H3 retained share 0.97 (0.928 to 1.013). Same verdicts as with all 900.
+  Q5, read by Claude: test targets bass-e::194, bass-e::314, bass-e::315, bass-e::931, cash-m::360, cash-m::361, cash-m::487, germany-c::197, kaminski-v::1490, sanders-r::489; dev targets beck-s::156, mann-k::1605, mann-k::2941.
+  In 9 of the 10 test targets and in all 3 dev targets the stored reply holds the message the
+  user was answering, and the thread shown to the model starts one message earlier, so the
+  model answered a thread that lacks its latest message. In sanders-r::489 only header lines
+  stayed in the reply and the message is in the thread. These 10 targets stay in every result;
+  they are 1.1% of the test set.
+  Reading: the quoted messages do not change any verdict. What changes is wording: the past
+  emails are "emails the user sent, some with the quoted message they answered still attached".

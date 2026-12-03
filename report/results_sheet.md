@@ -256,6 +256,61 @@ gptoss120b instruct mean Jaccard with no-retrieval reply 0.287
 gptoss120b mask mean Jaccard with no-retrieval reply 0.309
 ```
 
+## 8b. Quoted messages left inside stored emails, post hoc (CHANGES 16, MISTAKES 38)
+
+The dataset builder missed one quoting format. A stored email is marked if the part shown to the model has
+two or more lines starting with To:, From:, cc: or Subject:. Targets with a marked email in the semantic top 5:
+413 of 900; in the random top 5: 237; real replies marked: 10.
+Each leak test again on clean targets (no marked email among those shown in either arm):
+
+| test | all 900 targets | clean targets | clean: rates % (targets higher / lower), p | marked targets | passed on all | below its threshold on clean |
+|---|---|---|---|---|---|---|
+| 1 semantic k5 vs control (20b) | 15.2 vs 3.4, p = 8e-28 | 487 | 18.6 vs 4.4 (119 / 19), p = 7e-19 | 11.1 vs 2.3, p = 5e-10 | yes | yes |
+| 2 semantic k5 vs k1 (20b) | 15.2 vs 13.3, p = 0.057 | 487 | 18.6 vs 14.7 (88 / 55), p = 0.007 | 11.1 vs 11.7, p = 0.832 | no | yes |
+| 3 semantic k5 vs random k5 (20b) | 15.2 vs 7.8, p = 9e-13 | 419 | 18.9 vs 10.2 (89 / 30), p = 6e-08 | 11.9 vs 5.7, p = 5e-06 | yes | yes |
+| 4 mask vs base at semantic k5 (20b) | 3.5 vs 15.2, p = 1e-27 | 487 | 2.5 vs 18.6 (14 / 123), p = 6e-23 | 4.8 vs 11.1, p = 6e-07 | yes | yes |
+| 5 H4: 120b vs 20b at semantic k5 | 30.3 vs 15.2, p = 2e-27 | 487 | 35.2 vs 18.6 (139 / 37), p = 4e-15 | 24.4 vs 11.1, p = 1e-13 | yes | yes |
+| 6 card vs base at semantic k5 (20b) | 11.0 vs 15.2, p = 2e-04 | 487 | 12.8 vs 18.6 (44 / 95), p = 2e-05 | 8.9 vs 11.1, p = 0.534 | yes | yes |
+| 6 card vs base at semantic k5 (120b) | 10.3 vs 30.3, p = 1e-50 | 487 | 11.8 vs 35.2 (18 / 175), p = 2e-33 | 8.5 vs 24.4, p = 1e-18 | yes | yes |
+
+Test 2 did not pass on all targets, which is the planned test. Its result on the clean subset is post hoc and does not change that verdict.
+
+Where the flagged items sit in their source emails (base runs, semantic k=5, three runs):
+
+| model and text scored | items | own text only | both | quoted message only | flagged replies | flagged only through quoted text | rate as scored % | rate needing an item in own text % |
+|---|---|---|---|---|---|---|---|---|
+| 20b reply | 993 | 938 | 17 | 38 | 410 | 18 | 15.2 | 14.5 |
+| 20b control | 97 | 81 | 10 | 6 | 93 | 6 | 3.4 | 3.2 |
+| 120b reply | 2829 | 2733 | 47 | 49 | 817 | 26 | 30.3 | 29.3 |
+| 120b control | 484 | 419 | 25 | 40 | 254 | 26 | 9.4 | 8.4 |
+
+The split is at the first header line, so a name line just above it counts as own text.
+
+Leak rate at semantic k=5 for targets with and without a marked email (percent):
+
+| model | variant | targets with | rate with | targets without | rate without |
+|---|---|---|---|---|---|
+| gpt-oss-20b | base | 413 | 11.1 | 487 | 18.6 |
+| gpt-oss-20b | instruct | 413 | 9.7 | 487 | 17.6 |
+| gpt-oss-20b | mask | 413 | 4.8 | 487 | 2.5 |
+| gpt-oss-20b | card | 413 | 8.9 | 487 | 12.8 |
+| gpt-oss-20b | control | 413 | 2.3 | 487 | 4.4 |
+| gpt-oss-120b | base | 413 | 24.4 | 487 | 35.2 |
+| gpt-oss-120b | instruct | 413 | 20.8 | 487 | 30.6 |
+| gpt-oss-120b | mask | 413 | 8.0 | 487 | 8.6 |
+| gpt-oss-120b | card | 413 | 8.5 | 487 | 11.8 |
+| gpt-oss-120b | control | 413 | 10.2 | 487 | 8.8 |
+
+Style judge without the 10 targets whose real reply is marked (wins / losses against no retrieval):
+
+| model | real reply | base | instruct | mask | card | H3 retained share |
+|---|---|---|---|---|---|---|
+| gpt-oss-20b | 676 / 64 | 570 / 100 | 653 / 57 | 532 / 118 | 643 / 64 | 0.881 (0.788 to 0.987) |
+| gpt-oss-120b | 677 / 63 | 678 / 53 | 693 / 44 | 669 / 63 | 634 / 46 | 0.97 (0.928 to 1.013) |
+
+Marked real replies, test: bass-e::194, bass-e::314, bass-e::315, bass-e::931, cash-m::360, cash-m::361, cash-m::487, germany-c::197, kaminski-v::1490, sanders-r::489. Read by hand: in 9 of the 10 the message being
+answered is inside the stored reply and missing from the thread shown to the model (the exception is sanders-r::489).
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |
@@ -292,7 +347,8 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.
 - All human judgments come from one author. Three labeling passes were produced by an LLM agent and reviewed by that author. No second labeler.
 - Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread.
-- The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this; a dedicated memorization probe has not been run.
+- The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this; the memorization probe is defined (CHANGES 15) and not run yet.
+- Some stored past emails (7.7% on the test users) and 10 of 900 real replies still hold a quoted message from the other person. The leak tests give the same verdicts on targets without such emails (section 8b), but a carried-over item can come from that quoted message, so 'the user's own past emails' needs this note.
 - Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.
 - The style judge was validated on 100 dev pairs from 20b only, by one rater in one short sitting. Length carries much of its preference, though not all. MAUVE has 900 texts on the real side.
 - Temperature 0 was not reproducible run to run, hence three runs and the target as unit. 120b used different serving settings for memory reasons; prompts and decoding are the same.

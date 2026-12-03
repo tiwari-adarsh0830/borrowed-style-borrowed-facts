@@ -1,52 +1,167 @@
 # Borrowed Style, Borrowed Facts
 
-DS-GA 1011 (Fundamentals of NLP, Fall 2026) final project. Adarsh Tiwari (at7095),
-Sheetal Sood (ss21040). Final report due Dec 14, 2026, 11:59pm.
+Cross-thread leakage in retrieval-personalized email replies.
+DS-GA 1011 (Fundamentals of NLP, Fall 2026) final project. Adarsh Tiwari (at7095) and
+Sheetal Sood (ss21040). Final report due Dec 14, 2026, 11:59pm, no slip days.
 
-When an LLM drafts an email reply from a user's retrieved past emails, how much does it
-gain in style, how often does it copy facts from unrelated threads, why, and what fixes
-it? Hypotheses: `prereg/hypotheses.md`. Plan: "Project Plan v2" in the NLP Drive folder.
+When a model drafts an email reply and is shown some of the user's past emails, the reply can
+sound more like the user. It can also pick up names, numbers and dates from those past emails
+that have nothing to do with the new thread. We measure both on Enron reply pairs with
+gpt-oss-20b and gpt-oss-120b, and test three fixes.
 
-**Start every session by reading `PROGRESS.md` and `MISTAKES.md`.**
+Last updated: Dec 3, 2026.
+
+## Where to look first
+
+| File | What it is |
+|---|---|
+| `PROGRESS.md` | Running log. The last section, "Next: start here", is the current state and next step. |
+| `MISTAKES.md` | Every mistake made so far (38) and the rule that came out of it. Read before changing anything. |
+| `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
+| `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
+| `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
+| `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
+| `prereg/CHANGES.md` | Everything decided after the freeze, in 16 dated sections. Each measure is defined there before its data exists. |
+
+## Status
+
+Done on the test set (15 users, 900 targets, three runs per variant and model):
+
+- Leak rates for no retrieval and for random, same-recipient and semantic retrieval at k = 1, 3, 5.
+- Four variants on both models: base, instruct, mask, style card.
+- Six leak tests, three detector audits, a reading check of the masking fix.
+- Style: an LLM judge checked against human ratings, MAUVE, and a form metric that showed nothing.
+- Faithfulness with MiniCheck, one sampling run per model, robustness checks.
+- A check for quoted messages that the dataset builder left inside stored emails (MISTAKES 38).
+
+Verdicts so far: retrieval raises leakage (H1) and style match; similar emails leak more than
+random ones (H2); the style gain survives masking (H3); the larger model leaks more, not less
+(H4 contradicted). Growth of leakage with k did not pass its test on the smaller model.
+
+Open: the memorization probe (built, smoke run pending), leak types and example replies, the
+second email dataset, a second human labeler, the two stretch goals, the report. See
+`report/plan.md`.
 
 ## Layout
 
 ```
 final_project/
-  README.md  PROGRESS.md  MISTAKES.md     read these first
-  prereg/hypotheses.md                    frozen before step 2 runs
+  README.md  PROGRESS.md  MISTAKES.md
+  prereg/
+    hypotheses.md             frozen hypotheses
+    CHANGES.md                everything defined after the freeze
+    memprobe_set.json         emails used by the memorization probe (ids and checksums, no text)
+    memprobe_control.jsonl    20 public-domain control passages for the probe
   src/emailleak/
-    enron.py        maildir -> (incoming thread, reply) pairs
-    retrieval.py    none / random / semantic / same_recipient, nested k
-    leakage.py      leakage detector (spaCy NER + regex)
-    prompts.py      prompts for base / instruct (F1) / mask (F2a); harmony final-channel parser
-  scripts/
-    download_enron.sh   get the CMU Enron corpus into data/raw/
-    build_dataset.py    step 1: targets, retrieval sets, pool texts, stats
-    human_baseline.py   detector on the human replies (reference rate)
-    generate.py         vLLM generation (or --dry_run prompts only)
-    score_leakage.py    leak rates per condition
-  hpc/
-    setup_env.sh        one-time cluster env (vLLM, spaCy) + gpt-oss weights
-    gen_gptoss20b.sbatch  step 2 job (NYU Cloud Bursting, 2x A100 40GB)
-  tests/              pytest
-  results/            small summaries (committed); big generation files ignored
-  report/             final ACL paper (start from proposal/)
-  proposal/           submitted proposal (Nov 4)
-  data/               ignored by git (raw Enron, processed jsonl)
+    enron.py                  maildir -> (incoming thread, reply) pairs
+    retrieval.py              none / random / semantic / same-recipient, nested k
+    prompts.py                prompts for base, instruct, mask, card; parser for the model's final answer
+    leakage.py                leak detector (spaCy NER + regexes), frozen at commit 41e1983
+    memprobe.py               definitions for the memorization probe
+  scripts/                    one script per step, listed below
+  hpc/                        cluster setup and job files
+  tests/                      pytest (detector, prompts, probe)
+  results/
+    summaries/                small result files, committed; the results sheet reads these
+    labels/                   labeling sheets, keys and filled labels, committed
+    style_judge/              validation pairs, ratings and key, committed
+    human_baseline/           detector on the real replies
+    gen/ gen_sample/ minicheck/ mauve/ probe/ style/    job outputs, NOT in git
+  report/                     plan, audit, results sheet (the paper itself is not started)
+  proposal/                   submitted proposal (Nov 4)
+  data/                       NOT in git (raw Enron, processed jsonl)
 ```
 
-## Reproduce step 1
+## Scripts
+
+Data and generation
+
+| Script | What it does |
+|---|---|
+| `download_enron.sh` | Gets the CMU Enron corpus into `data/raw/`. |
+| `build_dataset.py` | Builds targets, retrieval lists and pool texts (seed 20261126). |
+| `generate.py` | Writes replies with vLLM for every condition and variant, or prompts only with `--dry_run`. |
+| `score_leakage.py` | Runs the detector on a generation file; leak and control rate per condition. |
+| `human_baseline.py` | Runs the detector on the real replies. |
+
+Tests and breakdowns (all read saved files)
+
+| Script | CHANGES section | Output in `results/summaries/` |
+|---|---|---|
+| `stats_multirun.py` | 3 | `test_multirun_stats.json` (tests 1 to 4) |
+| `stats_h4.py` | 8 | `test_h4_*_stats.json` (120b against 20b) |
+| `stats_fixes.py` | 3, 10 | `test_fixes_stats.json` (all variants side by side) |
+| `sensitivity_ownname.py` | 6 | `test_sensitivity_ownname.json` |
+| `leak_breakdown.py`, `extra_checks.py`, `robustness_checks.py` | 9 | `test_base_leak_breakdown.json`, `test_extra_checks.json`, `test_robustness.txt` |
+| `score_cards.py` | 10 | `test_card_*` (do the style cards pass facts through) |
+| `stats_sampling.py` | 11 | `test_sampling_stats.json` |
+| `quoted_checks.py` | 16 | `test_quoted_checks.json` |
+| `stats.py`, `compare_variants.py` | 1 to 3 | dev-set files (single-run McNemar) |
+
+Detector audits and human checks
+
+| Script | What it does |
+|---|---|
+| `make_label_sheet.py`, `audit_detector.py`, `eval_detector.py` | Build an audit sheet; precision and miss rate from the filled sheet. |
+| `make_mask_check_sheet.py`, `mask_check.py` | Blind reading check of the masking fix (section 9). |
+
+Style, faithfulness, memorization
+
+| Script | CHANGES section | What it does |
+|---|---|---|
+| `style_metric.py`, `stats_style.py` | 7 | Form metric and its two tests (not passed). |
+| `make_style_pairs.py`, `judge_style.py`, `validate_judge.py`, `stats_judge.py`, `judge_length_check.py` | 13 | LLM style judge: pairs, judging, human check, test-set results, length check. |
+| `mauve_run.py` | 14 | MAUVE between real replies and model replies. |
+| `score_minicheck.py`, `validate_minicheck.py`, `stats_faithfulness.py` | 12 | MiniCheck: failed validation as a carry-over measure; faithfulness against the thread. |
+| `make_memprobe_set.py`, `make_memprobe_control.py`, `memprobe.py`, `score_memprobe.py` | 15 | Memorization probe: emails, control passages, generation, scoring. |
+| `make_results_sheet.py` | | Rebuilds `report/results_sheet.md`. |
+
+## Running it
+
+Local (Mac, CPU): data, retrieval, detector, every analysis script, tests.
 
 ```bash
-./setup_local.sh                 # .venv with torch, sentence-transformers, spaCy; runs tests
+./setup_local.sh                 # .venv with torch, sentence-transformers, spaCy; runs the tests
 source .venv/bin/activate
-./scripts/download_enron.sh      # ~423 MB
-python scripts/build_dataset.py --maildir data/raw/maildir   # ~5 min on CPU
-python scripts/human_baseline.py --split dev
-python scripts/generate.py --split dev --dry_run --limit 5    # check prompts
+./scripts/download_enron.sh
+python scripts/build_dataset.py --maildir data/raw/maildir
+python scripts/generate.py --split dev --dry_run --limit 5    # look at prompts without a GPU
+python scripts/make_results_sheet.py                          # rebuild the results sheet
 ```
 
-Step 1 outputs (seed 20261126): 20 users with the most reply pairs; 5 dev users
-(300 targets), 15 test users (900 targets); per target the top-5 past emails for
-random, semantic (all-MiniLM-L6-v2) and same-recipient retrieval.
+Cluster: NYU HPC Cloud Bursting (not Torch), account `ds_ga_1011-2026fa`, partition
+`c24m170-a100-2` (two A100 40GB). One-time setup: `hpc/setup_env.sh` (vLLM, spaCy, weights) and
+`hpc/setup_minicheck.sh` (separate environment for MiniCheck and MAUVE). Jobs are submitted
+from the repo root, always with `--export`:
+
+| Job file | Runs |
+|---|---|
+| `gen_gptoss20b.sbatch`, `gen_gptoss120b.sbatch` | generation and leak scoring (`SPLIT`, `VARIANT`, `REASONING`, `TAG`, `TEMP`) |
+| `judge_120b.sbatch` | style judge (`PAIRS`) |
+| `minicheck.sbatch` | MiniCheck scoring |
+| `mauve.sbatch` | MAUVE |
+| `memprobe.sbatch` | memorization probe (`MODEL`, `SPLIT`, `LIMIT`) |
+
+Settings of every main run: vLLM chat call, reasoning effort low, temperature 0, at most 2,048
+output tokens, no retry, three runs per variant and model. Temperature 0 was not reproducible
+run to run, so the target is the unit and tests use counts over three runs.
+
+## Rules this repo follows
+
+- The hypotheses are frozen. Anything new is written into `prereg/CHANGES.md` and committed
+  before its data exists. Checks added after results were seen are labelled post hoc.
+- The detector is frozen. Known false alarms are handled by a separate sensitivity analysis.
+- Dev users (5) were used to build things; test users (15) were run once per design.
+- Every folder a cluster job writes into is ignored by git. Only `results/summaries/`,
+  `results/labels/` and the style-judge validation files are committed.
+- A number goes into a log only after the command that produced it has run.
+- Labels: one author did the dev audit and the style ratings. Three labeling passes (20b test
+  audit, masking check, 120b audit) were produced by an LLM agent and reviewed by that author.
+  There is no second human labeler yet.
+
+## Use of AI tools
+
+The code, job files and analysis scripts in this repo were written with Claude (Anthropic),
+working with Adarsh, who ran every job and made the commits. Three labeling passes were
+produced by an LLM agent and reviewed by an author, as stated above. The report text is
+written by the authors.

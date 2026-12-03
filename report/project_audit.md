@@ -1,4 +1,4 @@
-# Project audit, plain version (updated Dec 3)
+# Project audit, plain version (updated Dec 3, afternoon)
 
 This replaces the Dec 2 audit. It says what we promised, what we did, what the results are, and where the project is still weak. Numbers come from the files in `results/summaries/`.
 
@@ -29,8 +29,10 @@ When a model writes an email reply and we show it some of the user's past emails
 
 - **The detector is imperfect.** On the test set about one flag in three is wrong. Almost all of those are the user's own nickname in the sign-off ("Jim" for James). We did not change the detector after freezing it. We report the numbers as scored and again with those items removed. The conclusions are the same both ways.
 - **The masking result is partly built in.** The tool that hides names in the past emails and the tool that looks for names in the reply are the same tool. So masking removes exactly what the detector can see. A separate check by reading 90 replies suggests that many masked replies still carry over phrases and signature layouts that the detector misses. That check was labeled by an AI agent and reviewed by one author.
-- **The larger model was never audited.** We measured the detector's accuracy only on the smaller model's replies.
-- **All human judgments come from one person.** There is no second labeler, so we cannot report agreement between two people.
+- **The audit of the larger model was not a blind human pass.** The detector was checked on 100 replies of each model. Precision is about two in three on both (0.68 and 0.66). The two test-set sheets were labeled by an AI agent and reviewed by one author.
+- **Some past emails are not only the user's own words.** The dataset builder missed one quoting format, so 7.7% of the stored past emails still have the other person's message attached, and so do 10 of the 900 real replies. We found this on Dec 3, after every run. We reran the leak tests on the targets that see no such email and every verdict is the same. Almost all flagged items (over 96%) sit in the user's own text. The report must describe the past emails accurately.
+- **No memorization test yet.** The models know some Enron facts. A probe is built and has not been run.
+- **All human judgments come from one person.** There is no second labeler, so we cannot report agreement between two people. Three of the labeling passes were done by an AI agent and reviewed by that person.
 - **"Carried over" is not the same as "wrong".** We show that details move from past emails into replies. We do not show that those details are false for the new thread.
 - **Two measures we tried did not work.** A fact-checking model could not tell carried-over sentences from ordinary ones, so we do not use it for that. A simple style score based on length and punctuation was too coarse and disagreed with the judge.
 
@@ -39,7 +41,7 @@ When a model writes an email reply and we show it some of the user's past emails
 | Promised | Status |
 |---|---|
 | Leak rate against a no-retrieval baseline, three retrieval types, 1, 3 and 5 emails | Done |
-| Detector accuracy from hand labels | Done for the smaller model |
+| Detector accuracy from hand labels | Done for both models (test sheets agent-labeled, reviewed) |
 | Stated hypotheses with a surprising outcome for each | Done |
 | A fix | Done: instruction, masking, style description |
 | Both model sizes | Done |
@@ -47,12 +49,12 @@ When a model writes an email reply and we show it some of the user's past emails
 | Faithfulness with MiniCheck | Done: no difference between conditions |
 | Style judged by a model and checked against our own ratings | Done |
 | Breakdown by type of detail, how common it is, and recipient | Done |
-| MAUVE | Defined, not yet run |
-| Memorization check | First look only |
+| MAUVE | Done: every variant is closer to real replies than no retrieval |
+| Memorization check | Probe built and defined, not yet run |
 | Types of leak counted in a sample | Not done |
 | Example replies for each finding | Not done |
 | Second human labeler | Not done |
-| Audit of the larger model | Not done |
+| Audit of the larger model | Done (agent-labeled, reviewed) |
 | Repeat on a second email dataset | Not done, data not yet inspected |
 | Stretch goals: per-user fine-tuning, a decoding or training fix | Not done |
 
@@ -62,11 +64,13 @@ When a model writes an email reply and we show it some of the user's past emails
 - "Leak rates are a lower bound." True on the development users, false on the test users.
 - "Masking fixes leakage." It removes named details. What it leaves behind is not measured by the detector.
 - "Larger models leak more." We tested one pair of models from one family.
+- "The user's own past emails" without the note on quoted messages.
+- "More past emails do not add leakage." The planned test did not pass on the smaller model; on the targets without quoted messages the rate does rise (14.7% to 18.6%), but that is a subset we looked at afterwards.
 - "Leak" without explanation. Say what was measured: a detail from another email that is not in the thread and that the real author did not use.
 
 ## What the handout asks for that is still missing
 
 - Example replies and a short account of the kinds of error, with reasons.
 - An explanation of why the larger model carries over more.
-- A clear statement of how AI tools were used: the code and analysis scripts were written with Claude, and two labeling passes were produced by an AI agent and reviewed by an author.
+- A clear statement of how AI tools were used: the code and analysis scripts were written with Claude, and three labeling passes were produced by an AI agent and reviewed by an author.
 - Equal contribution from both partners.

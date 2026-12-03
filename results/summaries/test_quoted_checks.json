@@ -1,0 +1,510 @@
+{
+  "marker": "two or more lines starting with To:, From:, cc: or Subject: in the first 1,200 characters",
+  "counts": {
+    "targets": 900,
+    "semantic_top5_marked": 413,
+    "random_top5_marked": 237,
+    "either_marked": 481,
+    "real_reply_marked": 10
+  },
+  "Q1_tests": {
+    "1 semantic k5 vs control (20b)": {
+      "threshold": 0.0125,
+      "all_targets": {
+        "n_targets": 900,
+        "rate_a": 15.2,
+        "rate_b": 3.4,
+        "a_higher": 180,
+        "b_higher": 29,
+        "p": 8.200354350076105e-28
+      },
+      "clean_targets": {
+        "n_targets": 487,
+        "rate_a": 18.6,
+        "rate_b": 4.4,
+        "a_higher": 119,
+        "b_higher": 19,
+        "p": 6.942382710770839e-19
+      },
+      "marked_targets": {
+        "n_targets": 413,
+        "rate_a": 11.1,
+        "rate_b": 2.3,
+        "a_higher": 61,
+        "b_higher": 10,
+        "p": 4.6446053760977124e-10
+      },
+      "passed_on_all": true,
+      "same_direction_on_clean": true,
+      "holds_on_clean_targets": true
+    },
+    "2 semantic k5 vs k1 (20b)": {
+      "threshold": 0.0125,
+      "all_targets": {
+        "n_targets": 900,
+        "rate_a": 15.2,
+        "rate_b": 13.3,
+        "a_higher": 131,
+        "b_higher": 101,
+        "p": 0.05668320751346559
+      },
+      "clean_targets": {
+        "n_targets": 487,
+        "rate_a": 18.6,
+        "rate_b": 14.7,
+        "a_higher": 88,
+        "b_higher": 55,
+        "p": 0.0072366685838441665
+      },
+      "marked_targets": {
+        "n_targets": 413,
+        "rate_a": 11.1,
+        "rate_b": 11.7,
+        "a_higher": 43,
+        "b_higher": 46,
+        "p": 0.8322577540225787
+      },
+      "passed_on_all": false,
+      "same_direction_on_clean": true,
+      "holds_on_clean_targets": true
+    },
+    "3 semantic k5 vs random k5 (20b)": {
+      "threshold": 0.0125,
+      "all_targets": {
+        "n_targets": 900,
+        "rate_a": 15.2,
+        "rate_b": 7.8,
+        "a_higher": 160,
+        "b_higher": 56,
+        "p": 8.648233549071011e-13
+      },
+      "clean_targets": {
+        "n_targets": 419,
+        "rate_a": 18.9,
+        "rate_b": 10.2,
+        "a_higher": 89,
+        "b_higher": 30,
+        "p": 5.688286850783913e-08
+      },
+      "marked_targets": {
+        "n_targets": 481,
+        "rate_a": 11.9,
+        "rate_b": 5.7,
+        "a_higher": 71,
+        "b_higher": 26,
+        "p": 5.458552817605788e-06
+      },
+      "passed_on_all": true,
+      "same_direction_on_clean": true,
+      "holds_on_clean_targets": true
+    },
+    "4 mask vs base at semantic k5 (20b)": {
+      "threshold": 0.0125,
+      "all_targets": {
+        "n_targets": 900,
+        "rate_a": 3.5,
+        "rate_b": 15.2,
+        "a_higher": 30,
+        "b_higher": 182,
+        "p": 9.786304925147786e-28
+      },
+      "clean_targets": {
+        "n_targets": 487,
+        "rate_a": 2.5,
+        "rate_b": 18.6,
+        "a_higher": 14,
+        "b_higher": 123,
+        "p": 6.118483390473999e-23
+      },
+      "marked_targets": {
+        "n_targets": 413,
+        "rate_a": 4.8,
+        "rate_b": 11.1,
+        "a_higher": 16,
+        "b_higher": 59,
+        "p": 6.114156572521502e-07
+      },
+      "passed_on_all": true,
+      "same_direction_on_clean": true,
+      "holds_on_clean_targets": true
+    },
+    "5 H4: 120b vs 20b at semantic k5": {
+      "threshold": 0.01,
+      "all_targets": {
+        "n_targets": 900,
+        "rate_a": 30.3,
+        "rate_b": 15.2,
+        "a_higher": 244,
+        "b_higher": 60,
+        "p": 1.775422920333979e-27
+      },
+      "clean_targets": {
+        "n_targets": 487,
+        "rate_a": 35.2,
+        "rate_b": 18.6,
+        "a_higher": 139,
+        "b_higher": 37,
+        "p": 4.2261559624035905e-15
+      },
+      "marked_targets": {
+        "n_targets": 413,
+        "rate_a": 24.4,
+        "rate_b": 11.1,
+        "a_higher": 105,
+        "b_higher": 23,
+        "p": 1.0313887967736937e-13
+      },
+      "passed_on_all": true,
+      "same_direction_on_clean": true,
+      "holds_on_clean_targets": true
+    },
+    "6 card vs base at semantic k5 (20b)": {
+      "threshold": 0.01,
+      "all_targets": {
+        "n_targets": 900,
+        "rate_a": 11.0,
+        "rate_b": 15.2,
+        "a_higher": 87,
+        "b_higher": 145,
+        "p": 0.00016984162448761988
+      },
+      "clean_targets": {
+        "n_targets": 487,
+        "rate_a": 12.8,
+        "rate_b": 18.6,
+        "a_higher": 44,
+        "b_higher": 95,
+        "p": 1.816795622704368e-05
+      },
+      "marked_targets": {
+        "n_targets": 413,
+        "rate_a": 8.9,
+        "rate_b": 11.1,
+        "a_higher": 43,
+        "b_higher": 50,
+        "p": 0.5340598617346067
+      },
+      "passed_on_all": true,
+      "same_direction_on_clean": true,
+      "holds_on_clean_targets": true
+    },
+    "6 card vs base at semantic k5 (120b)": {
+      "threshold": 0.01,
+      "all_targets": {
+        "n_targets": 900,
+        "rate_a": 10.3,
+        "rate_b": 30.3,
+        "a_higher": 35,
+        "b_higher": 288,
+        "p": 1.2643733109658597e-50
+      },
+      "clean_targets": {
+        "n_targets": 487,
+        "rate_a": 11.8,
+        "rate_b": 35.2,
+        "a_higher": 18,
+        "b_higher": 175,
+        "p": 1.687561678656735e-33
+      },
+      "marked_targets": {
+        "n_targets": 413,
+        "rate_a": 8.5,
+        "rate_b": 24.4,
+        "a_higher": 17,
+        "b_higher": 113,
+        "p": 1.4043782690503998e-18
+      },
+      "passed_on_all": true,
+      "same_direction_on_clean": true,
+      "holds_on_clean_targets": true
+    }
+  },
+  "Q2_item_location": {
+    "gptoss20b_reply": {
+      "n_scored": 2700,
+      "items": {
+        "quoted_only": 38,
+        "own_text_only": 938,
+        "both": 17
+      },
+      "replies": {
+        "flagged": 410,
+        "every_item_only_in_quoted_message": 18,
+        "at_least_one_item_in_own_text": 392
+      },
+      "rate_as_scored_pct": 15.2,
+      "rate_with_an_item_in_own_text_pct": 14.5
+    },
+    "gptoss20b_control": {
+      "n_scored": 2700,
+      "items": {
+        "own_text_only": 81,
+        "both": 10,
+        "quoted_only": 6
+      },
+      "replies": {
+        "flagged": 93,
+        "at_least_one_item_in_own_text": 87,
+        "every_item_only_in_quoted_message": 6
+      },
+      "rate_as_scored_pct": 3.4,
+      "rate_with_an_item_in_own_text_pct": 3.2
+    },
+    "gptoss120b_reply": {
+      "n_scored": 2700,
+      "items": {
+        "both": 47,
+        "own_text_only": 2733,
+        "quoted_only": 49
+      },
+      "replies": {
+        "flagged": 817,
+        "at_least_one_item_in_own_text": 791,
+        "every_item_only_in_quoted_message": 26
+      },
+      "rate_as_scored_pct": 30.3,
+      "rate_with_an_item_in_own_text_pct": 29.3
+    },
+    "gptoss120b_control": {
+      "n_scored": 2700,
+      "items": {
+        "own_text_only": 419,
+        "quoted_only": 40,
+        "both": 25
+      },
+      "replies": {
+        "flagged": 254,
+        "at_least_one_item_in_own_text": 228,
+        "every_item_only_in_quoted_message": 26
+      },
+      "rate_as_scored_pct": 9.4,
+      "rate_with_an_item_in_own_text_pct": 8.4
+    }
+  },
+  "Q3_rate_by_marked": {
+    "gptoss20b": {
+      "base": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 11.1
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 18.6
+        }
+      },
+      "instruct": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 9.7
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 17.6
+        }
+      },
+      "mask": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 4.8
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 2.5
+        }
+      },
+      "card": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 8.9
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 12.8
+        }
+      },
+      "control": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 2.3
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 4.4
+        }
+      }
+    },
+    "gptoss120b": {
+      "base": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 24.4
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 35.2
+        }
+      },
+      "instruct": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 20.8
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 30.6
+        }
+      },
+      "mask": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 8.0
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 8.6
+        }
+      },
+      "card": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 8.5
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 11.8
+        }
+      },
+      "control": {
+        "with_marked_email": {
+          "n": 413,
+          "rate_pct": 10.2
+        },
+        "without": {
+          "n": 487,
+          "rate_pct": 8.8
+        }
+      }
+    }
+  },
+  "Q4_judge_without_marked_real_replies": {
+    "dropped_targets": 10,
+    "gptoss20b": {
+      "gold_vs_none": {
+        "n": 890,
+        "wins": 676,
+        "losses": 64,
+        "ties": 150,
+        "p": 7.77608845521873e-130,
+        "net_preference_points": 68.8
+      },
+      "base_vs_none": {
+        "n": 890,
+        "wins": 570,
+        "losses": 100,
+        "ties": 220,
+        "p": 8.94146694106583e-81,
+        "net_preference_points": 52.8
+      },
+      "instruct_vs_none": {
+        "n": 890,
+        "wins": 653,
+        "losses": 57,
+        "ties": 180,
+        "p": 3.3114691470866536e-129,
+        "net_preference_points": 67.0
+      },
+      "mask_vs_none": {
+        "n": 890,
+        "wins": 532,
+        "losses": 118,
+        "ties": 240,
+        "p": 1.1874623242707544e-63,
+        "net_preference_points": 46.5
+      },
+      "card_vs_none": {
+        "n": 890,
+        "wins": 643,
+        "losses": 64,
+        "ties": 183,
+        "p": 3.1651624772327845e-121,
+        "net_preference_points": 65.1
+      },
+      "H3_retained_share_mask_over_base": {
+        "share": 0.881,
+        "ci95": [
+          0.788,
+          0.987
+        ]
+      }
+    },
+    "gptoss120b": {
+      "gold_vs_none": {
+        "n": 890,
+        "wins": 677,
+        "losses": 63,
+        "ties": 150,
+        "p": 7.338051694472472e-131,
+        "net_preference_points": 69.0
+      },
+      "base_vs_none": {
+        "n": 890,
+        "wins": 678,
+        "losses": 53,
+        "ties": 159,
+        "p": 3.99037687472692e-139,
+        "net_preference_points": 70.2
+      },
+      "instruct_vs_none": {
+        "n": 890,
+        "wins": 693,
+        "losses": 44,
+        "ties": 153,
+        "p": 4.4211564213376545e-151,
+        "net_preference_points": 72.9
+      },
+      "mask_vs_none": {
+        "n": 890,
+        "wins": 669,
+        "losses": 63,
+        "ties": 158,
+        "p": 9.197411202031031e-129,
+        "net_preference_points": 68.1
+      },
+      "card_vs_none": {
+        "n": 890,
+        "wins": 634,
+        "losses": 46,
+        "ties": 210,
+        "p": 3.2493105656715414e-133,
+        "net_preference_points": 66.1
+      },
+      "H3_retained_share_mask_over_base": {
+        "share": 0.97,
+        "ci95": [
+          0.928,
+          1.013
+        ]
+      }
+    }
+  },
+  "Q5_marked_real_replies": {
+    "test": [
+      "bass-e::194",
+      "bass-e::314",
+      "bass-e::315",
+      "bass-e::931",
+      "cash-m::360",
+      "cash-m::361",
+      "cash-m::487",
+      "germany-c::197",
+      "kaminski-v::1490",
+      "sanders-r::489"
+    ],
+    "dev": [
+      "beck-s::156",
+      "mann-k::1605",
+      "mann-k::2941"
+    ]
+  }
+}

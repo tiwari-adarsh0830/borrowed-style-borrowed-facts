@@ -198,6 +198,54 @@ w("```")
 L.extend(open("results/summaries/test_robustness.txt").read().rstrip("\n").split("\n"))
 w("```")
 w("")
+w("## 8b. Quoted messages left inside stored emails, post hoc (CHANGES 16, MISTAKES 38)")
+w("")
+Q = S("test_quoted_checks")
+c = Q["counts"]
+w(f"The dataset builder missed one quoting format. A stored email is marked if the part shown to the model has")
+w(f"two or more lines starting with To:, From:, cc: or Subject:. Targets with a marked email in the semantic top 5:")
+w(f"{c['semantic_top5_marked']} of {c['targets']}; in the random top 5: {c['random_top5_marked']}; real replies marked: {c['real_reply_marked']}.")
+w("Each leak test again on clean targets (no marked email among those shown in either arm):")
+w("")
+rows = []
+for name, t in Q["Q1_tests"].items():
+    f, cl, d = t["all_targets"], t["clean_targets"], t["marked_targets"]
+    rows.append([name, f'{f["rate_a"]} vs {f["rate_b"]}, p = {pv(f["p"])}', cl["n_targets"],
+                 f'{cl["rate_a"]} vs {cl["rate_b"]} ({cl["a_higher"]} / {cl["b_higher"]}), p = {pv(cl["p"])}',
+                 f'{d["rate_a"]} vs {d["rate_b"]}, p = {pv(d["p"])}', "yes" if t["passed_on_all"] else "no",
+                 "yes" if t["same_direction_on_clean"] and cl["p"] < t["threshold"] else "no"])
+table(["test", "all 900 targets", "clean targets", "clean: rates % (targets higher / lower), p", "marked targets", "passed on all", "below its threshold on clean"], rows)
+w("Test 2 did not pass on all targets, which is the planned test. Its result on the clean subset is post hoc and does not change that verdict.")
+w("")
+w("Where the flagged items sit in their source emails (base runs, semantic k=5, three runs):")
+w("")
+rows = []
+for key, v in Q["Q2_item_location"].items():
+    it, rp = v["items"], v["replies"]
+    rows.append([key.replace("gptoss", "").replace("_", " "), sum(it.values()), it.get("own_text_only", 0), it.get("both", 0), it.get("quoted_only", 0),
+                 rp["flagged"], rp.get("every_item_only_in_quoted_message", 0), v["rate_as_scored_pct"], v["rate_with_an_item_in_own_text_pct"]])
+table(["model and text scored", "items", "own text only", "both", "quoted message only", "flagged replies", "flagged only through quoted text", "rate as scored %", "rate needing an item in own text %"], rows)
+w("The split is at the first header line, so a name line just above it counts as own text.")
+w("")
+w("Leak rate at semantic k=5 for targets with and without a marked email (percent):")
+w("")
+rows = []
+for m, name in MODELS:
+    for v, x in Q["Q3_rate_by_marked"][m].items():
+        rows.append([name, v, x["with_marked_email"]["n"], x["with_marked_email"]["rate_pct"], x["without"]["n"], x["without"]["rate_pct"]])
+table(["model", "variant", "targets with", "rate with", "targets without", "rate without"], rows)
+w(f"Style judge without the {Q['Q4_judge_without_marked_real_replies']['dropped_targets']} targets whose real reply is marked (wins / losses against no retrieval):")
+w("")
+rows = []
+for m, name in MODELS:
+    v = Q["Q4_judge_without_marked_real_replies"][m]
+    h = v["H3_retained_share_mask_over_base"]
+    rows.append([name] + [f'{v[k]["wins"]} / {v[k]["losses"]}' for k in ("gold_vs_none", "base_vs_none", "instruct_vs_none", "mask_vs_none", "card_vs_none")]
+                + [f'{h["share"]} ({h["ci95"][0]} to {h["ci95"][1]})'])
+table(["model", "real reply", "base", "instruct", "mask", "card", "H3 retained share"], rows)
+w("Marked real replies, test: " + ", ".join(Q["Q5_marked_real_replies"]["test"]) + ". Read by hand: in 9 of the 10 the message being")
+w("answered is inside the stored reply and missing from the thread shown to the model (the exception is sanders-r::489).")
+w("")
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
@@ -236,7 +284,8 @@ for x in [
     "The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.",
     "All human judgments come from one author. Three labeling passes were produced by an LLM agent and reviewed by that author. No second labeler.",
     "Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread.",
-    "The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this; a dedicated memorization probe has not been run.",
+    "The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this; the memorization probe is defined (CHANGES 15) and not run yet.",
+    "Some stored past emails (7.7% on the test users) and 10 of 900 real replies still hold a quoted message from the other person. The leak tests give the same verdicts on targets without such emails (section 8b), but a carried-over item can come from that quoted message, so 'the user's own past emails' needs this note.",
     "Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.",
     "The style judge was validated on 100 dev pairs from 20b only, by one rater in one short sitting. Length carries much of its preference, though not all. MAUVE has 900 texts on the real side.",
     "Temperature 0 was not reproducible run to run, hence three runs and the target as unit. 120b used different serving settings for memory reasons; prompts and decoding are the same.",

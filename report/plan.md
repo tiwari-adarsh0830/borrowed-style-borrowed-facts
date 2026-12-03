@@ -1,4 +1,4 @@
-# Plan from Dec 2 to submission
+# Plan to submission (written Dec 2, states updated Dec 3)
 
 Rule set by Adarsh on Dec 2: nothing promised in the proposal or asked for by Greg is dropped.
 Every result is validated and explainable. Each new measurement is defined in
@@ -8,30 +8,30 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 
 ## Part 1. Commitments and how each gets closed
 
-| # | Commitment | Source | State on Dec 2 | What closes it | Who |
+| # | Commitment | Source | State on Dec 3 | What is left | Who |
 |---|---|---|---|---|---|
-| 1 | Leakage vs no-retrieval, all conditions, k sweep | Proposal | Done | Intervals added to the sheet | C |
-| 2 | Detector precision and recall from hand labels | Proposal | 20b done | Audit of 120b replies (100 items) | A labels |
-| 3 | A second human labeler | Audit | Missing | S labels the 100-item test sheet; agreement reported | S |
-| 4 | Fix: masking | Greg, Plan v2 | Done, unvalidated | Blind check, 90 items, CHANGES section 9 | A labels |
-| 5 | Fix: instruction | Plan v2 | Done | Nothing more | |
-| 6 | Fix: style card (F2b) | Plan v2 core | Not built | Build, 3 runs x 2 models, same tests | C builds, A runs |
-| 7 | Fixes scored on leakage, style and genericness together | Plan v2 | Partly | One table once 6, 9, 10 exist | C |
-| 8 | Faithfulness with MiniCheck | Proposal | Not done | Score every saved reply against its thread | C builds, A runs |
-| 9 | Style: LLM judge checked on about 100 own ratings | Proposal | Not done | A rates 100 pairs, judge validated, then run | A rates |
-| 10 | Style: MAUVE | Proposal | Not done | Model replies vs real replies per condition | C builds, A runs |
-| 11 | One nucleus-sampling run | Proposal | Not done | One base run per model | A runs |
-| 12 | Memorization check | Proposal | Defined Dec 3 (CHANGES section 15), not run | Prefix-completion probe on 1,684 test-user emails with a positive control; smoke run on dev first | C built, A runs |
-| 13 | Repeat on Panza's "David" emails | Proposal | Not done | Depends on what that data contains, not yet checked | C checks first |
-| 14 | Breakdown by entity type, frequency, recipient | Proposal | Done today | In the sheet | C |
-| 15 | Leak types counted in a random sample | Proposal | Not done | A types the true leaks found in the audits | A labels |
+| 1 | Leakage vs no-retrieval, all conditions, k sweep | Proposal | Done | Nothing | |
+| 2 | Detector precision and recall from hand labels | Proposal | Done on dev (20b) and on test for both models. The two test sheets were labeled by an LLM agent and reviewed by A | Nothing, beyond item 3 | |
+| 3 | A second human labeler | Audit | Open. Blank sheet is ready: `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv` | S labels the 100 items; agreement reported | S |
+| 4 | Fix: masking | Greg, Plan v2 | Done, with the reading check (CHANGES 9; agent-labeled, reviewed by A) | Nothing | |
+| 5 | Fix: instruction | Plan v2 | Done | Nothing | |
+| 6 | Fix: style card (F2b) | Plan v2 core | Done: 3 runs x 2 models, test 6, card pass-through check (CHANGES 10) | Nothing | |
+| 7 | Fixes scored on leakage, style and genericness together | Plan v2 | Leakage, style (judge, MAUVE), faithfulness and length exist per variant in the results sheet. Genericness (word overlap with the same model's no-retrieval reply, post hoc, in the robustness checks) exists for base, instruct and mask, not for the style card. No single table yet | Add the style card to the genericness check and build one table | C |
+| 8 | Faithfulness with MiniCheck | Proposal | Done (CHANGES 12). As a carry-over measure it failed validation; faithfulness against the thread is reported | Nothing | |
+| 9 | Style: LLM judge checked on about 100 own ratings | Proposal | Done (CHANGES 13). Validated on 100 pairs rated by A, then run on the test set | Nothing | |
+| 10 | Style: MAUVE | Proposal | Done (CHANGES 14) | Nothing | |
+| 11 | One nucleus-sampling run | Proposal | Done, one per model (CHANGES 11) | Nothing | |
+| 12 | Memorization check | Proposal | Probe built and committed (CHANGES 15). Smoke jobs submitted Dec 3 | Read the control result, then the two test-set jobs, then read every hit | A runs, C reads |
+| 13 | Repeat on Panza's "David" emails | Proposal | Not started; the data has not been inspected | C inspects the data and reports what is possible | C first |
+| 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
+| 15 | Leak types counted in a random sample | Proposal | Not done | Type the true leaks found in the audits | A labels |
 | 16 | Example replies and error classes | Handout rubric | Not done | Shortlist from the labeled sheets | C shortlists, A picks |
-| 17 | Why 120b carries over more | Handout rubric | Not done | Analysis after 2, 8 and 12 | C |
-| 18 | Hypotheses, surprising outcomes, verdicts | Greg | Done | Nothing more | |
-| 19 | References verified | Handout | 2 of 13 checked | Open each one | C |
+| 17 | Why 120b carries over more | Handout rubric | Not done | Analysis once 12 is in | C |
+| 18 | Hypotheses, surprising outcomes, verdicts | Greg | Done | Nothing | |
+| 19 | References verified | Handout | 2 of the 13 proposal references checked, plus the new one for the probe (Carlini et al. 2023). The four fix-related references in Plan v2 are not verified | Open each one | C |
 | 20 | Per-user LoRA model | Proposal stretch | Not done | Attempt after 1 to 19 | later |
 | 21 | Contrastive decoding or DPO | Plan v2 stretch | Not done | Attempt after 20, one of the two | later |
-| 22 | Quoted messages left inside past emails and real replies (MISTAKES 38) | Found Dec 3 | Check defined (CHANGES section 16), not computed | Recompute the six leak tests on clean targets, locate every flagged item, redo judge stats without 10 targets | C, from saved files |
+| 22 | Quoted messages left inside past emails and real replies (MISTAKES 38) | Found Dec 3 | Done (CHANGES 16, results sheet 8b). No verdict changes. The report has to describe the past emails accurately | Nothing, except the wording in the report | |
 
 Items 20 and 21 were written as stretch goals in the proposal and in Plan v2 ("so there is a
 result even if the stretch goals slip"). They are attempted last and reported either way.
@@ -42,23 +42,22 @@ No dates. Adarsh decides when each step happens. This is only the order and what
 what. Fixed from outside: the Dec 3 lab is project help, and the report is due Dec 14, 11:59pm,
 with no slip days.
 
-1. Labeling that can start any time, in any order: mask check (A, 90 items), second labeler on
-   the 20b test sheet (S, 100 items), 120b audit (A, 100 items).
-2. Style card fix: definition in CHANGES section 10, code, smoke test on dev, then three runs
-   per model on test. Needs GPU.
-3. Sampling runs, one base run per model. Needs GPU. Independent of everything else.
-4. MiniCheck on every saved reply, including the style card runs, so it comes after step 2.
-5. Style judge: needs A's ratings of about 100 pairs first, then validation, then the run.
-   MAUVE alongside. After step 2 so the style card replies are included.
-6. Memorization probe. Independent.
-7. Leak typing: needs the labels from step 1.
-8. David emails: C inspects the data first and reports what is possible.
-9. Fixes table (leakage, faithfulness, style, genericness): needs steps 2, 4, 5.
-10. Why 120b carries over more: needs steps 1, 4, 6.
-11. Stretch items 20 and 21, after everything above is closed.
-12. Second full audit of every number, final results sheet, examples.
-13. Report, written by A and S. Setup and method sections can be drafted as soon as step 2 is
-    defined, since they no longer change.
+Done so far, in the order they were closed: style card runs, sampling runs, MiniCheck, style
+judge with its human check, MAUVE, mask reading check, 120b audit, quoted-message check.
+
+What is left, in order:
+
+1. Memorization probe: smoke result, then the two test-set jobs, then reading the hits.
+2. Leak typing (item 15) and example replies (item 16), from the labeled sheets.
+3. David emails: C inspects the data first and reports what is possible.
+4. Genericness for the style card and the single fixes table (item 7).
+5. Why 120b carries over more (item 17): needs step 1.
+6. References (item 19).
+7. Stretch items 20 and 21, after everything above is closed.
+8. Second full audit of every number, final results sheet.
+9. Report, written by A and S.
+
+Can happen at any point: S labels the second-labeler sheet (item 3).
 
 ## Part 3. Questions for the Dec 3 lab
 
@@ -70,7 +69,12 @@ with no slip days.
 
 ## Part 4. Things that can still go wrong
 
-- Labeling load on A: about 370 judgments (90 + 100 + 100 ratings + about 80 leak types). If an
-  agent labels any of it, the report has to say so and the validation is weaker.
-- MiniCheck, MAUVE and the David data have not been installed or inspected yet. Each could turn
-  out harder than planned. That is reported when it is found, not at the end.
+- Three labeling passes were produced by an LLM agent and reviewed by A (20b test audit, mask
+  check, 120b audit). The report has to say so, and that validation is weaker than a blind
+  human pass. Item 3 is the only way to get agreement between two people.
+- The David data has not been inspected. It could turn out harder than planned or unusable.
+  That is reported when it is found, not at the end.
+- The memorization probe has a way of asking (plain text, no chat format) that has not been
+  run on burst yet. If both ways fail the control on a model, the probe cannot be used as
+  evidence for that model, and the report says so.
+- The Dec 3 lab questions in Part 3 have no recorded answers.
