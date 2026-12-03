@@ -849,6 +849,28 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   per-reply files. NOT verified: that 8 workers are faster, and that this avoids the
   cancellation. All saved decisions are reused on resubmission.
 
+- "CANCELLED by 0" in sacct for the four first-round MiniCheck jobs: cancelled by root, i.e. by
+  an automated rule. Second round (54375-54382, 8 workers over both cards) all finished, none
+  cancelled; each wrote 9,000 rows.
+- FAITHFULNESS AGAINST THE THREAD (plan item 8, CHANGES section 12; run 1 of every variant and
+  model; `results/summaries/test_faithfulness_stats.json`, written by `stats_faithfulness.py`):
+  gptoss20b base: no retrieval 16.3%, semantic k5 16.7% (difference +0.4 points, 95% -1.0 to 1.8); 57 replies with no sentence of four words
+  gptoss20b instruct: no retrieval 16.9%, semantic k5 18.5% (difference +1.5 points, 95% -0.1 to 3.2); 98 replies with no sentence of four words
+  gptoss20b mask: no retrieval 15.4%, semantic k5 16.7% (difference +1.3 points, 95% 0.3 to 2.5); 48 replies with no sentence of four words
+  gptoss20b card: no retrieval 16.6%, semantic k5 18.3% (difference +1.6 points, 95% -0.4 to 3.9); 221 replies with no sentence of four words
+  gptoss120b base: no retrieval 17.3%, semantic k5 18.4% (difference +1.2 points, 95% -0.3 to 2.8); 73 replies with no sentence of four words
+  gptoss120b instruct: no retrieval 16.8%, semantic k5 18.2% (difference +1.4 points, 95% -0.4 to 3.0); 116 replies with no sentence of four words
+  gptoss120b mask: no retrieval 16.0%, semantic k5 18.5% (difference +2.5 points, 95% 1.4 to 3.6); 76 replies with no sentence of four words
+  gptoss120b card: no retrieval 16.3%, semantic k5 16.0% (difference -0.3 points, 95% -2.1 to 1.3); 296 replies with no sentence of four words
+  Over all 72 cells (2 models x 4 variants x 9 conditions) the difference from the
+  no-retrieval reply ranges from -2.0 to +4.1 points; in 19 of 72 the user-resampled
+  interval excludes zero (17 above zero, 2 below). Reading: about one sentence in six of any
+  reply is supported by the thread, with or without retrieval, for every variant and both
+  models. Differences are a few points at most and lean slightly positive, which may only
+  reflect that replies written with past emails are shorter. Nothing here shows that
+  retrieval makes replies less faithful to the thread, and the measure is too blunt to say
+  more: a reply is not a summary, as section 12 stated beforehand.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:

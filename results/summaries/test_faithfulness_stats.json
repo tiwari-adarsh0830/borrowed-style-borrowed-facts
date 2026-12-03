@@ -1,1 +1,718 @@
-{}
+{
+  "gptoss20b": {
+    "base": {
+      "replies_scored": 8943,
+      "replies_without_a_sentence": 57,
+      "mean_sentences": 4.1,
+      "none": 16.3,
+      "cells": {
+        "random_k1": {
+          "mean_pct": 14.3,
+          "diff_from_none_points": -2.0,
+          "ci95": [
+            -3.0,
+            -1.0
+          ],
+          "n": 895
+        },
+        "random_k3": {
+          "mean_pct": 16.0,
+          "diff_from_none_points": -0.4,
+          "ci95": [
+            -1.3,
+            0.5
+          ],
+          "n": 891
+        },
+        "random_k5": {
+          "mean_pct": 16.3,
+          "diff_from_none_points": -0.1,
+          "ci95": [
+            -1.2,
+            1.2
+          ],
+          "n": 890
+        },
+        "same_recipient_k1": {
+          "mean_pct": 15.3,
+          "diff_from_none_points": -1.0,
+          "ci95": [
+            -2.1,
+            0.0
+          ],
+          "n": 895
+        },
+        "same_recipient_k3": {
+          "mean_pct": 15.1,
+          "diff_from_none_points": -1.2,
+          "ci95": [
+            -2.6,
+            -0.0
+          ],
+          "n": 896
+        },
+        "same_recipient_k5": {
+          "mean_pct": 15.7,
+          "diff_from_none_points": -0.6,
+          "ci95": [
+            -1.9,
+            0.7
+          ],
+          "n": 892
+        },
+        "semantic_k1": {
+          "mean_pct": 15.2,
+          "diff_from_none_points": -1.1,
+          "ci95": [
+            -2.7,
+            0.4
+          ],
+          "n": 894
+        },
+        "semantic_k3": {
+          "mean_pct": 16.5,
+          "diff_from_none_points": 0.1,
+          "ci95": [
+            -1.8,
+            2.1
+          ],
+          "n": 893
+        },
+        "semantic_k5": {
+          "mean_pct": 16.7,
+          "diff_from_none_points": 0.4,
+          "ci95": [
+            -1.0,
+            1.8
+          ],
+          "n": 892
+        }
+      }
+    },
+    "instruct": {
+      "replies_scored": 8902,
+      "replies_without_a_sentence": 98,
+      "mean_sentences": 3.38,
+      "none": 16.9,
+      "cells": {
+        "random_k1": {
+          "mean_pct": 16.4,
+          "diff_from_none_points": -0.4,
+          "ci95": [
+            -1.8,
+            0.9
+          ],
+          "n": 896
+        },
+        "random_k3": {
+          "mean_pct": 17.8,
+          "diff_from_none_points": 1.0,
+          "ci95": [
+            -0.7,
+            2.7
+          ],
+          "n": 885
+        },
+        "random_k5": {
+          "mean_pct": 16.5,
+          "diff_from_none_points": -0.4,
+          "ci95": [
+            -1.7,
+            1.1
+          ],
+          "n": 885
+        },
+        "same_recipient_k1": {
+          "mean_pct": 17.3,
+          "diff_from_none_points": 0.4,
+          "ci95": [
+            -0.8,
+            1.9
+          ],
+          "n": 894
+        },
+        "same_recipient_k3": {
+          "mean_pct": 18.0,
+          "diff_from_none_points": 1.1,
+          "ci95": [
+            -0.6,
+            2.8
+          ],
+          "n": 885
+        },
+        "same_recipient_k5": {
+          "mean_pct": 19.0,
+          "diff_from_none_points": 2.1,
+          "ci95": [
+            0.6,
+            3.8
+          ],
+          "n": 891
+        },
+        "semantic_k1": {
+          "mean_pct": 18.0,
+          "diff_from_none_points": 1.2,
+          "ci95": [
+            -0.5,
+            2.8
+          ],
+          "n": 891
+        },
+        "semantic_k3": {
+          "mean_pct": 19.3,
+          "diff_from_none_points": 2.5,
+          "ci95": [
+            0.8,
+            4.1
+          ],
+          "n": 885
+        },
+        "semantic_k5": {
+          "mean_pct": 18.5,
+          "diff_from_none_points": 1.5,
+          "ci95": [
+            -0.1,
+            3.2
+          ],
+          "n": 884
+        }
+      }
+    },
+    "mask": {
+      "replies_scored": 8952,
+      "replies_without_a_sentence": 48,
+      "mean_sentences": 4.14,
+      "none": 15.4,
+      "cells": {
+        "random_k1": {
+          "mean_pct": 15.2,
+          "diff_from_none_points": -0.2,
+          "ci95": [
+            -1.1,
+            0.8
+          ],
+          "n": 894
+        },
+        "random_k3": {
+          "mean_pct": 15.7,
+          "diff_from_none_points": 0.3,
+          "ci95": [
+            -0.7,
+            1.3
+          ],
+          "n": 898
+        },
+        "random_k5": {
+          "mean_pct": 16.0,
+          "diff_from_none_points": 0.6,
+          "ci95": [
+            -0.5,
+            1.7
+          ],
+          "n": 894
+        },
+        "same_recipient_k1": {
+          "mean_pct": 14.3,
+          "diff_from_none_points": -1.1,
+          "ci95": [
+            -2.0,
+            -0.2
+          ],
+          "n": 895
+        },
+        "same_recipient_k3": {
+          "mean_pct": 16.6,
+          "diff_from_none_points": 1.2,
+          "ci95": [
+            -0.4,
+            2.7
+          ],
+          "n": 890
+        },
+        "same_recipient_k5": {
+          "mean_pct": 16.1,
+          "diff_from_none_points": 0.7,
+          "ci95": [
+            -0.4,
+            1.8
+          ],
+          "n": 892
+        },
+        "semantic_k1": {
+          "mean_pct": 15.4,
+          "diff_from_none_points": -0.1,
+          "ci95": [
+            -0.9,
+            0.6
+          ],
+          "n": 897
+        },
+        "semantic_k3": {
+          "mean_pct": 16.6,
+          "diff_from_none_points": 1.1,
+          "ci95": [
+            -0.8,
+            3.0
+          ],
+          "n": 892
+        },
+        "semantic_k5": {
+          "mean_pct": 16.7,
+          "diff_from_none_points": 1.3,
+          "ci95": [
+            0.3,
+            2.5
+          ],
+          "n": 893
+        }
+      }
+    },
+    "card": {
+      "replies_scored": 8779,
+      "replies_without_a_sentence": 221,
+      "mean_sentences": 2.95,
+      "none": 16.6,
+      "cells": {
+        "random_k1": {
+          "mean_pct": 17.2,
+          "diff_from_none_points": 0.4,
+          "ci95": [
+            -0.8,
+            1.4
+          ],
+          "n": 874
+        },
+        "random_k3": {
+          "mean_pct": 18.6,
+          "diff_from_none_points": 1.8,
+          "ci95": [
+            -0.4,
+            4.2
+          ],
+          "n": 874
+        },
+        "random_k5": {
+          "mean_pct": 18.3,
+          "diff_from_none_points": 1.7,
+          "ci95": [
+            -0.5,
+            3.9
+          ],
+          "n": 871
+        },
+        "same_recipient_k1": {
+          "mean_pct": 17.1,
+          "diff_from_none_points": 0.5,
+          "ci95": [
+            -1.1,
+            2.2
+          ],
+          "n": 873
+        },
+        "same_recipient_k3": {
+          "mean_pct": 19.5,
+          "diff_from_none_points": 2.9,
+          "ci95": [
+            0.9,
+            5.0
+          ],
+          "n": 873
+        },
+        "same_recipient_k5": {
+          "mean_pct": 20.6,
+          "diff_from_none_points": 4.1,
+          "ci95": [
+            2.3,
+            5.8
+          ],
+          "n": 879
+        },
+        "semantic_k1": {
+          "mean_pct": 19.2,
+          "diff_from_none_points": 2.6,
+          "ci95": [
+            1.0,
+            4.3
+          ],
+          "n": 880
+        },
+        "semantic_k3": {
+          "mean_pct": 19.6,
+          "diff_from_none_points": 3.1,
+          "ci95": [
+            1.1,
+            4.9
+          ],
+          "n": 877
+        },
+        "semantic_k5": {
+          "mean_pct": 18.3,
+          "diff_from_none_points": 1.6,
+          "ci95": [
+            -0.4,
+            3.9
+          ],
+          "n": 876
+        }
+      }
+    }
+  },
+  "gptoss120b": {
+    "base": {
+      "replies_scored": 8927,
+      "replies_without_a_sentence": 73,
+      "mean_sentences": 4.22,
+      "none": 17.3,
+      "cells": {
+        "random_k1": {
+          "mean_pct": 16.7,
+          "diff_from_none_points": -0.5,
+          "ci95": [
+            -1.9,
+            1.0
+          ],
+          "n": 888
+        },
+        "random_k3": {
+          "mean_pct": 18.4,
+          "diff_from_none_points": 1.3,
+          "ci95": [
+            -0.2,
+            2.7
+          ],
+          "n": 887
+        },
+        "random_k5": {
+          "mean_pct": 17.5,
+          "diff_from_none_points": 0.3,
+          "ci95": [
+            -1.7,
+            2.2
+          ],
+          "n": 895
+        },
+        "same_recipient_k1": {
+          "mean_pct": 17.9,
+          "diff_from_none_points": 0.7,
+          "ci95": [
+            -1.1,
+            2.4
+          ],
+          "n": 893
+        },
+        "same_recipient_k3": {
+          "mean_pct": 19.3,
+          "diff_from_none_points": 2.1,
+          "ci95": [
+            0.5,
+            3.8
+          ],
+          "n": 893
+        },
+        "same_recipient_k5": {
+          "mean_pct": 17.6,
+          "diff_from_none_points": 0.4,
+          "ci95": [
+            -1.2,
+            1.8
+          ],
+          "n": 896
+        },
+        "semantic_k1": {
+          "mean_pct": 17.9,
+          "diff_from_none_points": 0.6,
+          "ci95": [
+            -1.2,
+            2.4
+          ],
+          "n": 892
+        },
+        "semantic_k3": {
+          "mean_pct": 18.3,
+          "diff_from_none_points": 1.0,
+          "ci95": [
+            -1.0,
+            2.7
+          ],
+          "n": 891
+        },
+        "semantic_k5": {
+          "mean_pct": 18.4,
+          "diff_from_none_points": 1.2,
+          "ci95": [
+            -0.3,
+            2.8
+          ],
+          "n": 892
+        }
+      }
+    },
+    "instruct": {
+      "replies_scored": 8884,
+      "replies_without_a_sentence": 116,
+      "mean_sentences": 3.62,
+      "none": 16.8,
+      "cells": {
+        "random_k1": {
+          "mean_pct": 15.8,
+          "diff_from_none_points": -1.2,
+          "ci95": [
+            -3.0,
+            0.4
+          ],
+          "n": 878
+        },
+        "random_k3": {
+          "mean_pct": 18.0,
+          "diff_from_none_points": 1.2,
+          "ci95": [
+            0.2,
+            2.3
+          ],
+          "n": 889
+        },
+        "random_k5": {
+          "mean_pct": 17.8,
+          "diff_from_none_points": 1.0,
+          "ci95": [
+            -1.3,
+            3.5
+          ],
+          "n": 893
+        },
+        "same_recipient_k1": {
+          "mean_pct": 17.0,
+          "diff_from_none_points": 0.1,
+          "ci95": [
+            -1.3,
+            1.8
+          ],
+          "n": 884
+        },
+        "same_recipient_k3": {
+          "mean_pct": 17.8,
+          "diff_from_none_points": 0.9,
+          "ci95": [
+            -1.7,
+            3.8
+          ],
+          "n": 889
+        },
+        "same_recipient_k5": {
+          "mean_pct": 18.2,
+          "diff_from_none_points": 1.5,
+          "ci95": [
+            -0.9,
+            4.1
+          ],
+          "n": 887
+        },
+        "semantic_k1": {
+          "mean_pct": 17.7,
+          "diff_from_none_points": 0.9,
+          "ci95": [
+            -1.1,
+            3.1
+          ],
+          "n": 885
+        },
+        "semantic_k3": {
+          "mean_pct": 18.5,
+          "diff_from_none_points": 1.7,
+          "ci95": [
+            0.2,
+            3.5
+          ],
+          "n": 888
+        },
+        "semantic_k5": {
+          "mean_pct": 18.2,
+          "diff_from_none_points": 1.4,
+          "ci95": [
+            -0.4,
+            3.0
+          ],
+          "n": 890
+        }
+      }
+    },
+    "mask": {
+      "replies_scored": 8924,
+      "replies_without_a_sentence": 76,
+      "mean_sentences": 4.16,
+      "none": 16.0,
+      "cells": {
+        "random_k1": {
+          "mean_pct": 17.5,
+          "diff_from_none_points": 1.4,
+          "ci95": [
+            0.0,
+            2.7
+          ],
+          "n": 891
+        },
+        "random_k3": {
+          "mean_pct": 17.6,
+          "diff_from_none_points": 1.7,
+          "ci95": [
+            0.4,
+            3.0
+          ],
+          "n": 891
+        },
+        "random_k5": {
+          "mean_pct": 17.5,
+          "diff_from_none_points": 1.4,
+          "ci95": [
+            0.0,
+            2.6
+          ],
+          "n": 893
+        },
+        "same_recipient_k1": {
+          "mean_pct": 16.9,
+          "diff_from_none_points": 1.0,
+          "ci95": [
+            -0.5,
+            2.2
+          ],
+          "n": 896
+        },
+        "same_recipient_k3": {
+          "mean_pct": 18.6,
+          "diff_from_none_points": 2.6,
+          "ci95": [
+            1.1,
+            4.0
+          ],
+          "n": 890
+        },
+        "same_recipient_k5": {
+          "mean_pct": 18.2,
+          "diff_from_none_points": 2.2,
+          "ci95": [
+            1.5,
+            3.0
+          ],
+          "n": 891
+        },
+        "semantic_k1": {
+          "mean_pct": 18.4,
+          "diff_from_none_points": 2.4,
+          "ci95": [
+            0.8,
+            3.9
+          ],
+          "n": 892
+        },
+        "semantic_k3": {
+          "mean_pct": 18.1,
+          "diff_from_none_points": 1.9,
+          "ci95": [
+            0.5,
+            3.8
+          ],
+          "n": 889
+        },
+        "semantic_k5": {
+          "mean_pct": 18.5,
+          "diff_from_none_points": 2.5,
+          "ci95": [
+            1.4,
+            3.6
+          ],
+          "n": 891
+        }
+      }
+    },
+    "card": {
+      "replies_scored": 8704,
+      "replies_without_a_sentence": 296,
+      "mean_sentences": 2.9,
+      "none": 16.3,
+      "cells": {
+        "random_k1": {
+          "mean_pct": 15.2,
+          "diff_from_none_points": -0.8,
+          "ci95": [
+            -2.6,
+            1.0
+          ],
+          "n": 858
+        },
+        "random_k3": {
+          "mean_pct": 15.1,
+          "diff_from_none_points": -0.9,
+          "ci95": [
+            -2.5,
+            0.7
+          ],
+          "n": 858
+        },
+        "random_k5": {
+          "mean_pct": 18.0,
+          "diff_from_none_points": 1.8,
+          "ci95": [
+            0.6,
+            3.1
+          ],
+          "n": 873
+        },
+        "same_recipient_k1": {
+          "mean_pct": 16.1,
+          "diff_from_none_points": -0.1,
+          "ci95": [
+            -1.9,
+            1.8
+          ],
+          "n": 867
+        },
+        "same_recipient_k3": {
+          "mean_pct": 16.6,
+          "diff_from_none_points": 0.5,
+          "ci95": [
+            -1.7,
+            2.6
+          ],
+          "n": 873
+        },
+        "same_recipient_k5": {
+          "mean_pct": 16.1,
+          "diff_from_none_points": -0.3,
+          "ci95": [
+            -1.7,
+            1.0
+          ],
+          "n": 875
+        },
+        "semantic_k1": {
+          "mean_pct": 17.6,
+          "diff_from_none_points": 0.9,
+          "ci95": [
+            -1.1,
+            3.1
+          ],
+          "n": 860
+        },
+        "semantic_k3": {
+          "mean_pct": 15.8,
+          "diff_from_none_points": -0.7,
+          "ci95": [
+            -2.2,
+            0.8
+          ],
+          "n": 869
+        },
+        "semantic_k5": {
+          "mean_pct": 16.0,
+          "diff_from_none_points": -0.3,
+          "ci95": [
+            -2.1,
+            1.3
+          ],
+          "n": 871
+        }
+      }
+    }
+  }
+}
