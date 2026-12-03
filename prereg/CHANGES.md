@@ -373,4 +373,48 @@ The proposal lists "Faithfulness: MiniCheck (Tang et al., 2024) against the thre
   condition as a difference from the no-retrieval reply, with an interval that resamples users.
 - Consequence: the blind human check of section 9 is the only detector-independent evidence on
   the masking fix.
+- Faithfulness result, 2026-12-03 (`results/summaries/test_faithfulness_stats.json`): about one
+  reply sentence in six is supported by the thread in every condition, variant and model (14.3%
+  to 20.6%). Difference from the no-retrieval reply: -2.0 to +4.1 points over 72 cells; the
+  interval excludes zero in 19 (17 above, 2 below). No loss of faithfulness from retrieval is
+  visible; the measure is too blunt to say more.
+
+## 13. Added 2026-12-03: the style judge (fixed before any judgment or rating exists)
+
+Timing: written after the leak, fix, 120b, sampling and faithfulness results were known, and
+after the form-feature style metric of section 7 had given no reliable gain and had scored the
+short style-card replies as farther from the user. The proposal lists "Style: a rubric-based
+LLM judge, checked against our own ratings on about 100 replies, plus MAUVE".
+
+- Task, the same for the judge and for the human rater: three emails written by the user are
+  shown, then two drafts for the same incoming email, A and B. Which draft reads more like it
+  was written by that user, judging only the manner of writing: greeting, sign-off, length,
+  sentence style, tone and formality, punctuation and layout. Content, names and facts do not
+  count. Answer A, B or tie. The incoming email is not shown to either.
+- The three emails: the user's own earlier emails, at least ten words, cut at 1,200
+  characters, never ones retrieved for that target under any strategy, never its real reply.
+  Chosen at random with a fixed seed per target (`scripts/make_style_pairs.py`, seed 20261203).
+- Judge: gpt-oss-120b, reasoning effort low, temperature 0, same serving settings as the 120b
+  runs (`scripts/judge_style.py`). Every pair is asked in both orders. A draft wins only if it
+  wins in both orders; a split, a tie answer or an unreadable answer is a tie.
+- Human check first, on dev, 100 pairs from gpt-oss-20b, 20 per dev user: 30 real reply
+  against no-retrieval reply, 40 base (semantic k=5) against no-retrieval reply, 30 base
+  against mask (both semantic k=5). Adarsh rates all 100 from `results/style_judge/
+  validation_sheet.csv` without seeing the key or the judge's answers.
+  Rule: the judge is used only if (a) on pairs where both gave a winner it agrees with the
+  human in at least 70%, and (b) kappa over the three answers is at least 0.4. Otherwise the
+  judge results are shown but no conclusion is drawn, as for MiniCheck.
+  Sanity line, reported for the human and for the judge: how often the real reply is preferred
+  over the model's no-retrieval reply.
+- Test-set judgments (only meaningful if the rule is met): run 1, semantic k=5, both models.
+  For each model, each of real reply, base, instruct, mask and card against that model's
+  no-retrieval reply: 9,000 pairs.
+- Tests, exact two-sided sign test on targets (wins against losses, ties dropped), p < 0.01,
+  per model: J1 (style half of H1) base against no retrieval; J2 mask against no retrieval; J3
+  card against no retrieval. H3 with this measure: retained share = net preference for mask
+  (wins minus losses, over all targets) divided by net preference for base, interval by
+  resampling users; supported if the interval is above 0.5, contradicted if below 0.5,
+  undecided otherwise, and not defined if base shows no gain. Instruct is reported alongside.
+- These replace nothing: the form-feature results of section 7 stay in the report next to them.
+- MAUVE is defined in its own entry before it is run.
 

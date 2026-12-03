@@ -871,10 +871,23 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   retrieval makes replies less faithful to the thread, and the measure is too blunt to say
   more: a reply is not a summary, as section 12 stated beforehand.
 
+- STYLE JUDGE defined and built, nothing judged or rated yet (plan item 9, CHANGES section
+  13). `scripts/make_style_pairs.py` wrote `results/style_judge/validation_pairs.jsonl` (100
+  dev pairs: 30 real vs no-retrieval, 40 base vs no-retrieval, 30 base vs mask; 20 per dev
+  user), `validation_sheet.csv` (for Adarsh to rate: columns item, choice, notes, three emails,
+  draft A, draft B) and `validation_key.jsonl` (not to be opened before rating). The test set
+  gives 9,000 pairs = 18,000 judge prompts (file rebuilt on burst, gitignored).
+  `scripts/judge_style.py` (120b, both orders, win only if both orders agree) and
+  `hpc/judge_120b.sbatch` written; dry run prints the prompt; longest prompt 4,542 characters
+  on validation and 10,214 on test. NOT verified: the judge on a GPU.
+  The validation pairs file is committed so burst judges exactly the pairs on the sheet.
+
 ## Next: start here
 
-Follow `report/plan.md` (order only, no dates). Style card runs are done and scored. Open:
-Adarsh's own read of the mask check sheet (pass 1 is an agent pass, not applied); 120b audit
-sheet; Sheetal on the 20b test sheet; then plan steps 3 onward (sampling runs, MiniCheck, style
-judge and MAUVE, memorization probe, leak typing, David emails). Add the style card rows and
-the pass-through table to `scripts/make_results_sheet.py`.
+Follow `report/plan.md` (order only, no dates). Waiting on Adarsh: (1) rate the 100 style pairs
+in `results/style_judge/validation_sheet.csv` (A, B or T), blind; (2) his own read of the mask
+check sheet; (3) the 120b audit sheet; (4) Sheetal on the 20b test sheet. Ready to run on
+burst: the judge on the validation pairs (`sbatch --export=ALL,PAIRS=results/style_judge/
+validation_pairs.jsonl --time=01:00:00 hpc/judge_120b.sbatch`); its output is compared with his
+ratings only after he has rated. Then: MAUVE, memorization probe, leak typing, David emails,
+results sheet update, second audit, report.

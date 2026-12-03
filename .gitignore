@@ -29,3 +29,6 @@ results/gen_sample/
 # MiniCheck job outputs and caches are written on burst; a tracked file here blocks `git pull`
 # there (MISTAKES 27 and 37). Summaries worth keeping go to results/summaries/.
 results/minicheck/
+# style judge: the test pairs are rebuilt by scripts/make_style_pairs.py; judge outputs are written on burst
+results/style_judge/test_pairs.jsonl
+results/style_judge/*_judged.jsonl
