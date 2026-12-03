@@ -1,0 +1,82 @@
+{
+  "gptoss20b:gold_vs_none": {
+    "pairs_with_a_winner": 749,
+    "winner_is_the_shorter_draft_pct": 78.4,
+    "pairs_with_similar_length": 124,
+    "similar_length_wins": 88,
+    "similar_length_losses": 7,
+    "similar_length_net_points": 65.3
+  },
+  "gptoss20b:base_vs_none": {
+    "pairs_with_a_winner": 675,
+    "winner_is_the_shorter_draft_pct": 77.3,
+    "pairs_with_similar_length": 313,
+    "similar_length_wins": 184,
+    "similar_length_losses": 31,
+    "similar_length_net_points": 48.9
+  },
+  "gptoss20b:instruct_vs_none": {
+    "pairs_with_a_winner": 718,
+    "winner_is_the_shorter_draft_pct": 85.8,
+    "pairs_with_similar_length": 213,
+    "similar_length_wins": 139,
+    "similar_length_losses": 20,
+    "similar_length_net_points": 55.9
+  },
+  "gptoss20b:mask_vs_none": {
+    "pairs_with_a_winner": 657,
+    "winner_is_the_shorter_draft_pct": 78.2,
+    "pairs_with_similar_length": 350,
+    "similar_length_wins": 186,
+    "similar_length_losses": 42,
+    "similar_length_net_points": 41.1
+  },
+  "gptoss20b:card_vs_none": {
+    "pairs_with_a_winner": 716,
+    "winner_is_the_shorter_draft_pct": 89.7,
+    "pairs_with_similar_length": 93,
+    "similar_length_wins": 45,
+    "similar_length_losses": 21,
+    "similar_length_net_points": 25.8
+  },
+  "gptoss120b:gold_vs_none": {
+    "pairs_with_a_winner": 748,
+    "winner_is_the_shorter_draft_pct": 83.8,
+    "pairs_with_similar_length": 99,
+    "similar_length_wins": 63,
+    "similar_length_losses": 12,
+    "similar_length_net_points": 51.5
+  },
+  "gptoss120b:base_vs_none": {
+    "pairs_with_a_winner": 740,
+    "winner_is_the_shorter_draft_pct": 83.8,
+    "pairs_with_similar_length": 208,
+    "similar_length_wins": 136,
+    "similar_length_losses": 12,
+    "similar_length_net_points": 59.6
+  },
+  "gptoss120b:instruct_vs_none": {
+    "pairs_with_a_winner": 747,
+    "winner_is_the_shorter_draft_pct": 86.2,
+    "pairs_with_similar_length": 168,
+    "similar_length_wins": 112,
+    "similar_length_losses": 13,
+    "similar_length_net_points": 58.9
+  },
+  "gptoss120b:mask_vs_none": {
+    "pairs_with_a_winner": 740,
+    "winner_is_the_shorter_draft_pct": 83.2,
+    "pairs_with_similar_length": 213,
+    "similar_length_wins": 143,
+    "similar_length_losses": 19,
+    "similar_length_net_points": 58.2
+  },
+  "gptoss120b:card_vs_none": {
+    "pairs_with_a_winner": 687,
+    "winner_is_the_shorter_draft_pct": 89.8,
+    "pairs_with_similar_length": 88,
+    "similar_length_wins": 51,
+    "similar_length_losses": 10,
+    "similar_length_net_points": 46.6
+  }
+}

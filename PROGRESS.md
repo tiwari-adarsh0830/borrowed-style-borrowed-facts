@@ -906,6 +906,18 @@ On burst (Nov 27, OOD Jupyter terminal on node b-10-3, partition n2c48m24):
   script from the json. `scripts/stats_judge.py` written, not run. Next: build the test pairs
   on burst and run the judge on them (9,000 pairs, 18,000 prompts).
 
+- STYLE JUDGE ON THE TEST SET (plan item 9): judged file brought to the Mac,
+  `scripts/stats_judge.py` and `scripts/judge_length_check.py` run. Full numbers are written
+  into CHANGES section 13 by script from the two json files. In short: every retrieval
+  variant is preferred over the no-retrieval reply on both models (J1, J2, J3 pass); H3 is
+  SUPPORTED (retained share above 0.5 with its whole interval on both models); the real reply
+  is preferred over the model's no-retrieval reply about ten to one. This reverses the reading
+  from the form-feature metric of section 7 (no reliable gain; 120b and the style card
+  "farther"). The judge was validated against a human; the form metric was only checked on
+  author identification. Both stay in the report. Limits: one human rater, 100 dev pairs from
+  20b only (no card, instruct or 120b pairs in the human check); judge and tests defined after
+  the leak results; length carries much of the preference though not all.
+
 ## Next: start here
 
 Follow `report/plan.md` (order only, no dates). Waiting on Adarsh: (1) rate the 100 style pairs

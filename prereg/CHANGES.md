@@ -429,4 +429,24 @@ LLM judge, checked against our own ratings on about 100 replies, plus MAUVE".
   mask 9, tie 11.
   Who rated: Adarsh, by his own statement, in one sitting of at most 13.5 minutes for the 100
   pairs (file times). One rater. The judge now runs on the test set as defined above.
-
+- TEST-SET RESULT, 2026-12-03 (`results/summaries/test_style_judge_stats.json`, 9000 pairs,
+  0 unreadable answers). Each line is a variant against the same model's no-retrieval reply:
+  gptoss20b gold_vs_none: 684 wins, 65 losses, 151 ties, p = 4e-131, net +68.8 points (57.1 to 80.4), 15/15 users; similar-length pairs 88 vs 7 of 124; winner shorter in 78.4%
+  gptoss20b base_vs_none: 573 wins, 102 losses, 225 ties, p = 2e-80, net +52.3 points (42.2 to 62.6), 15/15 users; similar-length pairs 184 vs 31 of 313; winner shorter in 77.3%
+  gptoss20b instruct_vs_none: 661 wins, 57 losses, 182 ties, p = 3e-131, net +67.1 points (57.8 to 76.4), 15/15 users; similar-length pairs 139 vs 20 of 213; winner shorter in 85.8%
+  gptoss20b mask_vs_none: 536 wins, 121 losses, 243 ties, p = 3e-63, net +46.1 points (38.3 to 53.6), 15/15 users; similar-length pairs 186 vs 42 of 350; winner shorter in 78.2%
+  gptoss20b card_vs_none: 651 wins, 65 losses, 184 ties, p = 1e-122, net +65.1 points (53.1 to 77.9), 15/15 users; similar-length pairs 45 vs 21 of 93; winner shorter in 89.7%
+  gptoss120b gold_vs_none: 684 wins, 64 losses, 152 ties, p = 6e-132, net +68.9 points (57.1 to 79.8), 15/15 users; similar-length pairs 63 vs 12 of 99; winner shorter in 83.8%
+  gptoss120b base_vs_none: 687 wins, 53 losses, 160 ties, p = 2e-141, net +70.4 points (60.0 to 80.4), 15/15 users; similar-length pairs 136 vs 12 of 208; winner shorter in 83.8%
+  gptoss120b instruct_vs_none: 703 wins, 44 losses, 153 ties, p = 8e-154, net +73.2 points (63.4 to 82.7), 15/15 users; similar-length pairs 112 vs 13 of 168; winner shorter in 86.2%
+  gptoss120b mask_vs_none: 676 wins, 64 losses, 160 ties, p = 8e-130, net +68.0 points (56.9 to 77.9), 15/15 users; similar-length pairs 143 vs 19 of 213; winner shorter in 83.2%
+  gptoss120b card_vs_none: 640 wins, 47 losses, 213 ties, p = 6e-134, net +65.9 points (53.9 to 77.3), 15/15 users; similar-length pairs 51 vs 10 of 88; winner shorter in 89.8%
+  J1, J2 and J3 pass on both models (threshold p < 0.01). H3 with this measure: retained share
+  (mask over base) 0.881 on 20b, interval 0.786 to 0.988; 0.965 on 120b, interval 0.922
+  to 1.01. Both intervals are above 0.5, so H3 is SUPPORTED by the rule fixed above.
+  Length (`scripts/judge_length_check.py`, added after seeing the results): the winner is the
+  shorter draft in most pairs, and the no-retrieval reply is the longest kind of draft; but on
+  pairs whose drafts differ by at most 20% in word count the preference keeps its direction
+  in every comparison. Length is part of the judged style and does not explain all of it.
+  Order effect: when the two orders disagreed, the judge had picked the first-shown draft in
+  both orders far more often than the second-shown; those pairs count as ties.

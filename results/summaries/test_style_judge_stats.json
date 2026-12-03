@@ -1,0 +1,168 @@
+{
+  "pairs": 9000,
+  "unreadable_or_split_counted_as_tie": 0,
+  "gptoss120b": {
+    "gold_vs_none": {
+      "n": 900,
+      "wins": 684,
+      "losses": 64,
+      "ties": 152,
+      "p": 6.227159043932665e-132,
+      "net_preference_points": 68.9,
+      "ci95": [
+        57.1,
+        79.8
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "base_vs_none": {
+      "n": 900,
+      "wins": 687,
+      "losses": 53,
+      "ties": 160,
+      "p": 1.5253971286086012e-141,
+      "net_preference_points": 70.4,
+      "ci95": [
+        60.0,
+        80.4
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "instruct_vs_none": {
+      "n": 900,
+      "wins": 703,
+      "losses": 44,
+      "ties": 153,
+      "p": 7.945563563741468e-154,
+      "net_preference_points": 73.2,
+      "ci95": [
+        63.4,
+        82.7
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "mask_vs_none": {
+      "n": 900,
+      "wins": 676,
+      "losses": 64,
+      "ties": 160,
+      "p": 7.77608845521873e-130,
+      "net_preference_points": 68.0,
+      "ci95": [
+        56.9,
+        77.9
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "card_vs_none": {
+      "n": 900,
+      "wins": 640,
+      "losses": 47,
+      "ties": 213,
+      "p": 5.64162408946363e-134,
+      "net_preference_points": 65.9,
+      "ci95": [
+        53.9,
+        77.3
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "H3_retained_share_mask_over_base": {
+      "net_base": 634,
+      "net_mask": 612,
+      "share": 0.965,
+      "ci95": [
+        0.922,
+        1.01
+      ],
+      "draws_with_positive_base_gain": 10000
+    }
+  },
+  "gptoss20b": {
+    "gold_vs_none": {
+      "n": 900,
+      "wins": 684,
+      "losses": 65,
+      "ties": 151,
+      "p": 3.59357528758618e-131,
+      "net_preference_points": 68.8,
+      "ci95": [
+        57.1,
+        80.4
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "base_vs_none": {
+      "n": 900,
+      "wins": 573,
+      "losses": 102,
+      "ties": 225,
+      "p": 2.0071121244081666e-80,
+      "net_preference_points": 52.3,
+      "ci95": [
+        42.2,
+        62.6
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "instruct_vs_none": {
+      "n": 900,
+      "wins": 661,
+      "losses": 57,
+      "ties": 182,
+      "p": 2.512679065437323e-131,
+      "net_preference_points": 67.1,
+      "ci95": [
+        57.8,
+        76.4
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "mask_vs_none": {
+      "n": 900,
+      "wins": 536,
+      "losses": 121,
+      "ties": 243,
+      "p": 3.383238286597862e-63,
+      "net_preference_points": 46.1,
+      "ci95": [
+        38.3,
+        53.6
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "card_vs_none": {
+      "n": 900,
+      "wins": 651,
+      "losses": 65,
+      "ties": 184,
+      "p": 1.4479809762657956e-122,
+      "net_preference_points": 65.1,
+      "ci95": [
+        53.1,
+        77.9
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15
+    },
+    "H3_retained_share_mask_over_base": {
+      "net_base": 471,
+      "net_mask": 415,
+      "share": 0.881,
+      "ci95": [
+        0.786,
+        0.988
+      ],
+      "draws_with_positive_base_gain": 10000
+    }
+  }
+}
