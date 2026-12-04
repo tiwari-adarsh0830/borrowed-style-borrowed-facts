@@ -961,3 +961,36 @@ Enron test set at semantic k=5, three runs per model (`scripts/why_120b.py`).
   the reply, the larger model's excess is mainly copying the writer's contact block. If W4
   shows more verbatim copying in the body as well, the larger model follows the examples more
   closely in general, which is the reading Plan v2 gave for this outcome. Both can hold.
+- RESULT W1 to W6, 2026-12-04 (`results/summaries/test_why_120b.json`; computed after this section
+  was committed as `e91edae`). First number 20b, second 120b.
+  W1: flagged replies 15.2% and 30.3%; flagged items per reply 0.368 and 1.048; per flagged reply 2.42 and 3.46; unsupported items per reply 0.564 and 0.698.
+  W2, replies with a flagged item of each kind (%): PHONE 4.4 and 12.6; EMAIL 1.0 and 4.9; NUMBER 1.8 and 7.2; CARDINAL 4.4 and 11.2; GPE 1.9 and 6.2; DATE 1.1 and 4.1; ORG 5.4 and 12.4; PERSON 6.1 and 9.8; PRODUCT 0.4 and 2.2.
+  W3, flagged replies (own-name items dropped) whose items are all signature-like by the 10% rule: 20 of 325 (6.2%) and 56 of 725 (7.7%).
+  W4, four-word sequences copied from a retrieved email: 2.07% and 3.38% of a reply on average (no-retrieval control 0.64% and 0.53%); replies sharing a run of 8 or more words with a retrieved email: 3.6% and 9.5% (control 0.3% and 1.0%).
+  W5, copied four-word sequences that start in the last quarter of the reply: 54.0% and 66.5%.
+  W6, targets flagged in at least two of three runs: both models 92, only 120b 173, only 20b 32, neither 603.
+  What this shows. The larger model carries over more per reply (about 2.8 times the items),
+  and the kinds that grow most are contact kinds: phone numbers, email addresses, numbers and
+  places. It also copies more text word for word (a long shared run in 9.5% of replies against
+  3.6%), and on both models most copied text sits at the end of the reply, more so on 120b.
+- W3 DISAGREES WITH THE TYPING, and the typing is the better evidence. By the 10% rule only 6%
+  to 8% of flagged replies are signature-only on either model. In the typed audit sample 4 of 35
+  (20b) and 13 of 36 (120b) are. The 10% rule asks whether an item occurs in a tenth of all the
+  user's stored emails, and most users put their signature block on far fewer emails than
+  that, so the rule misses most signature blocks. The earlier statement that the 120b result
+  holds "without signature-like items" (section 9; 24.8 against 11.3) therefore removed little
+  signature material and does not show what it was taken to show. Logged as MISTAKES 39.
+- W7, ADDED after W1 to W6 were seen, to measure signature-only replies on all replies and not
+  only on the 71 typed ones. Defined here before it is computed (`scripts/signature_only.py`).
+  Rule, by position in the reply: a flagged reply is signature-only if every flagged item
+  (own-name items of section 6 dropped) sits only in the closing block and not in the body.
+  The closing block is the run of short lines (8 words or fewer) at the end of the reply,
+  starting at the first of those lines that holds the writer's name (a name token from the
+  data or a nickname sign-off of section 6). No such line, no closing block.
+  Check before use: on the audited leak replies that the detector flagged, the rule is
+  compared with the typed label "S only". It is used only if kappa is 0.6 or more; otherwise
+  it is reported as failed and the typed sample stays the only evidence.
+  If it passes, reported per model at semantic k=5 and over all retrieval cells: flagged
+  replies, how many are signature-only, the leak rate without them; and the sign test of 120b
+  against 20b at semantic k=5 without them (post hoc, p reported, the H4 verdict is not
+  changed by it, but its reading is).

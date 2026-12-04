@@ -294,3 +294,14 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     are defined in CHANGES section 16. Lesson: after building a dataset with a splitter, count
     what the splitter should have removed in its own output (header lines, quote markers)
     before the first model run.
+
+39. **A check was taken to remove signature material and it removed very little** (found
+    2026-12-04). The Dec 2 robustness check dropped items that occur in 10% or more of a user's
+    stored emails and called them "signature content". Claude then wrote, in the results sheet,
+    the audit and in chat, that the 120b result "holds without signature-like items" (24.8
+    against 11.3). The leak typing later showed 13 of 36 audited 120b leaks to be only the
+    writer's own signature block, while the 10% rule marks 8% of flagged replies. Most users
+    sign only some of their emails, so a signature item rarely reaches 10%. The rule was never
+    checked against labeled examples. Lesson: a filter that is named after what it is supposed
+    to remove has to be checked against labeled cases before its result is quoted; this is the
+    same validation-before-use rule that was applied to MiniCheck and the style judge.

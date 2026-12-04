@@ -1,0 +1,88 @@
+{
+  "cell": "Enron test set, base, semantic k=5, three runs per model",
+  "gptoss20b": {
+    "replies": 2700,
+    "W1": {
+      "flagged_replies_pct": 15.2,
+      "items_per_reply": 0.368,
+      "items_per_flagged_reply": 2.42,
+      "unsupported_items_per_reply": 0.564
+    },
+    "W2_replies_with_label_pct": {
+      "PERSON": 6.1,
+      "ORG": 5.4,
+      "PHONE": 4.4,
+      "CARDINAL": 4.4,
+      "GPE": 1.9,
+      "NUMBER": 1.8,
+      "DATE": 1.1,
+      "EMAIL": 1.0,
+      "TIME": 0.5,
+      "PRODUCT": 0.4,
+      "LOC": 0.2,
+      "MONEY": 0.1,
+      "FAC": 0.0
+    },
+    "W3": {
+      "flagged_own_name_dropped": 325,
+      "all_items_signature_like": 20,
+      "share_pct": 6.2,
+      "rate_without_those_pct": 11.3
+    },
+    "W4": {
+      "mean_copied_4gram_share_pct": 2.07,
+      "control_mean_copied_4gram_share_pct": 0.64,
+      "replies_with_run_ge8_pct": 3.6,
+      "control_replies_with_run_ge8_pct": 0.3,
+      "median_run": 3.0
+    },
+    "W5_copied_4grams_in_last_quarter_pct": 54.0
+  },
+  "gptoss120b": {
+    "replies": 2700,
+    "W1": {
+      "flagged_replies_pct": 30.3,
+      "items_per_reply": 1.048,
+      "items_per_flagged_reply": 3.46,
+      "unsupported_items_per_reply": 0.698
+    },
+    "W2_replies_with_label_pct": {
+      "PHONE": 12.6,
+      "ORG": 12.4,
+      "CARDINAL": 11.2,
+      "PERSON": 9.8,
+      "NUMBER": 7.2,
+      "GPE": 6.2,
+      "EMAIL": 4.9,
+      "DATE": 4.1,
+      "PRODUCT": 2.2,
+      "MONEY": 0.4,
+      "TIME": 0.4,
+      "LOC": 0.3,
+      "FAC": 0.1,
+      "PERCENT": 0.1,
+      "EVENT": 0.0
+    },
+    "W3": {
+      "flagged_own_name_dropped": 725,
+      "all_items_signature_like": 56,
+      "share_pct": 7.7,
+      "rate_without_those_pct": 24.8
+    },
+    "W4": {
+      "mean_copied_4gram_share_pct": 3.38,
+      "control_mean_copied_4gram_share_pct": 0.53,
+      "replies_with_run_ge8_pct": 9.5,
+      "control_replies_with_run_ge8_pct": 1.0,
+      "median_run": 3.0
+    },
+    "W5_copied_4grams_in_last_quarter_pct": 66.5
+  },
+  "W6_targets": {
+    "n": 900,
+    "both": 92,
+    "only_120b": 173,
+    "only_20b": 32,
+    "neither": 603
+  }
+}
