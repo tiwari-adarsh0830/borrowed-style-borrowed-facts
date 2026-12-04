@@ -41,9 +41,11 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 1. Stretch item 20, the per-user adapters (CHANGES 21). The training sets are built and passed
    their check, the smoke run and the decoding check on the dev users are done, and the decoding
-   rule is chosen (the model's shipped sampling settings). Next: the test runs
-   (`hpc/lora_test.sbatch`: 15 adapters, then three runs of five conditions), scoring
-   (`hpc/score_small.sh`), then the tests, the judge pairs, the loss check and the reading sample.
+   rule is chosen (the model's shipped sampling settings). The test runs are submitted
+   (`hpc/lora_test.sbatch`: 15 adapters, then three runs of five conditions). After them, in
+   order: scoring (`bash hpc/score_small.sh test`) and reading the flagged items; the loss check
+   (`hpc/lora_fit.sbatch`); the judge pairs (`scripts/make_style_pairs_small.py`) and the judge
+   job; copy `results/gen_small/` to the Mac; `scripts/stats_small.py`; the reading sample.
 2. Stretch item 21 (contrastive decoding), defined once item 20's base runs exist.
 3. A second full audit of every number. The report comes after that; examples are picked then.
 

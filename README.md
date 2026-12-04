@@ -139,6 +139,7 @@ Style, faithfulness, memorization
 | `panza_firstline.py` | 19 | Second dataset: which flagged outputs are flagged only in the first line (the greeting), and the tests without them (post hoc). |
 | `why_120b.py`, `signature_only.py`, `signature_tests.py` | 20 | What the larger model's extra carry-over consists of; replies that carry over only the writer's own signature block; all leak tests without them (post hoc). |
 | `build_lora_trainset.py` | 21 | Stretch goal: rebuilds each user's sent emails from the raw corpus, checks them against the stored ones, writes the training sets for the per-user adapters. |
+| `stats_small.py`, `make_style_pairs_small.py`, `fit_check.py` | 21 | Stretch goal: the four tests and tables for the small model; judge pairs for it; loss of the real reply under base model, own adapter and another user's adapter. |
 | `train_lora.py`, `generate_hf.py`, `score_trained.py` | 21 | Stretch goal: one LoRA adapter per user on Qwen2.5-7B-Instruct; replies from the base model and from adapters with the transformers generate call; leak scoring of adapter replies against the adapter's training emails. Settings in `src/emailleak/lora.py`. |
 | `make_results_sheet.py` | | Rebuilds `report/results_sheet.md`. |
 
@@ -173,6 +174,7 @@ from the repo root, always with `--export`:
 | `memprobe.sbatch` | memorization probe (`MODEL`, `SPLIT`, `LIMIT`) |
 | `panza_instructions.sbatch`, `gen_panza.sbatch` | second dataset: instructions, then generation and scoring (`MODEL`, `TAG`, `LIMIT`) |
 | `lora_smoke.sbatch`, `lora_decode_check.sbatch` | stretch goal: smoke run on the dev users (train 5 adapters, generate, score; `MICRO`); decoding check on the same targets |
+| `lora_fit.sbatch` | stretch goal: the loss check, after the test adapters exist |
 | `lora_test.sbatch`, `score_small.sh` | stretch goal: 15 test adapters and three runs of the five conditions (`TRAIN`, `RUNS`); leak scoring afterwards on CPU (`bash hpc/score_small.sh dev` or `test`) |
 
 Settings of every main run: vLLM chat call, reasoning effort low, temperature 0, at most 2,048

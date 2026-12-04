@@ -1545,3 +1545,32 @@ training set, no adapter, no output of the small model.
   CPU (`hpc/score_small.sh test`), not in the GPU job, so that no card sits idle. Before any
   test is computed, the most frequent flagged items per test user in Q0 and L0 are read
   (MISTAKES 40); they are printed by the scorer.
+- RULES (d) AND (e) UNDER THE CHOSEN DECODING, 2026-12-04 (`bash hpc/score_small.sh dev`, the
+  50 smoke targets with the shipped settings; numbers from its output). Longest run of words that
+  a reply shares with a training email: L0 8, Lx 6, Q0 6; one L0 reply reaches 8 words. No
+  training email is recited, so with the reading above rule (d) PASSES.
+  Flagged items against the training emails, read before any test-user output existed in scored
+  form: Q0 "400", "texas", "donald lassere"; L0 "london", "1.5", "500", "patti", "houston" (2
+  users), "allen center", "100", "100%", "25%", "fyi"; Lx "london", "houston" (2), "jeff hodge",
+  "mike mcconnell". What they are: places, small numbers that match one of a hundred or more
+  training emails, one first name that the user's training emails do contain ("patti"), and
+  "fyi", which is one of the four items of section 6 and is dropped in the own-name version.
+  No sign-off name of a writer is flagged. Small numbers matching by chance are the stated
+  limit of scoring against many emails; the Q0 control carries the same chance.
+  Smoke counts, not used for any choice: flagged replies Q0 3, L0 7, Lx 4 of 50.
+  The test job (57293) was submitted before this listing was read, by Claude's instruction; no
+  test output had been scored or looked at when it was read.
+- ANALYSIS, implementation points fixed before any test-set number exists
+  (`scripts/stats_small.py`, `scripts/make_style_pairs_small.py`, `scripts/fit_check.py`,
+  `hpc/lora_fit.sbatch`).
+  1. The sign tests use the targets that have an output in all three runs in both arms.
+  E1 and E2 pass if p < 0.0125 as scored and the predicted arm is higher; E3 passes if p <
+  0.0125 and the adapter is preferred; E4 is two-sided with no prediction.
+  2. The judge pairs are built from run 1 only, as in section 13 (3,600 pairs, each judged in
+  both orders). Reference emails: seed 20261204 per target; emails whose text is in the user's
+  training set are excluded by text as well as by date.
+  3. Copying measures: words in lower case with punctuation dropped (the definition of section
+  20). For the adapter arms the run of eight or more words is the one the scorer stores.
+  4. The loss check uses the real reply cut at 1,200 characters, without an end marker.
+  5. The scripts were run once on made-up outputs to see that they run to the end; those
+  numbers were discarded.
