@@ -173,6 +173,7 @@ from the repo root, always with `--export`:
 | `memprobe.sbatch` | memorization probe (`MODEL`, `SPLIT`, `LIMIT`) |
 | `panza_instructions.sbatch`, `gen_panza.sbatch` | second dataset: instructions, then generation and scoring (`MODEL`, `TAG`, `LIMIT`) |
 | `lora_smoke.sbatch`, `lora_decode_check.sbatch` | stretch goal: smoke run on the dev users (train 5 adapters, generate, score; `MICRO`); decoding check on the same targets |
+| `lora_test.sbatch`, `score_small.sh` | stretch goal: 15 test adapters and three runs of the five conditions (`TRAIN`, `RUNS`); leak scoring afterwards on CPU (`bash hpc/score_small.sh dev` or `test`) |
 
 Settings of every main run: vLLM chat call, reasoning effort low, temperature 0, at most 2,048
 output tokens, no retry, three runs per variant and model. Temperature 0 was not reproducible

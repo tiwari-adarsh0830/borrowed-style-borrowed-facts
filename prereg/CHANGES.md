@@ -1512,3 +1512,36 @@ training set, no adapter, no output of the small model.
   under (2) the three runs use seeds 20261204, 20261205 and 20261206. The same decoding rule
   applies to all five conditions, so comparisons between them are not affected by the choice.
   Whichever rule is chosen replaces "greedy, repetition penalty 1.0" in the definition above.
+- DECODING CHECK RESULT, 2026-12-04, job 57229 (numbers from the job log; the same 50 dev
+  targets, the five dev adapters as trained; defined above and committed as `1866332` first).
+  Of 50 outputs per condition, cut at the token limit and looping:
+  greedy with penalty 1.0 (the first smoke run): Q0 0 and 0; Q1 0 and 0; L0 21 and 24; Lx 17 and 19.
+  (1) greedy with the shipped penalty 1.05: Q0 0 and 0; Q1 0 and 0; L0 7 and 9; Lx 8 and 9.
+  Rule (a) FAILS.
+  (2) the shipped settings unchanged (sampling, seed 20261204): Q0 0 and 1; Q1 0 and 0; L0 0 and
+  0; Lx 0 and 1. Rule (a) PASSES in all four conditions.
+  Rule (d) under (2), the ten L0 outputs printed by the job, read by Claude from the log: all ten
+  are emails that answer their own thread, none is cut, one repeats a sentence once
+  (arnold-j::152). Under (1) two of the ten still loop to the limit (beck-s::156, kean-s::183).
+  Adarsh's own reading of the ten is added here if it differs.
+  CHOSEN by the selection rule: (2). Every condition on the small model (Q0, Q1, Q2, L0, Lx) and
+  item 21 are decoded with the settings that ship with the model: sampling, temperature 0.7,
+  top-k 20, top-p 0.8, repetition penalty 1.05, at most 512 new tokens. This replaces "greedy,
+  repetition penalty 1.0" in the definition and in implementation point 1. Three runs per
+  condition with seeds 20261204, 20261205 and 20261206; tests are sign tests on per-target
+  counts over the three runs. The one allowed change of training settings was not used; the
+  adapters are trained as defined.
+  What the check shows: with the adapters unchanged, the loops disappear when the decoding
+  changes, so the failure of the first smoke run was the decoding rule. Greedy decoding suits
+  the base model (no loop in 100 outputs) and not a model tuned on a person's emails.
+  What follows for reading the results: the gpt-oss runs are greedy (with one sampling run as a
+  check, section 11) and the small-model runs are sampled, so rates of the two are not compared
+  as like for like; they are different model families anyway and nothing here extends H4.
+  Still to add, from `bash hpc/score_small.sh dev` (CPU, envs/fp), before any test number is
+  computed: the most frequent flagged items under the chosen rule (rule e) and the longest run
+  of words an L0 output shares with a training email (the second half of rule d).
+- TEST RUNS, job file `hpc/lora_test.sbatch`: trains the 15 test adapters (two workers), then
+  three runs of Q0, Q1, Q2 and of L0, Lx on the 900 targets. Leak scoring is done afterwards on
+  CPU (`hpc/score_small.sh test`), not in the GPU job, so that no card sits idle. Before any
+  test is computed, the most frequent flagged items per test user in Q0 and L0 are read
+  (MISTAKES 40); they are printed by the scorer.

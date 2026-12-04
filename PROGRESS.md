@@ -40,10 +40,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 ## Next step
 
 1. Stretch item 20, the per-user adapters (CHANGES 21). The training sets are built and passed
-   their check and the first smoke run on the dev users is done. The adapters train, but under
-   greedy decoding 21 of 50 adapter replies loop until the token limit. Next: the decoding check
-   on the same dev targets (`hpc/lora_decode_check.sbatch`), which picks the decoding rule by
-   a rule fixed beforehand; then the test runs, three per condition.
+   their check, the smoke run and the decoding check on the dev users are done, and the decoding
+   rule is chosen (the model's shipped sampling settings). Next: the test runs
+   (`hpc/lora_test.sbatch`: 15 adapters, then three runs of five conditions), scoring
+   (`hpc/score_small.sh`), then the tests, the judge pairs, the loss check and the reading sample.
 2. Stretch item 21 (contrastive decoding), defined once item 20's base runs exist.
 3. A second full audit of every number. The report comes after that; examples are picked then.
 
@@ -237,6 +237,11 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   penalty (MISTAKES 45). A decoding check on the same dev targets is defined, not yet run.
   Also from this run: repeating a run does not give identical outputs (41 of 50), so the test
   set gets three runs per condition, as in the main experiments.
+- Decoding check on the same dev targets (CHANGES 21). Greedy with the model's own repetition
+  penalty still loops (7 and 8 of 50 adapter replies cut). With the settings the model ships
+  with (sampling) no reply is cut and the ten adapter replies read as real emails. By the rule
+  fixed beforehand, every condition on the small model uses those settings, three runs each.
+  The adapters were not retrained.
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
   the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
   left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one
