@@ -39,3 +39,5 @@ results/probe/
 # second dataset (CHANGES section 19): instructions and generation outputs are written on burst
 results/panza/
 results/gen_panza/
+# stretch items (CHANGES section 21): outputs of the small model are written on burst
+results/gen_small/

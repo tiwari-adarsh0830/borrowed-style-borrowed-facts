@@ -24,7 +24,7 @@ Last updated: Dec 4, 2026.
 | `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
-| `prereg/CHANGES.md` | Everything decided after the freeze, in 20 dated sections. Each measure is defined there before its data exists. |
+| `prereg/CHANGES.md` | Everything decided after the freeze, in 21 dated sections. Each measure is defined there before its data exists. |
 
 ## Status
 
@@ -138,6 +138,7 @@ Style, faithfulness, memorization
 | `panza_ownname.py` | 19 | Second dataset again with the writer's own sign-off name dropped as an item (post hoc). |
 | `panza_firstline.py` | 19 | Second dataset: which flagged outputs are flagged only in the first line (the greeting), and the tests without them (post hoc). |
 | `why_120b.py`, `signature_only.py`, `signature_tests.py` | 20 | What the larger model's extra carry-over consists of; replies that carry over only the writer's own signature block; all leak tests without them (post hoc). |
+| `build_lora_trainset.py` | 21 | Stretch goal: rebuilds each user's sent emails from the raw corpus, checks them against the stored ones, writes the training sets for the per-user adapters. |
 | `make_results_sheet.py` | | Rebuilds `report/results_sheet.md`. |
 
 ## Running it
@@ -155,7 +156,8 @@ python scripts/make_results_sheet.py                          # rebuild the resu
 
 Cluster: NYU HPC Cloud Bursting (not Torch), account `ds_ga_1011-2026fa`, partition
 `c24m170-a100-2` (two A100 40GB). One-time setup: `hpc/setup_env.sh` (vLLM, spaCy, weights) and
-`hpc/setup_minicheck.sh` (separate environment for MiniCheck and MAUVE). Jobs are submitted
+`hpc/setup_minicheck.sh` (separate environment for MiniCheck and MAUVE). `hpc/setup_lora.sh` makes a
+third environment for the stretch goals (LoRA training on Qwen2.5-7B-Instruct). Jobs are submitted
 from the repo root, always with `--export`:
 
 | Job file | Runs |

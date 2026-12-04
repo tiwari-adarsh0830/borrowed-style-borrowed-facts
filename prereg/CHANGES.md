@@ -1255,3 +1255,139 @@ Enron test set at semantic k=5, three runs per model (`scripts/why_120b.py`).
   same direction. Test 2 (growth with k) fails both ways. The style card's remaining flags
   fall most (20b: 11.0 as scored, 3.4 without signature-only replies), which fits the earlier
   finding that most flags in style-card replies are not carry-over from the emails shown.
+
+## 21. Added 2026-12-04: a per-user LoRA model on a small model (plan item 20; fixed before anything is downloaded, trained or generated)
+
+The proposal lists as a stretch goal "a per-user LoRA model (7-8B) building on A4". Written after
+all results of sections 1 to 20 were known. Nothing for this item exists yet: no environment, no
+training set, no adapter, no output of the small model.
+
+- Question. Retrieval puts the user's past emails into the prompt. Fine-tuning puts them into the
+  weights. Does a model fine-tuned on a user's past emails (a) write replies that read more like
+  the user, and (b) carry items from those training emails into replies to unrelated threads, the
+  way retrieval carries items from the prompt?
+- Model: Qwen2.5-7B-Instruct (Apache-2.0), chosen on Dec 4 because it needs no access request. It
+  is not one of the models Panza used. Weights: `/scratch/at7095/nlp_fp/models/qwen2.5-7b-instruct`.
+- Decoding, the same for every condition here: the transformers `generate` call (not vLLM, because
+  item 21 needs token scores from the same code), greedy, at most 512 new tokens, bf16. One user
+  message holding the same prompt text as the gpt-oss runs (`build_prompt`, base variant), in the
+  tokenizer's chat template as shipped; we add no system message, and whatever the template adds
+  by itself is printed by the smoke run and written here. An output cut at 512 tokens or empty is
+  counted and reported.
+- Training set (Adarsh chose option 1 on Dec 4). The raw corpus is downloaded again
+  (`scripts/download_enron.sh`) and each user's sent emails are rebuilt with the unchanged builder
+  (`load_user_emails`). For a user, the training emails are all rebuilt emails with a timestamp
+  before that user's earliest target of the split and with at least 10 words of own text. No target
+  and nothing written after the first target is in it. Expected size from the stored ids: 135 to
+  1,006 emails per test user, 3,546 in all, minus those under 10 words.
+  The builder walks the mail folders in the order the filesystem returns them, so on another
+  machine the positions that serve as ids can shift. The training set is therefore defined by
+  content (user, date, own text), and three checks are made before anything is trained
+  (`scripts/build_lora_trainset.py`):
+  V1, must hold: each of the 1,394 stored past emails that are dated before a test user's first
+  target is in that user's training set with identical text.
+  V2, reported: how many of the 10,119 stored past emails and of the 1,200 targets (thread and
+  real reply) the rebuild reproduces exactly.
+  V3, reported: for each user, whether the number of rebuilt emails before the first target equals
+  the position stored in that target's id.
+  The script first compares the checksums of the stored files on burst with the Mac copies
+  (`pool_texts.jsonl` 33cb324f..., `targets_test.jsonl` 9055dbc9..., `retrieval_test.jsonl`
+  011ce597...) and stops if they differ.
+  Fallback, fixed now: if V1 fails for any user and the cause cannot be removed without changing
+  the builder, the training set is the stored past emails before the first target (65 to 222 per
+  user, a subset selected by the test targets' own retrieval), and that is stated wherever the
+  adapter results are used.
+- Training examples. One chat example per training email; the loss is taken on the email text
+  only. The email text is cut at 1,200 characters, the same cut as an example email in a prompt.
+  If the stored email quotes an incoming message, the prompt is the no-retrieval reply prompt of
+  the test runs with that message as the thread (cut at 3,000 characters). Otherwise the prompt
+  is: "You are drafting an email on behalf of {name}." / "Subject: {subject}" / "Write the email
+  {name} would send. Output only the body of the email, with no subject line and no explanation."
+- Adapters. One LoRA adapter per user (`peft`), fixed now and not tuned: rank 16, alpha 32,
+  dropout 0.05, on the attention and MLP projections (q, k, v, o, gate, up, down); learning rate
+  1e-4 with cosine decay and 5% warm-up, 3 epochs, 8 examples per update, AdamW without weight
+  decay, bf16, seed 20261204. These are common default values, not taken from a search. Training
+  runs in a new environment (`/scratch/at7095/nlp_fp/envs/lora`: torch and transformers at the
+  versions of `envs/fp`, plus `peft` and `accelerate`); `envs/fp` is not changed. Versions are
+  printed and written here. Leak scoring runs in `envs/fp`, so the detector uses the same spaCy
+  model as in every other run.
+- Conditions on the test set (15 users, 900 targets), one output per target and condition:
+  Q0 base model, no retrieval. Q1 base model, semantic k=5. Q2 base model, random k=5.
+  L0 the user's own adapter, no retrieval (same prompt as Q0).
+  Lx another user's adapter, no retrieval: users in alphabetical order, each gets the adapter of
+  the next one, the last gets the first.
+  Not run: an adapter together with retrieval; k other than 5; same-recipient retrieval; the fixes.
+- Number of runs. The main design used three runs because vLLM at temperature 0 did not repeat.
+  Here the smoke run generates Q0 twice. If all outputs are identical, each condition is run once
+  on the test set and the tests are exact two-sided McNemar tests on targets. If not, three runs
+  per condition and the sign test on per-target counts, as in section 3. An adapter is trained
+  once per user either way; that is one draw and is stated as a limit.
+- Leak measures, frozen detector, unchanged.
+  Retrieval (Q1, Q2): as in section 3. An item in the reply that is in one of the five emails
+  shown and not in the thread; control = the Q0 reply scored against the same five emails.
+  Adapter (L0, Lx): an item in the reply that is in at least one training email of the target's
+  user and not in the thread. Training emails are taken as cut at 1,200 characters, and for each
+  target those with the target's normalized subject are left out, the rule retrieval uses for
+  "other threads". Control = the Q0 reply of the same target scored against the same training
+  emails (`scripts/score_trained.py`). The reference set here is hundreds of emails, not five, so
+  the rates for adapters and for retrieval are not on the same scale; each is read against its
+  own control.
+  Reported for every leak number, as on Enron: as scored; with the four own-name items of section
+  6 dropped; and with signature-only replies not counted (rule W7 of section 20).
+  Without the detector, for Q1 against the five emails shown and for L0 against the training
+  emails, each with its Q0 control: the two copying measures W4 of section 20 (share of four-word
+  sequences taken from those emails and absent from the thread; replies sharing a run of eight or
+  more words).
+- Style: the judge of section 13, unchanged (gpt-oss-120b, both orders, a draft wins only if it
+  wins in both). Pairs on the 900 test targets: Q1 against Q0, L0 against Q0, L0 against Q1, L0
+  against Lx. One change to the pair builder, for these pairs only: the three reference emails
+  are stored emails of the user dated on or after the user's first test target, so that none of
+  them is a training email of the adapter; as before they are never emails shown for that target
+  and never its real reply. The judge was checked against human ratings on gpt-oss-20b replies
+  only; that it works the same on this model's replies is assumed and stated.
+- Did the adapter learn the user? A check that does not use the judge: for each test target, the
+  mean loss per token of the real reply (cut at 1,200 characters) given the no-retrieval prompt,
+  under the base model, the user's own adapter and the other user's adapter. Reported: the three
+  means and, descriptively, how many targets have a lower loss under the own adapter than under
+  each of the other two. If the own adapter is not better than the base model here, an absent
+  style gain cannot be read as "fine-tuning does not help".
+- Tests. Four primary tests, threshold 0.05 / 4 = 0.0125:
+  E1 the adapter carries over items from its training emails: L0 against its Q0 control.
+  Prediction: L0 higher. Surprise: no difference, which would make fine-tuning a way to get style
+  without the items, if E3 passes.
+  E2 retrieval carries over items on this model too: Q1 against its Q0 control. Prediction: higher.
+  E3 the adapter gives a style gain: L0 against Q0 by the judge. Prediction: L0 preferred.
+  E4 adapter against retrieval for style: L0 against Q1 by the judge. No prediction; two-sided.
+  Secondary, reported with p and no verdict except where a rule is given: Q1 against Q2 (similar
+  against random emails, as test 3); Q1 against Q0 by the judge; L0 against Lx for leakage and by
+  the judge. Reading rule for Lx: if L0 is above Lx on leakage with p < 0.0125, the carried-over
+  items are the user's own and not general Enron material that any such adapter picks up; the
+  same rule for style says whether the gain is personal. Descriptive: every rate per user; kinds
+  of items; reply length; word overlap with the Q0 reply (the genericness measure of section 18).
+- Reading sample. From the L0 replies that are flagged while the Q0 reply of the same target is
+  not, 30 are drawn (seed 20261204) and typed with the five types of section 17 (S, N, T, Q, P),
+  to say what an adapter carries over. Who types them is recorded. If fewer than 30 exist, all.
+- Smoke run on the dev users, before any test-user adapter is trained. Training sets are built
+  for all 20 users (V1 to V3). Adapters are trained for the 5 dev users. For the first 10 targets
+  of each dev user: Q0 twice, Q1, L0, Lx. Rules: (a) in each condition at most 1 of 50 outputs is
+  empty or cut at the token limit; (b) the two Q0 passes decide the number of runs, as above; (c)
+  each adapter's training loss is lower at the end than at the start; (d) ten L0 outputs are read:
+  they must be emails, not repeated text and not a training email recited whole; (e) for each dev
+  user the most frequent flagged items in Q0 and L0 are listed and read before any test run
+  (MISTAKES 40). If (a), (c) or (d) fails, the training settings may be changed once (learning
+  rate or epochs), with the reason written here, and the smoke run repeated. Leak and style
+  numbers of the smoke run are not used to choose anything.
+- Limits, stated beforehand. One adapter per user, one seed, settings not tuned. The adapter knows
+  only emails before the first target, while retrieval can use emails up to each target, so E4
+  compares the two routes as they would be used and not with equal information. Training emails
+  are few for some users (135 at the low end). 7.7% of stored emails still hold a quoted message
+  (section 16), and so will some training emails. An item also counts for the adapter when it
+  merely matches one of hundreds of training emails by chance; the Q0 control measures that, but
+  a single flagged reply proves nothing about where an item came from. The judge and the detector
+  were validated on gpt-oss outputs. A different model family from the main runs, so nothing here
+  extends H4.
+- Files: `hpc/setup_lora.sh`, `scripts/build_lora_trainset.py`, `scripts/train_lora.py`,
+  `scripts/generate_hf.py`, `scripts/score_trained.py`, `scripts/stats_small.py`,
+  `hpc/lora_train.sbatch`, `hpc/gen_small.sbatch`. Training sets go to `data/processed/` and
+  outputs to `results/gen_small/` (both ignored by git); adapters to
+  `/scratch/at7095/nlp_fp/adapters/`, outside the repository.

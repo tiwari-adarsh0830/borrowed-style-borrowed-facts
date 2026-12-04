@@ -39,11 +39,13 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 ## Next step
 
-1. Stretch goals. Checked on burst: the small model is downloaded, `peft` is not installed,
-   and the full store of sent emails (`data/raw/`) is not there. Next: settle the training set
-   for the per-user adapters, then define item 20 in CHANGES 21. After the stretch goals, a
-   second full audit of every number. The report comes after that;
-   examples are picked then.
+1. Stretch item 20, the per-user adapters, is defined (CHANGES 21). In order: commit the
+   definition; on burst build the new environment (`hpc/setup_lora.sh`), download the Enron
+   corpus again and build the training sets with their three checks
+   (`scripts/build_lora_trainset.py`); then the training and generation code, the smoke run on
+   the dev users, and the test runs.
+2. Stretch item 21 (contrastive decoding), defined once item 20's base runs exist.
+3. A second full audit of every number. The report comes after that; examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
@@ -217,6 +219,12 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   report has to say so.
 - The audit script would have overwritten the Enron audit summary if run on the second dataset
   as planned; fixed before it ran (MISTAKES 41).
+- Stretch item 20 defined (CHANGES 21). Adarsh chose to train on all of a user's sent emails
+  before the first test target, which needs the raw corpus again; the rebuild is checked against
+  the stored emails before anything is trained. Five conditions on Qwen2.5-7B-Instruct (no
+  retrieval, similar emails, random emails, the user's own adapter, another user's adapter),
+  four primary tests, a smoke run on the dev users first. Environment script and training-set
+  builder written; nothing downloaded, trained or generated yet.
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
   the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
   left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one
