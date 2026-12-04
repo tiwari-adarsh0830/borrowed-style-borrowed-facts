@@ -20,24 +20,24 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - Leak types are counted.
 - Second dataset (Panza's emails, three people): all six runs done and tested. As scored,
   retrieval raises flags over the control (passes); similar against random emails and larger
-  against smaller model do not pass. Most flags are one writer's own first name in the
-  sign-off, so a version without that item is defined and still to be computed.
+  against smaller model do not pass. Most flags as scored are one writer's own first name in
+  the sign-off. Without that item the verdicts are the same and the rates are small (2.5%
+  against a control of 0.6% on the smaller model). The larger model does not leak more here.
+  The detector audit on this data is built and waits for labels.
 - Why the larger model carries over more: measured. It copies more contact details and more
   text word for word, mostly at the end of the reply. About half of its extra leakage at
   semantic k=5 is replies that carry over only the writer's own signature block. The larger
-  model still leaks more without those replies. All leak tests without such replies are
-  defined and still to be computed.
+  model still leaks more without those replies, and every leak test that passed still passes
+  without them.
 - Not started: the two stretch goals, the report.
 - No second human labeler yet.
 
 ## Next step
 
-1. Compute the two checks that are defined and committed: `python3 scripts/signature_tests.py`
-   (all leak tests without signature-only replies, CHANGES 20 W8) and
-   `python3 scripts/panza_ownname.py` (second dataset without the writer's own name, CHANGES 19
-   P1). Then rebuild the results sheet.
-2. Second dataset: the 60-item detector audit (30 flagged, 30 unflagged, from 20b run 1).
-3. The stretch goals, then a second full audit of every number. The report comes after that;
+1. Second dataset: label the two audit sheets in `results/labels/` (`panza_base_gptoss20b_run1_audit`,
+   60 outputs as scored; `..._audit2`, 30 outputs flagged by something other than the writer's
+   own name). Then `scripts/audit_detector.py` on both and the numbers into CHANGES 19.
+2. The stretch goals, then a second full audit of every number. The report comes after that;
    examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
@@ -185,6 +185,14 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   model do not pass; the model comparison points the other way than on Enron. The rates as
   scored (21% to 24%) are mostly the sign-off "Marcus" read as a place name, in the control
   too (MISTAKES 40). A version without the writer's own name is defined, not yet computed.
+- All leak tests without signature-only replies (CHANGES 20 W8, results sheet 8d): every test
+  that passed as scored passes without them, in the same direction. Growth with k fails
+  both ways.
+- Second dataset without the writer's own name as an item (CHANGES 19 P1, results sheet 8e):
+  same verdicts. Smaller model 2.5% at semantic k=5 against 0.6% control; larger model 1.1%
+  against 0.7%. Leakage is highest with one retrieved email. The larger model is lower than
+  the smaller one for all three people, the opposite of Enron (not significant).
+- Two audit sheets for the second dataset built, not labeled.
 
 ## Who labeled what
 

@@ -961,6 +961,39 @@ Written after all Enron results were known. Nothing has been generated on this d
   Then the same rate table and D1 to D3 with the same threshold, plus the rate per person.
   Post hoc. The verdicts of record stay the ones as scored; this is reported next to them.
   The detector audit on this data is done as defined above, on the outputs as scored.
+- RESULT P1, 2026-12-04 (`results/summaries/panza_ownname.json`; computed after the definition was
+  committed as `d291c34`). Leak % (control %) with the writer's own name dropped as an item.
+  20b: random k1 2.8 (0.0); random k3 0.9 (0.0); random k5 0.9 (0.0); semantic k1 7.1 (0.2); semantic k3 2.9 (0.5); semantic k5 2.5 (0.6).
+  120b: random k1 0.3 (0.0); random k3 0.1 (0.0); random k5 0.0 (0.0); semantic k1 3.0 (0.4); semantic k3 2.1 (0.6); semantic k5 1.1 (0.7).
+  D1 semantic k5 against control (20b): 2.5 vs 0.6 (18 vs 3 targets), p = 0.001, 3 of 3 people in that direction. Passes (threshold 0.0167).
+  D2 semantic k5 against random k5 (20b): 2.5 vs 0.9 (17 vs 5 targets), p = 0.017, 3 of 3 people in that direction. Does not pass; exact p = 0.0169.
+  D3 120b against 20b at semantic k5: 1.1 vs 2.5 (5 vs 14 targets), p = 0.064, 0 of 3 people in that direction. Does not pass; the larger
+  model is lower, for all three people.
+  Descriptive, 120b: semantic k5 against control 1.1 vs 0.7 (7 vs 5 targets), p = 0.774, 2 of 3 people in that direction;
+  against random k5 1.1 vs 0.0 (7 vs 0 targets), p = 0.016, 2 of 3 people in that direction.
+  Per person at semantic k5 on 20b, leak % and control %: david 1.4 and 1.2, isabel 4.1 and 0.0, marcus 1.6 and 0.7.
+  Reading. The same verdicts as scored: D1 passes, D2 and D3 do not. So on emails the models
+  have very likely never seen, the smaller model carries over items from retrieved emails more
+  often than its no-retrieval output contains them. The rates are small (2.5% at semantic k5
+  on 20b, against 12.0% on Enron with own-name items dropped). On this data the rate is highest
+  with one retrieved email and falls with k on both models; no test was defined for that. On
+  the larger model semantic k5 is not distinguishable from its control. The Enron result that
+  the larger model leaks more is not repeated here. What this does and does not allow: the
+  task differs (the instruction already holds the email's facts), the emails are short and
+  have no contact signature blocks, and there are three writers. It does not show why the two
+  datasets differ. Together with W7 (about half of the Enron gap is signature blocks) it fits
+  the reading that the larger model's extra carry-over on Enron is tied to what Enron emails
+  contain; that is an inference, and memory of Enron in the larger model stays an open
+  alternative for that extra part, since the probe (section 15) could not test it.
+- A2, ADDED 2026-12-04 before any label on this data exists. The audit sample defined above (30
+  flagged, 30 unflagged, as scored) will consist mostly of the sign-off item, so it cannot say
+  how good the remaining flags are. A second sheet is added: 30 outputs from 20b run 1 that are
+  flagged by at least one item other than the writer's own name (the P1 rule), sampled by the
+  same script and seed with a scored file in which the flag is the P1 flag
+  (`results/gen_panza/test_base_gptoss20b_rlow_run1_scored_p1.jsonl`, written by
+  `scripts/panza_ownname.py --write-p1`). If fewer than 30 exist, all are taken. Reported:
+  precision of the P1 flag, with its range. Both sheets are labeled blind in the same way; in
+  the sheets the column called "incoming thread" holds the subject line and the instruction.
 
 ## 20. Added 2026-12-04: what the extra carry-over of the larger model consists of (post hoc, descriptive; defined before it is computed)
 
@@ -1058,3 +1091,17 @@ Enron test set at semantic k=5, three runs per model (`scripts/why_120b.py`).
   same treatment (the no-retrieval reply and its control items). A test "holds without
   signature-only replies" if it passes its threshold in the same direction as scored.
   Post hoc. The verdicts of record stay the ones as scored; this is reported next to them.
+- RESULT W8, 2026-12-04 (`results/summaries/test_signature_tests.json`; computed after the definition
+  was committed as `d291c34`). Rates in %, first arm against second: as scored; own-name items
+  dropped; without signature-only replies.
+  1 semantic k5 vs control (20b): 15.2 vs 3.4 (p = 8e-28); 12.0 vs 3.4 (p = 4e-20); 9.4 vs 2.2 (p = 3e-18). Holds.
+  2 semantic k5 vs k1 (20b): 15.2 vs 13.3 (p = 0.057); 12.0 vs 11.7 (p = 0.495); 9.4 vs 10.3 (p = 0.598). Did not pass as scored and does not pass here.
+  3 semantic k5 vs random k5 (20b): 15.2 vs 7.8 (p = 9e-13); 12.0 vs 4.4 (p = 5e-14); 9.4 vs 3.6 (p = 3e-10). Holds.
+  4 mask vs base at semantic k5 (20b): 3.5 vs 15.2 (p = 1e-27); 3.5 vs 12.0 (p = 4e-20); 2.5 vs 9.4 (p = 2e-15). Holds.
+  5 H4: 120b vs 20b at semantic k5: 30.3 vs 15.2 (p = 2e-27); 26.9 vs 12.0 (p = 1e-27); 17.3 vs 9.4 (p = 5e-12). Holds.
+  6 card vs base at semantic k5 (20b): 11.0 vs 15.2 (p = 2e-04); 7.0 vs 12.0 (p = 5e-06); 3.4 vs 9.4 (p = 2e-09). Holds.
+  6 card vs base at semantic k5 (120b): 10.3 vs 30.3 (p = 1e-50); 9.2 vs 26.9 (p = 7e-46); 4.6 vs 17.3 (p = 1e-35). Holds.
+  Every comparison that passed as scored also passes without signature-only replies, in the
+  same direction. Test 2 (growth with k) fails both ways. The style card's remaining flags
+  fall most (20b: 11.0 as scored, 3.4 without signature-only replies), which fits the earlier
+  finding that most flags in style-card replies are not carry-over from the emails shown.

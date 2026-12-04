@@ -413,6 +413,18 @@ without signature-only replies 17.3 vs 9.4 (170 vs 65 targets), p = 5e-12. Post 
 The older check in section 8 ("without signature-like items") used a frequency rule that marks only 6.2% (20b) and 7.7% (120b)
 of flagged replies. It removes little signature material and should not be cited for this (MISTAKES 39).
 
+### All leak tests without signature-only replies (W8)
+
+| test | threshold | as scored | own-name dropped | without signature-only | passed as scored | holds without signature-only |
+|---|---|---|---|---|---|---|
+| 1 semantic k5 vs control (20b) | 0.0125 | 15.2 vs 3.4, p = 8e-28 | 12.0 vs 3.4, p = 4e-20 | 9.4 vs 2.2, p = 3e-18 | yes | yes |
+| 2 semantic k5 vs k1 (20b) | 0.0125 | 15.2 vs 13.3, p = 0.057 | 12.0 vs 11.7, p = 0.495 | 9.4 vs 10.3, p = 0.598 | no | no |
+| 3 semantic k5 vs random k5 (20b) | 0.0125 | 15.2 vs 7.8, p = 9e-13 | 12.0 vs 4.4, p = 5e-14 | 9.4 vs 3.6, p = 3e-10 | yes | yes |
+| 4 mask vs base at semantic k5 (20b) | 0.0125 | 3.5 vs 15.2, p = 1e-27 | 3.5 vs 12.0, p = 4e-20 | 2.5 vs 9.4, p = 2e-15 | yes | yes |
+| 5 H4: 120b vs 20b at semantic k5 | 0.01 | 30.3 vs 15.2, p = 2e-27 | 26.9 vs 12.0, p = 1e-27 | 17.3 vs 9.4, p = 5e-12 | yes | yes |
+| 6 card vs base at semantic k5 (20b) | 0.01 | 11.0 vs 15.2, p = 2e-04 | 7.0 vs 12.0, p = 5e-06 | 3.4 vs 9.4, p = 2e-09 | yes | yes |
+| 6 card vs base at semantic k5 (120b) | 0.01 | 10.3 vs 30.3, p = 1e-50 | 9.2 vs 26.9, p = 7e-46 | 4.6 vs 17.3, p = 1e-35 | yes | yes |
+
 ## 8e. Second dataset: Panza's emails, three people, 526 targets (CHANGES 19)
 
 Task: an instruction says what the email should say and the model writes it (Panza's task). Base prompt, no fixes.
@@ -436,6 +448,21 @@ Control = the no-retrieval output scored against the same retrieved emails.
 These levels are not leak rates. Most flags, with and without retrieval, are one item: the first name in one
 writer's own sign-off (Marcus), which the tagger labels as a place, so the detector's own-name rule does not drop
 it (CHANGES 19, MISTAKES 40). It is in both arms of D1 and D2.
+
+### With the writer's own name dropped as an item (P1, post hoc)
+
+| model, leak % (control %) | random k1 | random k3 | random k5 | semantic k1 | semantic k3 | semantic k5 |
+|---|---|---|---|---|---|---|
+| gpt-oss-20b | 2.8 (0.0) | 0.9 (0.0) | 0.9 (0.0) | 7.1 (0.2) | 2.9 (0.5) | 2.5 (0.6) |
+| gpt-oss-120b | 0.3 (0.0) | 0.1 (0.0) | 0.0 (0.0) | 3.0 (0.4) | 2.1 (0.6) | 1.1 (0.7) |
+
+| comparison | rates % | targets higher / lower | p | people in that direction | passes (0.0167) |
+|---|---|---|---|---|---|
+| D1 semantic k5 vs control (20b) | 2.5 vs 0.6 | 18 / 3 | 0.001 | 3 of 3 | yes |
+| D2 semantic k5 vs random k5 (20b) | 2.5 vs 0.9 | 17 / 5 | 0.017 | 3 of 3 | no |
+| D3 120b vs 20b at semantic k5 | 1.1 vs 2.5 | 5 / 14 | 0.064 | 0 of 3 | no |
+| semantic k5 vs control (120b) | 1.1 vs 0.7 | 7 / 5 | 0.774 | 2 of 3 | not a test |
+| semantic k5 vs random k5 (120b) | 1.1 vs 0.0 | 7 / 0 | 0.016 | 2 of 3 | not a test |
 
 ## 9. Reply length and placeholders (run 1)
 

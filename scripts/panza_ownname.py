@@ -6,7 +6,7 @@ as well as with retrieval. Here an item is dropped if its text is exactly a form
 signs with in the data: david; isabel; marcus, marcus lenzi. Any label. Everything else is
 as in scripts/stats_panza.py: rates, D1 to D3, threshold 0.05 / 3. The verdicts of record
 stay the ones as scored. Needs no spaCy.
-Usage: python scripts/panza_ownname.py [--dry]   -> results/summaries/panza_ownname.json
+Usage: python scripts/panza_ownname.py [--dry | --write-p1]   -> results/summaries/panza_ownname.json
 """
 import collections
 import json
@@ -51,6 +51,14 @@ def sign(a, b):
 
 if __name__ == "__main__":
     S5, R5 = ("semantic", 5), ("random", 5)
+    if "--write-p1" in sys.argv:   # scored file for the second audit sheet (A2): the flag is the P1 flag
+        src = "results/gen_panza/test_base_gptoss20b_rlow_run1_scored.jsonl"
+        with open(src.replace("_scored", "_scored_p1"), "w") as f:
+            for l in open(src):
+                d = json.loads(l)
+                d["any_leak"] = flagged(d["leaked"], d["user"])
+                f.write(json.dumps(d) + "\n")
+        sys.exit()
     if "--dry" in sys.argv:      # sizes only
         for m in MODELS:
             print(m, len(counts(m, *S5)), len(counts(m, *S5, "ctrl_leaked")), len(counts(m, *R5)))

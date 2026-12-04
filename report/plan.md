@@ -22,11 +22,11 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 10 | Style: MAUVE | Proposal | Done (CHANGES 14) | Nothing | |
 | 11 | One nucleus-sampling run | Proposal | Done, one per model (CHANGES 11) | Nothing | |
 | 12 | Memorization check | Proposal | Done as far as it goes (CHANGES 15, results sheet 8c). The probe failed its own control on both models, so it is not a valid test. It found no email-specific text among 1,684 test emails; every hit was read | State the limit in the report | |
-| 13 | Repeat on Panza's "David" emails | Proposal | Run and tested (CHANGES 19, results sheet 8e): all three people, 526 emails, six runs. D1 (retrieval against control) passes; D2 (similar against random) and D3 (larger against smaller model) do not. As scored, most flags are one writer's own sign-off name | Compute the own-name-dropped version (P1, defined); the 60-item detector audit | A runs, C reads |
+| 13 | Repeat on Panza's "David" emails | Proposal | Run and tested (CHANGES 19, results sheet 8e): three people, 526 emails, six runs. D1 (retrieval against control) passes; D2 (similar against random) and D3 (larger against smaller model) do not; same verdicts with the writer's own sign-off name dropped. Rates are small and the larger model is not higher | Label the two audit sheets (60 as scored, 30 flagged by another item), then compute precision and miss rate | A runs, C reads |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
 | 15 | Leak types counted in a random sample | Proposal | Done (CHANGES 17, results sheet 4b): 71 audited leaks typed by an LLM agent and reviewed by A, second pass by Claude, A decided the 13 disputed rows | Nothing | |
 | 16 | Example replies and error classes | Handout rubric | Shortlist written: `report/examples_shortlist.md`. Picking is left for when the report is written (A, Dec 4) | A picks at writing time | A |
-| 17 | Why 120b carries over more | Handout rubric | Measured (CHANGES 20, results sheet 8d): more contact details, more word-for-word copying, mostly at the end of the reply; about half of the gap at semantic k=5 is signature-only replies; 120b still higher without them | Compute all leak tests without signature-only replies (W8, defined) | C |
+| 17 | Why 120b carries over more | Handout rubric | Done (CHANGES 20, results sheet 8d): more contact details, more word-for-word copying, mostly at the end of the reply; about half of the gap at semantic k=5 is signature-only replies; 120b still higher without them; every test that passed holds without them. Not repeated on the second dataset | Nothing, except to state the open alternative (memory of Enron) in the report | C |
 | 18 | Hypotheses, surprising outcomes, verdicts | Greg | Done | Nothing | |
 | 19 | References verified | Handout | Done for the 9 proposal references, the 5 fix references and the probe reference (`report/references_check.md`). All exist; four small corrections listed | Check the tool and metric references when the report is written | C |
 | 20 | Per-user LoRA model | Proposal stretch | Not done | Attempt after 1 to 19 | later |
@@ -48,11 +48,10 @@ memorization probe (ran, but failed its own control), fixes table, reference che
 
 What is left, in order:
 
-2. Second dataset: own-name-dropped version (P1), then the 60-item detector audit (CHANGES 19).
-3. All leak tests without signature-only replies (W8, CHANGES 20).
-4. Stretch items 20 and 21, after everything above is closed.
-5. Second full audit of every number, final results sheet.
-6. Report, written by A and S.
+1. Second dataset: label the two detector audit sheets (CHANGES 19).
+2. Stretch items 20 and 21, after everything above is closed.
+3. Second full audit of every number, final results sheet.
+4. Report, written by A and S.
 
 Can happen at any point: S labels the second-labeler sheet (item 3).
 

@@ -1,0 +1,207 @@
+{
+  "tests": {
+    "1 semantic k5 vs control (20b)": {
+      "threshold": 0.0125,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 15.2,
+        "rate_b": 3.4,
+        "a_higher": 180,
+        "b_higher": 29,
+        "p": 8.200354350076105e-28
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.0,
+        "rate_b": 3.4,
+        "a_higher": 149,
+        "b_higher": 30,
+        "p": 3.595497362277283e-20
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 9.4,
+        "rate_b": 2.2,
+        "a_higher": 121,
+        "b_higher": 21,
+        "p": 2.8177061253295323e-18
+      },
+      "passed_as_scored": true,
+      "holds_without_signature_only": true
+    },
+    "2 semantic k5 vs k1 (20b)": {
+      "threshold": 0.0125,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 15.2,
+        "rate_b": 13.3,
+        "a_higher": 131,
+        "b_higher": 101,
+        "p": 0.05668320751346559
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.0,
+        "rate_b": 11.7,
+        "a_higher": 113,
+        "b_higher": 102,
+        "p": 0.495333071736994
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 9.4,
+        "rate_b": 10.3,
+        "a_higher": 84,
+        "b_higher": 92,
+        "p": 0.5978724490556659
+      },
+      "passed_as_scored": false,
+      "holds_without_signature_only": false
+    },
+    "3 semantic k5 vs random k5 (20b)": {
+      "threshold": 0.0125,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 15.2,
+        "rate_b": 7.8,
+        "a_higher": 160,
+        "b_higher": 56,
+        "p": 8.648233549071011e-13
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.0,
+        "rate_b": 4.4,
+        "a_higher": 150,
+        "b_higher": 46,
+        "p": 4.6035900574260224e-14
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 9.4,
+        "rate_b": 3.6,
+        "a_higher": 117,
+        "b_higher": 39,
+        "p": 2.993913859951381e-10
+      },
+      "passed_as_scored": true,
+      "holds_without_signature_only": true
+    },
+    "4 mask vs base at semantic k5 (20b)": {
+      "threshold": 0.0125,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 3.5,
+        "rate_b": 15.2,
+        "a_higher": 30,
+        "b_higher": 182,
+        "p": 9.786304925147786e-28
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 3.5,
+        "rate_b": 12.0,
+        "a_higher": 30,
+        "b_higher": 149,
+        "p": 3.595497362277283e-20
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 2.5,
+        "rate_b": 9.4,
+        "a_higher": 25,
+        "b_higher": 117,
+        "p": 1.9856569224439697e-15
+      },
+      "passed_as_scored": true,
+      "holds_without_signature_only": true
+    },
+    "5 H4: 120b vs 20b at semantic k5": {
+      "threshold": 0.01,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 30.3,
+        "rate_b": 15.2,
+        "a_higher": 244,
+        "b_higher": 60,
+        "p": 1.775422920333979e-27
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 26.9,
+        "rate_b": 12.0,
+        "a_higher": 241,
+        "b_higher": 58,
+        "p": 1.1409945704195589e-27
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 17.3,
+        "rate_b": 9.4,
+        "a_higher": 170,
+        "b_higher": 65,
+        "p": 5.1617905995486255e-12
+      },
+      "passed_as_scored": true,
+      "holds_without_signature_only": true
+    },
+    "6 card vs base at semantic k5 (20b)": {
+      "threshold": 0.01,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 11.0,
+        "rate_b": 15.2,
+        "a_higher": 87,
+        "b_higher": 145,
+        "p": 0.00016984162448761988
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 7.0,
+        "rate_b": 12.0,
+        "a_higher": 72,
+        "b_higher": 139,
+        "p": 4.645513202995901e-06
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 3.4,
+        "rate_b": 9.4,
+        "a_higher": 44,
+        "b_higher": 120,
+        "p": 2.461226157514879e-09
+      },
+      "passed_as_scored": true,
+      "holds_without_signature_only": true
+    },
+    "6 card vs base at semantic k5 (120b)": {
+      "threshold": 0.01,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 10.3,
+        "rate_b": 30.3,
+        "a_higher": 35,
+        "b_higher": 288,
+        "p": 1.2643733109658597e-50
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 9.2,
+        "rate_b": 26.9,
+        "a_higher": 33,
+        "b_higher": 264,
+        "p": 6.5008581316528224e-46
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 4.6,
+        "rate_b": 17.3,
+        "a_higher": 24,
+        "b_higher": 200,
+        "p": 9.628138192930591e-36
+      },
+      "passed_as_scored": true,
+      "holds_without_signature_only": true
+    }
+  }
+}
