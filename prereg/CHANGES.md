@@ -1449,3 +1449,15 @@ training set, no adapter, no output of the small model.
   6. The second Q0 pass of the smoke run is a second process in the same job, same batches.
   Checked without a GPU: for the 50 smoke targets the Q0 and Q1 prompts are identical to the
   prompts of the gpt-oss-20b dev base run (100 of 100), and L0 and Lx use the Q0 prompt.
+- FIRST TWO SMOKE SUBMISSIONS, 2026-12-04. Neither trained an adapter or produced an output.
+  Job 57138 stopped after 10 seconds: the training files had not been uploaded to burst yet.
+  Job 57148 stopped after 3 minutes with "CUDA out of memory" in the first training passes on
+  both cards. Cause, from the traceback: `peft` keeps the adapter weights in float32 and casts
+  each adapted layer's input to float32, and the MLP layer is 18,944 wide, so four examples per
+  pass with all activations kept do not fit in 40 GB.
+  Change to implementation point 3, made before any adapter exists: the 8 examples of an update
+  go through the model one at a time (no padding) and gradient checkpointing is on. Both change
+  memory and speed only; an update still sums the gradients of the same 8 examples, and the
+  settings of the definition (rank, learning rate, epochs, examples per update, seed) are as
+  fixed. This is not the one change of training settings that the smoke rules allow.
+  Versions in `envs/lora`, from the job log: torch 2.13.0+cu130, transformers 5.24.1, peft 0.22.0.

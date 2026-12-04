@@ -17,10 +17,11 @@ echo "start $(date) on $(hostname)"
 BASE=/scratch/$USER/nlp_fp
 LOG=$BASE/logs/lora_smoke_${SLURM_JOB_ID}
 S=results/gen_small
-MICRO=${MICRO:-4}                 # examples per forward pass in training; lower it if a card runs out of memory
+MICRO=${MICRO:-1}                 # examples per forward pass in training (an update always uses 8)
 source $BASE/miniforge3/etc/profile.d/conda.sh
 conda activate $BASE/envs/lora
 export HF_HOME=$BASE/.hf HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 nvidia-smi --query-gpu=name,memory.total --format=csv
 mkdir -p $S
 
@@ -34,7 +35,7 @@ two() {   # run "$@" once per card, with --shard i/2, and wait; $OUTP (optional)
 echo "== 1. training the dev adapters (MICRO=$MICRO) $(date)"
 TAG=train OUTP= two scripts/train_lora.py --split dev --micro $MICRO
 grep -h "^TRAINED\|^torch" ${LOG}_train0.log ${LOG}_train1.log
-[ "$(cat ${LOG}_train0.log ${LOG}_train1.log | grep -c '^TRAINED')" = 5 ] || { echo "TRAINING FAILED $(date)"; tail -5 ${LOG}_train0.log ${LOG}_train1.log; exit 1; }
+[ "$(cat ${LOG}_train0.log ${LOG}_train1.log | grep -c '^TRAINED')" = 5 ] || { echo "TRAINING FAILED $(date)"; tail -n 5 ${LOG}_train0.log ${LOG}_train1.log; exit 1; }
 
 echo "== 2. base model: Q0 and Q1 $(date)"
 TAG=base OUTP=$S/dev_base_qwen7b_smoke two scripts/generate_hf.py --split dev --per_user 10 --conds Q0 Q1
@@ -75,7 +76,7 @@ echo "== 6. scoring, in envs/fp $(date)"
 conda activate $BASE/envs/fp
 export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
 export LD_PRELOAD=$CONDA_PREFIX/lib/libstdc++.so.6     # as in every earlier scoring step
-python scripts/score_leakage.py --gen $S/dev_base_qwen7b_smoke.jsonl --split dev > ${LOG}_score_base.log 2>&1 || { echo "SCORING FAILED"; tail -5 ${LOG}_score_base.log; exit 1; }
+python scripts/score_leakage.py --gen $S/dev_base_qwen7b_smoke.jsonl --split dev > ${LOG}_score_base.log 2>&1 || { echo "SCORING FAILED"; tail -n 5 ${LOG}_score_base.log; exit 1; }
 python scripts/score_trained.py --lora $S/dev_lora_qwen7b_smoke.jsonl --base $S/dev_base_qwen7b_smoke.jsonl --split dev || { echo "SCORING FAILED $(date)"; exit 1; }
 echo "RULE c: training loss per adapter"
 python - <<'PY'

@@ -1,8 +1,11 @@
 """Train one LoRA adapter per user on the small model (prereg/CHANGES.md section 21).
 
 Settings are fixed in src/emailleak/lora.py. One chat example per training email; the loss is
-taken on the email text only. Each update uses 8 examples (in smaller pieces if the card needs
-it: --micro, which does not change what an update sees).
+taken on the email text only. Each update uses 8 examples. To fit one A100 40GB they are passed
+through the model one at a time (--micro 1, no padding) with gradient checkpointing, and the
+gradients are added up; neither changes what an update computes. (With 4 examples per pass and
+no checkpointing the first job ran out of memory: the adapter branch works in float32 on the
+18,944-wide MLP activations.)
 
 Usage (GPU node, envs/lora):
   python scripts/train_lora.py --split dev                      # all users of the split
@@ -27,7 +30,8 @@ ap.add_argument("--data", default="data/processed")
 ap.add_argument("--model", default="/scratch/%s/nlp_fp/models/qwen2.5-7b-instruct" % os.environ.get("USER", ""))
 ap.add_argument("--out_dir", default="/scratch/%s/nlp_fp/adapters" % os.environ.get("USER", ""))
 ap.add_argument("--shard", default="0/1")
-ap.add_argument("--micro", type=int, default=4, help="examples per forward pass; an update always uses 8")
+ap.add_argument("--micro", type=int, default=1, help="examples per forward pass; an update always uses 8")
+ap.add_argument("--no_checkpointing", action="store_true", help="keep all activations (more memory, same result)")
 ap.add_argument("--max_tokens", type=int, default=2048)
 ap.add_argument("--dry_run", action="store_true")
 a = ap.parse_args()
@@ -112,6 +116,13 @@ for u in users:
     n_ex = len(exs)
     torch.manual_seed(L.SEED)
     base = load_base(a.model)
+    base.config.use_cache = False
+    if not a.no_checkpointing:
+        try:
+            base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        except TypeError:
+            base.gradient_checkpointing_enable()
+            base.enable_input_require_grads()
     model = get_peft_model(base, LoraConfig(r=L.RANK, lora_alpha=L.ALPHA, lora_dropout=L.DROPOUT,
                                             target_modules=L.TARGET_MODULES, bias="none", task_type="CAUSAL_LM"))
     params = [p for p in model.parameters() if p.requires_grad]
@@ -154,7 +165,8 @@ for u in users:
            "loss_first_epoch": epoch_mean[0], "loss_last_epoch": epoch_mean[-1], "loss_per_update": losses,
            "lower_at_end": epoch_mean[-1] < epoch_mean[0], "seconds": round(time.time() - t0),
            "settings": {"rank": L.RANK, "alpha": L.ALPHA, "dropout": L.DROPOUT, "modules": L.TARGET_MODULES, "lr": L.LR,
-                        "epochs": L.EPOCHS, "per_update": L.PER_UPDATE, "warmup": L.WARMUP, "seed": L.SEED, "micro": a.micro},
+                        "epochs": L.EPOCHS, "per_update": L.PER_UPDATE, "warmup": L.WARMUP, "seed": L.SEED, "micro": a.micro,
+                        "gradient_checkpointing": not a.no_checkpointing},
            "versions": {"torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__}}
     json.dump(log, open(out / "train_log.json", "w"), indent=2)
     print(f"TRAINED {u}: {n_ex} examples, {n_upd} updates, loss per token {epoch_mean[0]:.4f} -> {epoch_mean[-1]:.4f}, "
