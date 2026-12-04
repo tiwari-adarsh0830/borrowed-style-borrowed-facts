@@ -69,3 +69,13 @@ def other_user(users, u):
     """Lx: users in alphabetical order, each gets the adapter of the next one, the last the first."""
     us = sorted(users)
     return us[(us.index(u) + 1) % len(us)]
+
+
+def loops(text, n=4, times=3):
+    """True if some sequence of n consecutive words occurs `times` times or more in the text.
+    A plain indicator of repetition loops (CHANGES 21, decoding check)."""
+    import collections
+    import re
+    w = re.findall(r"[a-z0-9$.']+", text.lower())
+    c = collections.Counter(tuple(w[i : i + n]) for i in range(len(w) - n + 1))
+    return bool(c) and max(c.values()) >= times

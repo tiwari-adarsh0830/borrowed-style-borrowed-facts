@@ -40,9 +40,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 ## Next step
 
 1. Stretch item 20, the per-user adapters (CHANGES 21). The training sets are built and passed
-   their check, the environment is built on burst, the code for the smoke run is written. In
-   order: copy the two training files to burst, smoke run on the dev users
-   (`hpc/lora_smoke.sbatch`), read its checks, then the test runs.
+   their check and the first smoke run on the dev users is done. The adapters train, but under
+   greedy decoding 21 of 50 adapter replies loop until the token limit. Next: the decoding check
+   on the same dev targets (`hpc/lora_decode_check.sbatch`), which picks the decoding rule by
+   a rule fixed beforehand; then the test runs, three per condition.
 2. Stretch item 21 (contrastive decoding), defined once item 20's base runs exist.
 3. A second full audit of every number. The report comes after that; examples are picked then.
 
@@ -229,6 +230,13 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   before a first target are in them, so the planned training set stands. The rebuild also showed
   that the dataset builder is not exactly repeatable: 17 past emails and 1 target came out as
   the other copy of an email that is stored twice (MISTAKES 43). No result is affected.
+- First smoke run of the adapters on the dev users (CHANGES 21). Training works: the loss falls
+  for all five adapters. The base model's replies are fine. The adapter replies fail the smoke
+  rules: 21 of 50 loop until the token limit under greedy decoding, with the own adapter and
+  with another user's adapter alike. The definition had switched off the model's repetition
+  penalty (MISTAKES 45). A decoding check on the same dev targets is defined, not yet run.
+  Also from this run: repeating a run does not give identical outputs (41 of 50), so the test
+  set gets three runs per condition, as in the main experiments.
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
   the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
   left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one

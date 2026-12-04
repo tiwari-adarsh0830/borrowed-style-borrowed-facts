@@ -353,3 +353,15 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     same slip with a job submission or a write could have. Lesson: every block for burst starts
     with a line that stops on any other machine, and its commands are chained with `&&`, so
     nothing runs after a failed `cd`.
+
+45. **The definition switched off the model's repetition penalty without trying it, and the
+    smoke rules did not foresee a decoding failure** (2026-12-04). CHANGES 21 fixed "greedy,
+    repetition penalty 1.0" for the small model, so that item 21 could work on plain token
+    scores. Under that rule 21 of 50 adapter outputs on the dev smoke run looped to the token
+    limit. Repetition under greedy decoding is textbook behaviour for a model tuned toward human
+    text (the course's decoding lecture covers it), so it should have been expected. The only
+    remedy the smoke rules allowed was a change of learning rate or epochs, which does not
+    address decoding. Caught by the smoke run on dev users, before any test-user adapter or
+    output. Lesson: when a definition overrides a model's shipped defaults, say why and try it on
+    a handful of outputs before fixing it; and write smoke rules that name a remedy for each
+    part that can fail, decoding included.

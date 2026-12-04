@@ -16,7 +16,7 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (44) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (45) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
@@ -172,7 +172,7 @@ from the repo root, always with `--export`:
 | `mauve.sbatch` | MAUVE |
 | `memprobe.sbatch` | memorization probe (`MODEL`, `SPLIT`, `LIMIT`) |
 | `panza_instructions.sbatch`, `gen_panza.sbatch` | second dataset: instructions, then generation and scoring (`MODEL`, `TAG`, `LIMIT`) |
-| `lora_smoke.sbatch` | stretch goal: smoke run on the dev users (train 5 adapters, generate, score; `MICRO`) |
+| `lora_smoke.sbatch`, `lora_decode_check.sbatch` | stretch goal: smoke run on the dev users (train 5 adapters, generate, score; `MICRO`); decoding check on the same targets |
 
 Settings of every main run: vLLM chat call, reasoning effort low, temperature 0, at most 2,048
 output tokens, no retry, three runs per variant and model. Temperature 0 was not reproducible

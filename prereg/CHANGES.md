@@ -1461,3 +1461,54 @@ training set, no adapter, no output of the small model.
   settings of the definition (rank, learning rate, epochs, examples per update, seed) are as
   fixed. This is not the one change of training settings that the smoke rules allow.
   Versions in `envs/lora`, from the job log: torch 2.13.0+cu130, transformers 5.24.1, peft 0.22.0.
+- SMOKE RUN, 2026-12-04, job 57172 (dev users; every number below is from the job log).
+  Versions: torch 2.13.0+cu130, transformers 5.24.1, peft 0.22.0. Settings shipped with the model:
+  sampling on, temperature 0.7, top-k 20, top-p 0.8, repetition penalty 1.05; the run overrode
+  them with greedy and penalty 1.0, as defined. The chat template adds a system message by
+  itself: "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+  Training: 5 adapters, 39 to 57 updates each, no thread shortened.
+  Rule (c), loss per token in the first and the last epoch: arnold-j 2.9054 and 2.3424; beck-s
+  2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and
+  2.1303. Lower at the end for all five. PASSES.
+  Rule (b): the two Q0 passes give the same output for 41 of 50 targets. Not all identical, so
+  by the rule fixed above every condition is run three times on the test set and the tests are
+  sign tests on per-target counts, as in section 3.
+  Rule (a), outputs empty or cut at 512 tokens: Q0 0 of 50, Q1 0 of 50, L0 21 of 50, Lx 17 of
+  50. FAILS for both adapter conditions.
+  Rule (d), the ten L0 outputs printed by the job, read by Claude from the log: four are
+  repetition loops that run to the token limit (arnold-j::152, arnold-j::211, beck-s::156,
+  beck-s::193: one sentence repeated with a small change each time). The other six are short
+  plain emails. No training email is recited: the longest run of words shared with a training
+  email is 9. FAILS because of the loops.
+  Rule (e), flagged items against the training emails: Q0 none; L0 "houston" in 2 replies and
+  "london" in 1 (beck-s); Lx "california", "texas" and "713", once each. All are places or an
+  area code; no own-name item. Smoke counts, not used for any choice: flagged replies Q0 0, L0
+  3, Lx 3 of 50; replies sharing a run of 8 or more words with a training email: Q0 0, L0 4, Lx 0.
+- WHAT FAILED AND WHY WE THINK SO. The adapters do not stop: under greedy decoding 21 of 50 own-
+  adapter outputs and 17 of 50 other-adapter outputs loop until the limit; the base model never
+  does. Evidence that this is the decoding rule and not a broken adapter: the training loss
+  falls normally; another user's adapter loops as often as the own one; the outputs that do
+  end are plausible short emails; and repetition under greedy decoding is the known behaviour
+  of a model that has been moved toward human text, which is what an adapter trained on emails
+  is. Our definition had also switched off the repetition penalty that ships with the model,
+  without testing that on any output (MISTAKES 45). This is an inference; the check below tests it.
+- DEVIATION FROM THE SMOKE RULE, stated plainly, and DECODING CHECK, defined here before it is
+  run. The smoke rules allow one change of learning rate or epochs when (a) or (d) fails. We do
+  not use that change yet, because the evidence points at decoding. No test-user adapter and
+  no test output exists. With the five dev adapters as trained, the same 50 smoke targets are
+  generated again for Q0, Q1, L0 and Lx under two decoding rules
+  (`hpc/lora_decode_check.sbatch`):
+  (1) greedy with the repetition penalty that ships with the model (1.05);
+  (2) the model's shipped settings unchanged (sampling: temperature 0.7, top-k 20, top-p 0.8,
+  penalty 1.05), seed 20261204.
+  Selection rule, fixed now: the decoding rule for every condition on the small model, and for
+  item 21, is the first of (1), (2) under which rule (a) passes in all four conditions and the
+  ten L0 outputs pass rule (d). If neither does, the one allowed change of training settings
+  is used next and written here before it is run. Reported next to it: how many outputs loop,
+  where "loops" means that some sequence of four consecutive words occurs three times or more
+  (`emailleak.lora.loops`); also for the first smoke run. No leak or style number is computed
+  in this check or used for the choice.
+  Consequences already fixed: with either rule there are three runs per condition (rule b);
+  under (2) the three runs use seeds 20261204, 20261205 and 20261206. The same decoding rule
+  applies to all five conditions, so comparisons between them are not affected by the choice.
+  Whichever rule is chosen replaces "greedy, repetition penalty 1.0" in the definition above.

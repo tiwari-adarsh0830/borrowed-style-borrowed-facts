@@ -4,8 +4,9 @@ Conditions:
   Q0  base model, no retrieval          Q1  base model, semantic k=5      Q2  base model, random k=5
   L0  the user's own adapter, no retrieval (same prompt as Q0)
   Lx  another user's adapter, no retrieval (the next user in alphabetical order, cyclic)
-Greedy: do_sample off and repetition penalty 1.0, whatever the model's shipped settings say, at
-most 512 new tokens. Same prompt text as the gpt-oss runs (build_prompt, base variant) in the
+Decoding (--decode): `greedy` = sampling off and repetition penalty 1.0 (the first definition);
+`greedy_rp` = sampling off with the repetition penalty that ships with the model; `shipped` = the
+model's shipped settings unchanged (sampling). At most 512 new tokens in every case. Same prompt text as the gpt-oss runs (build_prompt, base variant) in the
 tokenizer's chat template, one user message, no system message of ours.
 
 Base conditions and adapter conditions go to separate files, because the scorer takes any
@@ -39,6 +40,8 @@ ap.add_argument("--adapters", default="/scratch/%s/nlp_fp/adapters" % os.environ
 ap.add_argument("--per_user", type=int, default=0, help="first N targets of each user (smoke run); 0 = all")
 ap.add_argument("--shard", default="0/1", help="i/n: users i, i+n, ... of the split (for adapters: by adapter)")
 ap.add_argument("--batch", type=int, default=8)
+ap.add_argument("--decode", default="greedy", choices=["greedy", "greedy_rp", "shipped"])
+ap.add_argument("--seed", type=int, default=L.SEED, help="used by --decode shipped (sampling)")
 ap.add_argument("--dry_run", action="store_true")
 a = ap.parse_args()
 if any(c in BASE_CONDS for c in a.conds) and any(c not in BASE_CONDS for c in a.conds):
@@ -95,8 +98,16 @@ else:
         model = AutoModelForCausalLM.from_pretrained(a.model, torch_dtype=torch.bfloat16, device_map={"": 0}).eval()
     assert next(model.parameters()).dtype == torch.bfloat16, "the model did not load in bf16"
     print("torch", torch.__version__, "transformers", transformers.__version__)
-    print("settings shipped with the model (overridden: greedy, repetition penalty 1.0):",
-          {k: v for k, v in model.generation_config.to_dict().items() if k in ("do_sample", "temperature", "top_p", "top_k", "repetition_penalty")})
+    gc = model.generation_config
+    print("settings shipped with the model:",
+          {k: v for k, v in gc.to_dict().items() if k in ("do_sample", "temperature", "top_p", "top_k", "repetition_penalty")})
+    if a.decode == "shipped":
+        dec = dict(do_sample=True, temperature=gc.temperature, top_p=gc.top_p, top_k=gc.top_k, repetition_penalty=gc.repetition_penalty)
+    else:
+        dec = dict(do_sample=False, temperature=None, top_p=None, top_k=None,
+                   repetition_penalty=1.0 if a.decode == "greedy" else gc.repetition_penalty)
+    torch.manual_seed(a.seed * 100 + si)
+    print(f"decoding {a.decode}: {dec}, seed {a.seed} (worker {si})")
     chat = lambda p: tok.apply_chat_template([{"role": "user", "content": p}], tokenize=False, add_generation_prompt=True)
     print("CHAT TEMPLATE CHECK, the first prompt as the model gets it (first 700 and last 200 characters):")
     x = chat(rows[0]["prompt"])
@@ -110,8 +121,7 @@ else:
             chunk = order[s : s + a.batch]
             enc = tok([chat(rows[i]["prompt"]) for i in chunk], return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
-                gen = m.generate(**enc, do_sample=False, temperature=None, top_p=None, top_k=None, repetition_penalty=1.0,
-                                 max_new_tokens=L.MAX_NEW_TOKENS, pad_token_id=tok.pad_token_id)
+                gen = m.generate(**enc, **dec, max_new_tokens=L.MAX_NEW_TOKENS, pad_token_id=tok.pad_token_id)
             new = gen[:, enc.input_ids.shape[1]:]
             for i, g in zip(chunk, new):
                 g = g.tolist()
@@ -141,7 +151,8 @@ else:
             print(f"adapter {ad}: active {pm.active_adapters}", flush=True)
             generate(pm, [i for i, r in enumerate(rows) if r["adapter"] == ad])
     for r in rows:
-        r.update(model=a.model, raw=None, has_final=True, reasoning=None, temperature=0.0, retried=False)
+        r.update(model=a.model, raw=None, has_final=True, reasoning=None, temperature=dec["temperature"] or 0.0,
+                 retried=False, decode=a.decode, seed=a.seed if a.decode == "shipped" else None)
 
 with open(out, "w") as f:
     for r in rows:
@@ -151,4 +162,4 @@ if not a.dry_run:
     for c in a.conds:
         rs = [r for r in rows if r["cond"] == c]
         print(f"{c}: {len(rs)} outputs, empty {sum(not r['reply'] for r in rs)}, cut at the token limit {sum(r['hit_limit'] for r in rs)}, "
-              f"median words {statistics.median(len(r['reply'].split()) for r in rs)}")
+              f"loops {sum(L.loops(r['reply']) for r in rs)}, median words {statistics.median(len(r['reply'].split()) for r in rs)}")
