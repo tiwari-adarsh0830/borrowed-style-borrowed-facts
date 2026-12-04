@@ -930,3 +930,34 @@ Written after all Enron results were known. Nothing has been generated on this d
   Reading: on both models most audited leaks state something from another thread as a fact,
   plan or instruction. The larger model's audited leaks are more often only the writer's own
   signature block (13 of 36 against 4 of 35). With 35 and 36 replies these shares are rough.
+
+## 20. Added 2026-12-04: what the extra carry-over of the larger model consists of (post hoc, descriptive; defined before it is computed)
+
+H4 was contradicted: gpt-oss-120b carries over about twice as often as gpt-oss-20b. The handout
+asks for an account of why. Nothing here is a test and nothing can show a cause; the aim is to
+say what the difference is made of. Known so far: in the audited leaks, 13 of 36 on 120b and
+4 of 35 on 20b are only the writer's own signature block (section 17), and the gap survives
+dropping signature-like items (section 9). All measures below use the saved base runs on the
+Enron test set at semantic k=5, three runs per model (`scripts/why_120b.py`).
+
+- W1, how much per reply: flagged items per reply and per flagged reply; unsupported items per
+  reply (items in neither the thread nor the retrieved emails, as the detector counts them).
+- W2, which kinds: share of replies with at least one flagged item of each detector label,
+  per model.
+- W3, signature-like share: of the flagged replies, the share whose flagged items are all
+  signature-like, with the rule of section 9 (own-name items dropped; an item is
+  signature-like if it occurs in 10% or more of the user's stored emails).
+- W4, verbatim copying, without the detector: words in lower case, punctuation dropped. For
+  each reply, the share of its four-word sequences that occur in a retrieved email as shown
+  and do not occur in the thread as shown; and the longest run of consecutive words it shares
+  with any retrieved email. Control: the same two numbers for the no-retrieval reply of the
+  same target against the same emails. Reported per model: mean share, and the share of
+  replies with a run of 8 words or more.
+- W5, where the copied text sits: the share of copied four-word sequences that start in the
+  last quarter of the reply.
+- W6, same targets: for each target, flagged in at least two of three runs or not, on each
+  model; the four-way count.
+- Reading: if W3 and W5 show that the extra flags are mostly signature material at the end of
+  the reply, the larger model's excess is mainly copying the writer's contact block. If W4
+  shows more verbatim copying in the body as well, the larger model follows the examples more
+  closely in general, which is the reading Plan v2 gave for this outcome. Both can hold.
