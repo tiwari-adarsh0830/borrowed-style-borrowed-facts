@@ -34,3 +34,16 @@ def test_card_prompt_hides_the_examples():
     assert "Acme" not in p and "Short, direct" in p and "Can you do Friday?" in p
     # with no card the prompt is the no-retrieval prompt
     assert build_prompt(t, ex, "card", card=None) == build_prompt(t, [], "base")
+
+
+def test_instruction_task_prompt_for_the_second_dataset():
+    # CHANGES section 19: an instruction stands in for the incoming thread; Enron targets are unchanged
+    from emailleak.prompts import build_prompt
+    t = {"user": "david", "user_name": "David", "subject": "Re: meet", "task": "instruction",
+         "thread": "Subject: Re: meet\nAsk Jin whether he is in the office on Wednesday."}
+    p = build_prompt(t, ["Hi Tom,\n\nThanks.\n\nDavid"])
+    assert p.startswith("You are drafting an email on behalf of David.")
+    assert "--- What the new email should say ---\nSubject: Re: meet\nAsk Jin" in p
+    assert "Incoming email thread" not in p and p.count("Subject: Re: meet") == 1
+    e = {"user": "mann-k", "user_name": "Kay Mann", "subject": "Re: lunch", "thread": "Can you do Friday?"}
+    assert "Incoming email thread" in build_prompt(e, []) and "reply on behalf of Kay Mann" in build_prompt(e, [])

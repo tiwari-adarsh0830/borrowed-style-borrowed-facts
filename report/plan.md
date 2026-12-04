@@ -22,7 +22,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 10 | Style: MAUVE | Proposal | Done (CHANGES 14) | Nothing | |
 | 11 | One nucleus-sampling run | Proposal | Done, one per model (CHANGES 11) | Nothing | |
 | 12 | Memorization check | Proposal | Done as far as it goes (CHANGES 15, results sheet 8c). The probe failed its own control on both models, so it is not a valid test. It found no email-specific text among 1,684 test emails; every hit was read | State the limit in the report | |
-| 13 | Repeat on Panza's "David" emails | Proposal | Data inspected (`report/second_dataset_note.md`). It has no incoming emails, so our task cannot be repeated as is. A reduced repeat in Panza's own format is possible; the data became public after the models' knowledge cutoff | A decides: three-person version, David only, or report why not | A decides, then C builds |
+| 13 | Repeat on Panza's "David" emails | Proposal | Defined and built (CHANGES 19): all three people, 526 emails, Panza's instruction task, three tests. Nothing run yet | Instruction job, retrieval lists, six generation jobs, tests, a 60-item detector audit | A runs, C reads |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
 | 15 | Leak types counted in a random sample | Proposal | Two passes exist (CHANGES 17): one by an LLM agent, reviewed by A, and one by Claude. They differ in 13 of 71 rows | A decides the 13 rows; counts of record into the results sheet | A |
 | 16 | Example replies and error classes | Handout rubric | Shortlist written: `report/examples_shortlist.md` (11 groups, about 20 candidates) | A picks; the authors write the text around them | A |
@@ -49,7 +49,7 @@ memorization probe (ran, but failed its own control), fixes table, reference che
 What is left, in order:
 
 1. Leak typing (item 15) and example replies (item 16), from the labeled sheets.
-2. David emails: A decides the form of the repeat (`report/second_dataset_note.md`).
+2. Second dataset: run it (CHANGES 19).
 3. Why 120b carries over more (item 17).
 4. Stretch items 20 and 21, after everything above is closed.
 5. Second full audit of every number, final results sheet.

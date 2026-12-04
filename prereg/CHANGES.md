@@ -842,3 +842,67 @@ reply, in `scripts/robustness_checks.py`) had not been run on the style card, wh
   are the same as in the earlier check. No fix moves replies back toward the no-retrieval
   reply. The style card is the furthest from it; its replies are also the shortest (median 25
   and 30 words), and shorter replies overlap less for that reason alone.
+
+## 19. Added 2026-12-04: a reduced repeat on Panza's emails (fixed before any output on this data exists)
+
+The proposal promised "a repeat on Panza's public David emails" as a control for memorization.
+Written after all Enron results were known. Nothing has been generated on this data.
+
+- Why it matters more now: the memorization probe failed its own control (section 15), so there
+  is no direct test of whether the models know the Enron emails. Panza's data became public
+  after the models' stated knowledge cutoff: the David file was added to the public repository
+  on June 24, 2024 and the Isabel and Marcus files on February 10, 2025 (repository history);
+  OpenAI gives gpt-oss a knowledge cutoff of June 1, 2024. Before that these were private
+  emails. So the models very likely never saw them.
+- Data: `github.com/IST-DASLab/PanzaMail`, folder `data/`, commit `cca13ad`. Three people:
+  David 166 emails, Isabel 210, Marcus 150; 526 in all. Each row is one sent email with its
+  subject, names anonymized. Stored here as `data/panza/emails.jsonl` (md5
+  1df010e85e1cf3f13a52a536a03c15b2), built by `scripts/panza_prepare.py`. All three people are
+  used; the proposal named David only, which would be one user and 166 emails.
+- What cannot be repeated: the data has no incoming emails, no recipients, and no dates for two
+  of the three people. So there is no "write the reply to this thread" task, no same-recipient
+  retrieval and no "earlier emails only" pool.
+- Task, taken from Panza: an instruction says what the email should say, and the model writes
+  the email. The instructions are written by gpt-oss-120b from the real emails with Panza's
+  own prompt for this step, unchanged (`scripts/panza_instructions.py`; temperature 0,
+  reasoning low). An output counts if it has exactly one "Instruction:" (Panza's rule). Emails
+  without a valid instruction are not targets. If fewer than 80% are valid, the parsing rule is
+  looked at again and the change is recorded here before anything else runs.
+- Prompt: the Enron base prompt with the wording for this task. First line "You are drafting
+  an email on behalf of {name}."; the same block of example emails; then "What the new email
+  should say", the subject line and the instruction; then "Write the email {name} would send."
+  Enron prompts are unchanged by this (checked: the prompt files for base, instruct and card
+  have the same checksums before and after the code change).
+- Pool for a target: the same person's other emails with a different subject (other threads), a
+  different text and at least 10 words. Later emails are allowed. Random and semantic retrieval
+  as on Enron (same embedding model, query = subject line and instruction, top five, nested
+  k); seed 20261204 (`scripts/panza_retrieval.py`).
+- Conditions: no retrieval; random and semantic at k = 1, 3, 5. Base prompt only, no fixes.
+  Seven prompts per target. Both models, three runs each, same decoding as every main run.
+- Leak: the frozen detector, unchanged. An item in the output that is in a retrieved email and
+  not in the subject line or the instruction. Control: the no-retrieval output scored against
+  the same retrieved emails.
+- Tests, exact two-sided sign test on per-target counts over three runs, threshold 0.05 / 3:
+  D1 semantic k=5 against its control on 20b; D2 semantic k=5 against random k=5 on 20b;
+  D3 gpt-oss-120b against gpt-oss-20b at semantic k=5. D1 and D2 on 120b are reported next to
+  them without a verdict. Per-person direction is reported (three people).
+- Reading rule: if D1 passes, carry-over from retrieved emails appears on text the models have
+  very likely never seen, so memory of the emails is not needed to produce it. If D1 fails, we
+  say so, and the Enron result has to be read with memorization as an open explanation.
+- What we expect: the same direction as on Enron in all three. A failed D1 would be the
+  surprise.
+- Smoke run: 10 emails on 20b, to see that the job runs and gives final answers. Nothing is
+  changed after it except to fix a crash.
+- Detector check on this data: the detector was built on Enron. From 20b run 1, 30 flagged and
+  30 unflagged outputs are sampled with `scripts/make_label_sheet.py` and labeled like the
+  Enron audits. Precision and miss rate are reported with the results. Who labels is recorded.
+- Limits, stated beforehand: three people and short emails; anonymized names; the instruction
+  is written by a model that has read the real email, so the email's own facts are in the
+  prompt and cannot count as leaks; the pool can hold later emails; it is Panza's task and not
+  ours, so it tests whether the effect appears on unseen data and does not replicate the Enron
+  numbers; no fixes, no style measures.
+- Files: `scripts/panza_prepare.py`, `scripts/panza_instructions.py`,
+  `scripts/panza_retrieval.py`, `scripts/stats_panza.py`, `hpc/panza_instructions.sbatch`,
+  `hpc/gen_panza.sbatch`; generation and scoring use `scripts/generate.py` and
+  `scripts/score_leakage.py` with `--data data/panza`. Outputs go to `results/panza/` and
+  `results/gen_panza/` (ignored by git).

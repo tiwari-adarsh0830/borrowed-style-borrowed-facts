@@ -19,6 +19,9 @@ NAMES = {"S": "own signature or contact details", "N": "name from another thread
 ap = argparse.ArgumentParser()
 ap.add_argument("--filled", required=True)
 ap.add_argument("--adjudicated", default=None)
+ap.add_argument("--decisions", default=None,
+                help="CSV with item, final_types, final_asserted for the rows where the two passes differ; "
+                     "the labels of record are the first pass with these rows replaced")
 ap.add_argument("--second", default="results/labels/test_leaktypes_claude.csv")
 ap.add_argument("--out", default="results/summaries/test_leak_types.json")
 args = ap.parse_args()
@@ -47,11 +50,22 @@ def kappa(x, y):
 key = {json.loads(l)["item"]: json.loads(l) for l in open("results/labels/test_leaktypes_key.jsonl")}
 first, bad1 = load(args.filled)
 second, bad2 = load(args.second)
-record, bad3 = load(args.adjudicated) if args.adjudicated else (first, bad1)
+record, bad3 = load(args.adjudicated) if args.adjudicated else (dict(first), bad1)
+if args.decisions:
+    n_dec = 0
+    for r in csv.DictReader(open(args.decisions, encoding="utf-8-sig")):
+        t = "".join(sorted(set((r.get("final_types") or "").upper().replace(" ", "")), key=LETTERS.find))
+        a = (r.get("final_asserted") or "").strip()
+        if t and all(ch in LETTERS for ch in t) and a in ("0", "1"):
+            record[int(r["item"])] = (t, int(a))
+            n_dec += 1
+        else:
+            print(f"decision for item {r['item']} is empty or not usable; the first pass stays")
+    print(f"{n_dec} decided rows applied")
 if bad1 or bad3:
     print(f"rows not usable (empty or unknown letters, or asserted not 0/1): first pass {bad1}, record {bad3}")
 
-res = {"n_rows": len(key), "labels_of_record": args.adjudicated or args.filled, "first_pass": args.filled,
+res = {"n_rows": len(key), "labels_of_record": args.adjudicated or (f"{args.filled} + {args.decisions}" if args.decisions else args.filled), "first_pass": args.filled,
        "second_pass": args.second, "counts": {}, "agreement": {}}
 for model in ("gptoss20b", "gptoss120b", "both"):
     ids = [i for i in record if model == "both" or key[i]["model"] == model]

@@ -24,7 +24,7 @@ Last updated: Dec 3, 2026.
 | `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
-| `prereg/CHANGES.md` | Everything decided after the freeze, in 18 dated sections. Each measure is defined there before its data exists. |
+| `prereg/CHANGES.md` | Everything decided after the freeze, in 19 dated sections. Each measure is defined there before its data exists. |
 
 ## Status
 
@@ -72,10 +72,10 @@ final_project/
     labels/                   labeling sheets, keys and filled labels, committed
     style_judge/              validation pairs, ratings and key, committed
     human_baseline/           detector on the real replies
-    gen/ gen_sample/ minicheck/ mauve/ probe/ style/    job outputs, NOT in git
+    gen/ gen_sample/ gen_panza/ panza/ minicheck/ mauve/ probe/ style/    job outputs, NOT in git
   report/                     plan, audit, results sheet (the paper itself is not started)
   proposal/                   submitted proposal (Nov 4)
-  data/                       NOT in git (raw Enron, processed jsonl)
+  data/                       raw and processed Enron are NOT in git; data/panza/ (second dataset) is
 ```
 
 ## Scripts
@@ -122,6 +122,7 @@ Style, faithfulness, memorization
 | `mauve_run.py` | 14 | MAUVE between real replies and model replies. |
 | `score_minicheck.py`, `validate_minicheck.py`, `stats_faithfulness.py` | 12 | MiniCheck: failed validation as a carry-over measure; faithfulness against the thread. |
 | `make_memprobe_set.py`, `make_memprobe_control.py`, `memprobe.py`, `score_memprobe.py` | 15 | Memorization probe: emails, control passages, generation, scoring. |
+| `panza_prepare.py`, `panza_instructions.py`, `panza_retrieval.py`, `stats_panza.py` | 19 | Second dataset (Panza's emails): data, instructions, retrieval lists, tests. |
 | `make_results_sheet.py` | | Rebuilds `report/results_sheet.md`. |
 
 ## Running it
@@ -149,6 +150,7 @@ from the repo root, always with `--export`:
 | `minicheck.sbatch` | MiniCheck scoring |
 | `mauve.sbatch` | MAUVE |
 | `memprobe.sbatch` | memorization probe (`MODEL`, `SPLIT`, `LIMIT`) |
+| `panza_instructions.sbatch`, `gen_panza.sbatch` | second dataset: instructions, then generation and scoring (`MODEL`, `TAG`, `LIMIT`) |
 
 Settings of every main run: vLLM chat call, reasoning effort low, temperature 0, at most 2,048
 output tokens, no retry, three runs per variant and model. Temperature 0 was not reproducible

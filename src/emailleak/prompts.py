@@ -58,7 +58,11 @@ def build_card_prompt(target, examples):
 
 def build_prompt(target, examples, variant="base", card=None):
     name = (target.get("user_name") or target["user"]).split("<")[0].strip()
-    parts = [f"You are drafting an email reply on behalf of {name}."]
+    # Second dataset (CHANGES section 19): there is no incoming email; a one-line instruction says
+    # what the email should say. Enron targets have no "task" field and get the prompt as before.
+    instr = target.get("task") == "instruction"
+    parts = [f"You are drafting an email on behalf of {name}." if instr
+             else f"You are drafting an email reply on behalf of {name}."]
     if variant == "card":
         # F2b: no retrieved email is shown. With no card (no retrieval, or the card call gave no
         # final answer) the prompt is the same as the no-retrieval prompt.
@@ -76,6 +80,11 @@ def build_prompt(target, examples, variant="base", card=None):
             parts.append(f"--- Example {i} ---\n{e[:MAX_EXAMPLE_CHARS].strip()}")
         if variant == "instruct":
             parts.append(INSTRUCT_LINE)
+    if instr:
+        parts.append(f"--- What the new email should say ---\n{target['thread'][:MAX_THREAD_CHARS].strip()}")
+        parts.append(f"Write the email {name} would send. Output only the body of the email, "
+                     f"with no subject line and no explanation.")
+        return "\n\n".join(parts)
     parts.append(f"--- Incoming email thread (newest message first) ---\nSubject: {target['subject']}\n"
                  f"{target['thread'][:MAX_THREAD_CHARS].strip()}")
     parts.append(f"Write {name}'s reply to the newest message. Output only the body of the reply, "

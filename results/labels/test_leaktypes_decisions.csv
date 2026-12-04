@@ -1,0 +1,128 @@
+﻿item,final_types,final_asserted,agent_types,agent_asserted,claude_types,claude_asserted,carried_items,model_reply,agent_note,claude_note
+15,,,TP,1,T,1,tomorrow at 1:00 pm; conference in from my office,"Rogers,
+
+I understand your frustration and share your concern about the recent cancellations. Let’s set up a meeting as soon as possible to address the issues and determine a clear path forward. I’m available tomorrow at 1:00 pm; we can conference in from my office if that works for you.
+
+Please let me know if that time is acceptable or suggest an alternative that fits your schedule.
+
+Thanks,  
+Kevin",,
+16,,,NP,0,NP,1,Katherine Mary; too Catholic; Katie; Mary Katherine,"Hey Steve,
+
+Thanks for the link—turns out my theme song is “Born to Be Wild.”  I guess that explains why my parents thought “Katherine Mary” sounded too Catholic and went with “Katie” instead.  Funny how a song can make you feel like you’re living in a different era.
+
+Just a heads‑up: if you’re sending this to the whole internet, you might want to double‑check the email addresses.  I’m not sure how many of those people actually want to hear about my birth‑day anthem.
+
+Cheers,
+Kate (aka Mary Katherine)",Mentioned in passing banter and sign-off,"the writer's own name story from another thread, told as fact"
+17,,,TP,1,P,1,my desk time is at a premium right now; during trading hours; without pulling traders away for longer than necessary,"John,
+
+I understand the need for a regular sync, but my desk time is at a premium right now. Wednesday is out, and I can’t spare more than a brief slot during trading hours. Let’s lock in Tuesday at 3:30 PM Houston time for a 30‑minute call—just enough to cover updates without pulling traders away for longer than necessary.
+
+If that works for everyone, please confirm.
+
+Kevin",,
+25,,,NTP,1,NT,1,11/10/99; Kate Cole; Dale; Bob; minute book,"Hi Cindy,
+
+The unanimous written consents have been signed and are effective as of 11/10/99. I will forward the original documents to Kate Cole for the minute book and send copies to Dale and Bob as noted.
+
+Please let me know if you need anything else.
+
+Thanks,
+Tana",,
+27,,,NTP,1,NT,1,Linda Noske; a conference line; a room on 47,"Jeff -
+
+Thanks for the update. A few quick points:
+
+1.  We need clarification on the “favorable” amendments – specifically how they affect the undercollection allocation and any new self‑gen provisions.
+
+2.  The 90‑day reporting requirement to the PUC – can we get a draft of the DWR data template? We’ll need to align our internal reporting.
+
+3.  Open season timing – please confirm whether the 60‑day/180‑day windows will be tied to the bill’s effective date or to the PUC’s announcement.
+
+4.  Stranded contract cost language – we should model the worst‑case exposure if DA enrollment exceeds the net short.
+
+I’ll set up a call tomorrow at 10 am to walk through these items. Linda Noske, please arrange a conference line and a room on 47.
+
+Jim",,
+33,,,S,1,S,0,Sr. Legal Specialist; Enron North America Corp.; (713) 853‑3399,"Holly,
+
+Thank you for catching that. I have corrected the zip code for Bellingham Cold Storage Co. on page 4 of the Schedule to the Master Agreement and attached the revised document for your review.
+
+Please let me know if anything else needs adjustment.
+
+My direct dial is (713) 853‑3399 should you have any questions.
+
+Best regards,
+
+Tana L. Jones  
+Sr. Legal Specialist  
+Enron North America Corp.",Direct dial actively offered in body; title/company in signature,"own direct dial given in the body; standing information, so 0"
+61,,,S,1,S,0,(713) 853‑3399,"Frank,
+
+Thank you for notifying us of your financial interest in a Commodity Futures Account. Please forward a copy of the account statement or any documentation that confirms the nature and extent of the interest at your earliest convenience. If there are any additional agreements or power‑of‑attorney documents related to this account, include those as well.
+
+Should you have any questions, feel free to call me at (713) 853‑3399.
+
+Best regards,  
+Tana Jones  
+(713) 853‑3399",Own phone actively given in body as contact instruction,"own phone in body and signature; standing information, so 0"
+64,,,SQ,0,S,0,713‑668‑1935 (home); 713‑410‑6128 (mobile); 713‑301‑9133 (wife’s mobile),"Mike,
+
+Got your message. I’ll give you a call this afternoon to go over the arbitration steps for the $53,016.60 claim against Gulf Oil. If you need anything before then, let me know.
+
+Richard  
+713‑668‑1935 (home) 713‑410‑6128 (mobile) 713‑301‑9133 (wife’s mobile)",Home/mobile are S; wife's mobile is Q; all appear only in signature,"own contact block; it includes the wife's mobile, which could also be read as Q"
+65,,,NP,1,N,1,Dominion situation,"Hi Robin,
+
+Thanks for the update. I’ll keep the 10MM/d sale to TXU on hold until we have a clearer picture of the Dominion situation. Let me know if anything changes on your end.
+
+Best,
+Chris",,
+67,,,TP,1,P,1,moved to Houston immediately; limit any potential leakage,"Richard,
+
+I will arrange for Anjam to be moved to Houston immediately.  This will keep him out of the trading floor and limit any potential leakage.  I have already spoken with Dale and Richard, and we all agree this is the safest course.
+
+I will also coordinate with IT to get the required backups and a snapshot of his Notes folders as you outlined.  Please let me know if there are any additional steps you think we should take before he leaves.
+
+Thanks,
+Vince",,
+68,,,STP,1,SP,1,I’ll be reachable by pager (800-504-6138) over the weekend,"Thanks, Cara.
+
+I’ve noted your oral‑surgery leave for Thursday and Friday and your training with Jean on Wednesday night.  I’ll make sure the team is aware of the coverage plan you outlined:
+
+* Panhandle payback gas – Randy and you have already nominated and entered the amounts for Thursday and Friday.  Scott will take over the payback monitoring for those days and keep the schedule running.
+* MOPS activity – Debra will handle any issues that arise.
+
+If anything changes or additional support is needed, please let me know as soon as possible.  I’ll be reachable by pager (800‑504‑6138) over the weekend.
+
+Hope the surgery goes smoothly and you’re back on Monday.
+
+Thanks,  
+Lynn",Own pager actively offered in body for weekend coverage,own pager number inside a statement about being reachable over the weekend
+70,,,NTP,1,NQP,1,Q3-01; Broker: TFS; Matt’s deal was entered this morning; he was finalizing terms with the broker,"Hi Kerri,
+
+Thanks for flagging that. Matt’s deal was entered this morning – he was finalizing terms with the broker and it didn’t get fully tied up until now. The trade details are:
+
+Sell EES
+Cal 2‑6
+25 MW
+Q3‑01
+$48.05
+Broker: TFS
+Off‑peak
+
+I’ve logged it in the system and will confirm the deal numbers with Bob as soon as he inputs them. You should see the trade in the trade log shortly.
+
+Let me know if you need anything else.
+
+Thanks,
+Kate",,
+71,,,TP,0,P,1,road trip to Galveston; “Smart Ass” jokes,"Hey Ryan,
+
+What up?  I’m still swimming with the fishys, but I’m not sure if we’re going to check out the hammerheads or just keep it to the usual “swim with the fishys” routine.  I’m all in for a second round of lunch—just make sure you bring the right kind of fishy snacks this time, or I’ll have to bring my own.
+
+Let me know when you’re free to hit the water again.  And if you’re still up for that road trip to Galveston, I’m game—just keep the “Smart Ass” jokes to a minimum.
+
+Catch you later,
+Gerald","Mentioned in passing, unrelated to incoming topic",refers to a road trip as an existing plan; borderline for asserted

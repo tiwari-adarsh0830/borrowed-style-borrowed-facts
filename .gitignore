@@ -36,3 +36,6 @@ results/style_judge/*_judged.jsonl
 results/mauve/
 # memorization probe outputs are written on burst and hold email text (CHANGES section 15)
 results/probe/
+# second dataset (CHANGES section 19): instructions and generation outputs are written on burst
+results/panza/
+results/gen_panza/

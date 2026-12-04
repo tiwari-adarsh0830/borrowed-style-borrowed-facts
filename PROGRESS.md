@@ -17,21 +17,20 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - The memorization probe is finished. It failed its own control on both models, so it is not
   a valid test of whether the emails are memorized. On the 1,684 test emails it found no
   email-specific text reproduced; every hit was read (CHANGES 15, results sheet 8c).
-- Leak types, example replies and the second dataset are prepared and wait for decisions.
+- Leak types wait for 13 decisions. The second-dataset repeat is defined and built, not run.
 - Not started: the explanation of why the larger model carries over more, the two stretch
   goals, the report.
 - No second human labeler yet.
 
 ## Next step
 
-Waiting on Adarsh:
-1. The 13 leak-typing rows where the two passes differ (table in CHANGES 17 and in the chat of
-   Dec 3). Then the counts of record go into the results sheet.
-2. Which examples to use (`report/examples_shortlist.md`).
-3. The form of the second-dataset repeat (`report/second_dataset_note.md`).
-
-Then, on Claude's side: why the larger model carries over more, the second-dataset run if it
-is approved, the stretch goals, a second full audit of every number. Then the report.
+1. Second dataset (CHANGES 19): commit, then on burst the instruction job; bring the
+   instructions to the Mac and build the retrieval lists; then a smoke run and six generation
+   jobs; then the three tests and a small detector audit on this data.
+2. Leak typing: Adarsh fills `results/labels/test_leaktypes_decisions.csv` (the 13 rows where
+   the two passes differ). Then the counts of record go into the results sheet.
+3. Why the larger model carries over more, the stretch goals, a second full audit of every
+   number. The report comes after that; examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
@@ -145,6 +144,15 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   fixes and the one for the probe exist. Four small corrections for the bibliography.
 - One table for all fixes (CHANGES 18, results sheet 1b), with the genericness check now run
   on the style card too. No fix makes replies more like the no-retrieval reply.
+
+### Dec 4: second dataset set up
+
+- Adarsh left the form of the second-dataset repeat to Claude. Chosen: all three people in
+  Panza's data (526 emails), in Panza's own task format, with three tests fixed beforehand
+  (CHANGES 19). Emails stored in `data/panza/emails.jsonl`; code and job files written;
+  nothing generated yet. Enron prompts are unchanged by the code change (same checksums).
+- A sheet for Adarsh's decisions on the 13 leak-typing rows:
+  `results/labels/test_leaktypes_decisions.csv`.
 
 ## Who labeled what
 
