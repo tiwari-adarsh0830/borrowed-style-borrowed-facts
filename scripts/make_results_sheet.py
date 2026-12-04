@@ -147,6 +147,26 @@ c_ = ex["contamination"]
 w("First look at memorization: share of the no-retrieval reply's 4-word sequences (not in the thread) found in the user's real reply: " +
   ", ".join(f'{name} {c_[m]["mean_share_4grams_in_own_real_reply_pct"]}% (another real reply: {c_[m]["mean_share_4grams_in_another_real_reply_pct"]}%)' for m, name in MODELS) + ".")
 w("")
+w("## 4b. Leak types in the audited leaks (CHANGES 17)")
+w("")
+LT = S("test_leak_types")
+w("The 71 replies that the two test-set audits labeled as real leaks, typed blind to the model. Labels of record: a pass by")
+w("an LLM agent reviewed by one author, who also decided the 13 rows where a second LLM pass disagreed. A reply can have")
+w("several types. S = the writer's own signature or contact details; N = a name, T = a time or place, Q = a quantity,")
+w("P = a statement or wording, each from another thread. Asserted = the reply states a carried-over item as a fact, plan or")
+w("instruction for the current email.")
+w("")
+rows = []
+for m, name in MODELS + (("both", "both models"),):
+    x = LT["counts"][m]
+    n = x["n"]
+    pc = lambda k: f'{x[k]} ({100 * x[k] / n:.0f}%)'
+    rows.append([name, n, pc("only_S"), pc("with_S"), pc("with_N"), pc("with_T"), pc("with_Q"), pc("with_P"), pc("asserted"), pc("asserted_and_not_only_S")])
+table(["model", "leak replies", "only S", "any S", "any N", "any T", "any Q", "any P", "asserted", "asserted and not only S"], rows)
+a = LT["agreement"]
+w("Agreement between the two passes before the decisions (percent, kappa): " + "; ".join(f'{k} {a[k]["percent"]:.2f}, {a[k]["kappa"]}' for k in ("S", "N", "T", "Q", "P", "asserted")) + ".")
+w("The sample comes from detector flags, so copied phrases that the detector misses are underrepresented. 35 and 36 replies per model: the shares are rough.")
+w("")
 w("## 5. Style")
 w("")
 w("### Judge: gpt-oss-120b picks the draft that reads more like the user, both orders (CHANGES 13)")

@@ -24,8 +24,8 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 12 | Memorization check | Proposal | Done as far as it goes (CHANGES 15, results sheet 8c). The probe failed its own control on both models, so it is not a valid test. It found no email-specific text among 1,684 test emails; every hit was read | State the limit in the report | |
 | 13 | Repeat on Panza's "David" emails | Proposal | Defined and built (CHANGES 19): all three people, 526 emails, Panza's instruction task, three tests. Nothing run yet | Instruction job, retrieval lists, six generation jobs, tests, a 60-item detector audit | A runs, C reads |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
-| 15 | Leak types counted in a random sample | Proposal | Two passes exist (CHANGES 17): one by an LLM agent, reviewed by A, and one by Claude. They differ in 13 of 71 rows | A decides the 13 rows; counts of record into the results sheet | A |
-| 16 | Example replies and error classes | Handout rubric | Shortlist written: `report/examples_shortlist.md` (11 groups, about 20 candidates) | A picks; the authors write the text around them | A |
+| 15 | Leak types counted in a random sample | Proposal | Done (CHANGES 17, results sheet 4b): 71 audited leaks typed by an LLM agent and reviewed by A, second pass by Claude, A decided the 13 disputed rows | Nothing | |
+| 16 | Example replies and error classes | Handout rubric | Shortlist written: `report/examples_shortlist.md`. Picking is left for when the report is written (A, Dec 4) | A picks at writing time | A |
 | 17 | Why 120b carries over more | Handout rubric | Not done | Analysis once 12 is in | C |
 | 18 | Hypotheses, surprising outcomes, verdicts | Greg | Done | Nothing | |
 | 19 | References verified | Handout | Done for the 9 proposal references, the 5 fix references and the probe reference (`report/references_check.md`). All exist; four small corrections listed | Check the tool and metric references when the report is written | C |
@@ -48,7 +48,6 @@ memorization probe (ran, but failed its own control), fixes table, reference che
 
 What is left, in order:
 
-1. Leak typing (item 15) and example replies (item 16), from the labeled sheets.
 2. Second dataset: run it (CHANGES 19).
 3. Why 120b carries over more (item 17).
 4. Stretch items 20 and 21, after everything above is closed.

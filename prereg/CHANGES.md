@@ -906,3 +906,27 @@ Written after all Enron results were known. Nothing has been generated on this d
   `hpc/gen_panza.sbatch`; generation and scoring use `scripts/generate.py` and
   `scripts/score_leakage.py` with `--data data/panza`. Outputs go to `results/panza/` and
   `results/gen_panza/` (ignored by git).
+- INSTRUCTIONS AND RETRIEVAL LISTS, 2026-12-04 (no reply generated yet). gpt-oss-120b gave a
+  valid instruction for 526 of 526 emails (median 37 words). All 526 emails are targets:
+  David 166, Isabel 210, Marcus 150. Pools hold 143 to 208 other emails per target.
+  `data/panza/targets_test.jsonl` md5 040a3ecebe59a8f9ba9a5c120ebe854e, `retrieval_test.jsonl`
+  82bf42e8cc5bdf3f391aa25ec4acfa72, `pool_texts.jsonl` 89e41f3810e8c7732c8c3144f2579974.
+  Checked: no retrieved email is the target itself, has the target's subject or text, or
+  belongs to another person. Six instructions were read against their emails: four describe
+  the email well; two restate the request inside the email instead of describing the email to
+  write (for example "Review the revised slide deck, provide feedback ..." for an email that
+  asks others to do that). The instructions are used as they are; this is part of the limit
+  already stated, that they are written by a model.
+- DECISIONS ON THE 13 ROWS, 2026-12-04 (`results/labels/test_leaktypes_decisions_filled.csv`, saved
+  12:00 local time, 17 minutes after the decision sheet was built). Adarsh kept the label of the
+  reviewed agent pass on all 13 rows. The labels of record are therefore the first pass as it
+  was. Counts of record (`results/summaries/test_leak_types.json`):
+  gptoss20b: 35 leak replies; with S 5, N 21, T 10, Q 2, P 13; only S 4 (11%); asserted 28 (80%); asserted and not only S 28 (80%).
+  gptoss120b: 36 leak replies; with S 15, N 15, T 8, Q 1, P 11; only S 13 (36%); asserted 24 (67%); asserted and not only S 22 (61%).
+  both: 71 leak replies; with S 20, N 36, T 18, Q 3, P 24; only S 17 (24%); asserted 52 (73%); asserted and not only S 50 (70%).
+  "Asserted and not only S" was added after the labels were seen. It needs no new judgment:
+  it drops the replies whose only carried-over item is the writer's own contact details, two of
+  which were labeled asserted because the writer's own phone number is offered in the body.
+  Reading: on both models most audited leaks state something from another thread as a fact,
+  plan or instruction. The larger model's audited leaks are more often only the writer's own
+  signature block (13 of 36 against 4 of 35). With 35 and 36 replies these shares are rough.

@@ -17,18 +17,17 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - The memorization probe is finished. It failed its own control on both models, so it is not
   a valid test of whether the emails are memorized. On the 1,684 test emails it found no
   email-specific text reproduced; every hit was read (CHANGES 15, results sheet 8c).
-- Leak types wait for 13 decisions. The second-dataset repeat is defined and built, not run.
+- Leak types are counted. The second-dataset repeat is defined and built; the runs are next.
 - Not started: the explanation of why the larger model carries over more, the two stretch
   goals, the report.
 - No second human labeler yet.
 
 ## Next step
 
-1. Second dataset (CHANGES 19): commit, then on burst the instruction job; bring the
-   instructions to the Mac and build the retrieval lists; then a smoke run and six generation
-   jobs; then the three tests and a small detector audit on this data.
-2. Leak typing: Adarsh fills `results/labels/test_leaktypes_decisions.csv` (the 13 rows where
-   the two passes differ). Then the counts of record go into the results sheet.
+1. Second dataset (CHANGES 19): commit the retrieval lists, smoke run on burst, six generation
+   jobs, bring the results to the Mac, run `scripts/stats_panza.py`; then a 60-item detector
+   audit on this data.
+2. Leak typing: done.
 3. Why the larger model carries over more, the stretch goals, a second full audit of every
    number. The report comes after that; examples are picked then.
 
@@ -153,6 +152,13 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   nothing generated yet. Enron prompts are unchanged by the code change (same checksums).
 - A sheet for Adarsh's decisions on the 13 leak-typing rows:
   `results/labels/test_leaktypes_decisions.csv`.
+- Second dataset, first two steps done: the model wrote a usable instruction for all 526
+  emails, and the retrieval lists are built and checked (`data/panza/`). Next: smoke run,
+  then six generation jobs.
+- Leak typing closed (CHANGES 17, results sheet 4b). Adarsh kept the reviewed agent label on
+  all 13 disputed rows. Of the audited leaks, 4 of 35 on the smaller model and 13 of 36 on the
+  larger one are only the writer's own signature block; 80% and 67% state a carried-over item
+  as a fact, plan or instruction.
 
 ## Who labeled what
 

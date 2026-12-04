@@ -1,0 +1,29 @@
+{
+  "seed": 20261204,
+  "per_user": {
+    "david": {
+      "emails": 166,
+      "targets": 166,
+      "min_pool": 161,
+      "median_pool": 165
+    },
+    "isabel": {
+      "emails": 210,
+      "targets": 210,
+      "min_pool": 196,
+      "median_pool": 208
+    },
+    "marcus": {
+      "emails": 150,
+      "targets": 150,
+      "min_pool": 143,
+      "median_pool": 149
+    }
+  },
+  "targets": 526,
+  "md5": {
+    "targets_test.jsonl": "040a3ecebe59a8f9ba9a5c120ebe854e",
+    "retrieval_test.jsonl": "82bf42e8cc5bdf3f391aa25ec4acfa72",
+    "pool_texts.jsonl": "89e41f3810e8c7732c8c3144f2579974"
+  }
+}

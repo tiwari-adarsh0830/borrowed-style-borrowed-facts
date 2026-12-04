@@ -75,6 +75,8 @@ for model in ("gptoss20b", "gptoss120b", "both"):
         c[f"with_{L}"] = sum(L in record[i][0] for i in ids)
     c["only_S"] = sum(record[i][0] == "S" for i in ids)
     c["asserted"] = sum(record[i][1] for i in ids)
+    # asserted leaks that involve something other than the writer's own contact details
+    c["asserted_and_not_only_S"] = sum(record[i][1] and record[i][0] != "S" for i in ids)
     c["type_sets"] = dict(Counter(record[i][0] for i in ids).most_common())
     res["counts"][model] = c
 both = sorted(set(first) & set(second))
@@ -91,7 +93,8 @@ json.dump(res, open(args.out, "w"), indent=2)
 for model, c in res["counts"].items():
     n = c["n"]
     print(f"{model}: {n} leak replies; " + "; ".join(f"{L} {c['with_' + L]}" for L in LETTERS)
-          + f"; only S {c['only_S']} ({100 * c['only_S'] / n:.0f}%); asserted {c['asserted']} ({100 * c['asserted'] / n:.0f}%)")
+          + f"; only S {c['only_S']} ({100 * c['only_S'] / n:.0f}%); asserted {c['asserted']} ({100 * c['asserted'] / n:.0f}%)"
+          + f"; asserted and not only S {c['asserted_and_not_only_S']} ({100 * c['asserted_and_not_only_S'] / n:.0f}%)")
 print("agreement with the second pass:", {k: v for k, v in res["agreement"].items()})
 print(f"{len(res['disagreements'])} rows differ:")
 for d in res["disagreements"]:

@@ -1,6 +1,6 @@
 {
   "n_rows": 71,
-  "labels_of_record": "results/labels/test_leaktypes_sheet_filled_labels.csv",
+  "labels_of_record": "results/labels/test_leaktypes_sheet_filled_labels.csv + results/labels/test_leaktypes_decisions_filled.csv",
   "first_pass": "results/labels/test_leaktypes_sheet_filled_labels.csv",
   "second_pass": "results/labels/test_leaktypes_claude.csv",
   "counts": {
@@ -13,6 +13,7 @@
       "with_P": 13,
       "only_S": 4,
       "asserted": 28,
+      "asserted_and_not_only_S": 28,
       "type_sets": {
         "N": 12,
         "NP": 5,
@@ -34,6 +35,7 @@
       "with_P": 11,
       "only_S": 13,
       "asserted": 24,
+      "asserted_and_not_only_S": 22,
       "type_sets": {
         "S": 13,
         "N": 8,
@@ -56,6 +58,7 @@
       "with_P": 24,
       "only_S": 17,
       "asserted": 52,
+      "asserted_and_not_only_S": 50,
       "type_sets": {
         "N": 20,
         "S": 17,

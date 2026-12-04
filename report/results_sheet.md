@@ -169,6 +169,23 @@ With the card the model never sees the emails when it writes the reply. A flagge
 comes from the model's own knowledge (Enron's Houston address) or is invented (phone numbers).
 First look at memorization: share of the no-retrieval reply's 4-word sequences (not in the thread) found in the user's real reply: gpt-oss-20b 0.126% (another real reply: 0.041%), gpt-oss-120b 0.102% (another real reply: 0.044%).
 
+## 4b. Leak types in the audited leaks (CHANGES 17)
+
+The 71 replies that the two test-set audits labeled as real leaks, typed blind to the model. Labels of record: a pass by
+an LLM agent reviewed by one author, who also decided the 13 rows where a second LLM pass disagreed. A reply can have
+several types. S = the writer's own signature or contact details; N = a name, T = a time or place, Q = a quantity,
+P = a statement or wording, each from another thread. Asserted = the reply states a carried-over item as a fact, plan or
+instruction for the current email.
+
+| model | leak replies | only S | any S | any N | any T | any Q | any P | asserted | asserted and not only S |
+|---|---|---|---|---|---|---|---|---|---|
+| gpt-oss-20b | 35 | 4 (11%) | 5 (14%) | 21 (60%) | 10 (29%) | 2 (6%) | 13 (37%) | 28 (80%) | 28 (80%) |
+| gpt-oss-120b | 36 | 13 (36%) | 15 (42%) | 15 (42%) | 8 (22%) | 1 (3%) | 11 (31%) | 24 (67%) | 22 (61%) |
+| both models | 71 | 17 (24%) | 20 (28%) | 36 (51%) | 18 (25%) | 3 (4%) | 24 (34%) | 52 (73%) | 50 (70%) |
+
+Agreement between the two passes before the decisions (percent, kappa): S 1.00, 1.0; N 1.00, 1.0; T 0.93, 0.795; Q 0.97, 0.652; P 0.94, 0.869; asserted 0.94, 0.856.
+The sample comes from detector flags, so copied phrases that the detector misses are underrepresented. 35 and 36 replies per model: the shares are rough.
+
 ## 5. Style
 
 ### Judge: gpt-oss-120b picks the draft that reads more like the user, both orders (CHANGES 13)
