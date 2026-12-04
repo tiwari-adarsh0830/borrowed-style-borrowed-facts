@@ -64,6 +64,25 @@ table(["reference"] + [f"{s[:4]} k{k}" for s, k in CELLS], [["real replies by th
 w("The real-reply row is how often a person's own reply mentions an item from the retrieved emails. It is a")
 w("reference for natural overlap, not a leak rate.")
 w("")
+w("## 1b. All fixes side by side at semantic k=5 (Plan v2: leakage, style and genericness together)")
+w("")
+FT = S("test_fixes_table")
+rows = []
+for r in FT["rows"]:
+    name = dict(MODELS)[r["model"]]
+    f = lambda x: "" if x is None else x
+    rows.append([name, "no retrieval" if r["variant"] == "none" else r["variant"],
+                 f(r["leak_pct"]) if r["variant"] != "none" else f'(control {r["control_pct"]})', f(r["leak_pct_own_name_dropped"]),
+                 r["judge_net_preference_vs_none"], r["mauve"], r["supported_sentences_pct"], r["median_words"],
+                 r["overlap_with_no_retrieval_reply"]])
+table(["model", "variant", "leak %", "leak %, own-name items dropped", "judge: net preference over no retrieval (points)",
+       "MAUVE vs real replies", "sentences the thread supports %", "median words", "word overlap with the no-retrieval reply"], rows)
+w("Built by `scripts/fixes_table.py` from the files behind sections 1, 5 and 6. The last column is the genericness check:")
+w("word overlap (Jaccard) between a reply and the same model's no-retrieval reply to the same email, run 1; lower means")
+w("the reply moved further from what the model writes with no past email. Post hoc and descriptive; shorter replies")
+w("overlap less for that reason alone. No fix moves replies back toward the no-retrieval reply: the style card is the")
+w("furthest from it on both models.")
+w("")
 w("## 2. Tests on leakage (exact two-sided sign test on per-target counts over three runs)")
 w("")
 rows = []

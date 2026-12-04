@@ -17,19 +17,21 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - The memorization probe is finished. It failed its own control on both models, so it is not
   a valid test of whether the emails are memorized. On the 1,684 test emails it found no
   email-specific text reproduced; every hit was read (CHANGES 15, results sheet 8c).
-- Not started: leak types counted in a sample, example replies, the second email dataset,
-  the explanation of why the larger model carries over more, the two stretch goals, the report.
+- Leak types, example replies and the second dataset are prepared and wait for decisions.
+- Not started: the explanation of why the larger model carries over more, the two stretch
+  goals, the report.
 - No second human labeler yet.
 
 ## Next step
 
-1. Leak typing (CHANGES 17): Adarsh decides the 13 rows where the two passes differ; then the
-   counts of record go into the results sheet. Adarsh also picks examples from
-   `report/examples_shortlist.md`.
-2. The second email dataset (Panza's "David" emails): inspect it and say what is possible.
-3. Genericness for the style card and one table comparing all fixes.
-4. Why the larger model carries over more.
-5. Reference check, stretch goals, second full audit of every number, then the report.
+Waiting on Adarsh:
+1. The 13 leak-typing rows where the two passes differ (table in CHANGES 17 and in the chat of
+   Dec 3). Then the counts of record go into the results sheet.
+2. Which examples to use (`report/examples_shortlist.md`).
+3. The form of the second-dataset repeat (`report/second_dataset_note.md`).
+
+Then, on Claude's side: why the larger model carries over more, the second-dataset run if it
+is approved, the stretch goals, a second full audit of every number. Then the report.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
@@ -135,6 +137,14 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 - Shortlist of example replies written (`report/examples_shortlist.md`): candidates for each
   kind of leak, the harmless signature kind, an invented detail that is not a leak, what
   masking leaves behind, detector false alarms and a style comparison. The authors pick.
+- Second email dataset inspected (`report/second_dataset_note.md`): Panza's David, Isabel and
+  Marcus files hold 526 sent emails with subjects and no incoming emails. They became public
+  after the models' knowledge cutoff. A reduced repeat in Panza's own task format is possible.
+  Nothing built; Adarsh decides.
+- All references checked (`report/references_check.md`): the 9 in the proposal, the 5 for the
+  fixes and the one for the probe exist. Four small corrections for the bibliography.
+- One table for all fixes (CHANGES 18, results sheet 1b), with the genericness check now run
+  on the style card too. No fix makes replies more like the no-retrieval reply.
 
 ## Who labeled what
 

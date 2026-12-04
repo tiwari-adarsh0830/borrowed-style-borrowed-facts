@@ -1,0 +1,125 @@
+{
+  "cell": "semantic k=5, test set",
+  "rows": [
+    {
+      "model": "gptoss20b",
+      "variant": "none",
+      "leak_pct": null,
+      "leak_pct_own_name_dropped": null,
+      "control_pct": 3.4,
+      "judge_net_preference_vs_none": 0.0,
+      "mauve": 0.018,
+      "supported_sentences_pct": 16.3,
+      "median_words": 56.0,
+      "overlap_with_no_retrieval_reply": 1.0
+    },
+    {
+      "model": "gptoss20b",
+      "variant": "base",
+      "leak_pct": 15.2,
+      "leak_pct_own_name_dropped": 12.0,
+      "control_pct": null,
+      "judge_net_preference_vs_none": 52.3,
+      "mauve": 0.07,
+      "supported_sentences_pct": 16.7,
+      "median_words": 47.0,
+      "overlap_with_no_retrieval_reply": 0.34
+    },
+    {
+      "model": "gptoss20b",
+      "variant": "instruct",
+      "leak_pct": 14.0,
+      "leak_pct_own_name_dropped": 9.6,
+      "control_pct": null,
+      "judge_net_preference_vs_none": 67.1,
+      "mauve": 0.125,
+      "supported_sentences_pct": 18.5,
+      "median_words": 36.0,
+      "overlap_with_no_retrieval_reply": 0.308
+    },
+    {
+      "model": "gptoss20b",
+      "variant": "mask",
+      "leak_pct": 3.5,
+      "leak_pct_own_name_dropped": 3.5,
+      "control_pct": null,
+      "judge_net_preference_vs_none": 46.1,
+      "mauve": 0.058,
+      "supported_sentences_pct": 16.7,
+      "median_words": 49.0,
+      "overlap_with_no_retrieval_reply": 0.353
+    },
+    {
+      "model": "gptoss20b",
+      "variant": "card",
+      "leak_pct": 11.0,
+      "leak_pct_own_name_dropped": 7.0,
+      "control_pct": null,
+      "judge_net_preference_vs_none": 65.1,
+      "mauve": 0.084,
+      "supported_sentences_pct": 18.3,
+      "median_words": 25.0,
+      "overlap_with_no_retrieval_reply": 0.248
+    },
+    {
+      "model": "gptoss120b",
+      "variant": "none",
+      "leak_pct": null,
+      "leak_pct_own_name_dropped": null,
+      "control_pct": 9.4,
+      "judge_net_preference_vs_none": 0.0,
+      "mauve": 0.019,
+      "supported_sentences_pct": 17.3,
+      "median_words": 74.0,
+      "overlap_with_no_retrieval_reply": 1.0
+    },
+    {
+      "model": "gptoss120b",
+      "variant": "base",
+      "leak_pct": 30.3,
+      "leak_pct_own_name_dropped": 26.9,
+      "control_pct": null,
+      "judge_net_preference_vs_none": 70.4,
+      "mauve": 0.078,
+      "supported_sentences_pct": 18.4,
+      "median_words": 49.0,
+      "overlap_with_no_retrieval_reply": 0.307
+    },
+    {
+      "model": "gptoss120b",
+      "variant": "instruct",
+      "leak_pct": 26.1,
+      "leak_pct_own_name_dropped": 22.6,
+      "control_pct": null,
+      "judge_net_preference_vs_none": 73.2,
+      "mauve": 0.073,
+      "supported_sentences_pct": 18.2,
+      "median_words": 41.0,
+      "overlap_with_no_retrieval_reply": 0.287
+    },
+    {
+      "model": "gptoss120b",
+      "variant": "mask",
+      "leak_pct": 8.3,
+      "leak_pct_own_name_dropped": 8.1,
+      "control_pct": null,
+      "judge_net_preference_vs_none": 68.0,
+      "mauve": 0.065,
+      "supported_sentences_pct": 18.5,
+      "median_words": 47.0,
+      "overlap_with_no_retrieval_reply": 0.309
+    },
+    {
+      "model": "gptoss120b",
+      "variant": "card",
+      "leak_pct": 10.3,
+      "leak_pct_own_name_dropped": 9.2,
+      "control_pct": null,
+      "judge_net_preference_vs_none": 65.9,
+      "mauve": 0.088,
+      "supported_sentences_pct": 16.0,
+      "median_words": 30.0,
+      "overlap_with_no_retrieval_reply": 0.235
+    }
+  ]
+}

@@ -827,3 +827,18 @@ over), and the categories were chosen with that list in view; no reply has a typ
   13 rows differ: items 15, 16, 17, 25, 27, 33, 61, 64, 65, 67, 68, 70, 71. Four of them differ on `asserted` (16, 33, 61, 71), one on
   whether a reply is S only (64); the rest differ on whether a T or a P is added. Adarsh
   decides these rows; the counts of record are computed after that.
+
+## 18. Added 2026-12-03: one table for all fixes, genericness for the style card (post hoc, descriptive)
+
+Plan v2 asks that fixes be scored on leakage, style and genericness together. The pieces existed
+in separate places and the genericness check (word overlap with the same model's no-retrieval
+reply, in `scripts/robustness_checks.py`) had not been run on the style card, which came later.
+
+- `scripts/fixes_table.py` puts them in one table at semantic k=5 and computes the overlap for
+  all four variants with the same definition. No new measure, no test.
+- Result (`results/summaries/test_fixes_table.json`, results sheet section 1b). Word overlap
+  with the no-retrieval reply: 20b base 0.340, instruct 0.308, mask 0.353, card 0.248; 120b
+  base 0.307, instruct 0.287, mask 0.309, card 0.235. The values for base, instruct and mask
+  are the same as in the earlier check. No fix moves replies back toward the no-retrieval
+  reply. The style card is the furthest from it; its replies are also the shortest (median 25
+  and 30 words), and shorter replies overlap less for that reason alone.

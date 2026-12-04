@@ -19,10 +19,12 @@ Last updated: Dec 3, 2026.
 | `MISTAKES.md` | Every mistake made so far (38) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
+| `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
+| `report/second_dataset_note.md` | What Panza's email data contains and what a repeat on it would look like. |
 | `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
-| `prereg/CHANGES.md` | Everything decided after the freeze, in 17 dated sections. Each measure is defined there before its data exists. |
+| `prereg/CHANGES.md` | Everything decided after the freeze, in 18 dated sections. Each measure is defined there before its data exists. |
 
 ## Status
 
@@ -95,6 +97,7 @@ Tests and breakdowns (all read saved files)
 | `stats_multirun.py` | 3 | `test_multirun_stats.json` (tests 1 to 4) |
 | `stats_h4.py` | 8 | `test_h4_*_stats.json` (120b against 20b) |
 | `stats_fixes.py` | 3, 10 | `test_fixes_stats.json` (all variants side by side) |
+| `fixes_table.py` | 18 | `test_fixes_table.json` (leakage, style, faithfulness, length, genericness in one table) |
 | `sensitivity_ownname.py` | 6 | `test_sensitivity_ownname.json` |
 | `leak_breakdown.py`, `extra_checks.py`, `robustness_checks.py` | 9 | `test_base_leak_breakdown.json`, `test_extra_checks.json`, `test_robustness.txt` |
 | `score_cards.py` | 10 | `test_card_*` (do the style cards pass facts through) |

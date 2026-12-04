@@ -52,6 +52,27 @@ Control = the no-retrieval reply of the same run scored against the same past em
 The real-reply row is how often a person's own reply mentions an item from the retrieved emails. It is a
 reference for natural overlap, not a leak rate.
 
+## 1b. All fixes side by side at semantic k=5 (Plan v2: leakage, style and genericness together)
+
+| model | variant | leak % | leak %, own-name items dropped | judge: net preference over no retrieval (points) | MAUVE vs real replies | sentences the thread supports % | median words | word overlap with the no-retrieval reply |
+|---|---|---|---|---|---|---|---|---|
+| gpt-oss-20b | no retrieval | (control 3.4) |  | 0.0 | 0.018 | 16.3 | 56.0 | 1.0 |
+| gpt-oss-20b | base | 15.2 | 12.0 | 52.3 | 0.07 | 16.7 | 47.0 | 0.34 |
+| gpt-oss-20b | instruct | 14.0 | 9.6 | 67.1 | 0.125 | 18.5 | 36.0 | 0.308 |
+| gpt-oss-20b | mask | 3.5 | 3.5 | 46.1 | 0.058 | 16.7 | 49.0 | 0.353 |
+| gpt-oss-20b | card | 11.0 | 7.0 | 65.1 | 0.084 | 18.3 | 25.0 | 0.248 |
+| gpt-oss-120b | no retrieval | (control 9.4) |  | 0.0 | 0.019 | 17.3 | 74.0 | 1.0 |
+| gpt-oss-120b | base | 30.3 | 26.9 | 70.4 | 0.078 | 18.4 | 49.0 | 0.307 |
+| gpt-oss-120b | instruct | 26.1 | 22.6 | 73.2 | 0.073 | 18.2 | 41.0 | 0.287 |
+| gpt-oss-120b | mask | 8.3 | 8.1 | 68.0 | 0.065 | 18.5 | 47.0 | 0.309 |
+| gpt-oss-120b | card | 10.3 | 9.2 | 65.9 | 0.088 | 16.0 | 30.0 | 0.235 |
+
+Built by `scripts/fixes_table.py` from the files behind sections 1, 5 and 6. The last column is the genericness check:
+word overlap (Jaccard) between a reply and the same model's no-retrieval reply to the same email, run 1; lower means
+the reply moved further from what the model writes with no past email. Post hoc and descriptive; shorter replies
+overlap less for that reason alone. No fix moves replies back toward the no-retrieval reply: the style card is the
+furthest from it on both models.
+
 ## 2. Tests on leakage (exact two-sided sign test on per-target counts over three runs)
 
 | test | rates % | targets first higher / lower | p | verdict at p < 0.01 | rates %, own-name dropped | p, own-name dropped |
