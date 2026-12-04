@@ -24,7 +24,8 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 ## Next step
 
 1. Leak typing (CHANGES 17): Adarsh decides the 13 rows where the two passes differ; then the
-   counts of record go into the results sheet. After that, the shortlist of example replies.
+   counts of record go into the results sheet. Adarsh also picks examples from
+   `report/examples_shortlist.md`.
 2. The second email dataset (Panza's "David" emails): inspect it and say what is possible.
 3. Genericness for the style card and one table comparing all fixes.
 4. Why the larger model carries over more.
@@ -131,6 +132,9 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 - First pass of the leak typing received: filled by an LLM agent and reviewed by Adarsh (his
   statement; the agent saw only the sheet). The two passes agree fully on S and N and differ
   in 13 of 71 rows, mostly on whether a T or a P is added. Adarsh decides those rows next.
+- Shortlist of example replies written (`report/examples_shortlist.md`): candidates for each
+  kind of leak, the harmless signature kind, an invented detail that is not a leak, what
+  masking leaves behind, detector false alarms and a style comparison. The authors pick.
 
 ## Who labeled what
 

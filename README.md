@@ -19,6 +19,7 @@ Last updated: Dec 3, 2026.
 | `MISTAKES.md` | Every mistake made so far (38) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
+| `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
 | `prereg/CHANGES.md` | Everything decided after the freeze, in 17 dated sections. Each measure is defined there before its data exists. |

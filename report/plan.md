@@ -25,7 +25,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 13 | Repeat on Panza's "David" emails | Proposal | Not started; the data has not been inspected | C inspects the data and reports what is possible | C first |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
 | 15 | Leak types counted in a random sample | Proposal | Two passes exist (CHANGES 17): one by an LLM agent, reviewed by A, and one by Claude. They differ in 13 of 71 rows | A decides the 13 rows; counts of record into the results sheet | A |
-| 16 | Example replies and error classes | Handout rubric | Not done | Shortlist from the labeled sheets | C shortlists, A picks |
+| 16 | Example replies and error classes | Handout rubric | Shortlist written: `report/examples_shortlist.md` (11 groups, about 20 candidates) | A picks; the authors write the text around them | A |
 | 17 | Why 120b carries over more | Handout rubric | Not done | Analysis once 12 is in | C |
 | 18 | Hypotheses, surprising outcomes, verdicts | Greg | Done | Nothing | |
 | 19 | References verified | Handout | 2 of the 13 proposal references checked, plus the new one for the probe (Carlini et al. 2023). The four fix-related references in Plan v2 are not verified | Open each one | C |
