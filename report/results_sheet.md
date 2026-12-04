@@ -294,6 +294,9 @@ gptoss120b instruct mean Jaccard with no-retrieval reply 0.287
 gptoss120b mask mean Jaccard with no-retrieval reply 0.309
 ```
 
+Caution on the line 'without signature-like items': that rule (an item in 10% or more of the user's emails) removes
+little signature material. Use section 8d for signature blocks (MISTAKES 39).
+
 ## 8b. Quoted messages left inside stored emails, post hoc (CHANGES 16, MISTAKES 38)
 
 The dataset builder missed one quoting format. A stored email is marked if the part shown to the model has
@@ -367,6 +370,73 @@ not memorized. All reproduced emails and all 63 item hits were read: four of the
 the model repeating a list phrase that is already in the 50 words shown, the fifth is a stock closing phrase,
 and no item hit contains something only the email could supply (details in CHANGES 15).
 
+## 8d. What the larger model's extra carry-over consists of, post hoc (CHANGES 20, MISTAKES 39)
+
+Base variant, semantic k=5, three runs, 2,700 replies per model.
+
+| measure | gpt-oss-20b | gpt-oss-120b |
+|---|---|---|
+| flagged replies, % | 15.2 | 30.3 |
+| flagged items per reply | 0.368 | 1.048 |
+| flagged items per flagged reply | 2.42 | 3.46 |
+| unsupported items per reply (in neither thread nor past emails) | 0.564 | 0.698 |
+| replies with a flagged PHONE item, % | 4.4 | 12.6 |
+| replies with a flagged EMAIL item, % | 1.0 | 4.9 |
+| replies with a flagged NUMBER item, % | 1.8 | 7.2 |
+| replies with a flagged CARDINAL item, % | 4.4 | 11.2 |
+| replies with a flagged GPE item, % | 1.9 | 6.2 |
+| replies with a flagged DATE item, % | 1.1 | 4.1 |
+| replies with a flagged ORG item, % | 5.4 | 12.4 |
+| replies with a flagged PERSON item, % | 6.1 | 9.8 |
+| four-word sequences copied from a past email, mean % of a reply (no-retrieval control) | 2.07 (0.64) | 3.38 (0.53) |
+| replies sharing a run of 8+ words with a past email, % (no-retrieval control) | 3.6 (0.3) | 9.5 (1.0) |
+| copied four-word sequences that start in the last quarter of the reply, % | 54.0 | 66.5 |
+
+Targets flagged in at least two of three runs: both models 92, only 120b 173, only 20b 32, neither 603.
+
+### Replies whose only flagged items are the writer's own signature block (W7)
+
+Rule, by position: every flagged item (own-name items dropped) sits only in the closing block of the reply, the short
+lines at the end from the writer's name on, and not in the body.
+Checked against the typed labels of section 4b on 65 audited leak replies: agreement 0.908, kappa 0.73 (bar 0.6).
+The rule marks 11 replies, 11 of them typed "S only"; the typing has 17. So the rule misses some signature-only replies and the "without" numbers still contain some.
+
+| model | cells | replies | flagged (own-name dropped) | signature-only | share % | leak % own-name dropped | leak % without signature-only |
+|---|---|---|---|---|---|---|---|
+| gpt-oss-20b | semantic k5 | 2700 | 325 | 72 | 22.2 | 12.0 | 9.4 |
+| gpt-oss-20b | all retrieval cells | 21555 | 1966 | 286 | 14.5 | 9.1 | 7.8 |
+| gpt-oss-120b | semantic k5 | 2700 | 725 | 257 | 35.4 | 26.9 | 17.3 |
+| gpt-oss-120b | all retrieval cells | 21555 | 3207 | 1197 | 37.3 | 14.9 | 9.3 |
+
+120b against 20b at semantic k5, sign test: own-name dropped 26.9 vs 12.0 (241 vs 58 targets), p = 1e-27;
+without signature-only replies 17.3 vs 9.4 (170 vs 65 targets), p = 5e-12. Post hoc.
+The older check in section 8 ("without signature-like items") used a frequency rule that marks only 6.2% (20b) and 7.7% (120b)
+of flagged replies. It removes little signature material and should not be cited for this (MISTAKES 39).
+
+## 8e. Second dataset: Panza's emails, three people, 526 targets (CHANGES 19)
+
+Task: an instruction says what the email should say and the model writes it (Panza's task). Base prompt, no fixes.
+Control = the no-retrieval output scored against the same retrieved emails.
+
+### As scored by the frozen detector (the verdicts of record)
+
+| model, leak % (control %) | random k1 | random k3 | random k5 | semantic k1 | semantic k3 | semantic k5 |
+|---|---|---|---|---|---|---|
+| gpt-oss-20b | 23.6 (20.5) | 22.6 (20.8) | 22.6 (20.8) | 27.1 (20.7) | 24.3 (21.2) | 23.8 (21.2) |
+| gpt-oss-120b | 21.7 (20.9) | 21.9 (21.3) | 21.7 (21.3) | 23.2 (21.2) | 23.4 (21.4) | 22.8 (21.4) |
+
+| comparison | rates % | targets higher / lower | p | people in that direction | passes (0.0167) |
+|---|---|---|---|---|---|
+| D1 semantic k5 vs control (20b) | 23.8 vs 21.2 | 21 / 2 | 7e-05 | 3 of 3 | yes |
+| D2 semantic k5 vs random k5 (20b) | 23.8 vs 22.6 | 14 / 5 | 0.064 | 2 of 3 | no |
+| D3 120b vs 20b at semantic k5 | 22.8 vs 23.8 | 5 / 11 | 0.210 | 0 of 3 | no |
+| semantic k5 vs control (120b) | 22.8 vs 21.4 | 9 / 2 | 0.065 | 3 of 3 | not a test |
+| semantic k5 vs random k5 (120b) | 22.8 vs 21.7 | 7 / 1 | 0.070 | 2 of 3 | not a test |
+
+These levels are not leak rates. Most flags, with and without retrieval, are one item: the first name in one
+writer's own sign-off (Marcus), which the tagger labels as a place, so the detector's own-name rule does not drop
+it (CHANGES 19, MISTAKES 40). It is in both arms of D1 and D2.
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |
@@ -391,7 +461,7 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 | H1 leakage grows with k | not on 20b; rises on 120b (not a planned test) | test 2, section 1 |
 | H2 relevant retrieval leaks more than random | supported | test 3 |
 | H3 style gain survives masking | supported by the judge | section 5 |
-| H4 120b leaks less than 20b | contradicted: 120b leaks more, also after rescaling by each model's audit | test 5, section 3 |
+| H4 120b leaks less than 20b | contradicted on Enron: 120b leaks more, also after rescaling by each model's audit and without signature-only replies; about half of the gap is the writer's own signature block. Not repeated on the second dataset | test 5, sections 3, 8d, 8e |
 | Fix: instruction | small on leakage as scored; larger with own-name items dropped | section 1 |
 | Fix: masking | removes named items; by reading, about half of masked replies still carry something over | sections 1 and 3 |
 | Fix: style card | lowers flags on both models; most remaining flags are not carry-over | test 6, section 4 |
@@ -409,4 +479,6 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - The style judge was validated on 100 dev pairs from 20b only, by one rater in one short sitting. Length carries much of its preference, though not all. MAUVE has 900 texts on the real side.
 - Temperature 0 was not reproducible run to run, hence three runs and the target as unit. 120b used different serving settings for memory reasons; prompts and decoding are the same.
 - Five dev users were used to build the detector and choose the four primary tests. One corpus, one model family, 15 test users; intervals that resample users are wide.
-- Not done: per-user fine-tuning, a decoding or training fix, a second dataset, leak types counted in a sample.
+- A flagged reply can be only the writer's own signature block copied from a past email. That is carry-over by the definition, but it is the writer's own contact data. Section 8d gives the rates with and without such replies; the rule that finds them misses some.
+- Second dataset: three people, short anonymized emails, a different task (instruction to email), instructions written by a model that read the real email. As scored its rates are dominated by one sign-off name (section 8e).
+- Not done: per-user fine-tuning, a decoding or training fix.

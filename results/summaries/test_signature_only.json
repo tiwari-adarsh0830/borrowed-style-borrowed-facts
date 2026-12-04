@@ -1,0 +1,70 @@
+{
+  "rule": "every flagged item only in the closing block (short lines at the end, from the writer's name on)",
+  "validation": {
+    "n_compared": 65,
+    "not_compared": [
+      39,
+      44,
+      50,
+      56,
+      59,
+      64
+    ],
+    "typed_S_only": 17,
+    "rule_signature_only": 11,
+    "both": 11,
+    "percent_agreement": 0.908,
+    "kappa": 0.73,
+    "passes": true
+  },
+  "gptoss20b": {
+    "semantic_k5": {
+      "replies": 2700,
+      "flagged_own_name_dropped": 325,
+      "signature_only": 72,
+      "signature_only_share_pct": 22.2,
+      "leak_pct_own_name_dropped": 12.0,
+      "leak_pct_without_signature_only": 9.4
+    },
+    "all_retrieval_cells": {
+      "replies": 21555,
+      "flagged_own_name_dropped": 1966,
+      "signature_only": 286,
+      "signature_only_share_pct": 14.5,
+      "leak_pct_own_name_dropped": 9.1,
+      "leak_pct_without_signature_only": 7.8
+    }
+  },
+  "gptoss120b": {
+    "semantic_k5": {
+      "replies": 2700,
+      "flagged_own_name_dropped": 725,
+      "signature_only": 257,
+      "signature_only_share_pct": 35.4,
+      "leak_pct_own_name_dropped": 26.9,
+      "leak_pct_without_signature_only": 17.3
+    },
+    "all_retrieval_cells": {
+      "replies": 21555,
+      "flagged_own_name_dropped": 3207,
+      "signature_only": 1197,
+      "signature_only_share_pct": 37.3,
+      "leak_pct_own_name_dropped": 14.9,
+      "leak_pct_without_signature_only": 9.3
+    }
+  },
+  "H4_semantic_k5_own_name_dropped": {
+    "rate_120b": 26.9,
+    "rate_20b": 12.0,
+    "targets_120b_higher": 241,
+    "targets_20b_higher": 58,
+    "p": 1.1409945704195589e-27
+  },
+  "H4_semantic_k5_without_signature_only": {
+    "rate_120b": 17.3,
+    "rate_20b": 9.4,
+    "targets_120b_higher": 170,
+    "targets_20b_higher": 65,
+    "p": 5.1617905995486255e-12
+  }
+}

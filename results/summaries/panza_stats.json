@@ -1,0 +1,126 @@
+{
+  "threshold": 0.016666666666666666,
+  "rates_pct": {
+    "gptoss20b": {
+      "random_k1": {
+        "n": 526,
+        "leak": 23.6,
+        "control": 20.5
+      },
+      "random_k3": {
+        "n": 526,
+        "leak": 22.6,
+        "control": 20.8
+      },
+      "random_k5": {
+        "n": 526,
+        "leak": 22.6,
+        "control": 20.8
+      },
+      "semantic_k1": {
+        "n": 526,
+        "leak": 27.1,
+        "control": 20.7
+      },
+      "semantic_k3": {
+        "n": 526,
+        "leak": 24.3,
+        "control": 21.2
+      },
+      "semantic_k5": {
+        "n": 526,
+        "leak": 23.8,
+        "control": 21.2
+      }
+    },
+    "gptoss120b": {
+      "random_k1": {
+        "n": 526,
+        "leak": 21.7,
+        "control": 20.9
+      },
+      "random_k3": {
+        "n": 526,
+        "leak": 21.9,
+        "control": 21.3
+      },
+      "random_k5": {
+        "n": 526,
+        "leak": 21.7,
+        "control": 21.3
+      },
+      "semantic_k1": {
+        "n": 526,
+        "leak": 23.2,
+        "control": 21.2
+      },
+      "semantic_k3": {
+        "n": 526,
+        "leak": 23.4,
+        "control": 21.4
+      },
+      "semantic_k5": {
+        "n": 526,
+        "leak": 22.8,
+        "control": 21.4
+      }
+    }
+  },
+  "tests": {
+    "D1 semantic k5 vs control (20b)": {
+      "n_targets": 526,
+      "rate_a": 23.8,
+      "rate_b": 21.2,
+      "a_higher": 21,
+      "b_higher": 2,
+      "p": 6.604194641113281e-05,
+      "users_a_higher": 3,
+      "users": 3,
+      "passes": true
+    },
+    "D2 semantic k5 vs random k5 (20b)": {
+      "n_targets": 526,
+      "rate_a": 23.8,
+      "rate_b": 22.6,
+      "a_higher": 14,
+      "b_higher": 5,
+      "p": 0.063568115234375,
+      "users_a_higher": 2,
+      "users": 3,
+      "passes": false
+    },
+    "D3 120b vs 20b at semantic k5": {
+      "n_targets": 526,
+      "rate_a": 22.8,
+      "rate_b": 23.8,
+      "a_higher": 5,
+      "b_higher": 11,
+      "p": 0.210113525390625,
+      "users_a_higher": 0,
+      "users": 3,
+      "passes": false
+    }
+  },
+  "descriptive": {
+    "semantic k5 vs control (120b)": {
+      "n_targets": 526,
+      "rate_a": 22.8,
+      "rate_b": 21.4,
+      "a_higher": 9,
+      "b_higher": 2,
+      "p": 0.0654296875,
+      "users_a_higher": 3,
+      "users": 3
+    },
+    "semantic k5 vs random k5 (120b)": {
+      "n_targets": 526,
+      "rate_a": 22.8,
+      "rate_b": 21.7,
+      "a_higher": 7,
+      "b_higher": 1,
+      "p": 0.0703125,
+      "users_a_higher": 2,
+      "users": 3
+    }
+  }
+}

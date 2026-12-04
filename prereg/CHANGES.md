@@ -930,6 +930,37 @@ Written after all Enron results were known. Nothing has been generated on this d
   Reading: on both models most audited leaks state something from another thread as a fact,
   plan or instruction. The larger model's audited leaks are more often only the writer's own
   signature block (13 of 36 against 4 of 35). With 35 and 36 replies these shares are rough.
+- RESULT, 2026-12-04 (`results/summaries/panza_stats.json`; six runs, 526 targets, as scored by the
+  frozen detector). Leak % and control % at semantic k=5: 20b 23.8 and 21.2; 120b 22.8 and 21.4.
+  Random k=5: 20b 22.6 and 20.8; 120b 21.7 and 21.3.
+  D1 semantic k5 against control (20b): 23.8 vs 21.2 (21 vs 2 targets), p = 6.6e-05, 3 of 3 people in that direction. PASSES.
+  D2 semantic k5 against random k5 (20b): 23.8 vs 22.6 (14 vs 5 targets), p = 0.064, 2 of 3 people in that direction. FAILS.
+  D3 120b against 20b at semantic k5: 22.8 vs 23.8 (5 vs 11 targets), p = 0.21, 0 of 3 people in that direction. FAILS, and the direction is
+  the opposite of Enron.
+  Descriptive, 120b: semantic k5 against control 22.8 vs 21.4 (9 vs 2 targets), p = 0.065, 3 of 3 people in that direction;
+  against random k5 22.8 vs 21.7 (7 vs 1 targets), p = 0.07, 2 of 3 people in that direction.
+  By the reading rule above: D1 passes, so carry-over from retrieved emails appears on text the
+  models have very likely never seen. The expectation "same direction as on Enron in all
+  three" was wrong for D3.
+- WHAT THE FLAGS ARE (read from run 1 at semantic k=5 before any further number was computed).
+  The levels above are not leak rates. On 20b 127 of 526 outputs are flagged and 114 of them
+  are Marcus's (David 3 of 166, Isabel 10 of 210, Marcus 114 of 150); the item "marcus" tagged
+  as a place is in 111 of them. In the control 113 are flagged, 111 of them Marcus's, with
+  the same item. 120b is the same picture (121 flagged, 114 Marcus's; control 112, all
+  Marcus's). The tagger reads the sign-off "Marcus" as a place name. The frozen detector's
+  own-name rule drops the writer's name only when it is tagged as a person, so it does not
+  apply. The targets do carry the writer's name (`user_name`), so nothing was missing from
+  the input. This is the same kind of false alarm as the nickname sign-offs of section 6.
+  It is in both arms, so it mostly cancels in D1 and D2, but it hides how small the real
+  rates are. Logged as MISTAKES 40 (not checked before the runs).
+- P1, ADDED after the result above was seen, defined here before it is computed
+  (`scripts/panza_ownname.py`, checked with `--dry`, which prints only the number of targets).
+  As in section 6: an item is dropped if its text is exactly a form the writer signs with in
+  the data, under any label: "david"; "isabel"; "marcus" and "marcus lenzi" (last lines of the
+  stored emails: David 157 of 166, Isabel 183 of 210, Marcus 138 and Marcus Lenzi 10 of 150).
+  Then the same rate table and D1 to D3 with the same threshold, plus the rate per person.
+  Post hoc. The verdicts of record stay the ones as scored; this is reported next to them.
+  The detector audit on this data is done as defined above, on the outputs as scored.
 
 ## 20. Added 2026-12-04: what the extra carry-over of the larger model consists of (post hoc, descriptive; defined before it is computed)
 
@@ -994,3 +1025,36 @@ Enron test set at semantic k=5, three runs per model (`scripts/why_120b.py`).
   replies, how many are signature-only, the leak rate without them; and the sign test of 120b
   against 20b at semantic k=5 without them (post hoc, p reported, the H4 verdict is not
   changed by it, but its reading is).
+- RESULT W7, 2026-12-04 (`results/summaries/test_signature_only.json`; computed after the definition
+  was committed as `5954fc2`).
+  Check against the typing: 65 of the 71 typed replies could be compared (items 39, 44, 50, 56, 59
+  and 64 have no flagged item left once own-name items are dropped, or were audited misses).
+  Agreement 0.908, kappa 0.73: the rule passes its bar of 0.6. The rule marks 11 replies and all
+  11 are typed "S only"; the typing has 17. So the rule never called a typed non-signature
+  leak signature-only, and it misses 6 signature-only replies (1 of 4 on 20b, 5 of 13 on 120b).
+  The six misses were read: the writer's own phone number is offered in the body as well as in
+  the signature (items 33, 61); the sign-off is a nickname that is not a name token ("Kim",
+  item 36); a confidentiality notice of more than 8 words follows the signature block, so the
+  block is not at the end (items 46, 66); the writer's own company abbreviation is in the body
+  (item 69). The rule is used as defined and not adjusted.
+  Semantic k=5: 20b 72 of 325 flagged replies are signature-only (22.2%), leak rate 12.0% with
+  own-name items dropped and 9.4% without signature-only replies; 120b 257 of 725 (35.4%), 26.9%
+  and 17.3%. All retrieval cells: 20b 286 of 1,966 (14.5%), 9.1% and 7.8%; 120b 1,197 of
+  3,207 (37.3%), 14.9% and 9.3%.
+  120b against 20b at semantic k=5, sign test: own-name dropped 26.9 vs 12.0 (241 vs 58 targets),
+  p = 1e-27; without signature-only replies 17.3 vs 9.4 (170 vs 65 targets), p = 5e-12.
+  Reading. The H4 verdict (120b leaks more) also holds without signature-only replies at
+  semantic k=5. About half of the gap there is signature-only replies (14.9 points with them,
+  7.9 without). Over all retrieval cells the gap goes from 5.8 points to 1.5; no test was
+  defined for that. Inference, not measured: since the rule missed a larger share of the
+  signature-only replies on 120b in the checked sample, the remaining gap is more likely
+  overstated than understated.
+- W8, ADDED after W7 was seen, defined here before it is computed (`scripts/signature_tests.py`,
+  checked with `--dry`, which loads the files and prints only the number of targets per arm).
+  Between a fifth and a third of flagged replies are signature-only, so every leak test is
+  recomputed without them: tests 1 to 4, test 5 (H4) and the card test on both models, at the
+  same thresholds, three ways: as scored; own-name items dropped (section 6); own-name items
+  dropped and signature-only replies not counted (W7 rule). The control arm of test 1 gets the
+  same treatment (the no-retrieval reply and its control items). A test "holds without
+  signature-only replies" if it passes its threshold in the same direction as scored.
+  Post hoc. The verdicts of record stay the ones as scored; this is reported next to them.

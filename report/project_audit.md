@@ -23,7 +23,8 @@ When a model writes an email reply and we show it some of the user's past emails
 - Each condition was run three times, because the model does not give identical output twice even at temperature 0.
 - The results hold user by user: the direction is the same for 14 or 15 of the 15 users in every main comparison except the one that failed.
 - They also hold under sampling instead of greedy decoding.
-- They hold when we remove signature content and when we remove anything the real reply also contains.
+- They hold when we remove anything the real reply also contains.
+- The larger-model result also holds when we leave out replies whose only carried-over items are the writer's own signature block. But about half of the gap between the two models at semantic k=5 is such replies (CHANGES 20). An earlier version of this list said the results hold "when we remove signature content". That check removed very little signature material (MISTAKES 39).
 
 ## Where the project is weaker
 

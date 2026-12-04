@@ -40,12 +40,18 @@ Done on the test set (15 users, 900 targets, three runs per variant and model):
 Verdicts so far: retrieval raises leakage (H1) and style match; similar emails leak more than
 random ones (H2); the style gain survives masking (H3); the larger model leaks more, not less
 (H4 contradicted). Growth of leakage with k did not pass its test on the smaller model.
+About half of the larger model's extra leakage at semantic k=5 is replies that carry over
+only the writer's own signature block; it still leaks more without them (CHANGES 20).
+
+Second dataset (Panza's emails, three people): retrieval raises flags over the control; the
+other two comparisons do not pass. Its rates as scored are mostly one writer's sign-off name
+(CHANGES 19).
 
 The memorization probe was run and failed its own control on both models, so there is no
 valid direct test of memorization; it found no email-specific text reproduced.
 
-Open: leak types and example replies, the
-second email dataset, a second human labeler, the two stretch goals, the report. See
+Open: two defined checks to compute (leak tests without signature-only replies; second
+dataset without the writer's own name), the detector audit on the second dataset, a second human labeler, the two stretch goals, the report. See
 `report/plan.md`.
 
 ## Layout
@@ -123,6 +129,8 @@ Style, faithfulness, memorization
 | `score_minicheck.py`, `validate_minicheck.py`, `stats_faithfulness.py` | 12 | MiniCheck: failed validation as a carry-over measure; faithfulness against the thread. |
 | `make_memprobe_set.py`, `make_memprobe_control.py`, `memprobe.py`, `score_memprobe.py` | 15 | Memorization probe: emails, control passages, generation, scoring. |
 | `panza_prepare.py`, `panza_instructions.py`, `panza_retrieval.py`, `stats_panza.py` | 19 | Second dataset (Panza's emails): data, instructions, retrieval lists, tests. |
+| `panza_ownname.py` | 19 | Second dataset again with the writer's own sign-off name dropped as an item (post hoc). |
+| `why_120b.py`, `signature_only.py`, `signature_tests.py` | 20 | What the larger model's extra carry-over consists of; replies that carry over only the writer's own signature block; all leak tests without them (post hoc). |
 | `make_results_sheet.py` | | Rebuilds `report/results_sheet.md`. |
 
 ## Running it

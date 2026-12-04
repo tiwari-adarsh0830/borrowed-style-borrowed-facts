@@ -305,3 +305,11 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     checked against labeled examples. Lesson: a filter that is named after what it is supposed
     to remove has to be checked against labeled cases before its result is quoted; this is the
     same validation-before-use rule that was applied to MiniCheck and the style judge.
+
+40. **The detector was not tried on the second dataset's writers before the full runs** (found
+    2026-12-04). On Panza's emails the tagger reads the sign-off "Marcus" as a place, so the
+    writer's own first name is flagged in about three quarters of Marcus's outputs, with and
+    without retrieval. The smoke run was 10 emails of one writer and was only checked for
+    crashes and final answers. The same kind of false alarm had already happened twice on
+    Enron (MISTAKES 23, CHANGES 6). Lesson: before generating on new data, run the detector
+    on each writer's real emails against the prompt and read the most frequent flagged items.

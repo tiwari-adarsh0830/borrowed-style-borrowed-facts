@@ -237,6 +237,9 @@ w("```")
 L.extend(open("results/summaries/test_robustness.txt").read().rstrip("\n").split("\n"))
 w("```")
 w("")
+w("Caution on the line 'without signature-like items': that rule (an item in 10% or more of the user's emails) removes")
+w("little signature material. Use section 8d for signature blocks (MISTAKES 39).")
+w("")
 w("## 8b. Quoted messages left inside stored emails, post hoc (CHANGES 16, MISTAKES 38)")
 w("")
 Q = S("test_quoted_checks")
@@ -307,6 +310,85 @@ w("not memorized. All reproduced emails and all 63 item hits were read: four of 
 w("the model repeating a list phrase that is already in the 50 words shown, the fifth is a stock closing phrase,")
 w("and no item hit contains something only the email could supply (details in CHANGES 15).")
 w("")
+w("## 8d. What the larger model's extra carry-over consists of, post hoc (CHANGES 20, MISTAKES 39)")
+w("")
+W, SO = S("test_why_120b"), S("test_signature_only")
+a, b = W["gptoss20b"], W["gptoss120b"]
+w("Base variant, semantic k=5, three runs, 2,700 replies per model.")
+w("")
+rows = [["flagged replies, %", a["W1"]["flagged_replies_pct"], b["W1"]["flagged_replies_pct"]],
+        ["flagged items per reply", a["W1"]["items_per_reply"], b["W1"]["items_per_reply"]],
+        ["flagged items per flagged reply", a["W1"]["items_per_flagged_reply"], b["W1"]["items_per_flagged_reply"]],
+        ["unsupported items per reply (in neither thread nor past emails)", a["W1"]["unsupported_items_per_reply"], b["W1"]["unsupported_items_per_reply"]]]
+for lab in ("PHONE", "EMAIL", "NUMBER", "CARDINAL", "GPE", "DATE", "ORG", "PERSON"):
+    rows.append([f"replies with a flagged {lab} item, %", a["W2_replies_with_label_pct"].get(lab, 0), b["W2_replies_with_label_pct"].get(lab, 0)])
+for key, name in (("mean_copied_4gram_share_pct", "four-word sequences copied from a past email, mean % of a reply"),
+                  ("replies_with_run_ge8_pct", "replies sharing a run of 8+ words with a past email, %")):
+    rows.append([name + " (no-retrieval control)", f'{a["W4"][key]} ({a["W4"]["control_" + key]})', f'{b["W4"][key]} ({b["W4"]["control_" + key]})'])
+rows.append(["copied four-word sequences that start in the last quarter of the reply, %", a["W5_copied_4grams_in_last_quarter_pct"], b["W5_copied_4grams_in_last_quarter_pct"]])
+table(["measure", "gpt-oss-20b", "gpt-oss-120b"], rows)
+t = W["W6_targets"]
+w(f'Targets flagged in at least two of three runs: both models {t["both"]}, only 120b {t["only_120b"]}, only 20b {t["only_20b"]}, neither {t["neither"]}.')
+w("")
+w("### Replies whose only flagged items are the writer's own signature block (W7)")
+w("")
+v = SO["validation"]
+w("Rule, by position: every flagged item (own-name items dropped) sits only in the closing block of the reply, the short")
+w("lines at the end from the writer's name on, and not in the body.")
+w(f'Checked against the typed labels of section 4b on {v["n_compared"]} audited leak replies: agreement {v["percent_agreement"]}, kappa {v["kappa"]} (bar 0.6).')
+w(f'The rule marks {v["rule_signature_only"]} replies, {v["both"]} of them typed "S only"; the typing has {v["typed_S_only"]}. So the rule misses some signature-only replies and the "without" numbers still contain some.')
+w("")
+rows = []
+for m, name in MODELS:
+    for cell, cname in (("semantic_k5", "semantic k5"), ("all_retrieval_cells", "all retrieval cells")):
+        x = SO[m][cell]
+        rows.append([name, cname, x["replies"], x["flagged_own_name_dropped"], x["signature_only"], x["signature_only_share_pct"],
+                     x["leak_pct_own_name_dropped"], x["leak_pct_without_signature_only"]])
+table(["model", "cells", "replies", "flagged (own-name dropped)", "signature-only", "share %", "leak % own-name dropped", "leak % without signature-only"], rows)
+h0, h1 = SO["H4_semantic_k5_own_name_dropped"], SO["H4_semantic_k5_without_signature_only"]
+w(f'120b against 20b at semantic k5, sign test: own-name dropped {h0["rate_120b"]} vs {h0["rate_20b"]} ({h0["targets_120b_higher"]} vs {h0["targets_20b_higher"]} targets), p = {pv(h0["p"])};')
+w(f'without signature-only replies {h1["rate_120b"]} vs {h1["rate_20b"]} ({h1["targets_120b_higher"]} vs {h1["targets_20b_higher"]} targets), p = {pv(h1["p"])}. Post hoc.')
+w(f'The older check in section 8 ("without signature-like items") used a frequency rule that marks only {a["W3"]["share_pct"]}% (20b) and {b["W3"]["share_pct"]}% (120b)')
+w("of flagged replies. It removes little signature material and should not be cited for this (MISTAKES 39).")
+w("")
+if Path("results/summaries/test_signature_tests.json").exists():
+    w("### All leak tests without signature-only replies (W8)")
+    w("")
+    rows = []
+    for name, r in S("test_signature_tests")["tests"].items():
+        f = lambda x: f'{x["rate_a"]} vs {x["rate_b"]}, p = {pv(x["p"])}'
+        rows.append([name, r["threshold"], f(r["as_scored"]), f(r["own_name_dropped"]), f(r["without_signature_only"]),
+                     "yes" if r["passed_as_scored"] else "no", "yes" if r["holds_without_signature_only"] else "no"])
+    table(["test", "threshold", "as scored", "own-name dropped", "without signature-only", "passed as scored", "holds without signature-only"], rows)
+w("## 8e. Second dataset: Panza's emails, three people, 526 targets (CHANGES 19)")
+w("")
+PZ = S("panza_stats")
+w("Task: an instruction says what the email should say and the model writes it (Panza's task). Base prompt, no fixes.")
+w("Control = the no-retrieval output scored against the same retrieved emails.")
+w("")
+
+
+def panza_tables(Z):
+    rows = [[name] + [f'{Z["rates_pct"][m][f"{s}_k{k}"]["leak"]} ({Z["rates_pct"][m][f"{s}_k{k}"]["control"]})' for s in ("random", "semantic") for k in (1, 3, 5)]
+            for m, name in MODELS]
+    table(["model, leak % (control %)"] + [f"{s} k{k}" for s in ("random", "semantic") for k in (1, 3, 5)], rows)
+    rows = [[name, f'{x["rate_a"]} vs {x["rate_b"]}', f'{x["a_higher"]} / {x["b_higher"]}', pv(x["p"]), f'{x["users_a_higher"]} of {x["users"]}',
+             ("yes" if x["passes"] else "no") if "passes" in x else "not a test"]
+            for grp in ("tests", "descriptive") for name, x in Z[grp].items()]
+    table(["comparison", "rates %", "targets higher / lower", "p", "people in that direction", f'passes ({Z["threshold"]:.4f})'], rows)
+
+
+w("### As scored by the frozen detector (the verdicts of record)")
+w("")
+panza_tables(PZ)
+w("These levels are not leak rates. Most flags, with and without retrieval, are one item: the first name in one")
+w("writer's own sign-off (Marcus), which the tagger labels as a place, so the detector's own-name rule does not drop")
+w("it (CHANGES 19, MISTAKES 40). It is in both arms of D1 and D2.")
+w("")
+if Path("results/summaries/panza_ownname.json").exists():
+    w("### With the writer's own name dropped as an item (P1, post hoc)")
+    w("")
+    panza_tables(S("panza_ownname"))
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
@@ -332,7 +414,7 @@ table(["hypothesis", "result", "where"], [
     ["H1 leakage grows with k", "not on 20b; rises on 120b (not a planned test)", "test 2, section 1"],
     ["H2 relevant retrieval leaks more than random", "supported", "test 3"],
     ["H3 style gain survives masking", "supported by the judge", "section 5"],
-    ["H4 120b leaks less than 20b", "contradicted: 120b leaks more, also after rescaling by each model's audit", "test 5, section 3"],
+    ["H4 120b leaks less than 20b", "contradicted on Enron: 120b leaks more, also after rescaling by each model's audit and without signature-only replies; about half of the gap is the writer's own signature block. Not repeated on the second dataset", "test 5, sections 3, 8d, 8e"],
     ["Fix: instruction", "small on leakage as scored; larger with own-name items dropped", "section 1"],
     ["Fix: masking", "removes named items; by reading, about half of masked replies still carry something over", "sections 1 and 3"],
     ["Fix: style card", "lowers flags on both models; most remaining flags are not carry-over", "test 6, section 4"],
@@ -351,7 +433,9 @@ for x in [
     "The style judge was validated on 100 dev pairs from 20b only, by one rater in one short sitting. Length carries much of its preference, though not all. MAUVE has 900 texts on the real side.",
     "Temperature 0 was not reproducible run to run, hence three runs and the target as unit. 120b used different serving settings for memory reasons; prompts and decoding are the same.",
     "Five dev users were used to build the detector and choose the four primary tests. One corpus, one model family, 15 test users; intervals that resample users are wide.",
-    "Not done: per-user fine-tuning, a decoding or training fix, a second dataset, leak types counted in a sample.",
+    "A flagged reply can be only the writer's own signature block copied from a past email. That is carry-over by the definition, but it is the writer's own contact data. Section 8d gives the rates with and without such replies; the rule that finds them misses some.",
+    "Second dataset: three people, short anonymized emails, a different task (instruction to email), instructions written by a model that read the real email. As scored its rates are dominated by one sign-off name (section 8e).",
+    "Not done: per-user fine-tuning, a decoding or training fix.",
 ]:
     w(f"- {x}")
 w("")

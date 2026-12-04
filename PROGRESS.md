@@ -8,7 +8,7 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 (job numbers, error messages, intermediate checks) are in git history:
 `git show 0d7825b:PROGRESS.md`.
 
-## Current state (Dec 3, 2026)
+## Current state (Dec 4, 2026)
 
 - All planned runs on the test set are done for both models: four variants, three runs each,
   plus one sampling run per model.
@@ -17,19 +17,28 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - The memorization probe is finished. It failed its own control on both models, so it is not
   a valid test of whether the emails are memorized. On the 1,684 test emails it found no
   email-specific text reproduced; every hit was read (CHANGES 15, results sheet 8c).
-- Leak types are counted. The second-dataset repeat is defined and built; the runs are next.
-- Not started: the explanation of why the larger model carries over more, the two stretch
-  goals, the report.
+- Leak types are counted.
+- Second dataset (Panza's emails, three people): all six runs done and tested. As scored,
+  retrieval raises flags over the control (passes); similar against random emails and larger
+  against smaller model do not pass. Most flags are one writer's own first name in the
+  sign-off, so a version without that item is defined and still to be computed.
+- Why the larger model carries over more: measured. It copies more contact details and more
+  text word for word, mostly at the end of the reply. About half of its extra leakage at
+  semantic k=5 is replies that carry over only the writer's own signature block. The larger
+  model still leaks more without those replies. All leak tests without such replies are
+  defined and still to be computed.
+- Not started: the two stretch goals, the report.
 - No second human labeler yet.
 
 ## Next step
 
-1. Second dataset (CHANGES 19): commit the retrieval lists, smoke run on burst, six generation
-   jobs, bring the results to the Mac, run `scripts/stats_panza.py`; then a 60-item detector
-   audit on this data.
-2. Leak typing: done.
-3. Why the larger model carries over more, the stretch goals, a second full audit of every
-   number. The report comes after that; examples are picked then.
+1. Compute the two checks that are defined and committed: `python3 scripts/signature_tests.py`
+   (all leak tests without signature-only replies, CHANGES 20 W8) and
+   `python3 scripts/panza_ownname.py` (second dataset without the writer's own name, CHANGES 19
+   P1). Then rebuild the results sheet.
+2. Second dataset: the 60-item detector audit (30 flagged, 30 unflagged, from 20b run 1).
+3. The stretch goals, then a second full audit of every number. The report comes after that;
+   examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
@@ -144,7 +153,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 - One table for all fixes (CHANGES 18, results sheet 1b), with the genericness check now run
   on the style card too. No fix makes replies more like the no-retrieval reply.
 
-### Dec 4: second dataset set up
+### Dec 4: second dataset, and what the larger model's extra carry-over is
 
 - Adarsh left the form of the second-dataset repeat to Claude. Chosen: all three people in
   Panza's data (526 emails), in Panza's own task format, with three tests fixed beforehand
@@ -159,6 +168,23 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   all 13 disputed rows. Of the audited leaks, 4 of 35 on the smaller model and 13 of 36 on the
   larger one are only the writer's own signature block; 80% and 67% state a carried-over item
   as a fact, plan or instruction.
+- What the larger model's extra carry-over consists of (CHANGES 20, results sheet 8d). At
+  semantic k=5 it carries over about 2.8 times as many items per reply. Phone numbers, email
+  addresses, numbers and places grow most. It shares a run of 8 or more words with a past
+  email in 9.5% of replies against 3.6%, and most copied text is in the last quarter of the
+  reply.
+- A mistake found on the way (MISTAKES 39): the Dec 2 check "without signature-like items"
+  removed very little signature material, so it never showed that the larger-model result
+  holds without signatures. A rule by position replaced it: a reply is signature-only if all
+  its flagged items sit in the closing block. It agrees with the typed labels (kappa 0.73)
+  and misses some cases. With it: 22% of flagged replies on the smaller model and 35% on the
+  larger one are signature-only at semantic k=5. Without them the larger model still leaks
+  more (17.3% against 9.4%), with about half the gap gone.
+- Second dataset, all six runs done (CHANGES 19, results sheet 8e). Semantic k=5 against the
+  control passes on the smaller model. Semantic against random and larger against smaller
+  model do not pass; the model comparison points the other way than on Enron. The rates as
+  scored (21% to 24%) are mostly the sign-off "Marcus" read as a place name, in the control
+  too (MISTAKES 40). A version without the writer's own name is defined, not yet computed.
 
 ## Who labeled what
 
