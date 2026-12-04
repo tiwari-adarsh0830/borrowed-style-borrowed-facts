@@ -127,6 +127,8 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 - Leak typing defined (CHANGES 17) and the sheet built: the 71 replies that the two test-set
   audits labeled as real leaks, shuffled, model hidden. Five types and one yes/no question
   (does the reply state the borrowed item as a fact for the current matter).
+  Claude's second pass is saved (`results/labels/test_leaktypes_claude.csv`) and committed
+  before Adarsh's labels exist; the counting script is `scripts/leak_types.py`.
 
 ## Who labeled what
 

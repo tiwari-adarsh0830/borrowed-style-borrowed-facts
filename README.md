@@ -107,7 +107,7 @@ Detector audits and human checks
 |---|---|
 | `make_label_sheet.py`, `audit_detector.py`, `eval_detector.py` | Build an audit sheet; precision and miss rate from the filled sheet. |
 | `make_mask_check_sheet.py`, `mask_check.py` | Blind reading check of the masking fix (section 9). |
-| `make_type_sheet.py` | Sheet for typing the real leaks found in the test-set audits (section 17). |
+| `make_type_sheet.py`, `leak_types.py` | Sheet for typing the real leaks found in the test-set audits; counts per model and agreement between two passes (section 17). |
 
 Style, faithfulness, memorization
 
