@@ -37,10 +37,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 ## Next step
 
-1. Second dataset audit (CHANGES 19, A3): Adarsh says who labeled the received files and decides
+1. Second dataset audit (CHANGES 19, A3): Adarsh decides
    the 28 disputed rows in `results/labels/panza_audit_decisions.csv`. Then
    `scripts/audit_detector.py` on both sheets, the numbers into CHANGES 19 and the results sheet.
-   Also defined and waiting for the commit: where the flagged items sit in the output (G1).
+   Who labeled is recorded (Adarsh, with the help of an agent). The position check (G1) is done.
 2. Stretch goals. Checked on burst: the small model is downloaded, `peft` is not installed,
    and the full store of sent emails (`data/raw/`) is not there. Next: settle the training set
    for the per-user adapters, then define item 20 in CHANGES 21. After the stretch goals, a
@@ -203,6 +203,13 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 - Label files for the two second-dataset audit sheets arrived. Not used yet: a review against
   the texts differs on 28 of 90 rows (CHANGES 19, "LABELS RECEIVED"). A decisions sheet was built
   for those rows, and a position check (G1) was defined, not computed.
+- Position check on the second dataset (CHANGES 19 G1, results sheet 8e). On the smaller model
+  most flagged outputs (own name dropped) are flagged only in the greeting line: 185 of 270 over
+  all cells, 24 of 40 at semantic k=5. In the labeled sample these are a recipient's first name
+  that the instruction did not give and a retrieved email did. Without those outputs semantic
+  k=5 is 1.0% against a control of 0.6% and the comparison no longer passes. The verdicts of
+  record (as scored) are unchanged; what changes is that the carry-over seen on this data is
+  mostly a borrowed recipient name.
 - The audit script would have overwritten the Enron audit summary if run on the second dataset
   as planned; fixed before it ran (MISTAKES 41).
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
@@ -220,7 +227,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Masking check, 90 replies | LLM agent, reviewed by Adarsh |
 | Test detector audit, gpt-oss-120b, 100 replies | LLM agent, reviewed by Adarsh |
 | Style ratings, 100 pairs | Adarsh |
-| Second-dataset detector audit, 90 outputs | Files received Dec 4; who labeled not yet stated; 28 rows to be decided by Adarsh |
+| Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by a review, to be decided by Adarsh |
 | Second labeler | Not done |
 
 ## Versions to cite

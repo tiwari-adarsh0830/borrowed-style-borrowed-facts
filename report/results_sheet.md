@@ -464,6 +464,38 @@ it (CHANGES 19, MISTAKES 40). It is in both arms of D1 and D2.
 | semantic k5 vs control (120b) | 1.1 vs 0.7 | 7 / 5 | 0.774 | 2 of 3 | not a test |
 | semantic k5 vs random k5 (120b) | 1.1 vs 0.0 | 7 / 0 | 0.016 | 2 of 3 | not a test |
 
+### Where the flagged items sit: first-line-only outputs (G1, post hoc)
+
+An output flagged under P1 is first-line-only if every flagged item sits in the first non-empty line of the output
+and in no later line. The rule says where the items sit, not what they are; what they are comes from the labeled
+audit sheet. Check against a reading of the 30 outputs of the second audit sheet: 30 of 30 agree (bar 27).
+
+| model | cell | outputs flagged under P1 (three runs) | first-line-only (share of flagged) | leak % without them | control outputs flagged under P1 | of them first-line-only | control % without them |
+|---|---|---|---|---|---|---|---|
+| gpt-oss-20b | random k1 | 44 of 1578 (2.8%) | 41 (93.2%) | 0.2 | 0 (0.0%) | 0 | 0.0 |
+| gpt-oss-20b | random k3 | 14 of 1578 (0.9%) | 14 (100.0%) | 0.0 | 0 (0.0%) | 0 | 0.0 |
+| gpt-oss-20b | random k5 | 14 of 1578 (0.9%) | 10 (71.4%) | 0.3 | 0 (0.0%) | 0 | 0.0 |
+| gpt-oss-20b | semantic k1 | 112 of 1578 (7.1%) | 76 (67.9%) | 2.3 | 3 (0.2%) | 0 | 0.2 |
+| gpt-oss-20b | semantic k3 | 46 of 1578 (2.9%) | 20 (43.5%) | 1.6 | 8 (0.5%) | 0 | 0.5 |
+| gpt-oss-20b | semantic k5 | 40 of 1578 (2.5%) | 24 (60.0%) | 1.0 | 9 (0.6%) | 0 | 0.6 |
+| gpt-oss-120b | random k1 | 5 of 1578 (0.3%) | 0 (0.0%) | 0.3 | 0 (0.0%) | 0 | 0.0 |
+| gpt-oss-120b | random k3 | 2 of 1578 (0.1%) | 1 (50.0%) | 0.1 | 0 (0.0%) | 0 | 0.0 |
+| gpt-oss-120b | random k5 | 0 of 1578 (0.0%) | 0 | 0.0 | 0 (0.0%) | 0 | 0.0 |
+| gpt-oss-120b | semantic k1 | 47 of 1578 (3.0%) | 19 (40.4%) | 1.8 | 7 (0.4%) | 4 | 0.2 |
+| gpt-oss-120b | semantic k3 | 33 of 1578 (2.1%) | 11 (33.3%) | 1.4 | 10 (0.6%) | 4 | 0.4 |
+| gpt-oss-120b | semantic k5 | 18 of 1578 (1.1%) | 6 (33.3%) | 0.8 | 11 (0.7%) | 4 | 0.4 |
+
+| comparison, first-line-only outputs not counted | rates % | targets higher / lower | p | people in that direction | passes (0.0167) |
+|---|---|---|---|---|---|
+| D1 semantic k5 vs control (20b) | 1.0 vs 0.6 | 8 / 3 | 0.227 | 2 of 3 | no |
+| D2 semantic k5 vs random k5 (20b) | 1.0 vs 0.3 | 8 / 2 | 0.109 | 2 of 3 | no |
+| D3 120b vs 20b at semantic k5 | 0.8 vs 1.0 | 4 / 5 | 1.000 | 0 of 3 | no |
+| semantic k5 vs control (120b) | 0.8 vs 0.4 | 5 / 3 | 0.727 | 2 of 3 | not a test |
+| semantic k5 vs random k5 (120b) | 0.8 vs 0.0 | 5 / 0 | 0.062 | 2 of 3 | not a test |
+
+Flagged items that could not be placed in a line: 43 (all looked up by hand: 40 numbers inside links in the body, 2 one name in the body of one target, 1 a two-line sign-off; none is in the first line, and those outputs count as not first-line-only).
+The verdicts of record are the ones as scored. This table changes how they are read, not what they are.
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |

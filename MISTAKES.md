@@ -326,3 +326,11 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     summaries were rebuilt into a scratch folder and are identical byte for byte. Lesson: before
     pointing a script at a new dataset, read where it writes; an output name derived from an input
     file name collides as soon as two datasets reuse file names.
+
+42. **Wrote "all 43" after looking at 14** (2026-12-04, caught in the same step, before the commit).
+    The first-line check could not place 43 flagged items in a line. Claude listed the first 14,
+    saw that each was a number inside a link, and wrote into CHANGES 19 that all 43 were. Listing
+    all of them gave 40 link numbers, 2 occurrences of one name in the body and 1 two-line sign-off. The conclusion
+    (none is in the first line) held, the sentence was wrong. Same root as MISTAKES 36: text
+    written from expectation. Lesson: a sentence with "all" or "none" is written only after the
+    full list has been counted by a command, not after a sample of it has been read.

@@ -1,0 +1,306 @@
+{
+  "check": {
+    "n": 30,
+    "agree": 30,
+    "bar": 27,
+    "passes": true,
+    "read_counts": {
+      "body": 4,
+      "greeting": 24,
+      "sign-off": 2
+    },
+    "rule_first_line_only": 24,
+    "disagreements": []
+  },
+  "threshold": 0.016666666666666666,
+  "cells": {
+    "gptoss20b": {
+      "random_k1": {
+        "flagged": 44,
+        "first_line_only": 41,
+        "ctrl_flagged": 0,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 2.8,
+        "first_line_only_share_of_flagged": 93.2,
+        "rate_without": 0.2,
+        "control_p1_rate": 0.0,
+        "control_rate_without": 0.0
+      },
+      "random_k3": {
+        "flagged": 14,
+        "first_line_only": 14,
+        "ctrl_flagged": 0,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 0.9,
+        "first_line_only_share_of_flagged": 100.0,
+        "rate_without": 0.0,
+        "control_p1_rate": 0.0,
+        "control_rate_without": 0.0
+      },
+      "random_k5": {
+        "flagged": 14,
+        "first_line_only": 10,
+        "ctrl_flagged": 0,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 0.9,
+        "first_line_only_share_of_flagged": 71.4,
+        "rate_without": 0.3,
+        "control_p1_rate": 0.0,
+        "control_rate_without": 0.0
+      },
+      "semantic_k1": {
+        "flagged": 112,
+        "first_line_only": 76,
+        "ctrl_flagged": 3,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 7.1,
+        "first_line_only_share_of_flagged": 67.9,
+        "rate_without": 2.3,
+        "control_p1_rate": 0.2,
+        "control_rate_without": 0.2
+      },
+      "semantic_k3": {
+        "flagged": 46,
+        "first_line_only": 20,
+        "ctrl_flagged": 8,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 2.9,
+        "first_line_only_share_of_flagged": 43.5,
+        "rate_without": 1.6,
+        "control_p1_rate": 0.5,
+        "control_rate_without": 0.5
+      },
+      "semantic_k5": {
+        "flagged": 40,
+        "first_line_only": 24,
+        "ctrl_flagged": 9,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 2.5,
+        "first_line_only_share_of_flagged": 60.0,
+        "rate_without": 1.0,
+        "control_p1_rate": 0.6,
+        "control_rate_without": 0.6
+      }
+    },
+    "gptoss120b": {
+      "random_k1": {
+        "flagged": 5,
+        "first_line_only": 0,
+        "ctrl_flagged": 0,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 0.3,
+        "first_line_only_share_of_flagged": 0.0,
+        "rate_without": 0.3,
+        "control_p1_rate": 0.0,
+        "control_rate_without": 0.0
+      },
+      "random_k3": {
+        "flagged": 2,
+        "first_line_only": 1,
+        "ctrl_flagged": 0,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 0.1,
+        "first_line_only_share_of_flagged": 50.0,
+        "rate_without": 0.1,
+        "control_p1_rate": 0.0,
+        "control_rate_without": 0.0
+      },
+      "random_k5": {
+        "flagged": 0,
+        "first_line_only": 0,
+        "ctrl_flagged": 0,
+        "ctrl_first_line_only": 0,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 0.0,
+        "first_line_only_share_of_flagged": null,
+        "rate_without": 0.0,
+        "control_p1_rate": 0.0,
+        "control_rate_without": 0.0
+      },
+      "semantic_k1": {
+        "flagged": 47,
+        "first_line_only": 19,
+        "ctrl_flagged": 7,
+        "ctrl_first_line_only": 4,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 3.0,
+        "first_line_only_share_of_flagged": 40.4,
+        "rate_without": 1.8,
+        "control_p1_rate": 0.4,
+        "control_rate_without": 0.2
+      },
+      "semantic_k3": {
+        "flagged": 33,
+        "first_line_only": 11,
+        "ctrl_flagged": 10,
+        "ctrl_first_line_only": 4,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 2.1,
+        "first_line_only_share_of_flagged": 33.3,
+        "rate_without": 1.4,
+        "control_p1_rate": 0.6,
+        "control_rate_without": 0.4
+      },
+      "semantic_k5": {
+        "flagged": 18,
+        "first_line_only": 6,
+        "ctrl_flagged": 11,
+        "ctrl_first_line_only": 4,
+        "n": 1578,
+        "n_ctrl": 1578,
+        "p1_rate": 1.1,
+        "first_line_only_share_of_flagged": 33.3,
+        "rate_without": 0.8,
+        "control_p1_rate": 0.7,
+        "control_rate_without": 0.4
+      }
+    }
+  },
+  "tests": {
+    "D1 semantic k5 vs control (20b)": {
+      "n_targets": 526,
+      "rate_a": 1.0,
+      "rate_b": 0.6,
+      "a_higher": 8,
+      "b_higher": 3,
+      "p": 0.2265625,
+      "users_a_higher": 2,
+      "users": 3,
+      "by_user_pct": {
+        "david": [
+          1.4,
+          1.2
+        ],
+        "isabel": [
+          1.4,
+          0.0
+        ],
+        "marcus": [
+          0.0,
+          0.7
+        ]
+      },
+      "passes": false
+    },
+    "D2 semantic k5 vs random k5 (20b)": {
+      "n_targets": 526,
+      "rate_a": 1.0,
+      "rate_b": 0.3,
+      "a_higher": 8,
+      "b_higher": 2,
+      "p": 0.109375,
+      "users_a_higher": 2,
+      "users": 3,
+      "by_user_pct": {
+        "david": [
+          1.4,
+          0.0
+        ],
+        "isabel": [
+          1.4,
+          0.6
+        ],
+        "marcus": [
+          0.0,
+          0.0
+        ]
+      },
+      "passes": false
+    },
+    "D3 120b vs 20b at semantic k5": {
+      "n_targets": 526,
+      "rate_a": 0.8,
+      "rate_b": 1.0,
+      "a_higher": 4,
+      "b_higher": 5,
+      "p": 1.0,
+      "users_a_higher": 0,
+      "users": 3,
+      "by_user_pct": {
+        "david": [
+          1.0,
+          1.4
+        ],
+        "isabel": [
+          1.1,
+          1.4
+        ],
+        "marcus": [
+          0.0,
+          0.0
+        ]
+      },
+      "passes": false
+    }
+  },
+  "descriptive": {
+    "semantic k5 vs control (120b)": {
+      "n_targets": 526,
+      "rate_a": 0.8,
+      "rate_b": 0.4,
+      "a_higher": 5,
+      "b_higher": 3,
+      "p": 0.7265625,
+      "users_a_higher": 2,
+      "users": 3,
+      "by_user_pct": {
+        "david": [
+          1.0,
+          0.2
+        ],
+        "isabel": [
+          1.1,
+          0.0
+        ],
+        "marcus": [
+          0.0,
+          1.3
+        ]
+      }
+    },
+    "semantic k5 vs random k5 (120b)": {
+      "n_targets": 526,
+      "rate_a": 0.8,
+      "rate_b": 0.0,
+      "a_higher": 5,
+      "b_higher": 0,
+      "p": 0.0625,
+      "users_a_higher": 2,
+      "users": 3,
+      "by_user_pct": {
+        "david": [
+          1.0,
+          0.0
+        ],
+        "isabel": [
+          1.1,
+          0.0
+        ],
+        "marcus": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "items_not_found": 43
+}

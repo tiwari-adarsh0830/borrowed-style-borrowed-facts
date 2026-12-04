@@ -16,7 +16,7 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (41) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (42) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
@@ -47,7 +47,9 @@ that passed still passes without them (CHANGES 20).
 Second dataset (Panza's emails, three people): retrieval raises flags over the control; the
 other two comparisons do not pass, and the larger model does not leak more there. Its rates
 as scored are mostly one writer's sign-off name; without it they are small and the verdicts
-are the same (CHANGES 19).
+are the same (CHANGES 19). Most of what is flagged then is a recipient's first name in the
+greeting, taken from a retrieved email when the instruction names nobody; beyond the greeting
+line the effect is not distinguishable from the control.
 
 The memorization probe was run and failed its own control on both models, so there is no
 valid direct test of memorization; it found no email-specific text reproduced.
@@ -132,6 +134,7 @@ Style, faithfulness, memorization
 | `make_memprobe_set.py`, `make_memprobe_control.py`, `memprobe.py`, `score_memprobe.py` | 15 | Memorization probe: emails, control passages, generation, scoring. |
 | `panza_prepare.py`, `panza_instructions.py`, `panza_retrieval.py`, `stats_panza.py` | 19 | Second dataset (Panza's emails): data, instructions, retrieval lists, tests. |
 | `panza_ownname.py` | 19 | Second dataset again with the writer's own sign-off name dropped as an item (post hoc). |
+| `panza_firstline.py` | 19 | Second dataset: which flagged outputs are flagged only in the first line (the greeting), and the tests without them (post hoc). |
 | `why_120b.py`, `signature_only.py`, `signature_tests.py` | 20 | What the larger model's extra carry-over consists of; replies that carry over only the writer's own signature block; all leak tests without them (post hoc). |
 | `make_results_sheet.py` | | Rebuilds `report/results_sheet.md`. |
 

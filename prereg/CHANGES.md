@@ -1002,7 +1002,7 @@ Written after all Enron results were known. Nothing has been generated on this d
   minutes after the sheets. The HTML file is the labeling page with the 30 labels of sheet 2 written
   into it by an added script block; the page does not produce such a file by itself. Copies as
   received are in `results/labels/` with `_received` in the name (md5 4a222a91..., 3adbbc97...,
-  dd2d3513...). Who labeled: Adarsh's statement is added here when he gives it.
+  dd2d3513...). Who labeled: see the statement added below.
   As received: sheet 1 has 0 of 30 flagged and 0 of 30 unflagged outputs labeled leak. Sheet 2 has 3
   of 30 labeled leak (items 1, 5 and 14: the same meeting link and spreadsheet link) and one note
   ("invented", item 17). These are counts of the received files, not the audit result.
@@ -1050,6 +1050,49 @@ Written after all Enron results were known. Nothing has been generated on this d
   recomputed without first-line-only outputs at the same threshold (0.05 / 3). The verdicts of
   record stay the ones as scored. The name of the rule says where the items sit, not what they
   are; what they are comes from the labeled sheet (MISTAKES 39).
+
+- WHO LABELED, Adarsh's statement of 2026-12-04, in his words: "i did it with the help of agent". So the
+  received labels are agent-assisted labels by one author. Whether he read every one of the 90 rows
+  is not stated. The 28 disputed rows become his own decisions under A3.
+- RESULT G1, 2026-12-04 (`scripts/panza_firstline.py` -> `results/summaries/panza_firstline.json`;
+  computed after the definition was committed as `9602b35`; saved files only; the P1 rates it
+  rebuilds on the way equal those in `panza_ownname.json` in every cell).
+  Check: the rule and the reading agree on 30 of 30 outputs of sheet 2 (bar 27); the rule marks
+  24 as first-line-only. It passes and is used.
+  First-line-only outputs among the outputs flagged under P1, three runs, and the rate without them:
+  20b: random k1 41 of 44 flagged, 0.2% without them (control 0.0%); random k3 14 of 14 flagged, 0.0% without them (control 0.0%); random k5 10 of 14 flagged, 0.3% without them (control 0.0%); semantic k1 76 of 112 flagged, 2.3% without them (control 0.2%); semantic k3 20 of 46 flagged, 1.6% without them (control 0.5%); semantic k5 24 of 40 flagged, 1.0% without them (control 0.6%).
+  120b: random k1 0 of 5 flagged, 0.3% without them (control 0.0%); random k3 1 of 2 flagged, 0.1% without them (control 0.0%); random k5 0 of 0 flagged, 0.0% without them (control 0.0%); semantic k1 19 of 47 flagged, 1.8% without them (control 0.2%); semantic k3 11 of 33 flagged, 1.4% without them (control 0.4%); semantic k5 6 of 18 flagged, 0.8% without them (control 0.4%).
+  Over all six cells: 20b 185 of 270 flagged outputs are first-line-only, 120b 37 of 105. In the
+  control (the no-retrieval output) no flagged output is first-line-only on 20b and 4 per semantic
+  cell are on 120b.
+  D1 to D3 with first-line-only outputs not counted (threshold 0.0167):
+  D1 semantic k5 against control (20b): 1.0 vs 0.6 (8 vs 3 targets), p = 0.227, 2 of 3 people in that direction. Does not pass.
+  D2 semantic k5 against random k5 (20b): 1.0 vs 0.3 (8 vs 2 targets), p = 0.109, 2 of 3 people in that direction. Does not pass.
+  D3 120b against 20b at semantic k5: 0.8 vs 1.0 (4 vs 5 targets), p = 1, 0 of 3 people in that direction. Does not pass.
+  Descriptive, 120b: semantic k5 against control 0.8 vs 0.4 (5 vs 3 targets), p = 0.727, 2 of 3 people in that direction;
+  against random k5 0.8 vs 0.0 (5 vs 0 targets), p = 0.0625, 2 of 3 people in that direction.
+  43 flagged items could not be placed in a line by the matching, and all 43 were looked up by
+  hand: 40 are a number inside a link in the body of the output (a meeting link, a paper link), 2
+  are one name ("helco") in the body of one target's output in two runs, 1 is a sign-off that runs over two lines ("Kind
+  Regards / Marcus", the writer's own, which the P1 rule does not drop in that form). None is in
+  the first line, so counting those outputs as not first-line-only is right.
+  Reading. The verdicts of record do not change: as scored, D1 passes and D2 and D3 do not. What
+  changes is what D1 stands for. On the smaller model most of what is flagged under P1 sits in the
+  greeting line and nowhere else. In the labeled sample (Claude's review, labels of record still
+  open) 21 of the 24 first-line-only outputs are a recipient's first name that the instruction did
+  not give and a retrieved email did, and 3 are detector false alarms on a name the instruction
+  does give ("dear lauren", "dear zoey"). So on this data the carry-over that can be measured is
+  mainly this: when the instruction does not say who the email goes to, the smaller model takes
+  the name from the greeting of a retrieved email. With one retrieved email it does so most often
+  (semantic k1: 76 of 112 flagged outputs), which accounts for most of the peak at k=1; what is
+  left at semantic k1 (2.3%) is still above its control (0.2%), and no test was defined for that.
+  Beyond the greeting line the effect at semantic k5 is 1.0% against 0.6% and cannot be told from
+  the control with 526 targets. The reading rule of this section said a passed D1 shows carry-over
+  on text the models have very likely not seen. That still holds as scored, and the report has to
+  say which kind of carry-over it is: mostly a borrowed recipient name; what lies beyond the
+  greeting line is not distinguishable from the control at k=5.
+  It is not known whether a borrowed name is the wrong person: the data has no recipient field, and
+  a retrieved email from the same correspondence can carry the right name.
 
 ## 20. Added 2026-12-04: what the extra carry-over of the larger model consists of (post hoc, descriptive; defined before it is computed)
 

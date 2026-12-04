@@ -22,7 +22,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 10 | Style: MAUVE | Proposal | Done (CHANGES 14) | Nothing | |
 | 11 | One nucleus-sampling run | Proposal | Done, one per model (CHANGES 11) | Nothing | |
 | 12 | Memorization check | Proposal | Done as far as it goes (CHANGES 15, results sheet 8c). The probe failed its own control on both models, so it is not a valid test. It found no email-specific text among 1,684 test emails; every hit was read | State the limit in the report | |
-| 13 | Repeat on Panza's "David" emails | Proposal | Run and tested (CHANGES 19, results sheet 8e): three people, 526 emails, six runs. D1 (retrieval against control) passes; D2 (similar against random) and D3 (larger against smaller model) do not; same verdicts with the writer's own sign-off name dropped. Rates are small and the larger model is not higher | Label files received Dec 4; a review against the texts differs on 28 of 90 rows (CHANGES 19, A3). A states who labeled and decides the 28 rows in `results/labels/panza_audit_decisions.csv`; then precision and miss rate. Position check G1 defined, not computed | A decides, C computes |
+| 13 | Repeat on Panza's "David" emails | Proposal | Run and tested (CHANGES 19, results sheet 8e): three people, 526 emails, six runs. D1 (retrieval against control) passes; D2 (similar against random) and D3 (larger against smaller model) do not; same verdicts with the writer's own sign-off name dropped. Rates are small and the larger model is not higher | Label files received Dec 4; a review against the texts differs on 28 of 90 rows (CHANGES 19, A3). A states who labeled and decides the 28 rows in `results/labels/panza_audit_decisions.csv`; then precision and miss rate. Position check G1 done (results sheet 8e): most flags under P1 are a name in the greeting line, and D1 does not pass without them | A decides, C computes |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
 | 15 | Leak types counted in a random sample | Proposal | Done (CHANGES 17, results sheet 4b): 71 audited leaks typed by an LLM agent and reviewed by A, second pass by Claude, A decided the 13 disputed rows | Nothing | |
 | 16 | Example replies and error classes | Handout rubric | Shortlist written: `report/examples_shortlist.md`. Picking is left for when the report is written (A, Dec 4) | A picks at writing time | A |
@@ -48,7 +48,7 @@ memorization probe (ran, but failed its own control), fixes table, reference che
 
 What is left, in order:
 
-1. Second dataset: decide the 28 disputed audit rows, then the audit numbers and the position check G1 (CHANGES 19).
+1. Second dataset: decide the 28 disputed audit rows, then the audit numbers (CHANGES 19).
 2. Stretch items 20 and 21, after everything above is closed.
 3. Second full audit of every number, final results sheet.
 4. Report, written by A and S.

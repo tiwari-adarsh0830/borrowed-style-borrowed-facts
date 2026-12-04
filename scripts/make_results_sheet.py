@@ -389,6 +389,34 @@ if Path("results/summaries/panza_ownname.json").exists():
     w("### With the writer's own name dropped as an item (P1, post hoc)")
     w("")
     panza_tables(S("panza_ownname"))
+if Path("results/summaries/panza_firstline.json").exists():
+    G = S("panza_firstline")
+    w("### Where the flagged items sit: first-line-only outputs (G1, post hoc)")
+    w("")
+    w("An output flagged under P1 is first-line-only if every flagged item sits in the first non-empty line of the output")
+    w("and in no later line. The rule says where the items sit, not what they are; what they are comes from the labeled")
+    w(f'audit sheet. Check against a reading of the 30 outputs of the second audit sheet: {G["check"]["agree"]} of {G["check"]["n"]} agree (bar {G["check"]["bar"]}).')
+    w("")
+    if G["check"]["passes"]:
+        rows = []
+        for m, name in MODELS:
+            for s_ in ("random", "semantic"):
+                for k in (1, 3, 5):
+                    z = G["cells"][m][f"{s_}_k{k}"]
+                    share = "" if z["first_line_only_share_of_flagged"] is None else f' ({z["first_line_only_share_of_flagged"]}%)'
+                    rows.append([name, f"{s_} k{k}", f'{z["flagged"]} of {z["n"]} ({z["p1_rate"]}%)', f'{z["first_line_only"]}{share}', z["rate_without"],
+                                 f'{z["ctrl_flagged"]} ({z["control_p1_rate"]}%)', z["ctrl_first_line_only"], z["control_rate_without"]])
+        table(["model", "cell", "outputs flagged under P1 (three runs)", "first-line-only (share of flagged)", "leak % without them",
+               "control outputs flagged under P1", "of them first-line-only", "control % without them"], rows)
+        rows = [[name, f'{x["rate_a"]} vs {x["rate_b"]}', f'{x["a_higher"]} / {x["b_higher"]}', pv(x["p"]), f'{x["users_a_higher"]} of {x["users"]}',
+                 ("yes" if x["passes"] else "no") if "passes" in x else "not a test"]
+                for grp in ("tests", "descriptive") for name, x in G[grp].items()]
+        table(["comparison, first-line-only outputs not counted", "rates %", "targets higher / lower", "p", "people in that direction", f'passes ({G["threshold"]:.4f})'], rows)
+        w(f'Flagged items that could not be placed in a line: {G["items_not_found"]} (all looked up by hand: 40 numbers inside links in the body, 2 one name in the body of one target, 1 a two-line sign-off; none is in the first line, and those outputs count as not first-line-only).')
+        w("The verdicts of record are the ones as scored. This table changes how they are read, not what they are.")
+    else:
+        w("The rule failed its check and is not used.")
+    w("")
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
