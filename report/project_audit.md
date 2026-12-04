@@ -1,4 +1,4 @@
-# Project audit, plain version (updated Dec 3, afternoon)
+# Project audit, plain version (updated Dec 3, afternoon; status table updated Dec 4)
 
 This replaces the Dec 2 audit. It says what we promised, what we did, what the results are, and where the project is still weak. Numbers come from the files in `results/summaries/`.
 
@@ -52,12 +52,12 @@ When a model writes an email reply and we show it some of the user's past emails
 | Breakdown by type of detail, how common it is, and recipient | Done |
 | MAUVE | Done: every variant is closer to real replies than no retrieval |
 | Memorization check | Run. The probe failed its own check, so it is not a valid test; it found nothing memorized |
-| Types of leak counted in a sample | Not done |
-| Example replies for each finding | Not done |
+| Types of leak counted in a sample | Done: 71 audited leaks typed (agent-labeled, reviewed; CHANGES 17) |
+| Example replies for each finding | Shortlist written; the authors pick when writing |
 | Second human labeler | Not done |
 | Audit of the larger model | Done (agent-labeled, reviewed) |
-| Repeat on a second email dataset | Not done, data not yet inspected |
-| Stretch goals: per-user fine-tuning, a decoding or training fix | Not done |
+| Repeat on a second email dataset | Run and tested (CHANGES 19). Its detector audit is not finished: label files received, 28 of 90 rows in dispute |
+| Stretch goals: per-user fine-tuning, a decoding or training fix | Not done; model chosen, nothing defined or built |
 
 ## Claims to avoid in the report
 

@@ -9,14 +9,14 @@ sound more like the user. It can also pick up names, numbers and dates from thos
 that have nothing to do with the new thread. We measure both on Enron reply pairs with
 gpt-oss-20b and gpt-oss-120b, and test three fixes.
 
-Last updated: Dec 3, 2026.
+Last updated: Dec 4, 2026.
 
 ## Where to look first
 
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (38) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (41) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
@@ -24,7 +24,7 @@ Last updated: Dec 3, 2026.
 | `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
-| `prereg/CHANGES.md` | Everything decided after the freeze, in 19 dated sections. Each measure is defined there before its data exists. |
+| `prereg/CHANGES.md` | Everything decided after the freeze, in 20 dated sections. Each measure is defined there before its data exists. |
 
 ## Status
 
@@ -52,7 +52,8 @@ are the same (CHANGES 19).
 The memorization probe was run and failed its own control on both models, so there is no
 valid direct test of memorization; it found no email-specific text reproduced.
 
-Open: the detector audit on the second dataset (sheets built, not labeled), a second human labeler, the two stretch goals, the report. See
+Open: the detector audit on the second dataset (label files received, 28 of 90 rows in dispute and
+waiting for a decision, CHANGES 19), a second human labeler, the two stretch goals, the report. See
 `report/plan.md`.
 
 ## Layout

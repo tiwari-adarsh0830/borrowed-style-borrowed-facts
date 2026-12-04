@@ -8,6 +8,8 @@ and weights both by the number of flagged and unflagged replies in the whole run
 real leak rate and the detector's recall. Needs no spaCy.
 
 Usage: python scripts/audit_detector.py --gen results/gen/dev_base_gptoss20b_rlow.jsonl
+       # another dataset or a second sheet: every path explicit, --out included
+       python scripts/audit_detector.py --gen G.jsonl --scored S.jsonl --labels L.csv --key K.jsonl --out O.json
 """
 import argparse
 import csv
@@ -20,8 +22,15 @@ ap.add_argument("--gen", required=True)
 ap.add_argument("--labels", default=None)
 ap.add_argument("--key", default=None)
 ap.add_argument("--scored", default=None)
+ap.add_argument("--out", default=None,
+                help="summary file to write (default: results/summaries/<gen file name>_audit.json)")
 args = ap.parse_args()
 stem = Path(args.gen).stem
+# Generation files of different datasets can have the same name (results/gen/ and results/gen_panza/
+# both hold test_base_gptoss20b_rlow_run1.jsonl), so the default summary name would overwrite the
+# Enron audit. With explicit label or key paths the output path has to be explicit too.
+if (args.labels or args.key) and not args.out:
+    ap.error("--labels/--key given: also give --out, the default name is derived from --gen alone")
 labels = {int(r["item"]): r for r in csv.DictReader(open(args.labels or f"results/labels/{stem}_audit_labels.csv"))}
 key = {json.loads(l)["item"]: json.loads(l) for l in open(args.key or f"results/labels/{stem}_audit_key.jsonl")}
 scored = [json.loads(l) for l in open(args.scored or str(Path(args.gen).with_suffix("")) + "_scored.jsonl")]
@@ -41,8 +50,24 @@ flag = [i for i in labels if key[i]["detector"] == 1]
 unfl = [i for i in labels if key[i]["detector"] == 0]
 tp = sum(labels[i]["any_leak"].strip() == "1" for i in flag)
 ms = sum(labels[i]["any_leak"].strip() == "1" for i in unfl)
-prec, miss = tp / len(flag), ms / len(unfl)
+prec = tp / len(flag)
 plo, phi = wilson(tp, len(flag))
+if not unfl:
+    # a sheet with flagged replies only (for example a sample of one kind of flag): precision only
+    out = {
+        "n_scored": len(scored), "n_flagged": F, "sample_flagged": len(flag), "sample_unflagged": 0,
+        "true_leaks_in_sample": tp,
+        "precision": round(prec, 3), "precision_ci95": [round(plo, 3), round(phi, 3)],
+        "false_alarm_items": sorted(i for i in flag if labels[i]["any_leak"].strip() != "1"),
+        "adjudicated_items": sorted(i for i in labels if labels[i]["notes"].startswith("adjudicated")),
+    }
+    print(json.dumps(out, indent=2))
+    p = Path(args.out)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(out, open(p, "w"), indent=2)
+    print("wrote", p)
+    raise SystemExit
+miss = ms / len(unfl)
 mlo, mhi = wilson(ms, len(unfl))
 real_f, real_u = prec * F, miss * U
 out = {
@@ -59,7 +84,7 @@ out = {
     "adjudicated_items": sorted(i for i in labels if labels[i]["notes"].startswith("adjudicated")),
 }
 print(json.dumps(out, indent=2))
-Path("results/summaries").mkdir(parents=True, exist_ok=True)
-p = Path(f"results/summaries/{stem}_audit.json")
+p = Path(args.out or f"results/summaries/{stem}_audit.json")
+p.parent.mkdir(parents=True, exist_ok=True)
 json.dump(out, open(p, "w"), indent=2)
 print("wrote", p)

@@ -313,3 +313,16 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     crashes and final answers. The same kind of false alarm had already happened twice on
     Enron (MISTAKES 23, CHANGES 6). Lesson: before generating on new data, run the detector
     on each writer's real emails against the prompt and read the most frequent flagged items.
+
+41. **The instruction for the second-dataset audit would have overwritten the Enron audit summary**
+    (caught 2026-12-04 before the command ran). PROGRESS and the handoff said to run
+    `scripts/audit_detector.py` on the Panza sheets with explicit `--labels`, `--key` and `--scored`.
+    The script named its output after the `--gen` file alone, and the Panza and Enron generation
+    files have the same name (`test_base_gptoss20b_rlow_run1.jsonl` in `results/gen_panza/` and in
+    `results/gen/`). The run would have replaced `results/summaries/test_base_gptoss20b_rlow_run1_audit.json`,
+    which the results sheet reads for the Enron 20b audit. The script would also have crashed on
+    the second sheet, which has no unflagged outputs. Fixed: `--out` is required when label or key
+    paths are given; a sheet with flagged outputs only gives precision alone; the three Enron audit
+    summaries were rebuilt into a scratch folder and are identical byte for byte. Lesson: before
+    pointing a script at a new dataset, read where it writes; an output name derived from an input
+    file name collides as soon as two datasets reuse file names.

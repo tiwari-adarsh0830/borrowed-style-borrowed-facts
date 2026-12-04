@@ -23,7 +23,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   against smaller model do not pass. Most flags as scored are one writer's own first name in
   the sign-off. Without that item the verdicts are the same and the rates are small (2.5%
   against a control of 0.6% on the smaller model). The larger model does not leak more here.
-  The detector audit on this data is built and waits for labels.
+  The detector audit on this data: label files arrived on Dec 4. A review against the texts
+  disagrees with them on 28 of 90 rows, almost all of the same kind (the output greets the
+  recipient by a name taken from a retrieved email; the received labels call that no leak, the
+  labeling rules call it a leak). Adarsh decides those rows; no audit number is recorded yet.
 - Why the larger model carries over more: measured. It copies more contact details and more
   text word for word, mostly at the end of the reply. About half of its extra leakage at
   semantic k=5 is replies that carry over only the writer's own signature block. The larger
@@ -34,9 +37,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 ## Next step
 
-1. Second dataset: label the two audit sheets in `results/labels/` (`panza_base_gptoss20b_run1_audit`,
-   60 outputs as scored; `..._audit2`, 30 outputs flagged by something other than the writer's
-   own name). Then `scripts/audit_detector.py` on both and the numbers into CHANGES 19.
+1. Second dataset audit (CHANGES 19, A3): Adarsh says who labeled the received files and decides
+   the 28 disputed rows in `results/labels/panza_audit_decisions.csv`. Then
+   `scripts/audit_detector.py` on both sheets, the numbers into CHANGES 19 and the results sheet.
+   Also defined and waiting for the commit: where the flagged items sit in the output (G1).
 2. Stretch goals. Checked on burst: the small model is downloaded, `peft` is not installed,
    and the full store of sent emails (`data/raw/`) is not there. Next: settle the training set
    for the per-user adapters, then define item 20 in CHANGES 21. After the stretch goals, a
@@ -196,6 +200,11 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   against 0.7%. Leakage is highest with one retrieved email. The larger model is lower than
   the smaller one for all three people, the opposite of Enron (not significant).
 - Two audit sheets for the second dataset built, not labeled.
+- Label files for the two second-dataset audit sheets arrived. Not used yet: a review against
+  the texts differs on 28 of 90 rows (CHANGES 19, "LABELS RECEIVED"). A decisions sheet was built
+  for those rows, and a position check (G1) was defined, not computed.
+- The audit script would have overwritten the Enron audit summary if run on the second dataset
+  as planned; fixed before it ran (MISTAKES 41).
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
   the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
   left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one
@@ -211,6 +220,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Masking check, 90 replies | LLM agent, reviewed by Adarsh |
 | Test detector audit, gpt-oss-120b, 100 replies | LLM agent, reviewed by Adarsh |
 | Style ratings, 100 pairs | Adarsh |
+| Second-dataset detector audit, 90 outputs | Files received Dec 4; who labeled not yet stated; 28 rows to be decided by Adarsh |
 | Second labeler | Not done |
 
 ## Versions to cite

@@ -995,6 +995,62 @@ Written after all Enron results were known. Nothing has been generated on this d
   precision of the P1 flag, with its range. Both sheets are labeled blind in the same way; in
   the sheets the column called "incoming thread" holds the subject line and the instruction.
 
+- LABELS RECEIVED, 2026-12-04. No audit number of record exists yet.
+  Files: `panza_base_gptoss20b_run1_audit_labels.csv` (60 rows), `..._audit2_labels.csv` (30 rows) and
+  `..._audit2_tool_labeled.html` arrived in Downloads, saved at 14:14:15, 14:14:02 and 14:14:26 local
+  time. The sheets were built at 13:41 and committed at 13:44 (`9aac513`), so all 90 labels exist 33
+  minutes after the sheets. The HTML file is the labeling page with the 30 labels of sheet 2 written
+  into it by an added script block; the page does not produce such a file by itself. Copies as
+  received are in `results/labels/` with `_received` in the name (md5 4a222a91..., 3adbbc97...,
+  dd2d3513...). Who labeled: Adarsh's statement is added here when he gives it.
+  As received: sheet 1 has 0 of 30 flagged and 0 of 30 unflagged outputs labeled leak. Sheet 2 has 3
+  of 30 labeled leak (items 1, 5 and 14: the same meeting link and spreadsheet link) and one note
+  ("invented", item 17). These are counts of the received files, not the audit result.
+  Review against the texts by Claude (`..._audit_claude.csv`, `..._audit2_claude.csv`). Not blind: it
+  was done after the received labels, the key and the detector's items had been seen. It differs from
+  the received labels in 28 rows: 5 on sheet 1 (items 13, 25, 42, 48, 49) and 23 on sheet 2 (items 2,
+  4, 6, 7, 9, 10, 11, 13, 15 to 22, 24 to 30). In 24 of the 28 the output greets the recipient by a
+  first name that is the greeting of a retrieved email, while the instruction names no recipient
+  (instruction: "write a brief congratulatory email to the recipient"; the one retrieved email starts
+  "Hi Justin,"; the output starts "Hi Justin,"). The rules printed in the sheet call a name taken
+  from a past email and absent from the thread a leak, and the Enron audits were labeled that way
+  (section 6, item 58). The received labels call all 24 no leak. The other four: three sign-off
+  lines that carry other people's names or an organization from past emails ("Isabel, on behalf of
+  Maryem, Andrew, and the WorkTogether community": sheet 1 items 13 and 48, sheet 2 item 10), and
+  one output signed with the name of the past email's addressee (sheet 2 item 26). The review
+  agrees with the received label on the other 62 rows. On the 30 unflagged outputs of sheet 1 the
+  review was a screen and not a full read: capitalized words, numbers and runs of six words shared
+  with a retrieved email and absent from the instruction, plus the start of each output. It found
+  nothing.
+  With the review's labels the counts would be 5 of 30 on sheet 1 and 26 of 30 on sheet 2, against
+  0 of 30 and 3 of 30 as received. Neither is the result until the rule below is followed.
+- A3, how the disputed rows are settled, fixed before any audit number of record is computed. The 28
+  rows are in `results/labels/panza_audit_decisions.csv` with the instruction, the output and the
+  matching lines side by side. Adarsh decides each row in the column `final_any_leak`, by the rules
+  printed in the sheet. The labels of record are the received labels with his decisions on those 28
+  rows; rows where the review agrees are not reopened. Then `scripts/audit_detector.py` runs on both
+  sheets (sheet 1 against the flags as scored, sheet 2 against the P1 flag), and precision, miss rate
+  and their ranges are written here. Reported next to them: the counts as received, and how many
+  sheet 2 outputs are flagged only for a recipient's name in the greeting, because that decides how
+  D1 under P1 is read. `scripts/audit_detector.py` got an `--out` argument and accepts a sheet
+  without unflagged outputs; its results on the three Enron audits are unchanged, byte for byte
+  (MISTAKES 41).
+- G1, ADDED after the labels above were seen; defined here before it is computed
+  (`scripts/panza_firstline.py`, not written yet). Post hoc, descriptive. Question: is the
+  carry-over on this data mostly a recipient's name copied into the greeting? Rule, by position: an
+  output with at least one flagged item under the P1 rule is "first-line-only" if every such item
+  occurs in the first non-empty line of the output and in no later line (lower case, typographic
+  characters folded as the detector does). Check before use: on the 30 outputs of sheet 2 the rule
+  is compared with where Claude read the flagged items to sit (greeting, sign-off or body;
+  `results/labels/panza_base_gptoss20b_run1_audit2_where_claude.csv`, saved before the rule exists as
+  code: greeting 24, sign-off 2, body 4). It is used only if it agrees on at least 27 of the 30;
+  otherwise it is reported as failed and the sheet counts stay the only evidence. If it passes,
+  reported for both models and all three runs: per cell, the outputs flagged under P1, how many are
+  first-line-only, and the P1 rate without them for the outputs and for the control; D1 to D3
+  recomputed without first-line-only outputs at the same threshold (0.05 / 3). The verdicts of
+  record stay the ones as scored. The name of the rule says where the items sit, not what they
+  are; what they are comes from the labeled sheet (MISTAKES 39).
+
 ## 20. Added 2026-12-04: what the extra carry-over of the larger model consists of (post hoc, descriptive; defined before it is computed)
 
 H4 was contradicted: gpt-oss-120b carries over about twice as often as gpt-oss-20b. The handout
