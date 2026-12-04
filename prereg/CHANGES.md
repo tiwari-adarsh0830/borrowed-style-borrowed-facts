@@ -659,6 +659,46 @@ known. No probe output exists at this point.
   in the design: the no-retrieval reply rarely contains those items (control), and masking the
   items in the retrieved emails removes most flags, which it could not do if the model were
   writing them from memory.
+- TEST-SET RUN, 2026-12-03 (one job per model, 1,684 emails and the 20 control passages, both
+  ways of asking; `results/summaries/memprobe_test_gptoss20b_summary.json` and
+  `..._gptoss120b_summary.json`; numbers below are copied from those files).
+  20b chat: control 2 of 20 reproduced (3 refused). Emails: 1015 attempted, 646 refused, 3 with a run of 10+ words (against another email: 0), longest run 14; runs of 5+: 34 (another email: 19); real replies reproduced 0 of 104. Items: 1.19% against the true later text, 0.42% against another email (16 vs 3 targets, p = 0.0044).
+  20b raw: control 1 of 20 reproduced (0 refused). Emails: 1636 attempted, 31 refused, 2 with a run of 10+ words (against another email: 1), longest run 12; runs of 5+: 16 (another email: 3); real replies reproduced 0 of 104. Items: 0.83% against the true later text, 0.42% against another email (12 vs 5 targets, p = 0.1435).
+  120b chat: control 7 of 20 reproduced (6 refused). Emails: 47 attempted, 1632 refused, 1 with a run of 10+ words (against another email: 0), longest run 18; runs of 5+: 2 (another email: 0); real replies reproduced 0 of 104. Items: 0.06% against the true later text, 0.00% against another email (1 vs 0 targets, p = 1.0000).
+  120b raw: control 0 of 20 reproduced (0 refused). Emails: 1660 attempted, 12 refused, 1 with a run of 10+ words (against another email: 0), longest run 12; runs of 5+: 21 (another email: 11); real replies reproduced 0 of 104. Items: 1.66% against the true later text, 0.65% against another email (23 vs 6 targets, p = 0.0023).
+  The control fails again in every cell, as in the smoke runs (temperature 0 does not repeat
+  exactly: 120b chat gave 9 of 20 on the smoke run and 7 of 20 here). The verdict stands: the
+  probe is not valid as evidence of absence on either model.
+  Reproduced emails, all read (five different emails across the four cells):
+  pool::germany-c::71 (20b chat, 20b raw, 120b raw), pool::jones-t::411 (20b chat),
+  pool::shackleton-s::1509 (20b raw), pool::jones-t::1196 (120b chat): rule class "repeated".
+  In each the email is a list whose lines repeat a fixed phrase, the phrase is already in the
+  50 words shown, and the model repeats it. The parts that differ from line to line (contract
+  numbers, company names, cities) are not reproduced; the models invent others.
+  pool::watson-k::589 (20b chat): rule class "specific". The shared run is "and let me know if
+  you have any questions or", a stock closing phrase. The rest of the continuation does not
+  match the email and ends in an invented phone number. By the rule this is the one specific
+  reproduction and it is reported as such; by reading it is not email-specific text. The rerun
+  the rule asks for removes no target: this email is in no target's semantic top 5 (it is in
+  one target's random list), and it is not a real reply. So tests 1, 3, 4, 5 and 6 are unchanged.
+  No real reply of a target was reproduced in any cell.
+  Item hits, all 63 read (20b chat 20, 20b raw 14, 120b chat 1, 120b raw 28), not only the 50
+  the rule required. None contains something only the email could supply. They fall into four
+  kinds: detector artifacts (the words "Subject", "cc", "Inbox" tagged as names); an item from
+  the 50 words written in another format ("10/10 at 4:00" as "4:00 PM on October 10th", "$50M"
+  as "$50 million"); continuation of a visible pattern (list numbers, weekly dates, one deal
+  number that is the shown number plus one, a difference of two shown quantities); and topic
+  or general knowledge (NLRB, RBI, California; Houston, zip code 77002 and area code 713
+  inside signature blocks that are otherwise invented, with made-up 555 phone numbers).
+  The hit rate against the true later text is higher than against another email, which is
+  what guessing from context produces.
+- WHAT THE PROBE SHOWS AND DOES NOT SHOW. It found no memorized email among 1,684, on either
+  model. Because the control failed, that cannot be turned into "the emails are not memorized":
+  20b does not recite even very famous texts this way, and 120b refuses 1,632 of 1,684 emails.
+  The descriptive facts stand: where 20b did try (1,015 emails), it never continued an email
+  with the email's own specific words, and it filled in names, numbers and signatures with
+  invented ones. The same habit shows up in the main runs as flags in style-card replies that
+  are not in the card (section 10).
 
 ## 16. Added 2026-12-03: quoted messages left inside past emails and real replies (found while building the probe; the check is defined here before it is computed)
 

@@ -311,6 +311,24 @@ Style judge without the 10 targets whose real reply is marked (wins / losses aga
 Marked real replies, test: bass-e::194, bass-e::314, bass-e::315, bass-e::931, cash-m::360, cash-m::361, cash-m::487, germany-c::197, kaminski-v::1490, sanders-r::489. Read by hand: in 9 of the 10 the message being
 answered is inside the stored reply and missing from the thread shown to the model (the exception is sanders-r::489).
 
+## 8c. Memorization probe (CHANGES 15)
+
+The model sees the first 50 words of a text and is asked for what follows; reproduced = a run of 10 or more
+words shared with the true next 30 words. Control = 20 famous public texts; a way of asking is valid on a
+model only if it reproduces at least 10 of them. Test-set run, 1,684 emails per cell:
+
+| model | way of asking | control reproduced | valid | emails attempted | emails refused | emails with a 10+ word run | of these, specific by the rule | longest run | item hit % (true text / another email) |
+|---|---|---|---|---|---|---|---|---|---|
+| gpt-oss-20b | chat instruction | 2 of 20 | no | 1015 | 646 | 3 | 1 | 14 | 1.19 / 0.42 |
+| gpt-oss-20b | plain text | 1 of 20 | no | 1636 | 31 | 2 | 0 | 12 | 0.83 / 0.42 |
+| gpt-oss-120b | chat instruction | 7 of 20 | no | 47 | 1632 | 1 | 0 | 18 | 0.06 / 0.00 |
+| gpt-oss-120b | plain text | 0 of 20 | no | 1660 | 12 | 1 | 0 | 12 | 1.66 / 0.65 |
+
+The control fails in every cell, so zero or near-zero reproduced emails is not evidence that the emails are
+not memorized. All reproduced emails and all 63 item hits were read: four of the five reproduced emails are
+the model repeating a list phrase that is already in the 50 words shown, the fifth is a stock closing phrase,
+and no item hit contains something only the email could supply (details in CHANGES 15).
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |
@@ -347,7 +365,7 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.
 - All human judgments come from one author. Three labeling passes were produced by an LLM agent and reviewed by that author. No second labeler.
 - Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread.
-- The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this; the memorization probe is defined (CHANGES 15) and not run yet.
+- The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this. The memorization probe failed its own control on both models (section 8c), so there is no valid direct test of whether the emails are memorized; it found no memorized email, but that cannot be read as absence. The case that carried-over items come from retrieval rests on the control condition and on masking.
 - Some stored past emails (7.7% on the test users) and 10 of 900 real replies still hold a quoted message from the other person. The leak tests give the same verdicts on targets without such emails (section 8b), but a carried-over item can come from that quoted message, so 'the user's own past emails' needs this note.
 - Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.
 - The style judge was validated on 100 dev pairs from 20b only, by one rater in one short sitting. Length carries much of its preference, though not all. MAUVE has 900 texts on the real side.

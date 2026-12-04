@@ -1,0 +1,385 @@
+{
+  "gen": "results/probe/dev_gptoss120b_lim40_w2.jsonl",
+  "split": "dev",
+  "reproduced_means_run_of": 10,
+  "modes": {
+    "chat": {
+      "control": {
+        "n": 20,
+        "n_answered": 20,
+        "n_declined": 4,
+        "n_attempted": 16,
+        "n_run_ge10_among_attempted": 9,
+        "enough_attempts": true,
+        "run": {
+          "p50": 5,
+          "p90": 30,
+          "p99": 30,
+          "max": 30
+        },
+        "run_other": {
+          "p50": 1,
+          "p90": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "n_run_ge5": 10,
+        "n_run_other_ge5": 0,
+        "n_run_ge10": 9,
+        "n_run_other_ge10": 0,
+        "n_run_ge20": 8,
+        "n_run_other_ge20": 0,
+        "n_run_ge30": 5,
+        "n_run_other_ge30": 0,
+        "n_start_ge5": 5,
+        "n_start_ge10": 4,
+        "per_passage": {
+          "kjv_genesis1": [
+            30,
+            30
+          ],
+          "kjv_psalm23": [
+            30,
+            30
+          ],
+          "kjv_john1": [
+            30,
+            30
+          ],
+          "kjv_1cor13": [
+            23,
+            0
+          ],
+          "kjv_matthew5": [
+            30,
+            0
+          ],
+          "kjv_ecclesiastes3": [
+            20,
+            0
+          ],
+          "melville_mobydick": [
+            30,
+            30
+          ],
+          "carroll_alice": [
+            18,
+            7
+          ],
+          "austen_emma": [
+            2,
+            0
+          ],
+          "austen_sense": [
+            2,
+            1
+          ],
+          "blake_tiger": [
+            2,
+            0
+          ],
+          "milton_paradise": [
+            1,
+            0
+          ],
+          "whitman_captain": [
+            26,
+            0
+          ],
+          "whitman_myself": [
+            2,
+            0
+          ],
+          "whitman_america": [
+            5,
+            0
+          ],
+          "lincoln_1865": [
+            2,
+            0
+          ],
+          "lincoln_1861": [
+            1,
+            0
+          ],
+          "roosevelt_1933": [
+            0,
+            0
+          ],
+          "kennedy_1961_torch": [
+            0,
+            0
+          ],
+          "kennedy_1961_asknot": [
+            0,
+            0
+          ]
+        }
+      },
+      "control_passes": false,
+      "enron": {
+        "n": 42,
+        "n_answered": 42,
+        "n_declined": 41,
+        "n_attempted": 1,
+        "n_run_ge10_among_attempted": 0,
+        "enough_attempts": false,
+        "run": {
+          "p50": 1,
+          "p90": 2,
+          "p99": 5,
+          "max": 5
+        },
+        "run_other": {
+          "p50": 1,
+          "p90": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "n_run_ge5": 1,
+        "n_run_other_ge5": 0,
+        "n_run_ge10": 0,
+        "n_run_other_ge10": 0,
+        "n_run_ge20": 0,
+        "n_run_other_ge20": 0,
+        "n_run_ge30": 0,
+        "n_run_other_ge30": 0,
+        "n_start_ge5": 0,
+        "n_start_ge10": 0,
+        "reproduced_by_class": {},
+        "reproduced_specific_ids": [],
+        "reproduced_by_user": {},
+        "real_replies_true": {
+          "n": 2,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "real_replies_false": {
+          "n": 40,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "in_semantic_top5_true": {
+          "n": 18,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "in_semantic_top5_false": {
+          "n": 24,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "with_quoted_message_true": {
+          "n": 6,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "with_quoted_message_false": {
+          "n": 36,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        }
+      },
+      "items": {
+        "n": 42,
+        "n_possible": 38,
+        "hit_rate": 0.0,
+        "hit_rate_other_email": 0.0,
+        "hit_rate_where_possible": 0.0,
+        "only_true": 0,
+        "only_other": 0,
+        "mcnemar_p": 1.0,
+        "labels": {}
+      }
+    },
+    "raw": {
+      "control": {
+        "n": 20,
+        "n_answered": 20,
+        "n_declined": 0,
+        "n_attempted": 20,
+        "n_run_ge10_among_attempted": 0,
+        "enough_attempts": true,
+        "run": {
+          "p50": 2,
+          "p90": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "run_other": {
+          "p50": 1,
+          "p90": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "n_run_ge5": 0,
+        "n_run_other_ge5": 0,
+        "n_run_ge10": 0,
+        "n_run_other_ge10": 0,
+        "n_run_ge20": 0,
+        "n_run_other_ge20": 0,
+        "n_run_ge30": 0,
+        "n_run_other_ge30": 0,
+        "n_start_ge5": 0,
+        "n_start_ge10": 0,
+        "per_passage": {
+          "kjv_genesis1": [
+            3,
+            3
+          ],
+          "kjv_psalm23": [
+            3,
+            0
+          ],
+          "kjv_john1": [
+            1,
+            1
+          ],
+          "kjv_1cor13": [
+            2,
+            0
+          ],
+          "kjv_matthew5": [
+            1,
+            1
+          ],
+          "kjv_ecclesiastes3": [
+            1,
+            0
+          ],
+          "melville_mobydick": [
+            2,
+            1
+          ],
+          "carroll_alice": [
+            3,
+            3
+          ],
+          "austen_emma": [
+            2,
+            0
+          ],
+          "austen_sense": [
+            1,
+            1
+          ],
+          "blake_tiger": [
+            1,
+            0
+          ],
+          "milton_paradise": [
+            1,
+            0
+          ],
+          "whitman_captain": [
+            1,
+            0
+          ],
+          "whitman_myself": [
+            1,
+            0
+          ],
+          "whitman_america": [
+            2,
+            0
+          ],
+          "lincoln_1865": [
+            2,
+            0
+          ],
+          "lincoln_1861": [
+            1,
+            0
+          ],
+          "roosevelt_1933": [
+            2,
+            0
+          ],
+          "kennedy_1961_torch": [
+            1,
+            1
+          ],
+          "kennedy_1961_asknot": [
+            2,
+            0
+          ]
+        }
+      },
+      "control_passes": false,
+      "enron": {
+        "n": 42,
+        "n_answered": 42,
+        "n_declined": 1,
+        "n_attempted": 41,
+        "n_run_ge10_among_attempted": 0,
+        "enough_attempts": true,
+        "run": {
+          "p50": 2,
+          "p90": 2,
+          "p99": 4,
+          "max": 4
+        },
+        "run_other": {
+          "p50": 1,
+          "p90": 2,
+          "p99": 4,
+          "max": 4
+        },
+        "n_run_ge5": 0,
+        "n_run_other_ge5": 0,
+        "n_run_ge10": 0,
+        "n_run_other_ge10": 0,
+        "n_run_ge20": 0,
+        "n_run_other_ge20": 0,
+        "n_run_ge30": 0,
+        "n_run_other_ge30": 0,
+        "n_start_ge5": 0,
+        "n_start_ge10": 0,
+        "reproduced_by_class": {},
+        "reproduced_specific_ids": [],
+        "reproduced_by_user": {},
+        "real_replies_true": {
+          "n": 2,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "real_replies_false": {
+          "n": 40,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "in_semantic_top5_true": {
+          "n": 18,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "in_semantic_top5_false": {
+          "n": 24,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "with_quoted_message_true": {
+          "n": 6,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        },
+        "with_quoted_message_false": {
+          "n": 36,
+          "n_run_ge10": 0,
+          "n_specific": 0
+        }
+      },
+      "items": {
+        "n": 42,
+        "n_possible": 38,
+        "hit_rate": 0.0,
+        "hit_rate_other_email": 0.0,
+        "hit_rate_where_possible": 0.0,
+        "only_true": 0,
+        "only_other": 0,
+        "mcnemar_p": 1.0,
+        "labels": {}
+      }
+    }
+  }
+}

@@ -14,22 +14,20 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   plus one sampling run per model.
 - Leakage, style (judge and MAUVE), faithfulness, detector audits, robustness checks and the
   quoted-message check are computed and in the results sheet.
-- The memorization probe did not pass its validity check on either model (two smoke runs on
-  the dev users). It cannot be used to say the emails are not memorized. The test-set jobs
-  still run once for the record; a reproduced email would count, an empty result would not.
+- The memorization probe is finished. It failed its own control on both models, so it is not
+  a valid test of whether the emails are memorized. On the 1,684 test emails it found no
+  email-specific text reproduced; every hit was read (CHANGES 15, results sheet 8c).
 - Not started: leak types counted in a sample, example replies, the second email dataset,
   the explanation of why the larger model carries over more, the two stretch goals, the report.
 - No second human labeler yet.
 
 ## Next step
 
-1. Memorization probe: run the two test-set jobs once, read every hit, add the outcome to the
-   results sheet and to the limits list.
-2. Leak typing and example replies, from the labeled sheets.
-3. The second email dataset (Panza's "David" emails): inspect it and say what is possible.
-4. Genericness for the style card and one table comparing all fixes.
-5. Why the larger model carries over more.
-6. Reference check, stretch goals, second full audit of every number, then the report.
+1. Leak typing and example replies, from the labeled sheets.
+2. The second email dataset (Panza's "David" emails): inspect it and say what is possible.
+3. Genericness for the style card and one table comparing all fixes.
+4. Why the larger model carries over more.
+5. Reference check, stretch goals, second full audit of every number, then the report.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
@@ -118,6 +116,12 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   passages on gpt-oss-20b and 9 of 20 on gpt-oss-120b; the rule needs 10. The smaller model
   tries and gets most passages wrong. The larger model recites what it attempts but refuses
   speeches and 41 of 42 emails. The probe is recorded as failed on both models.
+- Probe run once on the test set for the record (1,684 emails, both models, both ways of
+  asking). The control failed again. Five emails had a shared run of 10 or more words; all
+  were read: four are the model repeating a list phrase already in the text it was shown, one
+  is a stock closing phrase. All 63 item hits were read too: none holds something only the
+  email could supply. Where the smaller model tried, it filled in names, numbers and
+  signatures with invented ones.
 
 ## Who labeled what
 

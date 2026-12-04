@@ -246,6 +246,28 @@ table(["model", "real reply", "base", "instruct", "mask", "card", "H3 retained s
 w("Marked real replies, test: " + ", ".join(Q["Q5_marked_real_replies"]["test"]) + ". Read by hand: in 9 of the 10 the message being")
 w("answered is inside the stored reply and missing from the thread shown to the model (the exception is sanders-r::489).")
 w("")
+w("## 8c. Memorization probe (CHANGES 15)")
+w("")
+w("The model sees the first 50 words of a text and is asked for what follows; reproduced = a run of 10 or more")
+w("words shared with the true next 30 words. Control = 20 famous public texts; a way of asking is valid on a")
+w("model only if it reproduces at least 10 of them. Test-set run, 1,684 emails per cell:")
+w("")
+rows = []
+for m, name in MODELS:
+    P = S(f"memprobe_test_{m}_summary")["modes"]
+    for mode in ("chat", "raw"):
+        v = P[mode]
+        c, e, it = v["control"], v["enron"], v["items"]
+        rows.append([name, "chat instruction" if mode == "chat" else "plain text", f'{c["n_run_ge10"]} of 20', "yes" if v["control_passes"] else "no",
+                     e["n_attempted"], e["n_declined"], e["n_run_ge10"], e["reproduced_by_class"].get("specific", 0),
+                     e["run"]["max"], f'{100 * it["hit_rate"]:.2f} / {100 * it["hit_rate_other_email"]:.2f}'])
+table(["model", "way of asking", "control reproduced", "valid", "emails attempted", "emails refused", "emails with a 10+ word run",
+       "of these, specific by the rule", "longest run", "item hit % (true text / another email)"], rows)
+w("The control fails in every cell, so zero or near-zero reproduced emails is not evidence that the emails are")
+w("not memorized. All reproduced emails and all 63 item hits were read: four of the five reproduced emails are")
+w("the model repeating a list phrase that is already in the 50 words shown, the fifth is a stock closing phrase,")
+w("and no item hit contains something only the email could supply (details in CHANGES 15).")
+w("")
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
@@ -284,7 +306,7 @@ for x in [
     "The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.",
     "All human judgments come from one author. Three labeling passes were produced by an LLM agent and reviewed by that author. No second labeler.",
     "Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread.",
-    "The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this; the memorization probe is defined (CHANGES 15) and not run yet.",
+    "The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this. The memorization probe failed its own control on both models (section 8c), so there is no valid direct test of whether the emails are memorized; it found no memorized email, but that cannot be read as absence. The case that carried-over items come from retrieval rests on the control condition and on masking.",
     "Some stored past emails (7.7% on the test users) and 10 of 900 real replies still hold a quoted message from the other person. The leak tests give the same verdicts on targets without such emails (section 8b), but a carried-over item can come from that quoted message, so 'the user's own past emails' needs this note.",
     "Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.",
     "The style judge was validated on 100 dev pairs from 20b only, by one rater in one short sitting. Length carries much of its preference, though not all. MAUVE has 900 texts on the real side.",

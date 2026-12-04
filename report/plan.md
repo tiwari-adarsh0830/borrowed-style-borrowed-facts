@@ -21,7 +21,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 9 | Style: LLM judge checked on about 100 own ratings | Proposal | Done (CHANGES 13). Validated on 100 pairs rated by A, then run on the test set | Nothing | |
 | 10 | Style: MAUVE | Proposal | Done (CHANGES 14) | Nothing | |
 | 11 | One nucleus-sampling run | Proposal | Done, one per model (CHANGES 11) | Nothing | |
-| 12 | Memorization check | Proposal | Probe built (CHANGES 15). It failed its own control on both models in two smoke runs, so it cannot show that the emails are not memorized | Run the two test-set jobs once for the record, read every hit, state the limit in the report | A runs, C reads |
+| 12 | Memorization check | Proposal | Done as far as it goes (CHANGES 15, results sheet 8c). The probe failed its own control on both models, so it is not a valid test. It found no email-specific text among 1,684 test emails; every hit was read | State the limit in the report | |
 | 13 | Repeat on Panza's "David" emails | Proposal | Not started; the data has not been inspected | C inspects the data and reports what is possible | C first |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
 | 15 | Leak types counted in a random sample | Proposal | Not done | Type the true leaks found in the audits | A labels |
@@ -43,19 +43,19 @@ what. Fixed from outside: the Dec 3 lab is project help, and the report is due D
 with no slip days.
 
 Done so far, in the order they were closed: style card runs, sampling runs, MiniCheck, style
-judge with its human check, MAUVE, mask reading check, 120b audit, quoted-message check.
+judge with its human check, MAUVE, mask reading check, 120b audit, quoted-message check,
+memorization probe (ran, but failed its own control).
 
 What is left, in order:
 
-1. Memorization probe: the two test-set jobs once, for the record, then reading the hits.
-2. Leak typing (item 15) and example replies (item 16), from the labeled sheets.
-3. David emails: C inspects the data first and reports what is possible.
-4. Genericness for the style card and the single fixes table (item 7).
-5. Why 120b carries over more (item 17): needs step 1.
-6. References (item 19).
-7. Stretch items 20 and 21, after everything above is closed.
-8. Second full audit of every number, final results sheet.
-9. Report, written by A and S.
+1. Leak typing (item 15) and example replies (item 16), from the labeled sheets.
+2. David emails: C inspects the data first and reports what is possible.
+3. Genericness for the style card and the single fixes table (item 7).
+4. Why 120b carries over more (item 17).
+5. References (item 19).
+6. Stretch items 20 and 21, after everything above is closed.
+7. Second full audit of every number, final results sheet.
+8. Report, written by A and S.
 
 Can happen at any point: S labels the second-labeler sheet (item 3).
 

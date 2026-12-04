@@ -38,7 +38,10 @@ Verdicts so far: retrieval raises leakage (H1) and style match; similar emails l
 random ones (H2); the style gain survives masking (H3); the larger model leaks more, not less
 (H4 contradicted). Growth of leakage with k did not pass its test on the smaller model.
 
-Open: the memorization probe (built, smoke run pending), leak types and example replies, the
+The memorization probe was run and failed its own control on both models, so there is no
+valid direct test of memorization; it found no email-specific text reproduced.
+
+Open: leak types and example replies, the
 second email dataset, a second human labeler, the two stretch goals, the report. See
 `report/plan.md`.
 
