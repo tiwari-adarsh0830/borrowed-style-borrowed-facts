@@ -24,7 +24,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 12 | Memorization check | Proposal | Done as far as it goes (CHANGES 15, results sheet 8c). The probe failed its own control on both models, so it is not a valid test. It found no email-specific text among 1,684 test emails; every hit was read | State the limit in the report | |
 | 13 | Repeat on Panza's "David" emails | Proposal | Not started; the data has not been inspected | C inspects the data and reports what is possible | C first |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
-| 15 | Leak types counted in a random sample | Proposal | Not done | Type the true leaks found in the audits | A labels |
+| 15 | Leak types counted in a random sample | Proposal | Defined (CHANGES 17). Sheet of 71 real leaks built, not labeled yet | A types the sheet; C makes a second pass; counts and agreement | A labels, C second pass |
 | 16 | Example replies and error classes | Handout rubric | Not done | Shortlist from the labeled sheets | C shortlists, A picks |
 | 17 | Why 120b carries over more | Handout rubric | Not done | Analysis once 12 is in | C |
 | 18 | Hypotheses, surprising outcomes, verdicts | Greg | Done | Nothing | |

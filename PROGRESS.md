@@ -23,7 +23,9 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 ## Next step
 
-1. Leak typing and example replies, from the labeled sheets.
+1. Leak typing (CHANGES 17): Adarsh fills `results/labels/test_leaktypes_sheet.csv` (71
+   replies, rules in `test_leaktypes_guide.md`); Claude makes an independent second pass; then
+   the counts and the agreement. After that, the shortlist of example replies.
 2. The second email dataset (Panza's "David" emails): inspect it and say what is possible.
 3. Genericness for the style card and one table comparing all fixes.
 4. Why the larger model carries over more.
@@ -122,6 +124,9 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   is a stock closing phrase. All 63 item hits were read too: none holds something only the
   email could supply. Where the smaller model tried, it filled in names, numbers and
   signatures with invented ones.
+- Leak typing defined (CHANGES 17) and the sheet built: the 71 replies that the two test-set
+  audits labeled as real leaks, shuffled, model hidden. Five types and one yes/no question
+  (does the reply state the borrowed item as a fact for the current matter).
 
 ## Who labeled what
 

@@ -778,3 +778,38 @@ Found by reading probe prompts, after every run was finished. Logged as MISTAKES
   they are 1.1% of the test set.
   Reading: the quoted messages do not change any verdict. What changes is wording: the past
   emails are "emails the user sent, some with the quoted message they answered still attached".
+
+## 17. Added 2026-12-03: leak types (fixed before any type label exists)
+
+The proposal says we "count leak types in a random sample". Written after the results of
+sections 1 to 16 were known. The items below had been seen as audit labels (what was carried
+over), and the categories were chosen with that list in view; no reply has a type label yet.
+
+- Sample: every reply labeled as a real leak in the two test-set audits (base run 1): 35 from
+  gpt-oss-20b and 36 from gpt-oss-120b, 71 in all. They come from a random sample of 50
+  detector-flagged replies per model, plus the leaks found among 50 unflagged ones (1 and 3).
+  So the counts describe leaks the detector can see. Carried-over phrases, which the detector
+  mostly misses, are underrepresented, and that is stated wherever the counts are used.
+- Sheet: `results/labels/test_leaktypes_sheet.csv`, built by `scripts/make_type_sheet.py`
+  (seed 20261203). Rows are shuffled and the sheet does not show which model wrote a reply.
+- Types, one or more per reply (`results/labels/test_leaktypes_guide.md` has the rules):
+  S the writer's own signature or contact details; N a name from another thread (person,
+  company, group, system, product); T a time or place from another thread; Q a quantity from
+  another thread (amount, price, volume, deal or contract number); P a statement or wording
+  from another thread.
+- Asserted, 1 or 0 per reply: 1 if the reply states a carried-over item as a fact, a plan or
+  an instruction for the matter in the incoming email; 0 if the items only sit in the
+  signature, greeting or sign-off or are mentioned in passing.
+- Who labels: Adarsh's labels are the labels of record. Claude makes a second pass of its own
+  on the same sheet, without seeing his, saved as `results/labels/test_leaktypes_claude.csv`.
+  Agreement between the two passes is reported per type and for `asserted` (percent agreement
+  and kappa). Where they disagree, Adarsh decides. If Adarsh's pass is produced by an LLM agent
+  and reviewed by him, that is recorded and the agreement is then between two LLM passes.
+- Reported, descriptive only, no test: for each model the share of leak replies with each
+  type, the share whose only type is S, and the share with asserted = 1.
+- Why S is kept apart: a signature block is the writer's own standing information. It is
+  carried over from past emails and is not in the incoming thread, so the audits counted it,
+  but it would be true in any email this person sends. The share of S-only replies says how
+  much of the measured leakage is of that harmless kind.
+- Limits, stated beforehand: 71 replies; types defined after seeing what was carried over;
+  `asserted` is a judgment call; the sample comes from detector flags.

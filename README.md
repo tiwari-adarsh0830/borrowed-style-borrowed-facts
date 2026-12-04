@@ -21,7 +21,7 @@ Last updated: Dec 3, 2026.
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
-| `prereg/CHANGES.md` | Everything decided after the freeze, in 16 dated sections. Each measure is defined there before its data exists. |
+| `prereg/CHANGES.md` | Everything decided after the freeze, in 17 dated sections. Each measure is defined there before its data exists. |
 
 ## Status
 
@@ -107,6 +107,7 @@ Detector audits and human checks
 |---|---|
 | `make_label_sheet.py`, `audit_detector.py`, `eval_detector.py` | Build an audit sheet; precision and miss rate from the filled sheet. |
 | `make_mask_check_sheet.py`, `mask_check.py` | Blind reading check of the masking fix (section 9). |
+| `make_type_sheet.py` | Sheet for typing the real leaks found in the test-set audits (section 17). |
 
 Style, faithfulness, memorization
 
