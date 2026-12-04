@@ -56,7 +56,7 @@ When a model writes an email reply and we show it some of the user's past emails
 | Example replies for each finding | Shortlist written; the authors pick when writing |
 | Second human labeler | Not done |
 | Audit of the larger model | Done (agent-labeled, reviewed) |
-| Repeat on a second email dataset | Run and tested (CHANGES 19). Its detector audit is not finished: label files received, 28 of 90 rows in dispute |
+| Repeat on a second email dataset | Done (CHANGES 19), with its detector audit. It shows the model copying a recipient's name from a retrieved email; it does not show carry-over of facts in the body |
 | Stretch goals: per-user fine-tuning, a decoding or training fix | Not done; model chosen, nothing defined or built |
 
 ## Claims to avoid in the report

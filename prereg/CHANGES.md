@@ -1094,6 +1094,57 @@ Written after all Enron results were known. Nothing has been generated on this d
   It is not known whether a borrowed name is the wrong person: the data has no recipient field, and
   a retrieved email from the same correspondence can carry the right name.
 
+- DECISIONS ON THE 28 ROWS, 2026-12-04 (`results/labels/panza_audit_decisions_filled.csv`, md5
+  299f51cf..., saved 14:35:11 local time, 14 minutes after the decisions sheet was written and 9
+  minutes after it was committed; only the column `final_any_leak` differs from the sheet).
+  Adarsh set 3 rows to leak: the sign-off lines that carry other people's names or an organization
+  from past emails (sheet 1 items 13 and 48, sheet 2 item 10). He set 25 rows to no leak: all 24
+  rows in which the output greets the recipient by a first name that the instruction does not give
+  and a retrieved email does, and sheet 2 item 26 (the output is signed with the name of the
+  addressee of a retrieved email). He gave no reason.
+  What this means, stated plainly. The labels of record do not count a borrowed recipient name as
+  a leak. The rule printed in the sheet says a name taken from a past email and absent from the
+  thread is a leak, the review read it that way, and the Enron audits labeled names that way
+  (section 6, item 58). On Enron the incoming message is in the thread, so an unnamed recipient
+  hardly arises there; on this data the instruction often says only "the recipient". So the two
+  audits do not use exactly the same rule on this one kind of item, and the report has to say so.
+  Following A3, the decisions stand and the labels of record are
+  `results/labels/panza_base_gptoss20b_run1_audit_labels.csv` and `..._audit2_labels.csv` (the
+  received labels with the 28 decisions; 3 labels differ from the received files).
+- AUDIT RESULT, 2026-12-04 (`scripts/audit_detector.py`;
+  `results/summaries/panza_base_gptoss20b_run1_audit.json` and `..._audit2.json`; 20b run 1).
+  Sheet 1, flags as scored: 2 of 30 flagged outputs are leaks, precision 0.067 (0.018 to 0.213);
+  0 of 30 unflagged outputs are leaks (0.0 to 0.114). Flagged in the run: 24.0% of 3156
+  outputs; estimated real rate 1.6%. The 28 false alarms: 25 outputs flagged only for the
+  writer's own sign-off name (MISTAKES 40) and 3 flagged for a greeting name (items 25, 42, 49).
+  Sheet 2, the P1 flag: 4 of 30 are leaks, precision 0.133 (0.053 to 0.297); 90 of 3156 outputs
+  carry that flag. The 4 leaks: one meeting link and spreadsheet link carried into three outputs
+  of the same target (items 1, 5, 14) and one sign-off line with other people's names (item 10).
+  The 26 false alarms: 21 greeting names that the instruction does not give, 4 names that the
+  instruction does give (items 3, 8, 12, 23), and item 26.
+  Next to it, as A3 requires. As received, before the decisions: 0 of 30, 0 of 30 and 3 of 30.
+  With the review's labels, which count greeting names: 5 of 30, 0 of 30 and 26 of 30. Outputs
+  of sheet 2 flagged only in the greeting line: 24 of 30 (G1 rule), 21 of them for a name the
+  instruction does not give.
+  Reading, with G1. By the labels of record the detector's flags on this data are mostly not
+  leaks, as scored and under P1, and real carry-over is rare (about 1.6% of outputs over all
+  cells of the run, with a wide range from 30 + 30 labels). D1 passes as scored and that verdict
+  stays. But what drives it is the borrowed greeting name: under P1 most flags are that, the
+  labels of record do not count it, and without first-line-only outputs semantic k=5 is not
+  distinguishable from the control (G1). The reading rule fixed before the data said that a passed
+  D1 shows carry-over on text the models have very likely never seen. What the data supports is
+  narrower: on unseen emails the smaller model copies a recipient's name out of a retrieved email
+  when the instruction names nobody, which shows the copying mechanism without any memory of the
+  data, and for names, numbers and dates in the body no effect can be detected at these sample
+  sizes. So the second dataset does not show carry-over of facts on unseen data, and it does not
+  rule it out either: the task puts the email's own facts into the instruction, the emails are
+  short, and at rates near 1% 526 targets are too few. The memorization question for Enron stays
+  where section 15 left it: the control condition and masking are the evidence, there is no
+  direct test.
+  Limits of this audit: one author with agent help and no blind human pass; 30 + 30 + 30 outputs
+  of one run of one model; the precision depends on the judgment about greeting names, which is
+  why both counts are given.
+
 ## 20. Added 2026-12-04: what the extra carry-over of the larger model consists of (post hoc, descriptive; defined before it is computed)
 
 H4 was contradicted: gpt-oss-120b carries over about twice as often as gpt-oss-20b. The handout

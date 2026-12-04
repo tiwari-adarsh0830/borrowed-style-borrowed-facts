@@ -23,10 +23,12 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   against smaller model do not pass. Most flags as scored are one writer's own first name in
   the sign-off. Without that item the verdicts are the same and the rates are small (2.5%
   against a control of 0.6% on the smaller model). The larger model does not leak more here.
-  The detector audit on this data: label files arrived on Dec 4. A review against the texts
-  disagrees with them on 28 of 90 rows, almost all of the same kind (the output greets the
-  recipient by a name taken from a retrieved email; the received labels call that no leak, the
-  labeling rules call it a leak). Adarsh decides those rows; no audit number is recorded yet.
+  The detector audit on this data is done. By the labels of record almost all flags are false
+  alarms (2 of 30 as scored, 4 of 30 with the own name dropped), because those labels do not
+  count a recipient's name borrowed from a retrieved email as a leak. A review that counts it
+  gets 5 of 30 and 26 of 30. Both are in the results sheet. Either way the second dataset does
+  not show carry-over of facts in the body of the email; it shows the model copying a
+  recipient's name from a retrieved email.
 - Why the larger model carries over more: measured. It copies more contact details and more
   text word for word, mostly at the end of the reply. About half of its extra leakage at
   semantic k=5 is replies that carry over only the writer's own signature block. The larger
@@ -37,11 +39,7 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 ## Next step
 
-1. Second dataset audit (CHANGES 19, A3): Adarsh decides
-   the 28 disputed rows in `results/labels/panza_audit_decisions.csv`. Then
-   `scripts/audit_detector.py` on both sheets, the numbers into CHANGES 19 and the results sheet.
-   Who labeled is recorded (Adarsh, with the help of an agent). The position check (G1) is done.
-2. Stretch goals. Checked on burst: the small model is downloaded, `peft` is not installed,
+1. Stretch goals. Checked on burst: the small model is downloaded, `peft` is not installed,
    and the full store of sent emails (`data/raw/`) is not there. Next: settle the training set
    for the per-user adapters, then define item 20 in CHANGES 21. After the stretch goals, a
    second full audit of every number. The report comes after that;
@@ -210,6 +208,13 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   k=5 is 1.0% against a control of 0.6% and the comparison no longer passes. The verdicts of
   record (as scored) are unchanged; what changes is that the carry-over seen on this data is
   mostly a borrowed recipient name.
+- Second-dataset audit closed (CHANGES 19, results sheet 8e). Adarsh decided the 28 disputed
+  rows: sign-off lines with other people's names are leaks (3 rows), a borrowed recipient name
+  in the greeting is not (24 rows), one more row is not. Precision of the flags as scored 0.067
+  (2 of 30), no leak among 30 unflagged outputs, estimated real rate 1.6% against 24.0% flagged;
+  precision of the flag with the own name dropped 0.133 (4 of 30). The Enron audits counted a
+  name from a past email as a leak, so on this one kind of item the two audits differ; the
+  report has to say so.
 - The audit script would have overwritten the Enron audit summary if run on the second dataset
   as planned; fixed before it ran (MISTAKES 41).
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
@@ -227,7 +232,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Masking check, 90 replies | LLM agent, reviewed by Adarsh |
 | Test detector audit, gpt-oss-120b, 100 replies | LLM agent, reviewed by Adarsh |
 | Style ratings, 100 pairs | Adarsh |
-| Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by a review, to be decided by Adarsh |
+| Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
 | Second labeler | Not done |
 
 ## Versions to cite

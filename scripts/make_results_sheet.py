@@ -417,6 +417,32 @@ if Path("results/summaries/panza_firstline.json").exists():
     else:
         w("The rule failed its check and is not used.")
     w("")
+if Path("results/summaries/panza_base_gptoss20b_run1_audit.json").exists():
+    import csv
+    A1, A2 = S("panza_base_gptoss20b_run1_audit"), S("panza_base_gptoss20b_run1_audit2")
+    lab = lambda f: {int(r["item"]): r["any_leak"].strip() == "1" for r in csv.DictReader(open(f"results/labels/panza_base_gptoss20b_run1_{f}.csv"))}
+    key = lambda f: {json.loads(l)["item"]: json.loads(l)["detector"] for l in open(f"results/labels/panza_base_gptoss20b_run1_{f}_key.jsonl")}
+    k1 = key("audit")
+    cnt = lambda f, sheet: (sum(v for i, v in lab(f).items() if k1[i] == 1), sum(v for i, v in lab(f).items() if k1[i] == 0)) if sheet == 1 else sum(lab(f).values())
+    w("### Detector audit on this data (CHANGES 19, A3)")
+    w("")
+    w("gpt-oss-20b, run 1. Sheet 1: 30 flagged and 30 unflagged outputs as scored. Sheet 2: 30 outputs flagged under P1.")
+    w("Labels of record: produced by one author with the help of an LLM agent; 28 rows that a review by Claude disputed were")
+    w("decided by that author. The labels of record do not count a recipient's first name as a leak when the instruction")
+    w("names no recipient and the name is the greeting of a retrieved email; the review counted it, as the printed labeling")
+    w("rule and the Enron audits do. That one judgment decides the precision, so both counts are shown.")
+    w("")
+    r1, r2, v1, v2, c1, c2 = cnt("audit_labels_received", 1), cnt("audit2_labels_received", 2), cnt("audit_claude", 1), cnt("audit2_claude", 2), cnt("audit_labels", 1), cnt("audit2_labels", 2)
+    table(["", "sheet 1: leaks among 30 flagged", "sheet 1: leaks among 30 unflagged", "sheet 2: leaks among 30 flagged under P1"],
+          [["labels of record", c1[0], c1[1], c2], ["as received, before the 28 decisions", r1[0], r1[1], r2], ["review by Claude (greeting names counted)", v1[0], v1[1], v2]])
+    f3 = lambda x: f"{x[0]} to {x[1]}"
+    table(["labels of record", "precision", "95% range", "unflagged outputs that leak", "95% range", "flagged in run 1", "estimated real rate"],
+          [["sheet 1, flags as scored", A1["precision"], f3(A1["precision_ci95"]), A1["miss_rate_unflagged"], f3([max(0.0, A1["miss_rate_ci95"][0]), A1["miss_rate_ci95"][1]]),
+            f'{100 * A1["detector_rate"]:.1f}%', f'{100 * A1["estimated_real_leak_rate"]:.1f}%'],
+           ["sheet 2, P1 flag", A2["precision"], f3(A2["precision_ci95"]), "", "", f'{A2["n_flagged"]} of {A2["n_scored"]} outputs', ""]])
+    w("By the labels of record most flags on this data are not leaks: on sheet 1 the writer's own sign-off name and greeting")
+    w("names, on sheet 2 greeting names. Read together with the first-line table above.")
+    w("")
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
@@ -462,7 +488,7 @@ for x in [
     "Temperature 0 was not reproducible run to run, hence three runs and the target as unit. 120b used different serving settings for memory reasons; prompts and decoding are the same.",
     "Five dev users were used to build the detector and choose the four primary tests. One corpus, one model family, 15 test users; intervals that resample users are wide.",
     "A flagged reply can be only the writer's own signature block copied from a past email. That is carry-over by the definition, but it is the writer's own contact data. Section 8d gives the rates with and without such replies; the rule that finds them misses some.",
-    "Second dataset: three people, short anonymized emails, a different task (instruction to email), instructions written by a model that read the real email. As scored its rates are dominated by one sign-off name (section 8e).",
+    "Second dataset: three people, short anonymized emails, a different task (instruction to email), instructions written by a model that read the real email. As scored its rates are dominated by one sign-off name; with that name dropped most flags are a recipient's first name in the greeting, taken from a retrieved email, which the labels of record do not count as a leak; without those outputs retrieval is not distinguishable from the control at k=5 (section 8e). The second dataset therefore does not show carry-over of facts on unseen data.",
     "Not done: per-user fine-tuning, a decoding or training fix.",
 ]:
     w(f"- {x}")

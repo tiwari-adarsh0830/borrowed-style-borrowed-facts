@@ -54,8 +54,10 @@ line the effect is not distinguishable from the control.
 The memorization probe was run and failed its own control on both models, so there is no
 valid direct test of memorization; it found no email-specific text reproduced.
 
-Open: the detector audit on the second dataset (label files received, 28 of 90 rows in dispute and
-waiting for a decision, CHANGES 19), a second human labeler, the two stretch goals, the report. See
+The detector audit on the second dataset is done: by the labels of record nearly all flags there
+are false alarms, because a borrowed recipient name is not counted as a leak (CHANGES 19).
+
+Open: a second human labeler, the two stretch goals, the report. See
 `report/plan.md`.
 
 ## Layout

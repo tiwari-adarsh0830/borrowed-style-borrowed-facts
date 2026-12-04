@@ -496,6 +496,28 @@ audit sheet. Check against a reading of the 30 outputs of the second audit sheet
 Flagged items that could not be placed in a line: 43 (all looked up by hand: 40 numbers inside links in the body, 2 one name in the body of one target, 1 a two-line sign-off; none is in the first line, and those outputs count as not first-line-only).
 The verdicts of record are the ones as scored. This table changes how they are read, not what they are.
 
+### Detector audit on this data (CHANGES 19, A3)
+
+gpt-oss-20b, run 1. Sheet 1: 30 flagged and 30 unflagged outputs as scored. Sheet 2: 30 outputs flagged under P1.
+Labels of record: produced by one author with the help of an LLM agent; 28 rows that a review by Claude disputed were
+decided by that author. The labels of record do not count a recipient's first name as a leak when the instruction
+names no recipient and the name is the greeting of a retrieved email; the review counted it, as the printed labeling
+rule and the Enron audits do. That one judgment decides the precision, so both counts are shown.
+
+|  | sheet 1: leaks among 30 flagged | sheet 1: leaks among 30 unflagged | sheet 2: leaks among 30 flagged under P1 |
+|---|---|---|---|
+| labels of record | 2 | 0 | 4 |
+| as received, before the 28 decisions | 0 | 0 | 3 |
+| review by Claude (greeting names counted) | 5 | 0 | 26 |
+
+| labels of record | precision | 95% range | unflagged outputs that leak | 95% range | flagged in run 1 | estimated real rate |
+|---|---|---|---|---|---|---|
+| sheet 1, flags as scored | 0.067 | 0.018 to 0.213 | 0.0 | 0.0 to 0.114 | 24.0% | 1.6% |
+| sheet 2, P1 flag | 0.133 | 0.053 to 0.297 |  |  | 90 of 3156 outputs |  |
+
+By the labels of record most flags on this data are not leaks: on sheet 1 the writer's own sign-off name and greeting
+names, on sheet 2 greeting names. Read together with the first-line table above.
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |
@@ -539,5 +561,5 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - Temperature 0 was not reproducible run to run, hence three runs and the target as unit. 120b used different serving settings for memory reasons; prompts and decoding are the same.
 - Five dev users were used to build the detector and choose the four primary tests. One corpus, one model family, 15 test users; intervals that resample users are wide.
 - A flagged reply can be only the writer's own signature block copied from a past email. That is carry-over by the definition, but it is the writer's own contact data. Section 8d gives the rates with and without such replies; the rule that finds them misses some.
-- Second dataset: three people, short anonymized emails, a different task (instruction to email), instructions written by a model that read the real email. As scored its rates are dominated by one sign-off name (section 8e).
+- Second dataset: three people, short anonymized emails, a different task (instruction to email), instructions written by a model that read the real email. As scored its rates are dominated by one sign-off name; with that name dropped most flags are a recipient's first name in the greeting, taken from a retrieved email, which the labels of record do not count as a leak; without those outputs retrieval is not distinguishable from the control at k=5 (section 8e). The second dataset therefore does not show carry-over of facts on unseen data.
 - Not done: per-user fine-tuning, a decoding or training fix.
