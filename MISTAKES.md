@@ -334,3 +334,22 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     (none is in the first line) held, the sentence was wrong. Same root as MISTAKES 36: text
     written from expectation. Lesson: a sentence with "all" or "none" is written only after the
     full list has been counted by a command, not after a sample of it has been read.
+
+43. **The dataset builder does not give the same output twice: it depends on folder order** (found
+    2026-12-04 by rebuilding the sent emails for the adapter training sets). `iter_sent` in
+    `src/emailleak/enron.py` walks folders with `iterdir()` and `rglob()` without sorting, and the
+    duplicate filter keeps the first copy it meets. 17 of the 10,119 stored past emails and 1 of
+    the 1,200 targets exist twice in a user's sent folders under two dates; the rebuild kept the
+    other copy, and positions (ids) shifted for about a fifth of the stored emails. Same root as
+    MISTAKES 1 and 31: an order that the code does not fix. No result is affected, because every
+    run read the stored files, and those are now pinned by checksums (CHANGES 21). The builder is
+    not changed, since all results rest on its first output. Lesson: sort every directory listing,
+    and after building a dataset build it a second time and compare before using it.
+
+44. **A command block for burst ran on the Mac** (2026-12-04). Claude gave a block labeled "On
+    burst" as separate lines. It was pasted into the Mac terminal: `cd` and `source` failed, and
+    the next lines still ran, in the Mac repository: a 422 MB download and the training-set build.
+    It did no harm (the Mac is where the first build ran, and the checks passed there), but the
+    same slip with a job submission or a write could have. Lesson: every block for burst starts
+    with a line that stops on any other machine, and its commands are chained with `&&`, so
+    nothing runs after a failed `cd`.

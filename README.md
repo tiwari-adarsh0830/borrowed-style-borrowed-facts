@@ -16,7 +16,7 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (42) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (44) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
@@ -139,6 +139,7 @@ Style, faithfulness, memorization
 | `panza_firstline.py` | 19 | Second dataset: which flagged outputs are flagged only in the first line (the greeting), and the tests without them (post hoc). |
 | `why_120b.py`, `signature_only.py`, `signature_tests.py` | 20 | What the larger model's extra carry-over consists of; replies that carry over only the writer's own signature block; all leak tests without them (post hoc). |
 | `build_lora_trainset.py` | 21 | Stretch goal: rebuilds each user's sent emails from the raw corpus, checks them against the stored ones, writes the training sets for the per-user adapters. |
+| `train_lora.py`, `generate_hf.py`, `score_trained.py` | 21 | Stretch goal: one LoRA adapter per user on Qwen2.5-7B-Instruct; replies from the base model and from adapters with the transformers generate call; leak scoring of adapter replies against the adapter's training emails. Settings in `src/emailleak/lora.py`. |
 | `make_results_sheet.py` | | Rebuilds `report/results_sheet.md`. |
 
 ## Running it
@@ -149,6 +150,9 @@ Local (Mac, CPU): data, retrieval, detector, every analysis script, tests.
 ./setup_local.sh                 # .venv with torch, sentence-transformers, spaCy; runs the tests
 source .venv/bin/activate
 ./scripts/download_enron.sh
+# build_dataset.py depends on folder order: a rebuild gives the same data except that 17 past emails
+# and 1 target come out as the other copy of a duplicated email, and ids shift (MISTAKES 43).
+# The files every run used are pinned by checksums in prereg/CHANGES.md section 21.
 python scripts/build_dataset.py --maildir data/raw/maildir
 python scripts/generate.py --split dev --dry_run --limit 5    # look at prompts without a GPU
 python scripts/make_results_sheet.py                          # rebuild the results sheet
@@ -168,6 +172,7 @@ from the repo root, always with `--export`:
 | `mauve.sbatch` | MAUVE |
 | `memprobe.sbatch` | memorization probe (`MODEL`, `SPLIT`, `LIMIT`) |
 | `panza_instructions.sbatch`, `gen_panza.sbatch` | second dataset: instructions, then generation and scoring (`MODEL`, `TAG`, `LIMIT`) |
+| `lora_smoke.sbatch` | stretch goal: smoke run on the dev users (train 5 adapters, generate, score; `MICRO`) |
 
 Settings of every main run: vLLM chat call, reasoning effort low, temperature 0, at most 2,048
 output tokens, no retry, three runs per variant and model. Temperature 0 was not reproducible

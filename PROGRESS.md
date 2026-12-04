@@ -39,11 +39,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 ## Next step
 
-1. Stretch item 20, the per-user adapters, is defined (CHANGES 21). In order: commit the
-   definition; on burst build the new environment (`hpc/setup_lora.sh`), download the Enron
-   corpus again and build the training sets with their three checks
-   (`scripts/build_lora_trainset.py`); then the training and generation code, the smoke run on
-   the dev users, and the test runs.
+1. Stretch item 20, the per-user adapters (CHANGES 21). The training sets are built and passed
+   their check, the environment is built on burst, the code for the smoke run is written. In
+   order: copy the two training files to burst, smoke run on the dev users
+   (`hpc/lora_smoke.sbatch`), read its checks, then the test runs.
 2. Stretch item 21 (contrastive decoding), defined once item 20's base runs exist.
 3. A second full audit of every number. The report comes after that; examples are picked then.
 
@@ -225,6 +224,11 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   retrieval, similar emails, random emails, the user's own adapter, another user's adapter),
   four primary tests, a smoke run on the dev users first. Environment script and training-set
   builder written; nothing downloaded, trained or generated yet.
+- Training sets for the adapters built from a fresh download of the corpus (CHANGES 21): 2,732
+  emails for the 15 test users, 619 for the 5 dev users. All 1,394 stored past emails that fall
+  before a first target are in them, so the planned training set stands. The rebuild also showed
+  that the dataset builder is not exactly repeatable: 17 past emails and 1 target came out as
+  the other copy of an email that is stored twice (MISTAKES 43). No result is affected.
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
   the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
   left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one

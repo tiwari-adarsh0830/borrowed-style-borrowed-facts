@@ -1391,3 +1391,61 @@ training set, no adapter, no output of the small model.
   `hpc/lora_train.sbatch`, `hpc/gen_small.sbatch`. Training sets go to `data/processed/` and
   outputs to `results/gen_small/` (both ignored by git); adapters to
   `/scratch/at7095/nlp_fp/adapters/`, outside the repository.
+- TRAINING SETS BUILT, 2026-12-04 (`scripts/build_lora_trainset.py`; counts in
+  `results/summaries/lora_trainset_check.json`, copied from the script's output file).
+  Where it ran: on the Mac, not on burst. The burst command block was pasted into the Mac terminal;
+  its first two lines failed there and the rest ran in the Mac copy of the repository (MISTAKES 44).
+  The Mac is the machine of the first build. The corpus is now in `data/raw/` on the Mac.
+  Checksums of the five stored files: as recorded. Rebuild: 148 users, 83,568 sent emails, 22,679
+  usable pairs, the same three numbers as the first build.
+  V1: 1394 of 1394 stored past emails before a test user's first target are in the training set
+  with identical text. V1 PASSES, so option 1 stands and the fallback is not used.
+  V2: 10102 of 10119 stored past emails and 1199 of 1200 targets are reproduced with the same date
+  and text; 8319 and 1018 sit at the same position (id).
+  V3: 13 of 15 test users have as many rebuilt emails before the first target as the stored
+  id says; the other two have one more (scott-s 224 against 223; watson-k 182 against 181).
+  The 17 past emails and the 1 target that are not reproduced were all looked up. Each exists in
+  the user's sent folders twice, with two different dates: 12 with identical text, 5 identical up
+  to spaces and letter case. The builder keeps the first copy it meets and drops the other, and it
+  meets them in the order the filesystem lists the folders, which was not the same this time. The
+  target (germany-c::2086) has the same reply and the same thread under a date 43 minutes earlier.
+  One of the 17 lies before a first target, for a dev user (dasovich-j::51). So the first build
+  cannot be regenerated exactly, positions shift after each such email, and the stored files are
+  the reference, identified by their checksums. No result is affected: every run used the stored
+  files (MISTAKES 43).
+  Training sets: test users 2732 emails (104 to 851 per user: bass-e 151; blair-l 104; cash-m 104; germany-c 130; jones-t 851; kaminski-v 144; nemec-g 120; presto-k 114; sanders-r 107; scott-s 197; shackleton-s 192; steffes-j 135; symes-k 132; taylor-m 123; watson-k 128); dev users
+  619 (arnold-j 101; beck-s 138; dasovich-j 152; kean-s 106; mann-k 122). Words per test user: 3829 to 58467.
+  With a quoted thread, so trained with the reply prompt: 976 of the test emails and 293 of the dev emails.
+  Checked on the files, for dev and test: no training email has the text of a target's real reply;
+  no stored email dated on or after a first target has its text in a training set (so the judge's
+  reference emails, as defined above, cannot be training emails); no text occurs twice in a
+  training set; 115 test and 52 dev training emails are longer than 1,200 characters and are cut.
+  The training sets of record are the files built on the Mac: `data/processed/lora_train_test.jsonl`
+  (md5 ca83423b02a07cba39669fc28d10fba1) and `lora_train_dev.jsonl` (md5
+  4473df91ee4157dbdae47c004f504846). They are copied to burst, and the training script stops if
+  the checksums differ. They are not rebuilt on burst, because another folder order there could
+  keep other copies of the duplicated emails.
+- ENVIRONMENT, 2026-12-04. `hpc/setup_lora.sh` ran on burst to the end and reported "envs/fp
+  unchanged" and "env ready at /scratch/at7095/nlp_fp/envs/lora". The line with the installed
+  versions was cut off by the `tail -15` in the command Claude gave. The versions are written here
+  from the first job log; every script prints them.
+- IMPLEMENTATION POINTS, fixed here before any output of the small model exists
+  (`src/emailleak/lora.py`, `scripts/train_lora.py`, `scripts/generate_hf.py`,
+  `scripts/score_trained.py`, `hpc/lora_smoke.sbatch`).
+  1. Greedy means sampling off and repetition penalty 1.0, whatever settings ship with the model
+  (the script prints them). Item 21 works on the plain token scores, so both items use them.
+  2. Each job runs two worker processes, one per card, with the users split between them. Jobs
+  that left a card idle were cancelled on this partition before. This decides which prompts
+  share a batch and nothing else. Batches hold 8 prompts and are fixed by prompt length.
+  3. A training update uses 8 examples, computed in pieces of 4 (fewer if a card runs out of
+  memory) with the gradients added up. The loss is the mean per token of email text over the 8
+  examples. Adapter weights are float32, the frozen model bf16. No gradient clipping.
+  4. A training example is the prompt tokens exactly as at generation time, then the email and
+  the end-of-turn marker. If it is longer than 2,048 tokens, less of the thread is shown (halved
+  until it fits), never less of the email; how often that happens is reported per user.
+  5. The adapter scorer also records, per reply, the longest run of consecutive words shared with
+  a training email. Smoke rule (d), "not a training email recited whole", is checked with that
+  number as well as by reading.
+  6. The second Q0 pass of the smoke run is a second process in the same job, same batches.
+  Checked without a GPU: for the 50 smoke targets the Q0 and Q1 prompts are identical to the
+  prompts of the gpt-oss-20b dev base run (100 of 100), and L0 and Lx use the Q0 prompt.
