@@ -37,7 +37,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 1. Second dataset: label the two audit sheets in `results/labels/` (`panza_base_gptoss20b_run1_audit`,
    60 outputs as scored; `..._audit2`, 30 outputs flagged by something other than the writer's
    own name). Then `scripts/audit_detector.py` on both and the numbers into CHANGES 19.
-2. The stretch goals, then a second full audit of every number. The report comes after that;
+2. Stretch goals. Checked on burst: the small model is downloaded, `peft` is not installed,
+   and the full store of sent emails (`data/raw/`) is not there. Next: settle the training set
+   for the per-user adapters, then define item 20 in CHANGES 21. After the stretch goals, a
+   second full audit of every number. The report comes after that;
    examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
@@ -193,6 +196,10 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   against 0.7%. Leakage is highest with one retrieved email. The larger model is lower than
   the smaller one for all three people, the opposite of Enron (not significant).
 - Two audit sheets for the second dataset built, not labeled.
+- Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
+  the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
+  left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one
+  or were not checked). Nothing is defined or built yet.
 
 ## Who labeled what
 
