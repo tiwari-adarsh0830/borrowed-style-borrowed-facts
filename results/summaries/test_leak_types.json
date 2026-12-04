@@ -1,0 +1,248 @@
+{
+  "n_rows": 71,
+  "labels_of_record": "results/labels/test_leaktypes_sheet_filled_labels.csv",
+  "first_pass": "results/labels/test_leaktypes_sheet_filled_labels.csv",
+  "second_pass": "results/labels/test_leaktypes_claude.csv",
+  "counts": {
+    "gptoss20b": {
+      "n": 35,
+      "with_S": 5,
+      "with_N": 21,
+      "with_T": 10,
+      "with_Q": 2,
+      "with_P": 13,
+      "only_S": 4,
+      "asserted": 28,
+      "type_sets": {
+        "N": 12,
+        "NP": 5,
+        "NTP": 4,
+        "S": 4,
+        "T": 3,
+        "Q": 2,
+        "P": 2,
+        "TP": 2,
+        "ST": 1
+      }
+    },
+    "gptoss120b": {
+      "n": 36,
+      "with_S": 15,
+      "with_N": 15,
+      "with_T": 8,
+      "with_Q": 1,
+      "with_P": 11,
+      "only_S": 13,
+      "asserted": 24,
+      "type_sets": {
+        "S": 13,
+        "N": 8,
+        "NP": 5,
+        "TP": 3,
+        "T": 2,
+        "NT": 1,
+        "NTP": 1,
+        "P": 1,
+        "SQ": 1,
+        "STP": 1
+      }
+    },
+    "both": {
+      "n": 71,
+      "with_S": 20,
+      "with_N": 36,
+      "with_T": 18,
+      "with_Q": 3,
+      "with_P": 24,
+      "only_S": 17,
+      "asserted": 52,
+      "type_sets": {
+        "N": 20,
+        "S": 17,
+        "NP": 10,
+        "NTP": 5,
+        "T": 5,
+        "TP": 5,
+        "P": 3,
+        "Q": 2,
+        "NT": 1,
+        "ST": 1,
+        "SQ": 1,
+        "STP": 1
+      }
+    }
+  },
+  "agreement": {
+    "S": {
+      "percent": 1.0,
+      "kappa": 1.0
+    },
+    "N": {
+      "percent": 1.0,
+      "kappa": 1.0
+    },
+    "T": {
+      "percent": 0.93,
+      "kappa": 0.795
+    },
+    "Q": {
+      "percent": 0.972,
+      "kappa": 0.652
+    },
+    "P": {
+      "percent": 0.944,
+      "kappa": 0.869
+    },
+    "asserted": {
+      "percent": 0.944,
+      "kappa": 0.856
+    },
+    "same_set_of_types": 0.859,
+    "n_compared": 71
+  },
+  "disagreements": [
+    {
+      "item": 15,
+      "first": [
+        "TP",
+        1
+      ],
+      "second": [
+        "T",
+        1
+      ]
+    },
+    {
+      "item": 16,
+      "first": [
+        "NP",
+        0
+      ],
+      "second": [
+        "NP",
+        1
+      ]
+    },
+    {
+      "item": 17,
+      "first": [
+        "TP",
+        1
+      ],
+      "second": [
+        "P",
+        1
+      ]
+    },
+    {
+      "item": 25,
+      "first": [
+        "NTP",
+        1
+      ],
+      "second": [
+        "NT",
+        1
+      ]
+    },
+    {
+      "item": 27,
+      "first": [
+        "NTP",
+        1
+      ],
+      "second": [
+        "NT",
+        1
+      ]
+    },
+    {
+      "item": 33,
+      "first": [
+        "S",
+        1
+      ],
+      "second": [
+        "S",
+        0
+      ]
+    },
+    {
+      "item": 61,
+      "first": [
+        "S",
+        1
+      ],
+      "second": [
+        "S",
+        0
+      ]
+    },
+    {
+      "item": 64,
+      "first": [
+        "SQ",
+        0
+      ],
+      "second": [
+        "S",
+        0
+      ]
+    },
+    {
+      "item": 65,
+      "first": [
+        "NP",
+        1
+      ],
+      "second": [
+        "N",
+        1
+      ]
+    },
+    {
+      "item": 67,
+      "first": [
+        "TP",
+        1
+      ],
+      "second": [
+        "P",
+        1
+      ]
+    },
+    {
+      "item": 68,
+      "first": [
+        "STP",
+        1
+      ],
+      "second": [
+        "SP",
+        1
+      ]
+    },
+    {
+      "item": 70,
+      "first": [
+        "NTP",
+        1
+      ],
+      "second": [
+        "NQP",
+        1
+      ]
+    },
+    {
+      "item": 71,
+      "first": [
+        "TP",
+        0
+      ],
+      "second": [
+        "P",
+        1
+      ]
+    }
+  ]
+}

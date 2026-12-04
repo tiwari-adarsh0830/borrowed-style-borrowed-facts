@@ -23,9 +23,8 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 ## Next step
 
-1. Leak typing (CHANGES 17): Adarsh fills `results/labels/test_leaktypes_sheet.csv` (71
-   replies, rules in `test_leaktypes_guide.md`); Claude makes an independent second pass; then
-   the counts and the agreement. After that, the shortlist of example replies.
+1. Leak typing (CHANGES 17): Adarsh decides the 13 rows where the two passes differ; then the
+   counts of record go into the results sheet. After that, the shortlist of example replies.
 2. The second email dataset (Panza's "David" emails): inspect it and say what is possible.
 3. Genericness for the style card and one table comparing all fixes.
 4. Why the larger model carries over more.
@@ -129,6 +128,9 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   (does the reply state the borrowed item as a fact for the current matter).
   Claude's second pass is saved (`results/labels/test_leaktypes_claude.csv`) and committed
   before Adarsh's labels exist; the counting script is `scripts/leak_types.py`.
+- First pass of the leak typing received: filled by an LLM agent and reviewed by Adarsh (his
+  statement; the agent saw only the sheet). The two passes agree fully on S and N and differ
+  in 13 of 71 rows, mostly on whether a T or a P is added. Adarsh decides those rows next.
 
 ## Who labeled what
 

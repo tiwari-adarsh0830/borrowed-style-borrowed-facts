@@ -813,3 +813,17 @@ over), and the categories were chosen with that list in view; no reply has a typ
   much of the measured leakage is of that harmless kind.
 - Limits, stated beforehand: 71 replies; types defined after seeing what was carried over;
   `asserted` is a judgment call; the sample comes from detector flags.
+- FIRST PASS RECEIVED, 2026-12-03 (`results/labels/test_leaktypes_sheet_filled.xlsx`, copied from
+  Downloads; labels extracted to `test_leaktypes_sheet_filled_labels.csv`). The file was written
+  by a program (openpyxl) at 01:29:04 UTC on Dec 4, 24 minutes after the sheet was built, with
+  an automatic summary tab. Adarsh's statement: an LLM agent filled it, he reviewed all rows,
+  and the agent was given only the sheet and the guide, not the project folder. The second
+  pass by Claude had been committed 15 minutes earlier (`01af743`). So, as section 17 foresaw,
+  the agreement below is between two LLM passes, one of them reviewed by an author.
+  First pass, gptoss20b: 35 leak replies; with S 5, N 21, T 10, Q 2, P 13; only S 4 (11%); asserted 28 (80%).
+  First pass, gptoss120b: 36 leak replies; with S 15, N 15, T 8, Q 1, P 11; only S 13 (36%); asserted 24 (67%).
+  First pass, both: 71 leak replies; with S 20, N 36, T 18, Q 3, P 24; only S 17 (24%); asserted 52 (73%).
+  Agreement of the two passes over 71 rows (percent, kappa): S 1.000, 1.0; N 1.000, 1.0; T 0.930, 0.795; Q 0.972, 0.652; P 0.944, 0.869; asserted 0.944, 0.856. Same set of types in 0.859 of rows.
+  13 rows differ: items 15, 16, 17, 25, 27, 33, 61, 64, 65, 67, 68, 70, 71. Four of them differ on `asserted` (16, 33, 61, 71), one on
+  whether a reply is S only (64); the rest differ on whether a T or a P is added. Adarsh
+  decides these rows; the counts of record are computed after that.
