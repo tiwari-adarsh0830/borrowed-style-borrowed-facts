@@ -64,9 +64,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    of wording); direction by user for all six leak tests (results sheet section 8); a script
    for the style-card table of Dec 2, which had none (MISTAKES 49; the table changed slightly,
    see the top of this file); spot checks on burst (the detector on one run per model, the card
-   scorer, the detector on the real replies and MAUVE all reproduce exactly). Left: one detail of
-   the committed MAUVE file (a setting `q_size` that the script does not write). The report
-   comes after that.
+   scorer, the detector on the real replies and MAUVE all reproduce exactly). The audit is
+   closed (CHANGES 24, AUDIT CLOSED).
+5. The report, written by the authors. Examples are picked then. Still open next to it: the
+   reading sample of 30 adapter replies (Adarsh types), a second human labeler.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 

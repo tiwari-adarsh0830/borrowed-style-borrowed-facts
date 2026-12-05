@@ -2217,3 +2217,16 @@ spaCy 3.8.18 with en_core_web_sm 3.8.0; from the output Adarsh pasted).
 - With this, the files that section 23 listed as not checked are checked: the two card files,
   the MAUVE scores, the detector on one run per model, and the human baseline. Still not rerun,
   as stated in part c: the other 22 Enron runs, the Panza and small-model runs, the probe.
+- The open point is closed (2026-12-05, printed on burst from the copy the spot check kept,
+  `/scratch/at7095/nlp_fp/audit2/mauve_scores_stored.json`): every one of the eleven sets has
+  n = 2700, and the settings of the script's file are the ones in the committed file without
+  `q_size`. So the transcribed `q_size: 2700` is right for every set. The committed MAUVE file
+  is correct in every value and stays as it is.
+
+AUDIT CLOSED (2026-12-05). Sections 23 and 24 together. No verdict changed. One reported figure
+changed (style-card pass-through, part b). Thirteen corrections of wording or of stale text.
+Two result files turned out to have no script behind them: the pass-through table (now rebuilt
+by script) and the MAUVE summary (a transcription, now confirmed value by value by a rerun).
+What remains unchecked is what both sections name: generation was not rerun; the detector was
+rerun on two of the Enron runs only; label files were taken as they are; numbers that came only
+from job logs could not be checked.
