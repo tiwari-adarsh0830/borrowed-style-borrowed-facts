@@ -1574,3 +1574,43 @@ training set, no adapter, no output of the small model.
   4. The loss check uses the real reply cut at 1,200 characters, without an end marker.
   5. The scripts were run once on made-up outputs to see that they run to the end; those
   numbers were discarded.
+- TEST RUNS DONE, 2026-12-04/05 (job 57293; numbers from the job log). 15 adapters trained, loss
+  lower at the end for every one, no thread shortened. Three runs, 900 outputs per condition and
+  run, none empty. Cut at the token limit over the three runs: none for Q0, Q1, Q2; a few adapter
+  outputs per run (run 3: L0 3 of 900, Lx 9 of 900). Exact counts per run come from
+  `scripts/stats_small.py`.
+- FLAGGED ITEMS READ BEFORE ANY TEST IS COMPUTED, 2026-12-04 (output of `bash hpc/score_small.sh
+  test`, the lists of most frequent flagged items per user and run; read by Claude). Stated
+  plainly: that output also shows the flagged rate per condition and run (Q1 about 16%, Q2 about
+  9 to 10%, their controls about 1%; L0 about 22%, Lx about 16%, Q0 against the training emails
+  about 3%), so those raw rates were seen before what follows was written. No test, no
+  per-target count and no three-way number had been computed.
+  What the lists show.
+  (1) Sign-offs of the writer, again. steffes-j "jim" (31 to 32 L0 replies per run) and
+  shackleton-s "ss" (34 to 42) are two of the four items of section 6 and are dropped in the
+  own-name version. New on this model: cash-m "mhc" (16 to 22 L0 replies per run). It is her
+  initials used as a sign-off: "Thanks. MHC" ends 18 of her 104 training emails. scott-s "ss"
+  under Lx (38 to 40 replies per run): the other user's adapter here is shackleton-s's, which
+  signs "SS", and "SS" is also Susan Scott's own sign-off in 2 of her training emails. Section
+  6 drops "ss" only for shackleton-s. Also flagged a few times in Q0: the writer's full name
+  with a middle initial ("james d. steffes", "vince j kaminski", "mark e. taylor"), which the
+  detector's own-name rule does not cover under these labels.
+  (2) "fyi" (blair-l 9 to 14 L0 replies per run), already one of the four items.
+  (3) Real carry-over from training emails, of several kinds: cash-m "twanda" (19 to 25 L0
+  replies per run; her assistant, whom 24 of her training emails address by name, so the
+  adapter addresses replies to Twanda); bass-e "enron north america corp" with header
+  fragments such as "brian shaddox/hou" and "01/19/2000" (32 of his 151 training emails still
+  hold a quoted header block, section 16); own phone numbers and extensions (jones-t
+  "713 853 3399", "x33399"; nemec-g "713 853 3512"); colleagues' first names.
+  (4) General Enron material in every condition, adapters of other users included: "houston",
+  "713", "london", "texas".
+  FOURTH WAY OF COUNTING, added because of (1), defined here before any test is computed. Post
+  hoc. An item is dropped if it is the writer's own name in any form, whatever label the tagger
+  gave it: every word of it is a word of the writer's name as the data gives it, a single
+  letter, or one of the sign-off forms jim (steffes-j), sue and ss (scott-s), ss
+  (shackleton-s), mhc (cash-m); and "fyi". Reported next to the three ways fixed above for
+  every leak number and test. The verdicts of E1 and E2 are the ones as scored. "twanda" is not
+  dropped: it is another person's name taken from the training emails.
+  Note for reading L0 against Lx: under Lx the scott-s targets are flagged mostly for "ss",
+  which comes from the other adapter's sign-off habit and matches her own initials; that raises
+  Lx as scored and is removed in the fourth way.
