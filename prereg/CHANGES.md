@@ -2496,3 +2496,47 @@ D1, CLAUDE'S PASS MADE (2026-12-05, on the Mac after commit 28739cd; `results/la
   saw the thread as shown) and from the part of the thread that was read.
 - No count of this pass is written here or anywhere else before Adarsh's labels are in, so that
   it cannot steer them. Eleven rows are marked "unsure" in the notes.
+
+D1, FIRST PASS RECEIVED (2026-12-05; `results/labels/test_approp_labels.csv`; first counts by
+`python scripts/approp_counts.py` on the Mac after commit 6f28690, `results/summaries/test_approp.json`).
+These are NOT the counts of record: 45 rows are still to be decided.
+- The file: 100 rows with a valid label each, in the format the labeling page downloads (byte
+  order mark, 101 lines). Saved at 14:12 New York time on Dec 5, the same file as in Downloads.
+  The sheet was built at 13:22 and Claude's pass was committed at 13:42 (`6f28690`), so the
+  order fixed in the definition holds. 64 rows name deciding items; 14 rows carry the note
+  "unsure" and no row has any other note.
+- How the labels were made: Adarsh's statement, Dec 5, 14:29, asked by Claude whether he read
+  each item himself or an agent produced the labels: "i read them myself". So these are labels
+  by a person, by reading, as the definition planned. For the record next to it: the file came
+  49 minutes after the sheet existed, which is under half a minute per reply on average.
+- First pass, counts of W, U, R, O, F. gpt-oss-20b (50 replies): 18, 6, 8, 14, 4. gpt-oss-120b
+  (50): 16, 8, 8, 17, 1. Both: 34, 14, 16, 31, 5.
+- Claude's pass, the same counts. gpt-oss-20b: 20, 3, 4, 16, 7. gpt-oss-120b: 11, 3, 5, 26, 5.
+  Both: 31, 6, 9, 42, 12.
+- Agreement of the two passes over 100 rows: the same label in 55 (kappa 0.388); W against the
+  rest, the same in 73 (kappa 0.385). By the usual reading that is weak agreement. The label is
+  not yet a measurement two readers share.
+- Where they differ (45 rows, listed in `results/labels/test_approp_decisions.csv`, written by
+  `scripts/make_approp_decisions.py`). Rows = first pass, columns = Claude, in the order W, U,
+  R, O, F: W 19, 4, 0, 8, 3; U 4, 1, 0, 7, 2; R 4, 0, 7, 4, 1; O 4, 1, 2, 23, 1; F 0, 0, 0, 0, 5.
+  The largest group, 19 rows, is replies Claude read as signature block or own contact details
+  only (O) and the first pass labeled W, U or R; in six of them the first pass names "enron
+  north america corp" from the signature as the out-of-place item (31, 36, 43, 59, 67, 83).
+  Rows that can be checked against the texts in a moment: 92 (the flagged item is the verb in
+  "Drop me a text"; first pass W), 39 and 52 (the unit "MCF"; first pass W), 82 (another
+  person's phone number given as the writer's fax number, and the real reply gives the real
+  fax number; first pass O), 77 (the writer's assistant's number given as the number of Ken
+  Lay's office, and the real reply gives another number; first pass O).
+- How Claude read the guide in three kinds of cases, held back until now so as not to steer the
+  first pass. (a) A person, room or number that is plausible by a standing role or habit but
+  occurs only in emails about other matters (the person who looks into bills, the lawyer for
+  other NDAs, a usual meeting room): the letter of the guide was applied, W, and the row marked
+  "unsure" (26, 69, 72, 73, 90, 93). (b) An assistant named in a standing instruction ("always
+  cc my assistant") was labeled O (53); an assistant named for one errand in another email, W
+  (93). (c) General terms the tagger flags (P&L, MCF, RTO, "Drop") and items that are in the
+  thread under another spelling (np15, 3000, PUCs, "Arizona Public Service", "Determination
+  Period") were labeled F. Claude's labels can be wrong too: it read the start of each thread
+  and only the past emails the flagged items point to.
+- Next, as fixed in the definition: Adarsh decides the 45 rows against the texts and saves
+  `results/labels/test_approp_decisions_filled.csv` (columns item, final); the counts of record
+  are computed after that. The agreement of the two first passes stays as reported here.

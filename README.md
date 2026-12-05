@@ -142,7 +142,7 @@ Tests and breakdowns (all read saved files)
 | `user_level_tests.py` | 25 (D2) | `test_user_level.json` (the six leak tests with the user as the unit: sign test on 15 users, interval that resamples users, each test again without one user) |
 | `subject_check.py` | 25 (D3) | `test_subject_check.json` (how many flags are items that are in the subject line; the tests with the subject counted as thread) |
 | `human_reference.py` | 25 (D4) | `test_human_reference.json` (the real replies counted the way the model replies are) |
-| `make_approp_sheet.py`, `approp_counts.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json` |
+| `make_approp_sheet.py`, `approp_counts.py`, `make_approp_decisions.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json`; the rows where the two passes differ, for Adarsh to decide |
 | `audit_regen.py`, `audit_numbers.py`, `audit_doc_numbers.py` | 23 | `audit2_regen.json`, `audit2_tests.json`, `audit2_docs.json` (second audit: summaries produced again, tests recomputed by a second implementation, hand-written numbers looked up) |
 
 Detector audits and human checks
