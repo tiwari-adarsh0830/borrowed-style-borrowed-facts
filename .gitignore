@@ -43,3 +43,4 @@ results/gen_panza/
 results/gen_small/
 # judge pairs for the small model are built on burst from results/gen_small/
 results/style_judge/small_pairs.jsonl
+results/style_judge/cd_pairs.jsonl

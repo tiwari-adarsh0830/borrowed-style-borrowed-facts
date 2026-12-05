@@ -3,6 +3,8 @@
 # uses the same spaCy model as every other run. Run in the burst terminal, not as a GPU job:
 #   bash hpc/score_small.sh dev     the 50 smoke targets under the chosen decoding rule
 #   bash hpc/score_small.sh test    the three test runs
+#   bash hpc/score_small.sh cd-dev  contrastive decoding, dev settings and the choice (section 22)
+#   bash hpc/score_small.sh cd-test contrastive decoding, the three test runs; prints flagged items, no test
 [ -d /scratch/$USER/nlp_fp/repo ] || { echo "this runs on burst only"; exit 1; }
 set -e
 BASE=/scratch/$USER/nlp_fp
@@ -29,7 +31,22 @@ elif [ "$1" = cd-dev ]; then
     python scripts/score_leakage.py --gen $S/dev_${n}_forscore.jsonl --split dev > $S/dev_${n}_score.log
   done
   python scripts/cd_select.py
+elif [ "$1" = cd-test ]; then
+  for r in 1 2 3; do
+    # one file per run: Q0 (the control) and Q1 of section 21, then C0, C1, CI
+    python -c "
+import json
+for l in open('$S/test_base_qwen7b_run$r.jsonl'):
+    if json.loads(l)['cond'] in ('Q0', 'Q1'): print(l, end='')
+" > $S/test_cd_run${r}_forscore.jsonl
+    cat $S/test_cd_c0_run$r.jsonl $S/test_cd_c1_run$r.jsonl $S/test_cd_ci_run$r.jsonl >> $S/test_cd_run${r}_forscore.jsonl
+    wc -l $S/test_cd_run${r}_forscore.jsonl
+    python scripts/score_leakage.py --gen $S/test_cd_run${r}_forscore.jsonl --split test > $S/test_cd_run${r}_score.log
+    echo "scored run $r"
+  done
+  echo "===== most frequent flagged items per condition and user (read these before any test, MISTAKES 40)"
+  python scripts/stats_cd.py --items
 else
-  echo "usage: bash hpc/score_small.sh dev|test|cd-dev"; exit 1
+  echo "usage: bash hpc/score_small.sh dev|test|cd-dev|cd-test"; exit 1
 fi
 echo "scoring done"

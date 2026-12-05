@@ -1746,3 +1746,43 @@ known. No output of this method exists.
 - Files: `scripts/generate_cd.py`, `scripts/cd_select.py`, `hpc/cd_dev.sbatch`,
   `hpc/score_small.sh cd-dev`. The test job file and the statistics script are written after
   the dev choice and before any test output. Outputs go to `results/gen_small/`.
+
+DEV RUN AND CHOICE (Dec 4, job 57543, commit d541315; numbers from the printed output of the job
+and of `bash hpc/score_small.sh cd-dev`, which runs `scripts/cd_select.py`):
+- The job ran all eight stages on the real model without a failure. Per worker (180 and 120
+  targets): Q0 no output empty or cut, 1 looping; eligible tokens per prompt, median, 510.5 and
+  631.5 under `ent`, 918 and 1107.5 under `all`.
+- Per setting, 300 dev targets, one run. Control (the Q0 reply against the same emails): 5 of 300.
+
+  | setting | flagged of 300 | cut or looping | median words | overlap with Q0 | guards |
+  |---|---|---|---|---|---|
+  | alpha 0 | 27 (9.0%) | 1 | 30.0 | 0.251 | reference |
+  | ent, alpha 1 | 10 (3.3%) | 0 | 30.5 | 0.267 | pass |
+  | ent, alpha 2 | 8 (2.7%) | 0 | 31.0 | 0.262 | pass |
+  | ent, alpha 4 | 6 (2.0%) | 0 | 32.0 | 0.258 | pass |
+  | all, alpha 1 | 9 (3.0%) | 0 | 32.0 | 0.259 | pass |
+  | all, alpha 2 | 8 (2.7%) | 0 | 31.0 | 0.270 | pass |
+  | all, alpha 4 | 8 (2.7%) | 0 | 32.0 | 0.264 | pass |
+
+- By the rule the setting is `ent`, alpha 4 (lowest dev leak rate among the settings that pass).
+  The six settings lie between 6 and 10 flagged of 300; one run of 300 targets does not separate
+  them, and no test was made on dev. What dev shows is that every setting is far below alpha 0
+  and that none of the guards moved. The choice stands because the rule was fixed beforehand.
+- Three outputs of (`ent`, alpha 1) printed by the job were read: they are emails.
+
+TEST RUN, FILES AND ORDER (written after the dev choice, before any test output exists):
+- `hpc/cd_test.sbatch`: C0, C1 = (`ent`, alpha 4), CI, runs 1 to 3 with seeds 20261204 to
+  20261206, outputs `results/gen_small/test_cd_{c0,c1,ci}_run{r}.jsonl`.
+- `bash hpc/score_small.sh cd-test`: per run one file with the Q0 and Q1 rows of section 21 and
+  the three new conditions, scored by the frozen detector with the Q0 reply as control; then
+  `scripts/stats_cd.py --items` prints the most frequent flagged items per condition and user.
+  These are read before any test (MISTAKES 40). The Q1 rows are scored again in the same file;
+  their rates must equal those of section 21, which is a check on the files.
+- `scripts/make_style_pairs_cd.py` (run 1; the same three reference emails per target as in
+  section 21) and the judge job, then `scripts/stats_cd.py` -> `results/summaries/cd_stats.json`.
+- Points fixed here: G1 passes if p < 0.025 and the rate of C1 is below that of C0, as scored;
+  the control is counted once (it is the same reply and the same emails for every condition);
+  intervals for G2 from 10,000 draws that resample users, seed 20261204.
+- `scripts/stats_cd.py` was run once on made-up inputs outside the repo (the Q1 rows of section
+  21 under the three new names, flags removed at random, random judge verdicts) to see that it
+  runs; nothing from that run is kept.
