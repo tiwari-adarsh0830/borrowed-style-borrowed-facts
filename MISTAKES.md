@@ -467,6 +467,9 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     changed. Rule: a rule that makes a label file the record also says what happens when a
     label contradicts an example the guide spells out, and the labeling page checks what can
     be checked (a row whose only flagged item is a listed false-alarm item).
+    Resolved the same evening: Adarsh decided to correct the 11 rows; the rule was defined and
+    committed before it was applied, the typed sheet is kept, and both versions are reported
+    (CHANGES 21, "CORRECTION OF ROWS TYPED AGAINST THE GUIDE").
 
 55. **Claude's own pass on the adapter sample departs from the guide** (2026-12-05, CHANGES 21).
     The guide says asserted is 0 when an item only sits in the greeting. Claude's pass has

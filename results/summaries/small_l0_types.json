@@ -1,6 +1,40 @@
 {
- "sheet_of_record": "results/labels/small_l0_types_sheet_filled.csv",
+ "sheet_of_record": "results/labels/small_l0_types_sheet_corrected.csv",
  "counts": {
+  "rows": 30,
+  "with_S": 6,
+  "with_N": 11,
+  "with_T": 7,
+  "with_Q": 1,
+  "with_P": 2,
+  "only_S": 0,
+  "X_nothing_carried_over": 11,
+  "asserted": 6,
+  "asserted_and_not_only_S": 6,
+  "type_sets": {
+   "X": 11,
+   "T": 7,
+   "N": 5,
+   "SN": 4,
+   "SNP": 2,
+   "Q": 1
+  },
+  "by_user": {
+   "steffes-j": 5,
+   "shackleton-s": 5,
+   "cash-m": 4,
+   "blair-l": 3,
+   "watson-k": 3,
+   "bass-e": 2,
+   "sanders-r": 2,
+   "taylor-m": 2,
+   "symes-k": 1,
+   "nemec-g": 1,
+   "scott-s": 1,
+   "kaminski-v": 1
+  }
+ },
+ "counts_as_typed": {
   "rows": 30,
   "with_S": 14,
   "with_N": 13,
@@ -36,9 +70,164 @@
    "kaminski-v": 1
   }
  },
+ "rows_corrected": [
+  {
+   "item": 1,
+   "typed": [
+    "P",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 2,
+   "typed": [
+    "P",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 5,
+   "typed": [
+    "SN",
+    1
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 8,
+   "typed": [
+    "SP",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 11,
+   "typed": [
+    "P",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 12,
+   "typed": [
+    "SN",
+    1
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 14,
+   "typed": [
+    "S",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 16,
+   "typed": [
+    "SP",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 22,
+   "typed": [
+    "S",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 23,
+   "typed": [
+    "S",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 26,
+   "typed": [
+    "S",
+    0
+   ],
+   "record": [
+    "X",
+    0
+   ]
+  }
+ ],
  "agreement_with_second_pass": {
   "rows_compared": 30,
   "second_pass_rows_not_usable": [],
+  "S": {
+   "percent": 0.8,
+   "kappa": 0.0
+  },
+  "N": {
+   "percent": 0.967,
+   "kappa": 0.927
+  },
+  "T": {
+   "percent": 0.867,
+   "kappa": 0.535
+  },
+  "Q": {
+   "percent": 0.967,
+   "kappa": 0.0
+  },
+  "P": {
+   "percent": 1.0,
+   "kappa": 1.0
+  },
+  "X": {
+   "percent": 0.8,
+   "kappa": 0.614
+  },
+  "asserted": {
+   "percent": 0.733,
+   "kappa": 0.394
+  },
+  "same_set_of_types": 0.6
+ },
+ "agreement_with_second_pass_as_typed": {
+  "rows_compared": 30,
   "S": {
    "percent": 0.533,
    "kappa": 0.0
@@ -69,6 +258,36 @@
   },
   "same_set_of_types": 0.233
  },
+ "rows_that_differ_as_typed": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  30
+ ],
  "second_pass_counts": {
   "with_S": 0,
   "with_N": 10,
@@ -80,28 +299,6 @@
   "asserted": 12
  },
  "rows_that_differ": [
-  {
-   "item": 1,
-   "first": [
-    "P",
-    0
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
-  {
-   "item": 2,
-   "first": [
-    "P",
-    0
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
   {
    "item": 3,
    "first": [
@@ -122,17 +319,6 @@
    "second": [
     "NP",
     1
-   ]
-  },
-  {
-   "item": 5,
-   "first": [
-    "SN",
-    1
-   ],
-   "second": [
-    "X",
-    0
    ]
   },
   {
@@ -158,17 +344,6 @@
    ]
   },
   {
-   "item": 8,
-   "first": [
-    "SP",
-    0
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
-  {
    "item": 9,
    "first": [
     "N",
@@ -191,28 +366,6 @@
    ]
   },
   {
-   "item": 11,
-   "first": [
-    "P",
-    0
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
-  {
-   "item": 12,
-   "first": [
-    "SN",
-    1
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
-  {
    "item": 13,
    "first": [
     "T",
@@ -224,31 +377,9 @@
    ]
   },
   {
-   "item": 14,
-   "first": [
-    "S",
-    0
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
-  {
    "item": 15,
    "first": [
     "N",
-    0
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
-  {
-   "item": 16,
-   "first": [
-    "SP",
     0
    ],
    "second": [
@@ -301,28 +432,6 @@
    ]
   },
   {
-   "item": 22,
-   "first": [
-    "S",
-    0
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
-  {
-   "item": 23,
-   "first": [
-    "S",
-    0
-   ],
-   "second": [
-    "X",
-    0
-   ]
-  },
-  {
    "item": 24,
    "first": [
     "Q",
@@ -342,17 +451,6 @@
    "second": [
     "N",
     1
-   ]
-  },
-  {
-   "item": 26,
-   "first": [
-    "S",
-    0
-   ],
-   "second": [
-    "X",
-    0
    ]
   },
   {

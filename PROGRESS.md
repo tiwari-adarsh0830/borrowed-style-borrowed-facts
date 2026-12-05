@@ -44,12 +44,14 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   without them.
 - Both stretch goals are done on one small model (Qwen2.5-7B-Instruct): per-user adapters
   (CHANGES 21, results sheet 8f) and contrastive decoding (CHANGES 22, results sheet 8g). The
-  reading sample of 30 adapter replies is typed (results sheet 8f). The two passes over it
-  agree on names and on time or place only: a name from the training emails that is not in the
-  thread is in 13 of 30 replies by the sheet of record and in 10 by Claude's pass. They have
-  the same set of types in 7 of 30 rows. In 11 rows the sheet of record types "FYI" or the
-  writer's own sign-off as something carried over, where the guide says false alarm; that is
-  stated in CHANGES 21 and not changed.
+  reading sample of 30 adapter replies is typed (results sheet 8f). In 11 rows the typed sheet
+  had "FYI" or the writer's own sign-off as something carried over, where the guide says false
+  alarm; Adarsh decided to correct them, by a rule defined and committed first, and both
+  versions are reported. After the correction: a name from the training emails that is not in
+  the thread is in 11 of 30 replies (10 by Claude's pass, kappa 0.93), and 11 of the 30 flags
+  are false alarms (17 by Claude's pass). The two passes confirm each other on names and on
+  time or place; they have the same set of types in 18 of 30 rows (7 as typed). How often an
+  item is asserted is not settled.
 - Design check (CHANGES 25, `report/design_check.md`, results sheet 8h). Three of the four
   checks are computed; no verdict of record changes, and two things change how results may be
   worded:
@@ -114,10 +116,11 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    (`results/labels/small_l0_types_sheet_filled.csv`) and the counts are in CHANGES 21 "TYPED
    SHEET RECEIVED" and results sheet 8f. Open, for Adarsh to decide: 11 rows of the sheet of
    record go against the guide ("FYI" typed as wording, the writer's own sign-off typed as
-   signature). Adarsh decided to correct them. The correction is defined in CHANGES 21
+   signature). Adarsh decided to correct them. The correction was defined in CHANGES 21
    ("CORRECTION OF ROWS TYPED AGAINST THE GUIDE": by rule, the typed sheet stays unchanged, both
-   versions reported) and is applied after he commits the definition. His statement on who
-   typed: he did, and checked with an agent.
+   versions reported), committed (`a377802`) and then applied: the rule selected the 11 rows it
+   had to (`results/labels/small_l0_types_sheet_corrected.csv`; CHANGES 21 "CORRECTION, RESULT").
+   His statement on who typed: he did, and checked with an agent. Item 20 is closed.
 7. The report, written by the authors. Examples are picked then. Still open next to it: a second
    human labeler. Tool and metric references are checked (`report/references_check.md`); a
    short list there is still from memory.
@@ -393,6 +396,10 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   elsewhere. A sentence about the two models that Claude had read off the counts of record
   does not hold in the first pass and was corrected (MISTAKES 56). The lists of labeling
   passes that involved an agent now say seven (README, project audit, plan, results sheet).
+- After commit `a377802`: the correction of the 11 adapter rows applied and counted. Record: S 6,
+  N 11, T 7, Q 1, P 2, X 11, asserted 6; as typed S 14, N 13, T 7, Q 1, P 7, X 0, asserted 8.
+  The results sheet (8f) shows both next to Claude's pass. The higher agreement on P and X
+  after the correction is made by the correction and is not counted as confirmation.
 
 ## Who labeled what
 
@@ -407,7 +414,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Leak types, 71 audited leaks | LLM agent, reviewed by Adarsh (his statement, Dec 3); a second pass by Claude; Adarsh decided the 13 rows where the two passes differed |
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
 | Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | First pass: Adarsh, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by Claude was committed before it. The passes differ in 45 rows; those were decided by Adarsh with both passes in view and checked with an LLM agent (his statement, Dec 5). 44 of the 45 decisions took Claude's label, so the labels of record equal Claude's pass in 99 of 100 rows |
-| What the own adapter carries over, 30 replies (CHANGES 21) | Typed by Adarsh and checked with an LLM agent (his statement, Dec 5; downloaded 17:07). A second pass by Claude was committed before the download. No row decided; the passes have the same set of types in 7 of 30 rows |
+| What the own adapter carries over, 30 replies (CHANGES 21) | Typed by Adarsh and checked with an LLM agent (his statement, Dec 5; downloaded 17:07). A second pass by Claude was committed before the download. 11 rows typed against the guide were set to X by a rule defined first (Adarsh's decision); the typed sheet is kept. No row decided between the passes; same set of types in 18 of 30 rows after the correction, 7 as typed |
 | Second labeler | Not done |
 
 ## Versions to cite

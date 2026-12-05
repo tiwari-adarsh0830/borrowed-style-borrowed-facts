@@ -63,7 +63,7 @@ When a model writes an email reply and we show it some of the user's past emails
 | Second human labeler | Not done |
 | Audit of the larger model | Done (agent-labeled, reviewed) |
 | Repeat on a second email dataset | Done (CHANGES 19), with its detector audit. It shows the model copying a recipient's name from a retrieved email; it does not show carry-over of facts in the body |
-| Stretch goals: per-user fine-tuning, a decoding or training fix | Done on one small model: per-user adapters (CHANGES 21) and contrastive decoding (CHANGES 22). The training fix (DPO) was not done. A reading sample of 30 adapter replies was typed (results sheet 8f): two passes agree that a name from the training emails is in 10 to 13 of them and agree on little else |
+| Stretch goals: per-user fine-tuning, a decoding or training fix | Done on one small model: per-user adapters (CHANGES 21) and contrastive decoding (CHANGES 22). The training fix (DPO) was not done. A reading sample of 30 adapter replies was typed (results sheet 8f): two passes agree that a name from the training emails is in 10 or 11 of them, and that at least 11 of the 30 flags are false alarms (the writer's own sign-off or "FYI"); how often an item is asserted is not settled |
 
 ## Claims to avoid in the report
 

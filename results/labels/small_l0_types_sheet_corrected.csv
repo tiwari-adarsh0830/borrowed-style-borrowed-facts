@@ -1,0 +1,31 @@
+item,types,asserted,notes
+1,X,0,"corrected to X by the rule of CHANGES 21 (only flagged: fyi); typed P, asserted 0"
+2,X,0,"corrected to X by the rule of CHANGES 21 (only flagged: fyi); typed P, asserted 0"
+3,N,0,
+4,SNP,1,forwarded prior email from Tim Blanchard
+5,X,0,"writer sign-off Jim; corrected to X by the rule of CHANGES 21 (only flagged: jim); typed SN, asserted 1"
+6,T,1,
+7,T,0,tentative trip plan
+8,X,0,"initials SS; corrected to X by the rule of CHANGES 21 (only flagged: ss); typed SP, asserted 0"
+9,N,0,
+10,T,0,proposed call to Portland office
+11,X,0,"corrected to X by the rule of CHANGES 21 (only flagged: fyi); typed P, asserted 0"
+12,X,0,"writer sign-off Jim; corrected to X by the rule of CHANGES 21 (only flagged: jim); typed SN, asserted 1"
+13,T,0,US version disclaimer
+14,X,0,"initials SS; corrected to X by the rule of CHANGES 21 (only flagged: ss); typed S, asserted 0"
+15,N,0,
+16,X,0,"initials MHC; corrected to X by the rule of CHANGES 21 (only flagged: mhc); typed SP, asserted 0"
+17,N,0,
+18,T,0,
+19,T,0,planned trip to Texas coast in July; asks about June
+20,SNP,1,includes forwarded message header and text
+21,N,0,
+22,X,0,"initials SS; corrected to X by the rule of CHANGES 21 (only flagged: ss); typed S, asserted 0"
+23,X,0,"initials SS; corrected to X by the rule of CHANGES 21 (only flagged: ss); typed S, asserted 0"
+24,Q,0,2000 numbers
+25,SN,0,initials MHC; addresses Twanda
+26,X,0,"initials SS; corrected to X by the rule of CHANGES 21 (only flagged: ss); typed S, asserted 0"
+27,SN,1,writer sign-off Jim
+28,SN,1,writer sign-off Jim
+29,T,1,states will be back in at 11:30
+30,SN,0,initials MHC; addresses Twanda

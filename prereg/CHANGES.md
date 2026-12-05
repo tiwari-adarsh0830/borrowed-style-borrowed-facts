@@ -1857,6 +1857,34 @@ training set, no adapter, no output of the small model.
       corrected sheet present and reproduces the committed summary unchanged. The correction
       script has not been run on the project's files.
 
+  - CORRECTION, RESULT (2026-12-05; `python scripts/small_types_correct.py`, then
+    `python scripts/small_types_counts.py`, on the Mac after commit a377802, which holds the
+    definition; `results/labels/small_l0_types_sheet_corrected.csv`, `results/summaries/small_l0_types.json`).
+    - The rule selected exactly rows 1, 2, 5, 8, 11, 12, 14, 16, 22, 23, 26, as named, and set
+      them to X with asserted 0. The typed sheet is unchanged (same checksum as when received).
+      Each corrected row keeps its typed answer in the notes.
+    - Record after the correction, 30 rows: S 6, N 11, T 7, Q 1, P 2; S only 0; X 11; asserted 6;
+      asserted and not S only 6. Sets of types: X 11, T 7, N 5, SN 4, SNP 2, Q 1. As typed, for
+      comparison: S 14, N 13, T 7, Q 1, P 7; S only 4; X 0; asserted 8. Claude's pass: S 0, N 10,
+      T 3, Q 0, P 2; X 17; asserted 12.
+    - Agreement of the record with Claude's pass, share of rows with the same answer and kappa:
+      S 80.0% (0.0), N 96.7% (0.927), T 86.7% (0.535), Q 96.7% (0.0), P 100% (1.0), X 80.0%
+      (0.614), asserted 73.3% (0.394). The same set of types in 60.0% of the rows (18 of 30);
+      17 rows still differ in type or in asserted (3, 4, 6, 7, 9, 10, 13, 15, 17, 19, 20, 21, 24,
+      25, 27, 28, 30). As typed the figures were those of the block above (same set in 7 of 30
+      rows, 28 rows differing), and they stay reported.
+    - How to read the agreement. The correction set 11 rows to the value Claude's pass has, so
+      the higher agreement on P and X is made by the correction and is not a second
+      confirmation. Confirmed by the second pass in both versions: N and T. By the rule on kappa
+      below 0.4, S, Q and asserted carry the caveat in the record; P and X pass the bar only
+      after the correction and are reported with that said.
+    - What the sample supports now. A name from the training emails that is not in the thread
+      is in 11 of 30 replies by the record and in 10 by Claude's pass (kappa 0.93). The
+      detector's flag is a false alarm in 11 of 30 by the record and in 17 by Claude's pass; the
+      six rows between them are the office city, "US", month names, a year and "Steve" ((e)
+      above), where the passes differ and nothing is decided. How often a carried-over item is
+      asserted is not settled (6 by the record, 12 by Claude's pass, kappa 0.39).
+
 ## 22. Added 2026-12-04: contrastive decoding against carry-over (fix F3, plan item 21; fixed before any output of it exists)
 
 Plan v2 lists as a stretch fix "contrastive decoding: penalize tokens whose probability rises

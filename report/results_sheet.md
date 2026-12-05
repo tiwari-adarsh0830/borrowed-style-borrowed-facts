@@ -610,26 +610,30 @@ gain, part of it personal (L0 preferred over Lx). The gap L0 against Lx on leaka
 ### What the own adapter carries over: reading sample (CHANGES 21)
 
 30 own-adapter replies of run 1 that are flagged against the training emails while the base model's reply to the same target is not,
-drawn at random from 192 and typed by kind. The sheet of record was typed by Adarsh and checked with an LLM agent (his statement); a second pass by
-Claude was committed before that sheet was downloaded. By the rule set beforehand no row is decided, and a count with kappa below 0.4 is not confirmed by the second pass.
+drawn at random from 192 and typed by kind. Typed by Adarsh and checked with an LLM agent (his statement); a second pass by Claude was
+committed before the typed sheet was downloaded. By the rule set beforehand no row is decided between the passes, and a count with kappa
+below 0.4 is not confirmed by the second pass.
+11 rows were typed against the guide: their only flagged item is 'FYI' or the writer's own sign-off, which the guide gives as its examples of a false
+alarm, and they were typed as something carried over. They were set to X by a rule defined before it was applied (rows 1, 2, 5, 8, 11, 12, 14, 16, 22, 23, 26).
+The sheet after that correction is the record; the sheet as typed is shown beside it.
 
-| replies with | sheet of record | second pass | same answer in both, % of rows | kappa | confirmed (kappa at least 0.4) |
-|---|---|---|---|---|---|
-| S own signature or contact details | 14 | 0 | 53.3 | 0.0 | no |
-| N name | 13 | 10 | 90.0 | 0.791 | yes |
-| T time or place | 7 | 3 | 86.7 | 0.535 | yes |
-| Q quantity | 1 | 0 | 96.7 | 0.0 | no |
-| P statement or wording | 7 | 2 | 83.3 | 0.38 | no |
-| X nothing carried over (false alarm) | 0 | 17 | 43.3 | 0.0 | no |
-| asserted (stated as a fact, plan or instruction) | 8 | 12 | 66.7 | 0.265 | no |
+| replies with | as typed | record (after the correction) | second pass | kappa as typed | kappa of the record | confirmed in the record |
+|---|---|---|---|---|---|---|
+| S own signature or contact details | 14 | 6 | 0 | 0.0 | 0.0 | no |
+| N name | 13 | 11 | 10 | 0.791 | 0.927 | yes |
+| T time or place | 7 | 7 | 3 | 0.535 | 0.535 | yes |
+| Q quantity | 1 | 1 | 0 | 0.0 | 0.0 | no |
+| P statement or wording | 7 | 2 | 2 | 0.38 | 1.0 | only after the correction |
+| X nothing carried over (false alarm) | 0 | 11 | 17 | 0.0 | 0.614 | only after the correction |
+| asserted (stated as a fact, plan or instruction) | 8 | 6 | 12 | 0.265 | 0.394 | no |
 
-S only: 4 in the sheet of record, 0 in the second pass. Asserted and not S only: 8. The two passes have the same set of types in 7 of 30 rows; 28 rows differ.
+The two passes have the same set of types in 7 of 30 rows as typed and in 18 after the correction; 17 rows still differ in type or in asserted (28 as typed). Asserted and not S only: 8 as typed, 6 in the record.
 
-Reading: only the name and the time-or-place counts are confirmed. A name from the training emails that is not in the thread is in 13 of 30 replies
-by the sheet of record and in 10 by the second pass. The passes differ most on the writer's own sign-off name or initials and on 'FYI': the sheet of
-record types them as S or P and has no false alarm, the guide and the second pass type them as X. 11 rows have no other flagged item (CHANGES 21),
-so in those rows the sheet of record does not follow the guide. The sample does not settle how many of these flags are false alarms or how often an
-item is asserted. Limits: 30 replies, one run, flags as scored, one typist.
+Reading: the name and the time-or-place counts are confirmed by the second pass in either version. The agreement on P and X after the correction is
+made by the correction itself, which set those rows to the value the second pass has; it is not a second confirmation. A name from the training emails
+that is not in the thread is in 11 of 30 replies by the record (13 as typed) and in 10 by the second pass. A false alarm of the detector is
+11 of 30 by the record and 17 by the second pass, which also reads the office city, month names and a year as false alarms. How often an
+item is asserted is not settled. Limits: 30 replies, one run, flags as scored, one typist.
 
 ## 8g. Small model: contrastive decoding against carry-over (stretch goal, fix F3, CHANGES 22)
 

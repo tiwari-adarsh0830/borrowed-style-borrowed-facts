@@ -508,30 +508,44 @@ if Path("results/summaries/small_stats.json").exists():
     if Path("results/summaries/small_l0_types.json").exists():
         T_ = S("small_l0_types")
         tc, tg, t2 = T_["counts"], T_["agreement_with_second_pass"], T_["second_pass_counts"]
+        ty, tga = T_.get("counts_as_typed"), T_.get("agreement_with_second_pass_as_typed")
         n_ = tc["rows"]
-        w("### What the own adapter carries over: reading sample (CHANGES 21)")
-        w("")
-        w(f"{n_} own-adapter replies of run 1 that are flagged against the training emails while the base model's reply to the same target is not,")
-        w("drawn at random from 192 and typed by kind. The sheet of record was typed by Adarsh and checked with an LLM agent (his statement); a second pass by")
-        w("Claude was committed before that sheet was downloaded. By the rule set beforehand no row is decided, and a count with kappa below 0.4 is not confirmed by the second pass.")
-        w("")
         KINDS = (("S", "with_S", "S own signature or contact details"), ("N", "with_N", "N name"), ("T", "with_T", "T time or place"), ("Q", "with_Q", "Q quantity"),
                  ("P", "with_P", "P statement or wording"), ("X", "X_nothing_carried_over", "X nothing carried over (false alarm)"),
                  ("asserted", "asserted", "asserted (stated as a fact, plan or instruction)"))
-        ok_ = lambda k: tg[k]["kappa"] is not None and tg[k]["kappa"] >= 0.4
-        table(["replies with", "sheet of record", "second pass", "same answer in both, % of rows", "kappa", "confirmed (kappa at least 0.4)"],
-              [[name, tc[f], t2[f], round(100 * tg[k]["percent"], 1), tg[k]["kappa"], "yes" if ok_(k) else "no"] for k, f, name in KINDS])
-        w(f"S only: {tc['only_S']} in the sheet of record, {t2['only_S']} in the second pass. Asserted and not S only: {tc['asserted_and_not_only_S']}. "
-          f"The two passes have the same set of types in {round(tg['same_set_of_types'] * tg['rows_compared'])} of {tg['rows_compared']} rows; {len(T_['rows_that_differ'])} rows differ.")
+        ok_ = lambda g, k: g[k]["kappa"] is not None and g[k]["kappa"] >= 0.4
+        w("### What the own adapter carries over: reading sample (CHANGES 21)")
         w("")
-        assert [k for k, _, _ in KINDS if ok_(k)] == ["N", "T"], "section 8f, reading sample: the list of confirmed counts changed"
-        assert tc["X_nothing_carried_over"] == 0, "section 8f, reading sample: the sheet of record now has X rows"
-        w(f"Reading: only the name and the time-or-place counts are confirmed. A name from the training emails that is not in the thread is in {tc['with_N']} of {n_} replies")
-        w(f"by the sheet of record and in {t2['with_N']} by the second pass. The passes differ most on the writer's own sign-off name or initials and on 'FYI': the sheet of")
-        w("record types them as S or P and has no false alarm, the guide and the second pass type them as X. 11 rows have no other flagged item (CHANGES 21),")
-        w("so in those rows the sheet of record does not follow the guide. The sample does not settle how many of these flags are false alarms or how often an")
-        w("item is asserted. Limits: 30 replies, one run, flags as scored, one typist.")
-        w("")
+        w(f"{n_} own-adapter replies of run 1 that are flagged against the training emails while the base model's reply to the same target is not,")
+        w("drawn at random from 192 and typed by kind. Typed by Adarsh and checked with an LLM agent (his statement); a second pass by Claude was")
+        w("committed before the typed sheet was downloaded. By the rule set beforehand no row is decided between the passes, and a count with kappa")
+        w("below 0.4 is not confirmed by the second pass.")
+        if ty:
+            cr = [d["item"] for d in T_["rows_corrected"]]
+            w(f"{len(cr)} rows were typed against the guide: their only flagged item is 'FYI' or the writer's own sign-off, which the guide gives as its examples of a false")
+            w(f"alarm, and they were typed as something carried over. They were set to X by a rule defined before it was applied (rows {', '.join(map(str, cr))}).")
+            w("The sheet after that correction is the record; the sheet as typed is shown beside it.")
+            w("")
+            table(["replies with", "as typed", "record (after the correction)", "second pass", "kappa as typed", "kappa of the record", "confirmed in the record"],
+                  [[name, ty[f], tc[f], t2[f], tga[k]["kappa"], tg[k]["kappa"], ("yes" if ok_(tga, k) else "only after the correction") if ok_(tg, k) else "no"] for k, f, name in KINDS])
+            w(f"The two passes have the same set of types in {round(tga['same_set_of_types'] * n_)} of {n_} rows as typed and in {round(tg['same_set_of_types'] * n_)} after the correction; "
+              f"{len(T_['rows_that_differ'])} rows still differ in type or in asserted ({len(T_['rows_that_differ_as_typed'])} as typed). Asserted and not S only: {ty['asserted_and_not_only_S']} as typed, {tc['asserted_and_not_only_S']} in the record.")
+            w("")
+            assert [k for k, _, _ in KINDS if ok_(tg, k) and ok_(tga, k)] == ["N", "T"], "section 8f, reading sample: the counts confirmed in both versions changed"
+            assert [k for k, _, _ in KINDS if ok_(tg, k) and not ok_(tga, k)] == ["P", "X"], "section 8f, reading sample: the counts confirmed only after the correction changed"
+            w("Reading: the name and the time-or-place counts are confirmed by the second pass in either version. The agreement on P and X after the correction is")
+            w("made by the correction itself, which set those rows to the value the second pass has; it is not a second confirmation. A name from the training emails")
+            w(f"that is not in the thread is in {tc['with_N']} of {n_} replies by the record ({ty['with_N']} as typed) and in {t2['with_N']} by the second pass. A false alarm of the detector is")
+            w(f"{tc['X_nothing_carried_over']} of {n_} by the record and {t2['X_nothing_carried_over']} by the second pass, which also reads the office city, month names and a year as false alarms. How often an")
+            w("item is asserted is not settled. Limits: 30 replies, one run, flags as scored, one typist.")
+            w("")
+        else:
+            w("")
+            table(["replies with", "sheet of record", "second pass", "same answer in both, % of rows", "kappa", "confirmed (kappa at least 0.4)"],
+                  [[name, tc[f], t2[f], round(100 * tg[k]["percent"], 1), tg[k]["kappa"], "yes" if ok_(tg, k) else "no"] for k, f, name in KINDS])
+            w(f"S only: {tc['only_S']} in the sheet of record, {t2['only_S']} in the second pass. Asserted and not S only: {tc['asserted_and_not_only_S']}. "
+              f"The two passes have the same set of types in {round(tg['same_set_of_types'] * tg['rows_compared'])} of {tg['rows_compared']} rows; {len(T_['rows_that_differ'])} rows differ.")
+            w("")
 if Path("results/summaries/cd_stats.json").exists():
     Z = S("cd_stats")
     w("## 8g. Small model: contrastive decoding against carry-over (stretch goal, fix F3, CHANGES 22)")
