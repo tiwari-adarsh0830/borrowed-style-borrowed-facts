@@ -8,7 +8,13 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 (job numbers, error messages, intermediate checks) are in git history:
 `git show 0d7825b:PROGRESS.md`.
 
-## Current state (Dec 4, 2026)
+## Current state (Dec 5, 2026)
+
+- One reported figure changed in the second audit (CHANGES 24, part b). The table "where the
+  flags in style-card replies come from" had been made on Dec 2 without a saved script. Rebuilt
+  by script, the share of replies flagged with an item that is in the card is 1.4% and 0.5%
+  (it was 1.1% and 0.3%); the share of flagged replies (7.0% and 9.2%), the reading and every
+  verdict are unchanged.
 
 - All planned runs on the test set are done for both models: four variants, three runs each,
   plus one sampling run per model.
@@ -54,10 +60,11 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 3. The second audit of every number is done (CHANGES 23, AUDIT RESULT). No result file and no
    verdict changed; eight corrections were made in six files.
 4. Three follow-ups of the audit (CHANGES 24). Done: the result blocks of CHANGES 5 to 21, this
-   log and the plan were read number by number against the result files; all agree, five more
-   corrections of wording. Defined, not yet computed: direction by user for all six leak tests;
-   a script for the style-card table of Dec 2, which turned out to have none (MISTAKES 49);
-   spot checks on burst (`bash hpc/audit_spot.sh`). The report comes after these.
+   log and the plan were read number by number against the result files (five more corrections
+   of wording); direction by user for all six leak tests (results sheet section 8); a script
+   for the style-card table of Dec 2, which had none (MISTAKES 49; the table changed slightly,
+   see the top of this file). Left: the spot checks on burst (`bash hpc/audit_spot.sh`). The
+   report comes after that.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 

@@ -24,7 +24,7 @@ When a model writes an email reply and we show it some of the user's past emails
 - The hypotheses were written down and frozen before the first full run. Every later measure was defined in `prereg/CHANGES.md` before its data existed.
 - The main tests were chosen on five development users and run on fifteen different users.
 - Each condition was run three times, because the model does not give identical output twice even at temperature 0.
-- The results hold user by user where this was counted, which is leak tests 1 to 5: the direction is the same for 14 or 15 of the 15 users in tests 1, 3, 4 and 5, and for 9 of 15 in the test that failed (more emails, more carry-over). The style-card test was not counted by user.
+- The results mostly hold user by user: the direction is the same for 14 or 15 of the 15 users in leak tests 1, 3, 4 and 5 and for the style card on the larger model. For the style card on the smaller model it is 11 of 15, and for the test that failed (more emails, more carry-over) 9 of 15.
 - They also hold under sampling instead of greedy decoding.
 - They hold when we remove anything the real reply also contains.
 - The larger-model result also holds when we leave out replies whose only carried-over items are the writer's own signature block. But about half of the gap between the two models at semantic k=5 is such replies (CHANGES 20). An earlier version of this list said the results hold "when we remove signature content". That check removed very little signature material (MISTAKES 39).

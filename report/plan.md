@@ -15,7 +15,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 3 | A second human labeler | Audit | Open. Blank sheet is ready: `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv` | S labels the 100 items; agreement reported | S |
 | 4 | Fix: masking | Greg, Plan v2 | Done, with the reading check (CHANGES 9; agent-labeled, reviewed by A) | Nothing | |
 | 5 | Fix: instruction | Plan v2 | Done | Nothing | |
-| 6 | Fix: style card (F2b) | Plan v2 core | Done: 3 runs x 2 models, test 6, card pass-through check (CHANGES 10) | Nothing | |
+| 6 | Fix: style card (F2b) | Plan v2 core | Done: 3 runs x 2 models, test 6, card pass-through check (CHANGES 10; its table was rebuilt by script on Dec 5, CHANGES 24) | Nothing | |
 | 7 | Fixes scored on leakage, style and genericness together | Plan v2 | Done (CHANGES 18, results sheet 1b): one table with leakage, judge, MAUVE, faithfulness, length and word overlap with the no-retrieval reply, for all four variants on both models | Nothing | |
 | 8 | Faithfulness with MiniCheck | Proposal | Done (CHANGES 12). As a carry-over measure it failed validation; faithfulness against the thread is reported | Nothing | |
 | 9 | Style: LLM judge checked on about 100 own ratings | Proposal | Done (CHANGES 13). Validated on 100 pairs rated by A, then run on the test set | Nothing | |

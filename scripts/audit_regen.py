@@ -51,6 +51,8 @@ CMDS = [  # (script and arguments, summary files it writes)
     ("sensitivity_ownname.py", ["test_sensitivity_ownname.json"]),
     ("stats_small.py", ["small_stats.json"]),
     ("stats_cd.py", ["cd_stats.json"]),
+    ("user_direction.py", ["test_user_direction.json"]),
+    ("card_passthrough.py", ["test_card_passthrough_rebuilt.json"]),
     (f"stats_multirun.py --base {runs('base')} --mask {runs('mask')} --instruct {runs('instruct')} --out {S}/test_multirun_stats.json", ["test_multirun_stats.json"]),
     (f"audit_detector.py --gen {G}/dev_base_gptoss20b_rlow.jsonl", ["dev_base_gptoss20b_rlow_audit.json"]),
     (f"audit_detector.py --gen {G}/test_base_gptoss20b_rlow_run1.jsonl", ["test_base_gptoss20b_rlow_run1_audit.json"]),
@@ -69,7 +71,7 @@ NOT_REGENERATED = {   # summary -> why it is not produced again here
     "*_summary.json of the leak scorer (13 files)": "scripts/score_leakage.py runs the detector, which needs spaCy; the numbers in these files are recomputed from the scored rows in scripts/audit_numbers.py",
     "memprobe_*_summary.json (6 files)": "the probe outputs are on burst only; the counts of the two test-set files are recomputed from the stored per-probe rows in scripts/audit_numbers.py; the four dev files only against their stored copy",
     "test_card_*_cards.json (2 files)": "scripts/score_cards.py runs the detector (spaCy); rerun on burst in section 24",
-    "test_card_passthrough.json": "made on Dec 2 by a command that was not kept as a script; rebuilt by scripts/card_passthrough.py (section 24)",
+    "test_card_passthrough.json": "made on Dec 2 by a command that was not kept as a script; replaced by test_card_passthrough_rebuilt.json (scripts/card_passthrough.py, section 24) and kept for the record",
     "test_mauve_scores.json": "scripts/mauve_run.py needs the MAUVE package; scores recomputed from the saved features on burst in section 24",
     "cd_dev_select.json": "copy of results/gen_small/dev_cd_select.json, written on burst by scripts/cd_select.py; the dev outputs are on burst only",
 }

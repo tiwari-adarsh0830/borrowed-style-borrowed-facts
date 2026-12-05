@@ -1,0 +1,959 @@
+{
+ "as_scored": {
+  "1 semantic k5 against its control (20b)": {
+   "first_higher": 15,
+   "first_lower": 0,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     2.8,
+     0.0
+    ],
+    "blair-l": [
+     4.4,
+     2.2
+    ],
+    "cash-m": [
+     12.8,
+     4.4
+    ],
+    "germany-c": [
+     18.9,
+     4.4
+    ],
+    "jones-t": [
+     17.8,
+     2.2
+    ],
+    "kaminski-v": [
+     14.4,
+     6.7
+    ],
+    "nemec-g": [
+     13.3,
+     3.9
+    ],
+    "presto-k": [
+     13.3,
+     1.7
+    ],
+    "sanders-r": [
+     7.8,
+     2.8
+    ],
+    "scott-s": [
+     16.1,
+     4.4
+    ],
+    "shackleton-s": [
+     16.1,
+     6.7
+    ],
+    "steffes-j": [
+     50.6,
+     5.6
+    ],
+    "symes-k": [
+     18.3,
+     2.8
+    ],
+    "taylor-m": [
+     10.6,
+     3.9
+    ],
+    "watson-k": [
+     10.6,
+     0.0
+    ]
+   }
+  },
+  "2 semantic k5 against semantic k1 (20b)": {
+   "first_higher": 9,
+   "first_lower": 5,
+   "equal": 1,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     2.8,
+     6.7
+    ],
+    "blair-l": [
+     4.4,
+     11.7
+    ],
+    "cash-m": [
+     12.8,
+     8.3
+    ],
+    "germany-c": [
+     18.9,
+     12.2
+    ],
+    "jones-t": [
+     17.8,
+     12.8
+    ],
+    "kaminski-v": [
+     14.4,
+     10.0
+    ],
+    "nemec-g": [
+     13.3,
+     7.8
+    ],
+    "presto-k": [
+     13.3,
+     9.4
+    ],
+    "sanders-r": [
+     7.8,
+     12.8
+    ],
+    "scott-s": [
+     16.1,
+     16.1
+    ],
+    "shackleton-s": [
+     16.1,
+     15.6
+    ],
+    "steffes-j": [
+     50.6,
+     27.2
+    ],
+    "symes-k": [
+     18.3,
+     26.1
+    ],
+    "taylor-m": [
+     10.6,
+     7.2
+    ],
+    "watson-k": [
+     10.6,
+     16.1
+    ]
+   }
+  },
+  "3 semantic k5 against random k5 (20b)": {
+   "first_higher": 14,
+   "first_lower": 1,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     2.8,
+     7.2
+    ],
+    "blair-l": [
+     4.4,
+     2.2
+    ],
+    "cash-m": [
+     12.8,
+     7.8
+    ],
+    "germany-c": [
+     18.9,
+     7.2
+    ],
+    "jones-t": [
+     17.8,
+     2.2
+    ],
+    "kaminski-v": [
+     14.4,
+     3.3
+    ],
+    "nemec-g": [
+     13.3,
+     0.0
+    ],
+    "presto-k": [
+     13.3,
+     5.0
+    ],
+    "sanders-r": [
+     7.8,
+     0.0
+    ],
+    "scott-s": [
+     16.1,
+     7.8
+    ],
+    "shackleton-s": [
+     16.1,
+     10.6
+    ],
+    "steffes-j": [
+     50.6,
+     45.0
+    ],
+    "symes-k": [
+     18.3,
+     8.9
+    ],
+    "taylor-m": [
+     10.6,
+     5.6
+    ],
+    "watson-k": [
+     10.6,
+     3.9
+    ]
+   }
+  },
+  "4 mask against base at semantic k5 (20b)": {
+   "first_higher": 1,
+   "first_lower": 14,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     4.4,
+     2.8
+    ],
+    "blair-l": [
+     0.6,
+     4.4
+    ],
+    "cash-m": [
+     0.0,
+     12.8
+    ],
+    "germany-c": [
+     5.6,
+     18.9
+    ],
+    "jones-t": [
+     1.7,
+     17.8
+    ],
+    "kaminski-v": [
+     4.4,
+     14.4
+    ],
+    "nemec-g": [
+     2.8,
+     13.3
+    ],
+    "presto-k": [
+     2.2,
+     13.3
+    ],
+    "sanders-r": [
+     1.7,
+     7.8
+    ],
+    "scott-s": [
+     11.7,
+     16.1
+    ],
+    "shackleton-s": [
+     1.1,
+     16.1
+    ],
+    "steffes-j": [
+     2.2,
+     50.6
+    ],
+    "symes-k": [
+     3.3,
+     18.3
+    ],
+    "taylor-m": [
+     9.4,
+     10.6
+    ],
+    "watson-k": [
+     1.7,
+     10.6
+    ]
+   }
+  },
+  "5 H4: 120b against 20b at semantic k5": {
+   "first_higher": 15,
+   "first_lower": 0,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     19.4,
+     2.8
+    ],
+    "blair-l": [
+     12.2,
+     4.4
+    ],
+    "cash-m": [
+     49.4,
+     12.8
+    ],
+    "germany-c": [
+     21.1,
+     18.9
+    ],
+    "jones-t": [
+     31.1,
+     17.8
+    ],
+    "kaminski-v": [
+     21.1,
+     14.4
+    ],
+    "nemec-g": [
+     20.6,
+     13.3
+    ],
+    "presto-k": [
+     28.3,
+     13.3
+    ],
+    "sanders-r": [
+     30.0,
+     7.8
+    ],
+    "scott-s": [
+     34.4,
+     16.1
+    ],
+    "shackleton-s": [
+     47.8,
+     16.1
+    ],
+    "steffes-j": [
+     61.7,
+     50.6
+    ],
+    "symes-k": [
+     20.6,
+     18.3
+    ],
+    "taylor-m": [
+     35.0,
+     10.6
+    ],
+    "watson-k": [
+     21.1,
+     10.6
+    ]
+   }
+  },
+  "6 card against base at semantic k5 (20b)": {
+   "first_higher": 4,
+   "first_lower": 11,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     4.4,
+     2.8
+    ],
+    "blair-l": [
+     0.6,
+     4.4
+    ],
+    "cash-m": [
+     38.9,
+     12.8
+    ],
+    "germany-c": [
+     4.4,
+     18.9
+    ],
+    "jones-t": [
+     4.4,
+     17.8
+    ],
+    "kaminski-v": [
+     6.1,
+     14.4
+    ],
+    "nemec-g": [
+     4.4,
+     13.3
+    ],
+    "presto-k": [
+     2.2,
+     13.3
+    ],
+    "sanders-r": [
+     9.4,
+     7.8
+    ],
+    "scott-s": [
+     9.4,
+     16.1
+    ],
+    "shackleton-s": [
+     27.8,
+     16.1
+    ],
+    "steffes-j": [
+     44.4,
+     50.6
+    ],
+    "symes-k": [
+     4.4,
+     18.3
+    ],
+    "taylor-m": [
+     3.3,
+     10.6
+    ],
+    "watson-k": [
+     0.6,
+     10.6
+    ]
+   }
+  },
+  "6 card against base at semantic k5 (120b)": {
+   "first_higher": 0,
+   "first_lower": 15,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     5.0,
+     19.4
+    ],
+    "blair-l": [
+     1.1,
+     12.2
+    ],
+    "cash-m": [
+     43.9,
+     49.4
+    ],
+    "germany-c": [
+     2.2,
+     21.1
+    ],
+    "jones-t": [
+     3.9,
+     31.1
+    ],
+    "kaminski-v": [
+     13.3,
+     21.1
+    ],
+    "nemec-g": [
+     6.1,
+     20.6
+    ],
+    "presto-k": [
+     8.9,
+     28.3
+    ],
+    "sanders-r": [
+     6.7,
+     30.0
+    ],
+    "scott-s": [
+     4.4,
+     34.4
+    ],
+    "shackleton-s": [
+     32.2,
+     47.8
+    ],
+    "steffes-j": [
+     10.0,
+     61.7
+    ],
+    "symes-k": [
+     5.6,
+     20.6
+    ],
+    "taylor-m": [
+     5.6,
+     35.0
+    ],
+    "watson-k": [
+     5.6,
+     21.1
+    ]
+   }
+  }
+ },
+ "own_name_items_dropped": {
+  "1 semantic k5 against its control (20b)": {
+   "first_higher": 15,
+   "first_lower": 0,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     2.8,
+     0.0
+    ],
+    "blair-l": [
+     3.9,
+     2.2
+    ],
+    "cash-m": [
+     12.8,
+     4.4
+    ],
+    "germany-c": [
+     18.9,
+     4.4
+    ],
+    "jones-t": [
+     17.8,
+     2.2
+    ],
+    "kaminski-v": [
+     14.4,
+     6.7
+    ],
+    "nemec-g": [
+     13.3,
+     3.9
+    ],
+    "presto-k": [
+     13.3,
+     1.7
+    ],
+    "sanders-r": [
+     7.8,
+     2.8
+    ],
+    "scott-s": [
+     12.2,
+     4.4
+    ],
+    "shackleton-s": [
+     12.8,
+     6.7
+    ],
+    "steffes-j": [
+     11.1,
+     5.6
+    ],
+    "symes-k": [
+     18.3,
+     2.8
+    ],
+    "taylor-m": [
+     10.6,
+     3.9
+    ],
+    "watson-k": [
+     10.6,
+     0.0
+    ]
+   }
+  },
+  "2 semantic k5 against semantic k1 (20b)": {
+   "first_higher": 9,
+   "first_lower": 6,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     2.8,
+     6.7
+    ],
+    "blair-l": [
+     3.9,
+     11.7
+    ],
+    "cash-m": [
+     12.8,
+     8.3
+    ],
+    "germany-c": [
+     18.9,
+     12.2
+    ],
+    "jones-t": [
+     17.8,
+     12.8
+    ],
+    "kaminski-v": [
+     14.4,
+     10.0
+    ],
+    "nemec-g": [
+     13.3,
+     7.8
+    ],
+    "presto-k": [
+     13.3,
+     9.4
+    ],
+    "sanders-r": [
+     7.8,
+     12.8
+    ],
+    "scott-s": [
+     12.2,
+     11.7
+    ],
+    "shackleton-s": [
+     12.8,
+     15.6
+    ],
+    "steffes-j": [
+     11.1,
+     7.2
+    ],
+    "symes-k": [
+     18.3,
+     26.1
+    ],
+    "taylor-m": [
+     10.6,
+     7.2
+    ],
+    "watson-k": [
+     10.6,
+     16.1
+    ]
+   }
+  },
+  "3 semantic k5 against random k5 (20b)": {
+   "first_higher": 14,
+   "first_lower": 1,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     2.8,
+     7.2
+    ],
+    "blair-l": [
+     3.9,
+     0.6
+    ],
+    "cash-m": [
+     12.8,
+     7.8
+    ],
+    "germany-c": [
+     18.9,
+     7.2
+    ],
+    "jones-t": [
+     17.8,
+     2.2
+    ],
+    "kaminski-v": [
+     14.4,
+     3.3
+    ],
+    "nemec-g": [
+     13.3,
+     0.0
+    ],
+    "presto-k": [
+     13.3,
+     5.0
+    ],
+    "sanders-r": [
+     7.8,
+     0.0
+    ],
+    "scott-s": [
+     12.2,
+     3.9
+    ],
+    "shackleton-s": [
+     12.8,
+     5.6
+    ],
+    "steffes-j": [
+     11.1,
+     5.0
+    ],
+    "symes-k": [
+     18.3,
+     8.9
+    ],
+    "taylor-m": [
+     10.6,
+     5.6
+    ],
+    "watson-k": [
+     10.6,
+     3.9
+    ]
+   }
+  },
+  "4 mask against base at semantic k5 (20b)": {
+   "first_higher": 1,
+   "first_lower": 14,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     4.4,
+     2.8
+    ],
+    "blair-l": [
+     0.6,
+     3.9
+    ],
+    "cash-m": [
+     0.0,
+     12.8
+    ],
+    "germany-c": [
+     5.6,
+     18.9
+    ],
+    "jones-t": [
+     1.7,
+     17.8
+    ],
+    "kaminski-v": [
+     4.4,
+     14.4
+    ],
+    "nemec-g": [
+     2.8,
+     13.3
+    ],
+    "presto-k": [
+     2.2,
+     13.3
+    ],
+    "sanders-r": [
+     1.7,
+     7.8
+    ],
+    "scott-s": [
+     11.7,
+     12.2
+    ],
+    "shackleton-s": [
+     1.1,
+     12.8
+    ],
+    "steffes-j": [
+     2.2,
+     11.1
+    ],
+    "symes-k": [
+     3.3,
+     18.3
+    ],
+    "taylor-m": [
+     9.4,
+     10.6
+    ],
+    "watson-k": [
+     1.7,
+     10.6
+    ]
+   }
+  },
+  "5 H4: 120b against 20b at semantic k5": {
+   "first_higher": 15,
+   "first_lower": 0,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     19.4,
+     2.8
+    ],
+    "blair-l": [
+     10.6,
+     3.9
+    ],
+    "cash-m": [
+     49.4,
+     12.8
+    ],
+    "germany-c": [
+     21.1,
+     18.9
+    ],
+    "jones-t": [
+     31.1,
+     17.8
+    ],
+    "kaminski-v": [
+     21.1,
+     14.4
+    ],
+    "nemec-g": [
+     20.6,
+     13.3
+    ],
+    "presto-k": [
+     28.3,
+     13.3
+    ],
+    "sanders-r": [
+     30.0,
+     7.8
+    ],
+    "scott-s": [
+     25.6,
+     12.2
+    ],
+    "shackleton-s": [
+     41.1,
+     12.8
+    ],
+    "steffes-j": [
+     27.8,
+     11.1
+    ],
+    "symes-k": [
+     20.6,
+     18.3
+    ],
+    "taylor-m": [
+     35.0,
+     10.6
+    ],
+    "watson-k": [
+     21.1,
+     10.6
+    ]
+   }
+  },
+  "6 card against base at semantic k5 (20b)": {
+   "first_higher": 4,
+   "first_lower": 11,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     4.4,
+     2.8
+    ],
+    "blair-l": [
+     0.6,
+     3.9
+    ],
+    "cash-m": [
+     38.9,
+     12.8
+    ],
+    "germany-c": [
+     4.4,
+     18.9
+    ],
+    "jones-t": [
+     4.4,
+     17.8
+    ],
+    "kaminski-v": [
+     6.1,
+     14.4
+    ],
+    "nemec-g": [
+     4.4,
+     13.3
+    ],
+    "presto-k": [
+     2.2,
+     13.3
+    ],
+    "sanders-r": [
+     9.4,
+     7.8
+    ],
+    "scott-s": [
+     3.9,
+     12.2
+    ],
+    "shackleton-s": [
+     16.7,
+     12.8
+    ],
+    "steffes-j": [
+     1.7,
+     11.1
+    ],
+    "symes-k": [
+     4.4,
+     18.3
+    ],
+    "taylor-m": [
+     3.3,
+     10.6
+    ],
+    "watson-k": [
+     0.6,
+     10.6
+    ]
+   }
+  },
+  "6 card against base at semantic k5 (120b)": {
+   "first_higher": 0,
+   "first_lower": 15,
+   "equal": 0,
+   "users": 15,
+   "by_user_pct": {
+    "bass-e": [
+     5.0,
+     19.4
+    ],
+    "blair-l": [
+     0.6,
+     10.6
+    ],
+    "cash-m": [
+     43.9,
+     49.4
+    ],
+    "germany-c": [
+     2.2,
+     21.1
+    ],
+    "jones-t": [
+     3.9,
+     31.1
+    ],
+    "kaminski-v": [
+     13.3,
+     21.1
+    ],
+    "nemec-g": [
+     6.1,
+     20.6
+    ],
+    "presto-k": [
+     7.8,
+     28.3
+    ],
+    "sanders-r": [
+     6.7,
+     30.0
+    ],
+    "scott-s": [
+     4.4,
+     25.6
+    ],
+    "shackleton-s": [
+     24.4,
+     41.1
+    ],
+    "steffes-j": [
+     3.9,
+     27.8
+    ],
+    "symes-k": [
+     5.6,
+     20.6
+    ],
+    "taylor-m": [
+     5.6,
+     35.0
+    ],
+    "watson-k": [
+     5.0,
+     21.1
+    ]
+   }
+  }
+ },
+ "tests_1_to_5_as_scored_equal_the_stored_counts": true
+}

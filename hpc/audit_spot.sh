@@ -8,7 +8,9 @@
 [ -d /scratch/$USER/nlp_fp/repo ] || { echo "this runs on burst only"; exit 1; }
 BASE=/scratch/$USER/nlp_fp
 cd $BASE/repo
-[ -z "$(git status --short)" ] || { echo "STOP: the repo on burst has uncommitted changes:"; git status --short; exit 1; }
+# tracked files must be unchanged; files that git does not know (old smoke outputs) are listed and left alone
+[ -z "$(git status --short --untracked-files=no)" ] || { echo "STOP: tracked files in the repo on burst are changed:"; git status --short --untracked-files=no; exit 1; }
+[ -z "$(git status --short)" ] || { echo "files in the repo that git does not track (left alone):"; git status --short; }
 source $BASE/miniforge3/etc/profile.d/conda.sh
 conda activate $BASE/envs/fp
 export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
@@ -75,6 +77,6 @@ for k in old:
     print(f'  {k:22s} committed mean {old[k]["mean"]:.4f}  rerun {new[k]["mean"]:.4f}  per seed same: {new[k]["per_seed"] == old[k]["per_seed"]}')
 print(("SAME     " if worst == 0 else "DIFFERS  ") + f"MAUVE means, largest difference {worst:.4f}")
 PY
-echo "== repo after the checks (must be clean)"
-git status --short
+echo "== tracked files changed by the checks (must be none)"
+git status --short --untracked-files=no
 echo "spot checks done $(date)"

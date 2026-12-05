@@ -12,7 +12,8 @@ S = lambda f: json.load(open(f"results/summaries/{f}.json"))
 fx, sens, h4 = S("test_fixes_stats"), S("test_sensitivity_ownname"), S("test_h4_base_stats")
 aud = {"dev (20b)": S("dev_base_gptoss20b_rlow_audit"), "test (20b)": S("test_base_gptoss20b_rlow_run1_audit"), "test (120b)": S("test_base_gptoss120b_rlow_run1_audit")}
 mk, brk_t, brk_d, ex = S("test_maskcheck"), S("test_base_leak_breakdown"), S("dev_base_leak_breakdown"), S("test_extra_checks")
-cp, cards = S("test_card_passthrough"), {m: S(f"test_card_{m}_rlow_run1_cards") for m in ("gptoss20b", "gptoss120b")}
+cp, cards = S("test_card_passthrough_rebuilt"), {m: S(f"test_card_{m}_rlow_run1_cards") for m in ("gptoss20b", "gptoss120b")}
+cp_dec2 = S("test_card_passthrough")   # first version of the table, made without a saved script; kept for the record (CHANGES 24)
 jv, js, jl, mv, form = S("style_judge_validation"), S("test_style_judge_stats"), S("test_style_judge_length_check"), S("test_mauve_scores"), S("test_style_stats")
 mcv, fa, smp = S("minicheck_validation"), S("test_faithfulness_stats"), S("test_sampling_stats")
 hb = json.load(open("results/human_baseline/test_summary_as_shown.json"))
@@ -143,6 +144,9 @@ table(["model", "replies flagged %", "flagged item is in the card", "flagged ite
         cards[m]["same_own_name_items_dropped_pct"], cards[m]["median_card_words"]] for m, name in MODELS])
 w("With the card the model never sees the emails when it writes the reply. A flagged item that is not in the card")
 w("comes from the model's own knowledge (Enron's Houston address) or is invented (phone numbers).")
+w("This table is built by `scripts/card_passthrough.py` (CHANGES 24). Its first version, of Dec 2, was made by a command that was not")
+w("kept; it gave " + " and ".join(f'{cp_dec2[m]["flagged_with_an_item_that_is_in_the_card_pct"]} in the card and {cp_dec2[m]["flagged_with_no_item_in_the_card_pct"]} not in the card for {name}' for m, name in MODELS)
+  + ". The share of flagged replies is the same in both versions; how an item was matched to the card on Dec 2 is not recorded.")
 c_ = ex["contamination"]
 w("First look at memorization: share of the no-retrieval reply's 4-word sequences (not in the thread) found in the user's real reply: " +
   ", ".join(f'{name} {c_[m]["mean_share_4grams_in_own_real_reply_pct"]}% (another real reply: {c_[m]["mean_share_4grams_in_another_real_reply_pct"]}%)' for m, name in MODELS) + ".")
@@ -240,6 +244,12 @@ w("")
 w("Caution on the line 'without signature-like items': that rule (an item in 10% or more of the user's emails) removes")
 w("little signature material. Use section 8d for signature blocks (MISTAKES 39).")
 w("")
+if Path("results/summaries/test_user_direction.json").exists():
+    ud = S("test_user_direction")
+    w("Direction by user for all six leak tests (CHANGES 24; descriptive, no test). Users for whom the first condition is higher / lower / equal, of 15:")
+    w("")
+    table(["test", "as scored", "own-name items dropped"],
+          [[n, *(f'{ud[k][n]["first_higher"]} / {ud[k][n]["first_lower"]} / {ud[k][n]["equal"]}' for k in ("as_scored", "own_name_items_dropped"))] for n in ud["as_scored"]])
 w("## 8b. Quoted messages left inside stored emails, post hoc (CHANGES 16, MISTAKES 38)")
 w("")
 Q = S("test_quoted_checks")

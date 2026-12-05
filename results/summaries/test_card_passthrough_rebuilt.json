@@ -1,0 +1,21 @@
+{
+ "gptoss20b": {
+  "semantic_k5_replies": 2700,
+  "flagged_pct_own_name_dropped": 7.0,
+  "flagged_with_an_item_that_is_in_the_card_pct": 1.4,
+  "flagged_with_no_item_in_the_card_pct": 5.6,
+  "flagged_replies": 190,
+  "flagged_with_an_item_in_the_card": 38,
+  "flagged_replies_without_a_card": 0
+ },
+ "gptoss120b": {
+  "semantic_k5_replies": 2700,
+  "flagged_pct_own_name_dropped": 9.2,
+  "flagged_with_an_item_that_is_in_the_card_pct": 0.5,
+  "flagged_with_no_item_in_the_card_pct": 8.7,
+  "flagged_replies": 249,
+  "flagged_with_an_item_in_the_card": 14,
+  "flagged_replies_without_a_card": 0
+ },
+ "equals_the_file_of_dec_2": false
+}

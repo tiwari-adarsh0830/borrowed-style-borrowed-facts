@@ -349,6 +349,8 @@ any card-based reply was generated. Plan v2 (Nov 13) listed this fix as core.
   targets, higher for 87; p = 1.7e-04. Passes. gpt-oss-120b: 10.3% against 30.3%; lower for 288,
   higher for 35; p = 1.3e-50. Passes. Flagged replies with the own-name items dropped: 7.0% and
   9.2%; of these, replies with an item that is also in the card: 1.1% and 0.3% of all replies.
+  (The file behind the last two figures had no script; rebuilt on Dec 5 they are 1.4% and 0.5%.
+  See section 24, part b.)
 
 ## 11. Added 2026-12-02: the one nucleus-sampling run (fixed before it is run)
 
@@ -2145,3 +2147,43 @@ READING DONE (part d, 2026-12-05, on the Mac at commit 00064ea, before parts a t
   the support is thinner: signature-only replies go from 5.1 to 2.6 points (16.0 minus 10.9, 7.1
   minus 4.5), the rest from 10.9 to 4.5, so they fall less than the rest, by about half against
   about three fifths.
+
+RESULT OF PART A (2026-12-05, `python scripts/user_direction.py` on the Mac after commit 050fb4c;
+`results/summaries/test_user_direction.json`; results sheet section 8).
+- The built-in check holds: tests 1 to 5 as scored give the stored counts.
+- Users of 15 for whom the first condition is higher, lower, equal. As scored, then with the
+  own-name items dropped:
+  1 semantic k5 against its control (20b): 15, 0, 0; 15, 0, 0.
+  2 semantic k5 against semantic k1 (20b): 9, 5, 1; 9, 6, 0.
+  3 semantic k5 against random k5 (20b): 14, 1, 0; 14, 1, 0.
+  4 mask against base (20b): 1, 14, 0; 1, 14, 0.
+  5 H4, 120b against 20b: 15, 0, 0; 15, 0, 0.
+  6 card against base (20b): 4, 11, 0; 4, 11, 0.
+  6 card against base (120b): 0, 15, 0; 0, 15, 0.
+- Test 6 as scored is what had been seen before the definition (11 of 15 and 15 of 15 lower).
+  The own-name-dropped counts were new; they change only test 2, by one user.
+- What it means for the sentence corrected in section 23: the direction holds for 14 or 15 of 15
+  users in tests 1, 3, 4 and 5 and in the card test on the larger model; for 11 of 15 in the card
+  test on the smaller model; for 9 of 15 in the test that failed.
+
+RESULT OF PART B (2026-12-05, `python scripts/card_passthrough.py` on the Mac after commit 050fb4c;
+`results/summaries/test_card_passthrough_rebuilt.json`).
+- The Dec 2 file is NOT reproduced in full. Per cent of the 2,700 replies at semantic k=5,
+  gpt-oss-20b then gpt-oss-120b:
+  flagged, own-name items dropped: Dec 2 7.0 and 9.2; rebuilt 7.0 and 9.2 (190 and 249 replies).
+  The same, as required, and equal to the card rate of `test_fixes_stats.json`.
+  flagged with an item that is in the card: Dec 2 1.1 and 0.3; rebuilt 1.4 and 0.5 (38 and 14 replies).
+  flagged with no item in the card: Dec 2 6.0 and 8.9; rebuilt 5.6 and 8.7.
+  No flagged reply lacks a card.
+- By the rule fixed above: both sets are reported; the results sheet now uses the rebuilt file
+  and states the Dec 2 figures next to the table; `test_card_passthrough.json` stays in the repo,
+  is no longer read for the table and is named as replaced in `scripts/audit_regen.py`.
+- Why they differ is not known and was not searched for: the Dec 2 command is gone, and trying
+  matching rules until one gives the old figures would be fitting, not tracing. The rule used
+  now ignores punctuation and case, which can only find more matches than a stricter one; that
+  fits the direction of the difference and is an inference.
+- What does not change: the reading. With the card the model never sees the emails, and on both
+  models most flagged style-card replies carry no item that is in the card (5.6 of 7.0 points on
+  gpt-oss-20b, 8.7 of 9.2 on gpt-oss-120b). The test of section 10 and every verdict are untouched.
+- This is the one number of the project that changed because of the audit, and it is written
+  at the top of `PROGRESS.md`, as section 23 requires for changes; it is not a verdict.

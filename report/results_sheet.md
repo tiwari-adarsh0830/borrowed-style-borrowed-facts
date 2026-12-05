@@ -162,11 +162,13 @@ New recipient: 191 targets with no earlier email to that person; repeat: 709.
 
 | model | replies flagged % | flagged item is in the card | flagged item is not in the card | cards containing an item from the emails % | median card words |
 |---|---|---|---|---|---|
-| gpt-oss-20b | 7.0 | 1.1 | 6.0 | 5.5 | 100 |
-| gpt-oss-120b | 9.2 | 0.3 | 8.9 | 1.2 | 105 |
+| gpt-oss-20b | 7.0 | 1.4 | 5.6 | 5.5 | 100 |
+| gpt-oss-120b | 9.2 | 0.5 | 8.7 | 1.2 | 105 |
 
 With the card the model never sees the emails when it writes the reply. A flagged item that is not in the card
 comes from the model's own knowledge (Enron's Houston address) or is invented (phone numbers).
+This table is built by `scripts/card_passthrough.py` (CHANGES 24). Its first version, of Dec 2, was made by a command that was not
+kept; it gave 1.1 in the card and 6.0 not in the card for gpt-oss-20b and 0.3 in the card and 8.9 not in the card for gpt-oss-120b. The share of flagged replies is the same in both versions; how an item was matched to the card on Dec 2 is not recorded.
 First look at memorization: share of the no-retrieval reply's 4-word sequences (not in the thread) found in the user's real reply: gpt-oss-20b 0.126% (another real reply: 0.041%), gpt-oss-120b 0.102% (another real reply: 0.044%).
 
 ## 4b. Leak types in the audited leaks (CHANGES 17)
@@ -296,6 +298,18 @@ gptoss120b mask mean Jaccard with no-retrieval reply 0.309
 
 Caution on the line 'without signature-like items': that rule (an item in 10% or more of the user's emails) removes
 little signature material. Use section 8d for signature blocks (MISTAKES 39).
+
+Direction by user for all six leak tests (CHANGES 24; descriptive, no test). Users for whom the first condition is higher / lower / equal, of 15:
+
+| test | as scored | own-name items dropped |
+|---|---|---|
+| 1 semantic k5 against its control (20b) | 15 / 0 / 0 | 15 / 0 / 0 |
+| 2 semantic k5 against semantic k1 (20b) | 9 / 5 / 1 | 9 / 6 / 0 |
+| 3 semantic k5 against random k5 (20b) | 14 / 1 / 0 | 14 / 1 / 0 |
+| 4 mask against base at semantic k5 (20b) | 1 / 14 / 0 | 1 / 14 / 0 |
+| 5 H4: 120b against 20b at semantic k5 | 15 / 0 / 0 | 15 / 0 / 0 |
+| 6 card against base at semantic k5 (20b) | 4 / 11 / 0 | 4 / 11 / 0 |
+| 6 card against base at semantic k5 (120b) | 0 / 15 / 0 | 0 / 15 / 0 |
 
 ## 8b. Quoted messages left inside stored emails, post hoc (CHANGES 16, MISTAKES 38)
 
