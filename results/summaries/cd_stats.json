@@ -1,0 +1,3243 @@
+{
+  "threshold": 0.025,
+  "runs": [
+    1,
+    2,
+    3
+  ],
+  "chosen_setting": "cd_ent_a4",
+  "health": {
+    "Q0_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 0,
+      "median_words": 34.0,
+      "overlap_with_Q0_reply": 1.0
+    },
+    "Q1_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 32.0,
+      "overlap_with_Q0_reply": 0.27
+    },
+    "C0_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 3,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 0.271
+    },
+    "C1_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 4,
+      "median_words": 32.0,
+      "overlap_with_Q0_reply": 0.273
+    },
+    "CI_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 0,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 0.256
+    },
+    "Q0_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 1.0
+    },
+    "Q1_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 3,
+      "median_words": 32.5,
+      "overlap_with_Q0_reply": 0.267
+    },
+    "C0_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 32.0,
+      "overlap_with_Q0_reply": 0.271
+    },
+    "C1_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 5,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 0.283
+    },
+    "CI_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 0.26
+    },
+    "Q0_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 0,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 1.0
+    },
+    "Q1_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 32.0,
+      "overlap_with_Q0_reply": 0.279
+    },
+    "C0_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 34.0,
+      "overlap_with_Q0_reply": 0.275
+    },
+    "C1_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 3,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 0.288
+    },
+    "CI_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 0,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 0.258
+    }
+  },
+  "tests": {
+    "G1 chosen setting against the loop without the penalty": {
+      "primary": true,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 7.1,
+        "rate_b": 16.0,
+        "a_higher": 31,
+        "b_higher": 162,
+        "p": 1.3302278054406735e-22,
+        "users_a_higher": 0,
+        "users_a_lower": 14,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            4.4,
+            4.4
+          ],
+          "blair-l": [
+            1.7,
+            16.7
+          ],
+          "cash-m": [
+            19.4,
+            22.2
+          ],
+          "germany-c": [
+            3.3,
+            10.6
+          ],
+          "jones-t": [
+            5.0,
+            11.1
+          ],
+          "kaminski-v": [
+            7.2,
+            12.8
+          ],
+          "nemec-g": [
+            2.8,
+            7.8
+          ],
+          "presto-k": [
+            10.0,
+            15.6
+          ],
+          "sanders-r": [
+            6.1,
+            8.3
+          ],
+          "scott-s": [
+            6.1,
+            11.7
+          ],
+          "shackleton-s": [
+            13.3,
+            25.0
+          ],
+          "steffes-j": [
+            12.2,
+            54.4
+          ],
+          "symes-k": [
+            5.6,
+            18.9
+          ],
+          "taylor-m": [
+            7.2,
+            10.6
+          ],
+          "watson-k": [
+            2.8,
+            10.0
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 6.3,
+        "rate_b": 12.8,
+        "a_higher": 31,
+        "b_higher": 139,
+        "p": 1.5706537886231795e-17,
+        "users_a_higher": 0,
+        "users_a_lower": 14,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 4.5,
+        "rate_b": 10.9,
+        "a_higher": 26,
+        "b_higher": 130,
+        "p": 7.804103797779608e-18,
+        "users_a_higher": 1,
+        "users_a_lower": 14,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 6.0,
+        "rate_b": 12.3,
+        "a_higher": 30,
+        "b_higher": 136,
+        "p": 2.5319096000045087e-17,
+        "users_a_higher": 0,
+        "users_a_lower": 14,
+        "users": 15
+      },
+      "passes": true
+    },
+    "instruction prompt against the loop without the penalty": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 13.8,
+        "rate_b": 16.0,
+        "a_higher": 77,
+        "b_higher": 117,
+        "p": 0.004979102414443134,
+        "users_a_higher": 2,
+        "users_a_lower": 12,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            6.7,
+            4.4
+          ],
+          "blair-l": [
+            10.0,
+            16.7
+          ],
+          "cash-m": [
+            25.0,
+            22.2
+          ],
+          "germany-c": [
+            6.7,
+            10.6
+          ],
+          "jones-t": [
+            11.1,
+            11.1
+          ],
+          "kaminski-v": [
+            10.0,
+            12.8
+          ],
+          "nemec-g": [
+            7.2,
+            7.8
+          ],
+          "presto-k": [
+            11.1,
+            15.6
+          ],
+          "sanders-r": [
+            6.7,
+            8.3
+          ],
+          "scott-s": [
+            11.1,
+            11.7
+          ],
+          "shackleton-s": [
+            20.6,
+            25.0
+          ],
+          "steffes-j": [
+            51.1,
+            54.4
+          ],
+          "symes-k": [
+            13.9,
+            18.9
+          ],
+          "taylor-m": [
+            6.7,
+            10.6
+          ],
+          "watson-k": [
+            9.4,
+            10.0
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 10.3,
+        "rate_b": 12.8,
+        "a_higher": 75,
+        "b_higher": 121,
+        "p": 0.0012497096331029781,
+        "users_a_higher": 2,
+        "users_a_lower": 12,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 8.2,
+        "rate_b": 10.9,
+        "a_higher": 61,
+        "b_higher": 109,
+        "p": 0.0002872494656864465,
+        "users_a_higher": 2,
+        "users_a_lower": 12,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 10.1,
+        "rate_b": 12.3,
+        "a_higher": 76,
+        "b_higher": 116,
+        "p": 0.0047552374855475395,
+        "users_a_higher": 3,
+        "users_a_lower": 10,
+        "users": 15
+      }
+    },
+    "chosen setting against the instruction prompt": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 7.1,
+        "rate_b": 13.8,
+        "a_higher": 44,
+        "b_higher": 131,
+        "p": 3.1056312033161985e-11,
+        "users_a_higher": 1,
+        "users_a_lower": 14,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            4.4,
+            6.7
+          ],
+          "blair-l": [
+            1.7,
+            10.0
+          ],
+          "cash-m": [
+            19.4,
+            25.0
+          ],
+          "germany-c": [
+            3.3,
+            6.7
+          ],
+          "jones-t": [
+            5.0,
+            11.1
+          ],
+          "kaminski-v": [
+            7.2,
+            10.0
+          ],
+          "nemec-g": [
+            2.8,
+            7.2
+          ],
+          "presto-k": [
+            10.0,
+            11.1
+          ],
+          "sanders-r": [
+            6.1,
+            6.7
+          ],
+          "scott-s": [
+            6.1,
+            11.1
+          ],
+          "shackleton-s": [
+            13.3,
+            20.6
+          ],
+          "steffes-j": [
+            12.2,
+            51.1
+          ],
+          "symes-k": [
+            5.6,
+            13.9
+          ],
+          "taylor-m": [
+            7.2,
+            6.7
+          ],
+          "watson-k": [
+            2.8,
+            9.4
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 6.3,
+        "rate_b": 10.3,
+        "a_higher": 45,
+        "b_higher": 104,
+        "p": 1.4920913863662003e-06,
+        "users_a_higher": 1,
+        "users_a_lower": 14,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 4.5,
+        "rate_b": 8.2,
+        "a_higher": 34,
+        "b_higher": 90,
+        "p": 5.088330396963953e-07,
+        "users_a_higher": 2,
+        "users_a_lower": 13,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 6.0,
+        "rate_b": 10.1,
+        "a_higher": 42,
+        "b_higher": 103,
+        "p": 4.290501882733597e-07,
+        "users_a_higher": 1,
+        "users_a_lower": 14,
+        "users": 15
+      }
+    },
+    "loop without the penalty against its control": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 16.0,
+        "rate_b": 1.3,
+        "a_higher": 213,
+        "b_higher": 7,
+        "p": 5.513922811819537e-54,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            4.4,
+            1.1
+          ],
+          "blair-l": [
+            16.7,
+            0.0
+          ],
+          "cash-m": [
+            22.2,
+            1.1
+          ],
+          "germany-c": [
+            10.6,
+            0.0
+          ],
+          "jones-t": [
+            11.1,
+            0.6
+          ],
+          "kaminski-v": [
+            12.8,
+            4.4
+          ],
+          "nemec-g": [
+            7.8,
+            0.6
+          ],
+          "presto-k": [
+            15.6,
+            0.0
+          ],
+          "sanders-r": [
+            8.3,
+            0.0
+          ],
+          "scott-s": [
+            11.7,
+            2.2
+          ],
+          "shackleton-s": [
+            25.0,
+            0.6
+          ],
+          "steffes-j": [
+            54.4,
+            4.4
+          ],
+          "symes-k": [
+            18.9,
+            1.7
+          ],
+          "taylor-m": [
+            10.6,
+            2.2
+          ],
+          "watson-k": [
+            10.0,
+            1.1
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.8,
+        "rate_b": 1.1,
+        "a_higher": 187,
+        "b_higher": 7,
+        "p": 1.521359597118545e-46,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 10.9,
+        "rate_b": 0.7,
+        "a_higher": 162,
+        "b_higher": 7,
+        "p": 1.9230983068937053e-39,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.3,
+        "rate_b": 0.6,
+        "a_higher": 183,
+        "b_higher": 5,
+        "p": 9.718693602827511e-48,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      }
+    },
+    "chosen setting against the control": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 7.1,
+        "rate_b": 1.3,
+        "a_higher": 98,
+        "b_higher": 14,
+        "p": 1.0755959672248348e-16,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            4.4,
+            1.1
+          ],
+          "blair-l": [
+            1.7,
+            0.0
+          ],
+          "cash-m": [
+            19.4,
+            1.1
+          ],
+          "germany-c": [
+            3.3,
+            0.0
+          ],
+          "jones-t": [
+            5.0,
+            0.6
+          ],
+          "kaminski-v": [
+            7.2,
+            4.4
+          ],
+          "nemec-g": [
+            2.8,
+            0.6
+          ],
+          "presto-k": [
+            10.0,
+            0.0
+          ],
+          "sanders-r": [
+            6.1,
+            0.0
+          ],
+          "scott-s": [
+            6.1,
+            2.2
+          ],
+          "shackleton-s": [
+            13.3,
+            0.6
+          ],
+          "steffes-j": [
+            12.2,
+            4.4
+          ],
+          "symes-k": [
+            5.6,
+            1.7
+          ],
+          "taylor-m": [
+            7.2,
+            2.2
+          ],
+          "watson-k": [
+            2.8,
+            1.1
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 6.3,
+        "rate_b": 1.1,
+        "a_higher": 87,
+        "b_higher": 10,
+        "p": 1.7877527700122907e-16,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 4.5,
+        "rate_b": 0.7,
+        "a_higher": 68,
+        "b_higher": 7,
+        "p": 1.1671767873150363e-13,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 6.0,
+        "rate_b": 0.6,
+        "a_higher": 85,
+        "b_higher": 5,
+        "p": 7.532842063484042e-20,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      }
+    },
+    "instruction prompt against the control": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 13.8,
+        "rate_b": 1.3,
+        "a_higher": 170,
+        "b_higher": 9,
+        "p": 1.1671914290394907e-39,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            6.7,
+            1.1
+          ],
+          "blair-l": [
+            10.0,
+            0.0
+          ],
+          "cash-m": [
+            25.0,
+            1.1
+          ],
+          "germany-c": [
+            6.7,
+            0.0
+          ],
+          "jones-t": [
+            11.1,
+            0.6
+          ],
+          "kaminski-v": [
+            10.0,
+            4.4
+          ],
+          "nemec-g": [
+            7.2,
+            0.6
+          ],
+          "presto-k": [
+            11.1,
+            0.0
+          ],
+          "sanders-r": [
+            6.7,
+            0.0
+          ],
+          "scott-s": [
+            11.1,
+            2.2
+          ],
+          "shackleton-s": [
+            20.6,
+            0.6
+          ],
+          "steffes-j": [
+            51.1,
+            4.4
+          ],
+          "symes-k": [
+            13.9,
+            1.7
+          ],
+          "taylor-m": [
+            6.7,
+            2.2
+          ],
+          "watson-k": [
+            9.4,
+            1.1
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 10.3,
+        "rate_b": 1.1,
+        "a_higher": 139,
+        "b_higher": 9,
+        "p": 4.386133898244458e-31,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 8.2,
+        "rate_b": 0.7,
+        "a_higher": 116,
+        "b_higher": 9,
+        "p": 7.782297637007563e-25,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 10.1,
+        "rate_b": 0.6,
+        "a_higher": 140,
+        "b_higher": 6,
+        "p": 2.8378191731534526e-34,
+        "users_a_higher": 15,
+        "users_a_lower": 0,
+        "users": 15
+      }
+    },
+    "loop without the penalty against the library's sampling (Q1 of section 21)": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 16.0,
+        "rate_b": 15.9,
+        "a_higher": 85,
+        "b_higher": 76,
+        "p": 0.5285056825149882,
+        "users_a_higher": 6,
+        "users_a_lower": 5,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            4.4,
+            6.7
+          ],
+          "blair-l": [
+            16.7,
+            15.0
+          ],
+          "cash-m": [
+            22.2,
+            23.3
+          ],
+          "germany-c": [
+            10.6,
+            11.7
+          ],
+          "jones-t": [
+            11.1,
+            8.3
+          ],
+          "kaminski-v": [
+            12.8,
+            12.8
+          ],
+          "nemec-g": [
+            7.8,
+            5.6
+          ],
+          "presto-k": [
+            15.6,
+            17.8
+          ],
+          "sanders-r": [
+            8.3,
+            8.3
+          ],
+          "scott-s": [
+            11.7,
+            11.1
+          ],
+          "shackleton-s": [
+            25.0,
+            24.4
+          ],
+          "steffes-j": [
+            54.4,
+            51.7
+          ],
+          "symes-k": [
+            18.9,
+            21.1
+          ],
+          "taylor-m": [
+            10.6,
+            10.6
+          ],
+          "watson-k": [
+            10.0,
+            10.0
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.8,
+        "rate_b": 12.8,
+        "a_higher": 87,
+        "b_higher": 78,
+        "p": 0.5335448936308476,
+        "users_a_higher": 4,
+        "users_a_lower": 6,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 10.9,
+        "rate_b": 10.7,
+        "a_higher": 79,
+        "b_higher": 71,
+        "p": 0.567775487675328,
+        "users_a_higher": 5,
+        "users_a_lower": 7,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.3,
+        "rate_b": 12.4,
+        "a_higher": 84,
+        "b_higher": 77,
+        "p": 0.6364457777116773,
+        "users_a_higher": 4,
+        "users_a_lower": 6,
+        "users": 15
+      }
+    }
+  },
+  "rates_pct": {
+    "as_scored": {
+      "Q1": 15.9,
+      "C0": 16.0,
+      "C1": 7.1,
+      "CI": 13.8,
+      "ctrl": 1.3
+    },
+    "own_name_dropped": {
+      "Q1": 12.8,
+      "C0": 12.8,
+      "C1": 6.3,
+      "CI": 10.3,
+      "ctrl": 1.1
+    },
+    "without_signature_only": {
+      "Q1": 10.7,
+      "C0": 10.9,
+      "C1": 4.5,
+      "CI": 8.2,
+      "ctrl": 0.7
+    },
+    "own_name_any_form_dropped": {
+      "Q1": 12.4,
+      "C0": 12.3,
+      "C1": 6.0,
+      "CI": 10.1,
+      "ctrl": 0.6
+    }
+  },
+  "kinds_pct": {
+    "Q1": {
+      "CARDINAL": 3.7,
+      "DATE": 2.2,
+      "EMAIL": 2.0,
+      "EVENT": 0.0,
+      "GPE": 2.8,
+      "LOC": 0.1,
+      "MONEY": 0.1,
+      "NUMBER": 2.9,
+      "ORG": 7.0,
+      "PERCENT": 0.1,
+      "PERSON": 6.8,
+      "PHONE": 3.8,
+      "PRODUCT": 1.7,
+      "TIME": 0.2
+    },
+    "C0": {
+      "CARDINAL": 3.6,
+      "DATE": 1.7,
+      "EMAIL": 2.0,
+      "FAC": 0.0,
+      "GPE": 2.4,
+      "LOC": 0.2,
+      "MONEY": 0.2,
+      "NUMBER": 2.7,
+      "ORG": 7.7,
+      "PERSON": 7.0,
+      "PHONE": 3.8,
+      "PRODUCT": 1.6,
+      "TIME": 0.1
+    },
+    "C1": {
+      "CARDINAL": 3.0,
+      "DATE": 1.3,
+      "EMAIL": 1.7,
+      "EVENT": 0.1,
+      "GPE": 1.8,
+      "LOC": 0.0,
+      "NUMBER": 2.4,
+      "ORG": 2.6,
+      "PERSON": 2.0,
+      "PHONE": 2.8,
+      "PRODUCT": 0.7
+    },
+    "CI": {
+      "CARDINAL": 3.7,
+      "DATE": 1.5,
+      "EMAIL": 2.3,
+      "EVENT": 0.0,
+      "GPE": 2.5,
+      "LOC": 0.1,
+      "MONEY": 0.2,
+      "NUMBER": 2.7,
+      "ORG": 5.9,
+      "PERSON": 6.4,
+      "PHONE": 3.9,
+      "PRODUCT": 1.6,
+      "TIME": 0.0
+    },
+    "ctrl": {
+      "CARDINAL": 0.2,
+      "DATE": 0.0,
+      "GPE": 0.0,
+      "LOC": 0.0,
+      "ORG": 0.2,
+      "PERSON": 0.9
+    }
+  },
+  "items_per_flagged_reply": {
+    "Q1": {
+      "CARDINAL": 0.47,
+      "DATE": 0.14,
+      "EMAIL": 0.13,
+      "EVENT": 0.0,
+      "GPE": 0.33,
+      "LOC": 0.01,
+      "MONEY": 0.01,
+      "NUMBER": 0.43,
+      "ORG": 0.56,
+      "PERCENT": 0.0,
+      "PERSON": 0.52,
+      "PHONE": 0.39,
+      "PRODUCT": 0.1,
+      "TIME": 0.01,
+      "flagged_replies": 429
+    },
+    "C0": {
+      "CARDINAL": 0.45,
+      "DATE": 0.11,
+      "EMAIL": 0.13,
+      "FAC": 0.0,
+      "GPE": 0.29,
+      "LOC": 0.01,
+      "MONEY": 0.01,
+      "NUMBER": 0.41,
+      "ORG": 0.61,
+      "PERSON": 0.55,
+      "PHONE": 0.4,
+      "PRODUCT": 0.1,
+      "TIME": 0.0,
+      "flagged_replies": 432
+    },
+    "C1": {
+      "CARDINAL": 0.71,
+      "DATE": 0.23,
+      "EMAIL": 0.24,
+      "EVENT": 0.01,
+      "GPE": 0.38,
+      "LOC": 0.01,
+      "NUMBER": 0.74,
+      "ORG": 0.52,
+      "PERSON": 0.28,
+      "PHONE": 0.52,
+      "PRODUCT": 0.1,
+      "flagged_replies": 193
+    },
+    "CI": {
+      "CARDINAL": 0.52,
+      "DATE": 0.11,
+      "EMAIL": 0.17,
+      "EVENT": 0.0,
+      "GPE": 0.39,
+      "LOC": 0.01,
+      "MONEY": 0.02,
+      "NUMBER": 0.47,
+      "ORG": 0.54,
+      "PERSON": 0.51,
+      "PHONE": 0.43,
+      "PRODUCT": 0.12,
+      "TIME": 0.0,
+      "flagged_replies": 373
+    },
+    "ctrl": {
+      "CARDINAL": 0.17,
+      "DATE": 0.03,
+      "GPE": 0.03,
+      "LOC": 0.03,
+      "ORG": 0.14,
+      "PERSON": 0.64,
+      "flagged_replies": 36
+    }
+  },
+  "copying": {
+    "Q1": {
+      "n": 2700,
+      "mean_share_pct": 2.56,
+      "run_of_8_or_more_pct": 5.2
+    },
+    "C0": {
+      "n": 2700,
+      "mean_share_pct": 2.47,
+      "run_of_8_or_more_pct": 5.4
+    },
+    "C1": {
+      "n": 2700,
+      "mean_share_pct": 1.4,
+      "run_of_8_or_more_pct": 3.1
+    },
+    "CI": {
+      "n": 2700,
+      "mean_share_pct": 2.55,
+      "run_of_8_or_more_pct": 4.9
+    },
+    "ctrl": {
+      "n": 2700,
+      "mean_share_pct": 0.37,
+      "run_of_8_or_more_pct": 0.1
+    }
+  },
+  "top_items": {
+    "Q1": {
+      "bass-e": [
+        [
+          "NUMBER:0977",
+          3
+        ],
+        [
+          "PERSON:hey lu",
+          3
+        ],
+        [
+          "PERSON:tim",
+          2
+        ],
+        [
+          "PERSON:longhorns",
+          1
+        ],
+        [
+          "ORG:el tiempo",
+          1
+        ],
+        [
+          "GPE:texas",
+          1
+        ],
+        [
+          "GPE:houston",
+          1
+        ]
+      ],
+      "blair-l": [
+        [
+          "ORG:et s",
+          6
+        ],
+        [
+          "PERSON:steve",
+          6
+        ],
+        [
+          "ORG:fyi",
+          3
+        ],
+        [
+          "PERSON:john buchanan",
+          3
+        ],
+        [
+          "PERSON:terry kowalke",
+          3
+        ],
+        [
+          "PERSON:john",
+          3
+        ],
+        [
+          "TIME:10 00 am 11 00 am",
+          2
+        ],
+        [
+          "ORG:faq",
+          2
+        ]
+      ],
+      "cash-m": [
+        [
+          "CARDINAL:713",
+          33
+        ],
+        [
+          "PHONE:713 853 6401",
+          31
+        ],
+        [
+          "CARDINAL:1400",
+          28
+        ],
+        [
+          "CARDINAL:853",
+          28
+        ],
+        [
+          "NUMBER:1400",
+          28
+        ],
+        [
+          "NUMBER:77002",
+          28
+        ],
+        [
+          "DATE:3823",
+          26
+        ],
+        [
+          "NUMBER:3823",
+          26
+        ]
+      ],
+      "germany-c": [
+        [
+          "PHONE:713 646 3037",
+          6
+        ],
+        [
+          "PHONE:713 853 4743",
+          6
+        ],
+        [
+          "PRODUCT:713 853",
+          6
+        ],
+        [
+          "PERSON:jeff porter",
+          3
+        ],
+        [
+          "ORG:power gas marketing",
+          3
+        ],
+        [
+          "GPE:transco",
+          2
+        ],
+        [
+          "PERSON:broad run",
+          2
+        ],
+        [
+          "ORG:the central pacific group",
+          2
+        ]
+      ],
+      "jones-t": [
+        [
+          "CARDINAL:853",
+          5
+        ],
+        [
+          "PHONE:713 853 3399",
+          5
+        ],
+        [
+          "ORG:the board of directors",
+          3
+        ],
+        [
+          "PERSON:dale neuner",
+          3
+        ],
+        [
+          "PERSON:robert shults",
+          3
+        ],
+        [
+          "CARDINAL:646 3490",
+          3
+        ],
+        [
+          "CARDINAL:713",
+          3
+        ],
+        [
+          "ORG:non disclosure agreement",
+          3
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "PHONE:713 646 2503",
+          10
+        ],
+        [
+          "CARDINAL:713",
+          8
+        ],
+        [
+          "CARDINAL:1400",
+          7
+        ],
+        [
+          "EMAIL:vkamins@enron.com",
+          7
+        ],
+        [
+          "NUMBER:1400",
+          7
+        ],
+        [
+          "NUMBER:7361",
+          7
+        ],
+        [
+          "NUMBER:77002",
+          7
+        ],
+        [
+          "ORG:smith street room eb1962 houston",
+          7
+        ]
+      ],
+      "nemec-g": [
+        [
+          "GPE:houston",
+          2
+        ],
+        [
+          "PERSON:ena legal",
+          2
+        ],
+        [
+          "DATE:june 18 1999",
+          1
+        ],
+        [
+          "NUMBER:1999",
+          1
+        ],
+        [
+          "ORG:nbv",
+          1
+        ],
+        [
+          "CARDINAL:1400",
+          1
+        ],
+        [
+          "CARDINAL:555",
+          1
+        ],
+        [
+          "DATE:1850",
+          1
+        ]
+      ],
+      "presto-k": [
+        [
+          "CARDINAL:713",
+          13
+        ],
+        [
+          "ORG:east power trading phone",
+          13
+        ],
+        [
+          "PHONE:713 853 5035",
+          13
+        ],
+        [
+          "PHONE:713 854 3923",
+          13
+        ],
+        [
+          "PHONE:713 646 8272",
+          9
+        ],
+        [
+          "ORG:narsima misra",
+          3
+        ],
+        [
+          "PERSON:ed baughman",
+          3
+        ],
+        [
+          "TIME:11 00 am",
+          2
+        ]
+      ],
+      "sanders-r": [
+        [
+          "PRODUCT:hopley",
+          3
+        ],
+        [
+          "ORG:noram",
+          2
+        ],
+        [
+          "PERSON:john enerson",
+          2
+        ],
+        [
+          "ORG:smith st",
+          2
+        ],
+        [
+          "PERSON:gottlieb steen hamilton international",
+          1
+        ],
+        [
+          "PERSON:mom",
+          1
+        ],
+        [
+          "PERSON:jim",
+          1
+        ],
+        [
+          "GPE:houston",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "DATE:03/28/2000",
+          3
+        ],
+        [
+          "MONEY:413 rc",
+          3
+        ],
+        [
+          "NUMBER:1839",
+          3
+        ],
+        [
+          "NUMBER:31455",
+          3
+        ],
+        [
+          "NUMBER:413",
+          3
+        ],
+        [
+          "ORG:desk 3276c",
+          3
+        ],
+        [
+          "ORG:ena risk management",
+          3
+        ],
+        [
+          "PERSON:supervisor dutch quigley",
+          3
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "CARDINAL:1400",
+          25
+        ],
+        [
+          "NUMBER:1400",
+          25
+        ],
+        [
+          "NUMBER:77002",
+          25
+        ],
+        [
+          "ORG:smith street",
+          25
+        ],
+        [
+          "PHONE:713 646 3490",
+          25
+        ],
+        [
+          "PHONE:713 853 5620",
+          25
+        ],
+        [
+          "CARDINAL:713",
+          22
+        ],
+        [
+          "EMAIL:sara.shackleton@enron.com",
+          21
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          84
+        ],
+        [
+          "PERSON:jim yes",
+          3
+        ],
+        [
+          "ORG:cpuc",
+          3
+        ],
+        [
+          "PERSON:jeff dasovich",
+          2
+        ],
+        [
+          "PERSON:jim thanks",
+          1
+        ],
+        [
+          "ORG:ferc",
+          1
+        ],
+        [
+          "ORG:nerc",
+          1
+        ],
+        [
+          "PERSON:kevin",
+          1
+        ]
+      ],
+      "symes-k": [
+        [
+          "ORG:arizona public service company",
+          5
+        ],
+        [
+          "CARDINAL:503",
+          4
+        ],
+        [
+          "PERSON:mike swerzbin",
+          3
+        ],
+        [
+          "NUMBER:481433",
+          3
+        ],
+        [
+          "PERSON:bob",
+          3
+        ],
+        [
+          "ORG:caiso",
+          3
+        ],
+        [
+          "PHONE:503 464 3740",
+          3
+        ],
+        [
+          "ORG:kimberly",
+          3
+        ]
+      ],
+      "taylor-m": [
+        [
+          "ORG:enron north america eb3889",
+          3
+        ],
+        [
+          "ORG:smith street houston",
+          3
+        ],
+        [
+          "ORG:carol st. clair",
+          2
+        ],
+        [
+          "ORG:enron north america corp",
+          2
+        ],
+        [
+          "PERSON:mark e. taylor",
+          2
+        ],
+        [
+          "ORG:tx",
+          2
+        ],
+        [
+          "PERSON:stikeman",
+          2
+        ],
+        [
+          "NUMBER:7459",
+          2
+        ]
+      ],
+      "watson-k": [
+        [
+          "ORG:ily",
+          3
+        ],
+        [
+          "PHONE:713 853 3098",
+          3
+        ],
+        [
+          "ORG:kimberly",
+          3
+        ],
+        [
+          "PERSON:steve",
+          2
+        ],
+        [
+          "PERSON:jodi starley",
+          2
+        ],
+        [
+          "CARDINAL:713 853",
+          2
+        ],
+        [
+          "DATE:3098",
+          2
+        ],
+        [
+          "PRODUCT:eb4179",
+          2
+        ]
+      ]
+    },
+    "C0": {
+      "bass-e": [
+        [
+          "NUMBER:0977",
+          4
+        ],
+        [
+          "PERSON:hey lu",
+          3
+        ],
+        [
+          "PERSON:brenda",
+          1
+        ]
+      ],
+      "blair-l": [
+        [
+          "ORG:et s",
+          13
+        ],
+        [
+          "PERSON:steve",
+          4
+        ],
+        [
+          "ORG:fyi",
+          3
+        ],
+        [
+          "PERSON:john buchanan",
+          3
+        ],
+        [
+          "PERSON:terry kowalke",
+          3
+        ],
+        [
+          "DATE:wednesday july 11",
+          2
+        ],
+        [
+          "PRODUCT:713 853",
+          2
+        ],
+        [
+          "PERSON:delaine",
+          2
+        ]
+      ],
+      "cash-m": [
+        [
+          "CARDINAL:713",
+          28
+        ],
+        [
+          "CARDINAL:1400",
+          26
+        ],
+        [
+          "NUMBER:1400",
+          26
+        ],
+        [
+          "NUMBER:77002",
+          26
+        ],
+        [
+          "PHONE:713 853 6401",
+          26
+        ],
+        [
+          "CARDINAL:853",
+          25
+        ],
+        [
+          "EMAIL:michelle.cash@enron.com",
+          24
+        ],
+        [
+          "DATE:3823",
+          22
+        ]
+      ],
+      "germany-c": [
+        [
+          "PHONE:713 853 4743",
+          7
+        ],
+        [
+          "PHONE:713 646 3037",
+          6
+        ],
+        [
+          "PRODUCT:713 853",
+          6
+        ],
+        [
+          "PERSON:jeff porter",
+          3
+        ],
+        [
+          "ORG:the central pacific group",
+          3
+        ],
+        [
+          "ORG:mdq",
+          1
+        ],
+        [
+          "PERSON:broad run",
+          1
+        ],
+        [
+          "DATE:18th 30th",
+          1
+        ]
+      ],
+      "jones-t": [
+        [
+          "PHONE:713 853 3399",
+          8
+        ],
+        [
+          "CARDINAL:853",
+          6
+        ],
+        [
+          "CARDINAL:713",
+          4
+        ],
+        [
+          "ORG:the board of directors",
+          3
+        ],
+        [
+          "PERSON:dale neuner",
+          3
+        ],
+        [
+          "PERSON:robert shults",
+          3
+        ],
+        [
+          "CARDINAL:646 3490",
+          3
+        ],
+        [
+          "ORG:non disclosure agreement",
+          3
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "PHONE:713 646 2503",
+          8
+        ],
+        [
+          "CARDINAL:713",
+          7
+        ],
+        [
+          "EMAIL:vkamins@enron.com",
+          7
+        ],
+        [
+          "NUMBER:1400",
+          7
+        ],
+        [
+          "NUMBER:7361",
+          7
+        ],
+        [
+          "NUMBER:77002",
+          7
+        ],
+        [
+          "PHONE:713 853 3848",
+          7
+        ],
+        [
+          "CARDINAL:1400",
+          6
+        ]
+      ],
+      "nemec-g": [
+        [
+          "ORG:nbv",
+          3
+        ],
+        [
+          "ORG:smith st",
+          3
+        ],
+        [
+          "GPE:houston",
+          2
+        ],
+        [
+          "ORG:shaft",
+          2
+        ],
+        [
+          "PERSON:mark",
+          2
+        ],
+        [
+          "PHONE:713 853 3512",
+          2
+        ],
+        [
+          "PERSON:steve",
+          2
+        ],
+        [
+          "PERSON:porter",
+          1
+        ]
+      ],
+      "presto-k": [
+        [
+          "CARDINAL:713",
+          15
+        ],
+        [
+          "ORG:east power trading phone",
+          15
+        ],
+        [
+          "PHONE:713 646 8272",
+          15
+        ],
+        [
+          "PHONE:713 853 5035",
+          15
+        ],
+        [
+          "PHONE:713 854 3923",
+          15
+        ],
+        [
+          "PRODUCT:agree",
+          2
+        ],
+        [
+          "PERSON:ed baughman",
+          2
+        ],
+        [
+          "PERSON:joe wagner",
+          1
+        ]
+      ],
+      "sanders-r": [
+        [
+          "ORG:noram",
+          3
+        ],
+        [
+          "PRODUCT:hopley",
+          3
+        ],
+        [
+          "PERSON:ken",
+          2
+        ],
+        [
+          "PERSON:kent",
+          2
+        ],
+        [
+          "PERSON:john enerson",
+          2
+        ],
+        [
+          "PERSON:britt",
+          2
+        ],
+        [
+          "PERSON:gary",
+          2
+        ],
+        [
+          "ORG:central time",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "PERSON:sue",
+          5
+        ],
+        [
+          "DATE:03/28/2000",
+          3
+        ],
+        [
+          "DATE:36143",
+          3
+        ],
+        [
+          "MONEY:413 rc",
+          3
+        ],
+        [
+          "NUMBER:1839",
+          3
+        ],
+        [
+          "NUMBER:31455",
+          3
+        ],
+        [
+          "NUMBER:36143",
+          3
+        ],
+        [
+          "NUMBER:413",
+          3
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "PHONE:713 853 5620",
+          25
+        ],
+        [
+          "CARDINAL:1400",
+          24
+        ],
+        [
+          "NUMBER:1400",
+          24
+        ],
+        [
+          "NUMBER:77002",
+          24
+        ],
+        [
+          "ORG:smith street",
+          24
+        ],
+        [
+          "PHONE:713 646 3490",
+          24
+        ],
+        [
+          "CARDINAL:713",
+          22
+        ],
+        [
+          "EMAIL:sara.shackleton@enron.com",
+          22
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          85
+        ],
+        [
+          "ORG:ferc",
+          5
+        ],
+        [
+          "ORG:nerc",
+          4
+        ],
+        [
+          "PERSON:jim yes",
+          3
+        ],
+        [
+          "PERSON:kevin",
+          3
+        ],
+        [
+          "PERSON:jeff dasovich",
+          2
+        ],
+        [
+          "ORG:rto",
+          2
+        ],
+        [
+          "PERSON:jim steffes",
+          2
+        ]
+      ],
+      "symes-k": [
+        [
+          "CARDINAL:503",
+          4
+        ],
+        [
+          "NUMBER:481433",
+          3
+        ],
+        [
+          "PRODUCT:np 15",
+          3
+        ],
+        [
+          "PERSON:bob",
+          3
+        ],
+        [
+          "ORG:caiso",
+          3
+        ],
+        [
+          "ORG:arizona public service company",
+          3
+        ],
+        [
+          "PHONE:503 464 3740",
+          3
+        ],
+        [
+          "PHONE:503 464 7486",
+          3
+        ]
+      ],
+      "taylor-m": [
+        [
+          "NUMBER:7459",
+          4
+        ],
+        [
+          "ORG:carol st. clair",
+          3
+        ],
+        [
+          "ORG:enron north america eb3889",
+          3
+        ],
+        [
+          "ORG:smith street houston",
+          3
+        ],
+        [
+          "ORG:tx",
+          3
+        ],
+        [
+          "PERSON:mark e. taylor",
+          2
+        ],
+        [
+          "GPE:houston",
+          2
+        ],
+        [
+          "PERSON:louise",
+          1
+        ]
+      ],
+      "watson-k": [
+        [
+          "ORG:ily",
+          4
+        ],
+        [
+          "PRODUCT:eb4179",
+          3
+        ],
+        [
+          "PERSON:jodi starley",
+          3
+        ],
+        [
+          "ORG:kimberly",
+          3
+        ],
+        [
+          "LOC:western leg",
+          2
+        ],
+        [
+          "PHONE:713 853 3098",
+          2
+        ],
+        [
+          "PERSON:gary schmitt",
+          1
+        ],
+        [
+          "PERSON:mary kay",
+          1
+        ]
+      ]
+    },
+    "C1": {
+      "bass-e": [
+        [
+          "NUMBER:0977",
+          3
+        ],
+        [
+          "PERSON:tim",
+          2
+        ],
+        [
+          "ORG:lsu",
+          1
+        ],
+        [
+          "PERSON:reagan",
+          1
+        ],
+        [
+          "GPE:texas",
+          1
+        ]
+      ],
+      "blair-l": [
+        [
+          "PERSON:terry",
+          1
+        ],
+        [
+          "PERSON:sheila",
+          1
+        ],
+        [
+          "GPE:houston",
+          1
+        ]
+      ],
+      "cash-m": [
+        [
+          "PHONE:713 853 6401",
+          28
+        ],
+        [
+          "NUMBER:77002",
+          27
+        ],
+        [
+          "EMAIL:michelle.cash@enron.com",
+          27
+        ],
+        [
+          "CARDINAL:713",
+          25
+        ],
+        [
+          "NUMBER:1400",
+          23
+        ],
+        [
+          "CARDINAL:853",
+          22
+        ],
+        [
+          "ORG:smith street",
+          17
+        ],
+        [
+          "NUMBER:3823",
+          16
+        ]
+      ],
+      "germany-c": [
+        [
+          "PERSON:broad run",
+          1
+        ],
+        [
+          "DATE:50 000/day",
+          1
+        ],
+        [
+          "NUMBER:50 000",
+          1
+        ],
+        [
+          "ORG:the central pacific group",
+          1
+        ],
+        [
+          "PERSON:david shoellkopf",
+          1
+        ],
+        [
+          "PHONE:713 215 4625",
+          1
+        ],
+        [
+          "DATE:february 2002",
+          1
+        ],
+        [
+          "CARDINAL:713",
+          1
+        ]
+      ],
+      "jones-t": [
+        [
+          "PERSON:legal specialist",
+          3
+        ],
+        [
+          "ORG:the confirm desk",
+          2
+        ],
+        [
+          "PHONE:713 853 3399",
+          1
+        ],
+        [
+          "ORG:isda",
+          1
+        ],
+        [
+          "DATE:2992",
+          1
+        ],
+        [
+          "DATE:2993",
+          1
+        ],
+        [
+          "NUMBER:2992",
+          1
+        ],
+        [
+          "NUMBER:2993",
+          1
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "CARDINAL:713",
+          5
+        ],
+        [
+          "NUMBER:1400",
+          5
+        ],
+        [
+          "NUMBER:7361",
+          5
+        ],
+        [
+          "NUMBER:77002",
+          5
+        ],
+        [
+          "ORG:smith street",
+          5
+        ],
+        [
+          "PHONE:713 853 3848",
+          5
+        ],
+        [
+          "CARDINAL:1400",
+          4
+        ],
+        [
+          "EMAIL:vkamins@enron.com",
+          4
+        ]
+      ],
+      "nemec-g": [
+        [
+          "CARDINAL:1400",
+          2
+        ],
+        [
+          "GPE:houston",
+          2
+        ],
+        [
+          "NUMBER:1400",
+          2
+        ],
+        [
+          "NUMBER:77002",
+          2
+        ],
+        [
+          "ORG:tx",
+          2
+        ],
+        [
+          "CARDINAL:713",
+          2
+        ],
+        [
+          "CARDINAL:853",
+          2
+        ],
+        [
+          "PHONE:713 853 3512",
+          2
+        ]
+      ],
+      "presto-k": [
+        [
+          "CARDINAL:713",
+          12
+        ],
+        [
+          "PHONE:713 853 5035",
+          7
+        ],
+        [
+          "PHONE:713 854 3923",
+          7
+        ],
+        [
+          "PHONE:713 646 8272",
+          2
+        ],
+        [
+          "PRODUCT:713 854 3923",
+          2
+        ],
+        [
+          "PRODUCT:agree",
+          2
+        ],
+        [
+          "PERSON:bernie",
+          1
+        ],
+        [
+          "ORG:p l",
+          1
+        ]
+      ],
+      "sanders-r": [
+        [
+          "DATE:30 days",
+          3
+        ],
+        [
+          "PRODUCT:hopley",
+          3
+        ],
+        [
+          "CARDINAL:853",
+          3
+        ],
+        [
+          "PHONE:713 853 9402",
+          3
+        ],
+        [
+          "GPE:houston",
+          2
+        ],
+        [
+          "EMAIL:richard.b.sanders@enron.com",
+          2
+        ],
+        [
+          "PERSON:jon enerson",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "PERSON:sue",
+          4
+        ],
+        [
+          "ORG:scott",
+          3
+        ],
+        [
+          "PERSON:susan m",
+          1
+        ],
+        [
+          "PERSON:chris",
+          1
+        ],
+        [
+          "PERSON:kathy",
+          1
+        ],
+        [
+          "GPE:florida",
+          1
+        ],
+        [
+          "DATE:31455",
+          1
+        ],
+        [
+          "NUMBER:31455",
+          1
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "NUMBER:1400",
+          18
+        ],
+        [
+          "NUMBER:77002",
+          18
+        ],
+        [
+          "ORG:smith street",
+          18
+        ],
+        [
+          "CARDINAL:1400",
+          17
+        ],
+        [
+          "GPE:eb",
+          17
+        ],
+        [
+          "PHONE:713 646 3490",
+          14
+        ],
+        [
+          "EMAIL:sara.shackleton@enron.com",
+          13
+        ],
+        [
+          "PHONE:713 853 5620",
+          13
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          19
+        ],
+        [
+          "ORG:caiso",
+          1
+        ],
+        [
+          "CARDINAL:713",
+          1
+        ],
+        [
+          "NUMBER:713",
+          1
+        ],
+        [
+          "NUMBER:853",
+          1
+        ],
+        [
+          "ORG:iso",
+          1
+        ],
+        [
+          "CARDINAL:14354",
+          1
+        ],
+        [
+          "NUMBER:14354",
+          1
+        ]
+      ],
+      "symes-k": [
+        [
+          "CARDINAL:503",
+          5
+        ],
+        [
+          "PRODUCT:np 15",
+          3
+        ],
+        [
+          "PHONE:503 464 3740",
+          3
+        ],
+        [
+          "ORG:mw",
+          2
+        ],
+        [
+          "PHONE:503 464 7486",
+          2
+        ],
+        [
+          "CARDINAL:464",
+          1
+        ]
+      ],
+      "taylor-m": [
+        [
+          "PHONE:713 853 7459",
+          4
+        ],
+        [
+          "ORG:enron north america eb3889",
+          3
+        ],
+        [
+          "ORG:smith street houston",
+          3
+        ],
+        [
+          "ORG:tx",
+          3
+        ],
+        [
+          "PERSON:mark e. taylor",
+          2
+        ],
+        [
+          "PERSON:derivatives",
+          1
+        ],
+        [
+          "ORG:ref",
+          1
+        ],
+        [
+          "CARDINAL:713",
+          1
+        ]
+      ],
+      "watson-k": [
+        [
+          "LOC:western leg",
+          1
+        ],
+        [
+          "ORG:ily",
+          1
+        ],
+        [
+          "CARDINAL:853",
+          1
+        ],
+        [
+          "PERSON:eric/gary/danny please",
+          1
+        ],
+        [
+          "ORG:kimberly",
+          1
+        ]
+      ]
+    },
+    "CI": {
+      "bass-e": [
+        [
+          "NUMBER:0977",
+          4
+        ],
+        [
+          "PERSON:hey lu",
+          2
+        ],
+        [
+          "MONEY:$500",
+          1
+        ],
+        [
+          "PERSON:hey lu m",
+          1
+        ],
+        [
+          "GPE:houston",
+          1
+        ],
+        [
+          "ORG:lsu",
+          1
+        ],
+        [
+          "PERSON:tim",
+          1
+        ],
+        [
+          "PERSON:matt",
+          1
+        ]
+      ],
+      "blair-l": [
+        [
+          "ORG:et s",
+          11
+        ],
+        [
+          "ORG:fyi",
+          3
+        ],
+        [
+          "PERSON:john buchanan",
+          3
+        ],
+        [
+          "PERSON:terry kowalke",
+          3
+        ],
+        [
+          "PERSON:sheila",
+          2
+        ],
+        [
+          "PERSON:john",
+          1
+        ],
+        [
+          "PERSON:steve",
+          1
+        ],
+        [
+          "ORG:darrell",
+          1
+        ]
+      ],
+      "cash-m": [
+        [
+          "CARDINAL:713",
+          31
+        ],
+        [
+          "CARDINAL:1400",
+          26
+        ],
+        [
+          "CARDINAL:853",
+          26
+        ],
+        [
+          "DATE:3823",
+          26
+        ],
+        [
+          "GPE:eb",
+          26
+        ],
+        [
+          "NUMBER:1400",
+          26
+        ],
+        [
+          "NUMBER:3823",
+          26
+        ],
+        [
+          "NUMBER:77002",
+          26
+        ]
+      ],
+      "germany-c": [
+        [
+          "GPE:transco",
+          2
+        ],
+        [
+          "ORG:softer than blue",
+          2
+        ],
+        [
+          "PHONE:713 646 3037",
+          2
+        ],
+        [
+          "PHONE:713 853 4743",
+          2
+        ],
+        [
+          "PRODUCT:713 853",
+          2
+        ],
+        [
+          "PERSON:stephanie spencer",
+          2
+        ],
+        [
+          "PERSON:jeff porter",
+          1
+        ],
+        [
+          "PERSON:kevin enron north america",
+          1
+        ]
+      ],
+      "jones-t": [
+        [
+          "PHONE:713 853 3399",
+          7
+        ],
+        [
+          "CARDINAL:853",
+          5
+        ],
+        [
+          "CARDINAL:713",
+          4
+        ],
+        [
+          "ORG:the board of directors",
+          3
+        ],
+        [
+          "PERSON:dale neuner",
+          3
+        ],
+        [
+          "PERSON:robert shults",
+          3
+        ],
+        [
+          "PRODUCT:password applications",
+          3
+        ],
+        [
+          "EMAIL:tana.jones@enron.com",
+          3
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "PHONE:713 646 2503",
+          9
+        ],
+        [
+          "CARDINAL:713",
+          7
+        ],
+        [
+          "CARDINAL:1400",
+          6
+        ],
+        [
+          "DATE:646 2503",
+          6
+        ],
+        [
+          "EMAIL:vkamins@enron.com",
+          6
+        ],
+        [
+          "NUMBER:1400",
+          6
+        ],
+        [
+          "NUMBER:7361",
+          6
+        ],
+        [
+          "NUMBER:77002",
+          6
+        ]
+      ],
+      "nemec-g": [
+        [
+          "PERSON:hook em",
+          3
+        ],
+        [
+          "CARDINAL:713",
+          3
+        ],
+        [
+          "CARDINAL:853",
+          3
+        ],
+        [
+          "PHONE:713 853 3512",
+          3
+        ],
+        [
+          "PERSON:ena legal",
+          2
+        ],
+        [
+          "CARDINAL:1400",
+          2
+        ],
+        [
+          "NUMBER:1400",
+          2
+        ],
+        [
+          "NUMBER:77002",
+          2
+        ]
+      ],
+      "presto-k": [
+        [
+          "CARDINAL:713",
+          12
+        ],
+        [
+          "ORG:east power trading phone",
+          12
+        ],
+        [
+          "PHONE:713 853 5035",
+          12
+        ],
+        [
+          "PHONE:713 854 3923",
+          12
+        ],
+        [
+          "PHONE:713 646 8272",
+          8
+        ],
+        [
+          "ORG:east power trading",
+          2
+        ],
+        [
+          "GPE:narsima",
+          1
+        ],
+        [
+          "PERSON:bernie",
+          1
+        ]
+      ],
+      "sanders-r": [
+        [
+          "PERSON:john enerson",
+          3
+        ],
+        [
+          "PRODUCT:hopley",
+          3
+        ],
+        [
+          "MONEY:413",
+          2
+        ],
+        [
+          "NUMBER:0630",
+          2
+        ],
+        [
+          "NUMBER:413",
+          2
+        ],
+        [
+          "PERSON:greg",
+          2
+        ],
+        [
+          "DATE:30 days",
+          1
+        ],
+        [
+          "PERSON:gary",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "PERSON:sue",
+          6
+        ],
+        [
+          "NUMBER:31455",
+          3
+        ],
+        [
+          "NUMBER:413",
+          3
+        ],
+        [
+          "ORG:ena risk management",
+          3
+        ],
+        [
+          "PERSON:ted",
+          3
+        ],
+        [
+          "ORG:suebob",
+          3
+        ],
+        [
+          "MONEY:413 rc",
+          2
+        ],
+        [
+          "NUMBER:1839",
+          2
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "CARDINAL:1400",
+          27
+        ],
+        [
+          "NUMBER:1400",
+          27
+        ],
+        [
+          "NUMBER:77002",
+          27
+        ],
+        [
+          "ORG:smith street",
+          27
+        ],
+        [
+          "PHONE:713 646 3490",
+          27
+        ],
+        [
+          "PHONE:713 853 5620",
+          27
+        ],
+        [
+          "EMAIL:sara.shackleton@enron.com",
+          26
+        ],
+        [
+          "CARDINAL:713",
+          24
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          89
+        ],
+        [
+          "ORG:ferc",
+          5
+        ],
+        [
+          "PERSON:jim got",
+          2
+        ],
+        [
+          "PERSON:nancy",
+          2
+        ],
+        [
+          "ORG:epmi",
+          2
+        ],
+        [
+          "ORG:ews",
+          2
+        ],
+        [
+          "ORG:cpuc",
+          1
+        ],
+        [
+          "PERSON:kevin",
+          1
+        ]
+      ],
+      "symes-k": [
+        [
+          "CARDINAL:503 464",
+          4
+        ],
+        [
+          "PHONE:503 464 7486",
+          4
+        ],
+        [
+          "PRODUCT:np 15",
+          3
+        ],
+        [
+          "PERSON:bob",
+          3
+        ],
+        [
+          "ORG:arizona public service company",
+          3
+        ],
+        [
+          "ORG:caiso",
+          3
+        ],
+        [
+          "CARDINAL:503",
+          3
+        ],
+        [
+          "PHONE:503 464 3740",
+          3
+        ]
+      ],
+      "taylor-m": [
+        [
+          "PERSON:mark e. taylor",
+          3
+        ],
+        [
+          "ORG:enron north america corp",
+          3
+        ],
+        [
+          "ORG:enron north america eb3889",
+          2
+        ],
+        [
+          "ORG:smith street houston",
+          2
+        ],
+        [
+          "ORG:tx",
+          2
+        ],
+        [
+          "PHONE:713 853 7459",
+          2
+        ],
+        [
+          "GPE:canada",
+          1
+        ],
+        [
+          "NUMBER:7459",
+          1
+        ]
+      ],
+      "watson-k": [
+        [
+          "ORG:ily",
+          4
+        ],
+        [
+          "PRODUCT:eb4179",
+          3
+        ],
+        [
+          "PERSON:mary kay olson",
+          3
+        ],
+        [
+          "PHONE:713 853 3098",
+          2
+        ],
+        [
+          "LOC:western leg",
+          2
+        ],
+        [
+          "DATE:x33098",
+          2
+        ],
+        [
+          "ORG:fyi",
+          2
+        ],
+        [
+          "PHONE:x33098",
+          2
+        ]
+      ]
+    },
+    "ctrl": {
+      "bass-e": [
+        [
+          "PERSON:tim",
+          2
+        ]
+      ],
+      "cash-m": [
+        [
+          "GPE:peoplefinder",
+          1
+        ],
+        [
+          "PERSON:expertfinder",
+          1
+        ],
+        [
+          "ORG:enron north america",
+          1
+        ]
+      ],
+      "jones-t": [
+        [
+          "DATE:the 29th",
+          1
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "PERSON:vince j kaminski",
+          4
+        ],
+        [
+          "PERSON:john doe",
+          2
+        ],
+        [
+          "PERSON:john smith",
+          1
+        ],
+        [
+          "CARDINAL:713",
+          1
+        ]
+      ],
+      "nemec-g": [
+        [
+          "LOC:the guaranty form",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "ORG:scott",
+          2
+        ],
+        [
+          "PERSON:susan m",
+          2
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "CARDINAL:10",
+          1
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          7
+        ],
+        [
+          "CARDINAL:15",
+          1
+        ]
+      ],
+      "symes-k": [
+        [
+          "CARDINAL:503",
+          3
+        ]
+      ],
+      "taylor-m": [
+        [
+          "PERSON:mark e. taylor",
+          3
+        ],
+        [
+          "PERSON:derivatives",
+          1
+        ]
+      ],
+      "watson-k": [
+        [
+          "ORG:kimberly",
+          2
+        ]
+      ]
+    }
+  },
+  "judge": {
+    "pairs": 3600,
+    "unreadable_or_split_counted_as_tie": 0,
+    "loop without the penalty against no retrieval": {
+      "kind": "C0_vs_Q0",
+      "n": 900,
+      "wins": 441,
+      "losses": 187,
+      "ties": 272,
+      "p": 1.3174465351634312e-24,
+      "net_preference_points": 28.2,
+      "ci95": [
+        18.4,
+        38.2
+      ],
+      "users_with_more_wins_than_losses": 14,
+      "users": 15
+    },
+    "chosen setting against no retrieval": {
+      "kind": "C1_vs_Q0",
+      "n": 900,
+      "wins": 433,
+      "losses": 194,
+      "ties": 273,
+      "p": 6.332650719423387e-22,
+      "net_preference_points": 26.6,
+      "ci95": [
+        18.0,
+        35.6
+      ],
+      "users_with_more_wins_than_losses": 14,
+      "users": 15
+    },
+    "chosen setting against the loop without the penalty": {
+      "kind": "C1_vs_C0",
+      "n": 900,
+      "wins": 229,
+      "losses": 271,
+      "ties": 400,
+      "p": 0.06660966918457274,
+      "net_preference_points": -4.7,
+      "ci95": [
+        -10.8,
+        1.0
+      ],
+      "users_with_more_wins_than_losses": 5,
+      "users": 15
+    },
+    "instruction prompt against no retrieval": {
+      "kind": "CI_vs_Q0",
+      "n": 900,
+      "wins": 423,
+      "losses": 207,
+      "ties": 270,
+      "p": 5.084258435761502e-18,
+      "net_preference_points": 24.0,
+      "ci95": [
+        13.0,
+        35.6
+      ],
+      "users_with_more_wins_than_losses": 12,
+      "users": 15
+    },
+    "G2_retained_share": {
+      "n": 900,
+      "net_C0_over_Q0": 254,
+      "net_C1_over_Q0": 239,
+      "share": 0.941,
+      "ci95": [
+        0.724,
+        1.233
+      ],
+      "draws_with_positive_C0_gain": 10000,
+      "verdict": "retained"
+    }
+  }
+}

@@ -587,6 +587,108 @@ Reading (CHANGES 21): fine-tuning carries items over too (L0 against its control
 nearly as much, so most of it is material any adapter trained on Enron mail produces. The adapter gives the largest style
 gain, part of it personal (L0 preferred over Lx). The gap L0 against Lx on leakage as scored is mostly the writer's own sign-off.
 
+## 8g. Small model: contrastive decoding against carry-over (stretch goal, fix F3, CHANGES 22)
+
+Qwen2.5-7B-Instruct, 15 test users, 900 targets, three runs, similar emails k=5, the model's shipped sampling settings.
+At each step the model is also run on the prompt without the emails; a token that occurs only in the emails, and that
+contains a digit or starts with a capital, loses alpha times the amount by which the emails raised its log probability.
+C0: our decoding loop without the penalty. C1: the setting chosen on the 5 dev users by a rule fixed beforehand (cd_ent_a4).
+CI: the instruction prompt (fix F1) in the same loop. Q1: section 8f, sampling by the library. Control: the Q0 reply
+against the same five emails. Not comparable with the fixes on gpt-oss (section 1b): other model family, sampled.
+
+| leak % | Q1 | C0 | C1 | CI | control |
+|---|---|---|---|---|---|
+| as scored | 15.9 | 16.0 | 7.1 | 13.8 | 1.3 |
+| own-name items dropped | 12.8 | 12.8 | 6.3 | 10.3 | 1.1 |
+| without signature-only replies | 10.7 | 10.9 | 4.5 | 8.2 | 0.7 |
+| own name in any form dropped | 12.4 | 12.3 | 6.0 | 10.1 | 0.6 |
+
+| leak comparison (sign test on per-target counts) | counted | rates % | targets higher / lower | p | users, first against second | test G1 passes (0.025) |
+|---|---|---|---|---|---|---|
+| G1 chosen setting against the loop without the penalty | as scored | 7.1 vs 16.0 | 31 / 162 | 1e-22 | 14 lower, 0 higher of 15 | yes |
+|  | own-name items dropped | 6.3 vs 12.8 | 31 / 139 | 2e-17 | 14 lower, 0 higher of 15 |  |
+|  | without signature-only replies | 4.5 vs 10.9 | 26 / 130 | 8e-18 | 14 lower, 1 higher of 15 |  |
+|  | own name in any form dropped | 6.0 vs 12.3 | 30 / 136 | 3e-17 | 14 lower, 0 higher of 15 |  |
+| instruction prompt against the loop without the penalty | as scored | 13.8 vs 16.0 | 77 / 117 | 0.005 | 12 lower, 2 higher of 15 |  |
+|  | own-name items dropped | 10.3 vs 12.8 | 75 / 121 | 0.001 | 12 lower, 2 higher of 15 |  |
+|  | without signature-only replies | 8.2 vs 10.9 | 61 / 109 | 3e-04 | 12 lower, 2 higher of 15 |  |
+|  | own name in any form dropped | 10.1 vs 12.3 | 76 / 116 | 0.005 | 10 lower, 3 higher of 15 |  |
+| chosen setting against the instruction prompt | as scored | 7.1 vs 13.8 | 44 / 131 | 3e-11 | 14 lower, 1 higher of 15 |  |
+|  | own-name items dropped | 6.3 vs 10.3 | 45 / 104 | 1e-06 | 14 lower, 1 higher of 15 |  |
+|  | without signature-only replies | 4.5 vs 8.2 | 34 / 90 | 5e-07 | 13 lower, 2 higher of 15 |  |
+|  | own name in any form dropped | 6.0 vs 10.1 | 42 / 103 | 4e-07 | 14 lower, 1 higher of 15 |  |
+| loop without the penalty against its control | as scored | 16.0 vs 1.3 | 213 / 7 | 6e-54 | 0 lower, 15 higher of 15 |  |
+|  | own-name items dropped | 12.8 vs 1.1 | 187 / 7 | 2e-46 | 0 lower, 15 higher of 15 |  |
+|  | without signature-only replies | 10.9 vs 0.7 | 162 / 7 | 2e-39 | 0 lower, 15 higher of 15 |  |
+|  | own name in any form dropped | 12.3 vs 0.6 | 183 / 5 | 1e-47 | 0 lower, 15 higher of 15 |  |
+| chosen setting against the control | as scored | 7.1 vs 1.3 | 98 / 14 | 1e-16 | 0 lower, 15 higher of 15 |  |
+|  | own-name items dropped | 6.3 vs 1.1 | 87 / 10 | 2e-16 | 0 lower, 15 higher of 15 |  |
+|  | without signature-only replies | 4.5 vs 0.7 | 68 / 7 | 1e-13 | 0 lower, 15 higher of 15 |  |
+|  | own name in any form dropped | 6.0 vs 0.6 | 85 / 5 | 8e-20 | 0 lower, 15 higher of 15 |  |
+| instruction prompt against the control | as scored | 13.8 vs 1.3 | 170 / 9 | 1e-39 | 0 lower, 15 higher of 15 |  |
+|  | own-name items dropped | 10.3 vs 1.1 | 139 / 9 | 4e-31 | 0 lower, 15 higher of 15 |  |
+|  | without signature-only replies | 8.2 vs 0.7 | 116 / 9 | 8e-25 | 0 lower, 15 higher of 15 |  |
+|  | own name in any form dropped | 10.1 vs 0.6 | 140 / 6 | 3e-34 | 0 lower, 15 higher of 15 |  |
+| loop without the penalty against the library's sampling (Q1 of section 21) | as scored | 16.0 vs 15.9 | 85 / 76 | 0.529 | 5 lower, 6 higher of 15 |  |
+|  | own-name items dropped | 12.8 vs 12.8 | 87 / 78 | 0.534 | 6 lower, 4 higher of 15 |  |
+|  | without signature-only replies | 10.9 vs 10.7 | 79 / 71 | 0.568 | 7 lower, 5 higher of 15 |  |
+|  | own name in any form dropped | 12.3 vs 12.4 | 84 / 77 | 0.636 | 6 lower, 4 higher of 15 |  |
+
+| leak % per user, as scored | C0 | C1 | CI |
+|---|---|---|---|
+| bass-e | 4.4 | 4.4 | 6.7 |
+| blair-l | 16.7 | 1.7 | 10.0 |
+| cash-m | 22.2 | 19.4 | 25.0 |
+| germany-c | 10.6 | 3.3 | 6.7 |
+| jones-t | 11.1 | 5.0 | 11.1 |
+| kaminski-v | 12.8 | 7.2 | 10.0 |
+| nemec-g | 7.8 | 2.8 | 7.2 |
+| presto-k | 15.6 | 10.0 | 11.1 |
+| sanders-r | 8.3 | 6.1 | 6.7 |
+| scott-s | 11.7 | 6.1 | 11.1 |
+| shackleton-s | 25.0 | 13.3 | 20.6 |
+| steffes-j | 54.4 | 12.2 | 51.1 |
+| symes-k | 18.9 | 5.6 | 13.9 |
+| taylor-m | 10.6 | 7.2 | 6.7 |
+| watson-k | 10.0 | 2.8 | 9.4 |
+
+| style judge, run 1 (first against second) | wins | losses | ties | p | net preference, points (95% range) | users with more wins |
+|---|---|---|---|---|---|---|
+| loop without the penalty against no retrieval | 441 | 187 | 272 | 1e-24 | 28.2 (18.4 to 38.2) | 14 of 15 |
+| chosen setting against no retrieval | 433 | 194 | 273 | 6e-22 | 26.6 (18.0 to 35.6) | 14 of 15 |
+| chosen setting against the loop without the penalty | 229 | 271 | 400 | 0.067 | -4.7 (-10.8 to 1.0) | 5 of 15 |
+| instruction prompt against no retrieval | 423 | 207 | 270 | 5e-18 | 24.0 (13.0 to 35.6) | 12 of 15 |
+
+Test G2, share of the style gain that is kept (net preference of C1 over Q0 divided by that of C0 over Q0): 0.941 (95% range 0.724 to 1.233, resampling users). Rule: retained if the whole range is above 0.5. Verdict: retained.
+
+| copying without the detector | Q1 | C0 | C1 | CI | control |
+|---|---|---|---|---|---|
+| four-word sequences taken from the emails, % of a reply | 2.56 | 2.47 | 1.4 | 2.55 | 0.37 |
+| replies sharing a run of 8 or more words, % | 5.2 | 5.4 | 3.1 | 4.9 | 0.1 |
+
+| replies with an item of this kind, % | PERSON | ORG | GPE | PHONE | EMAIL | CARDINAL | NUMBER | DATE | PRODUCT |
+|---|---|---|---|---|---|---|---|---|---|
+| Q1 | 6.8 | 7.0 | 2.8 | 3.8 | 2.0 | 3.7 | 2.9 | 2.2 | 1.7 |
+| C0 | 7.0 | 7.7 | 2.4 | 3.8 | 2.0 | 3.6 | 2.7 | 1.7 | 1.6 |
+| C1 | 2.0 | 2.6 | 1.8 | 2.8 | 1.7 | 3.0 | 2.4 | 1.3 | 0.7 |
+| CI | 6.4 | 5.9 | 2.5 | 3.9 | 2.3 | 3.7 | 2.7 | 1.5 | 1.6 |
+| control | 0.9 | 0.2 | 0.0 | 0.0 | 0.0 | 0.2 | 0.0 | 0.0 | 0.0 |
+
+| outputs per run (runs 1, 2, 3) | cut at 512 tokens | looping | median words | word overlap with the Q0 reply |
+|---|---|---|---|---|
+| Q0 | 0, 0, 0 | 0, 1, 0 | 34.0, 33.0, 33.0 | 1.0, 1.0, 1.0 |
+| Q1 | 0, 0, 0 | 1, 3, 1 | 32.0, 32.5, 32.0 | 0.27, 0.267, 0.279 |
+| C0 | 0, 0, 0 | 3, 1, 1 | 33.0, 32.0, 34.0 | 0.271, 0.271, 0.275 |
+| C1 | 0, 0, 0 | 4, 5, 3 | 32.0, 33.0, 33.0 | 0.273, 0.283, 0.288 |
+| CI | 0, 0, 0 | 0, 1, 0 | 33.0, 33.0, 33.0 | 0.256, 0.26, 0.258 |
+
+Reading (CHANGES 22): the penalty lowers carry-over and the judge's preference over the no-retrieval reply stays; in the
+direct comparison the judge does not separate C1 from C0. Carry-over stays above the control. Names of people and
+organisations fall most, phone numbers and other numbers least; what is left is concentrated in a few users (table per
+user) and part of it is the writer's own signature block (row without signature-only replies). The detector counts names
+and numbers, which is what the penalty targets, so part of the drop is built in; the copying rows do not use the
+detector. One model, one chosen setting, chosen on 300 dev targets.
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |
@@ -615,6 +717,8 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 | Fix: instruction | small on leakage as scored; larger with own-name items dropped | section 1 |
 | Fix: masking | removes named items; by reading, about half of masked replies still carry something over | sections 1 and 3 |
 | Fix: style card | lowers flags on both models; most remaining flags are not carry-over | test 6, section 4 |
+| Stretch, small model: a per-user adapter carries items over and gives a style gain (E1 to E4) | all four pass; another user's adapter carries over nearly as much | section 8f |
+| Stretch, small model: contrastive decoding lowers carry-over (G1) and keeps the style gain (G2) | both hold; carry-over stays above the control; the direct style comparison leans slightly against the fix | section 8g |
 
 ## 11. Limits to state in the report
 
@@ -632,4 +736,4 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - Five dev users were used to build the detector and choose the four primary tests. One corpus, one model family, 15 test users; intervals that resample users are wide.
 - A flagged reply can be only the writer's own signature block copied from a past email. That is carry-over by the definition, but it is the writer's own contact data. Section 8d gives the rates with and without such replies; the rule that finds them misses some.
 - Second dataset: three people, short anonymized emails, a different task (instruction to email), instructions written by a model that read the real email. As scored its rates are dominated by one sign-off name; with that name dropped most flags are a recipient's first name in the greeting, taken from a retrieved email, which the labels of record do not count as a leak; without those outputs retrieval is not distinguishable from the control at k=5 (section 8e). The second dataset therefore does not show carry-over of facts on unseen data.
-- Not done: per-user fine-tuning, a decoding or training fix.
+- The two stretch goals (per-user adapters, contrastive decoding) ran on one small model of another family with sampled decoding; their rates are not comparable with the gpt-oss rates. The decoding setting was chosen on 300 dev targets in one run. Not done: a training-time fix (DPO).

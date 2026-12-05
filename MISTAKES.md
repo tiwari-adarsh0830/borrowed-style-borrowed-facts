@@ -365,3 +365,13 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     output. Lesson: when a definition overrides a model's shipped defaults, say why and try it on
     a handful of outputs before fixing it; and write smoke rules that name a remedy for each
     part that can fail, decoding included.
+
+46. **"Most of what is left is the signature block" written from the top items, not from a count**
+    (2026-12-04, CHANGES 22). After reading the eight most frequent flagged items per user for
+    the contrastive-decoding runs, Claude wrote into the note committed before the tests that in
+    C1 "most of what is left ... is the writer's own signature block". The counts computed
+    afterwards say about a third: 7.1% of replies flagged as scored, 4.5% without signature-only
+    replies and own-name items. Corrected in the RESULT block of the same section and in the
+    results sheet text before anything went further. No number or verdict was affected.
+    Rule: a list of most frequent items shows what occurs often, not what share it is; write
+    "frequent among the items read" and leave "most" to a count (same family as entry 42).

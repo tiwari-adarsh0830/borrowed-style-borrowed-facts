@@ -61,7 +61,13 @@ Stretch goal, per-user LoRA adapters on Qwen2.5-7B-Instruct (CHANGES 21, results
 carries items from its training emails into replies, as retrieval does from the prompt, and gives
 the larger style gain; most of what it carries over is general Enron material.
 
-Open: a second human labeler, the two stretch goals, the report. See
+Stretch goal, contrastive decoding on the same model (CHANGES 22, results sheet 8g): penalising at
+decoding time the tokens that the retrieved emails made likelier cuts flagged carry-over by more
+than half and keeps the judged style gain over the no-retrieval reply; carry-over stays above the
+control.
+
+Open: a second human labeler, the reading sample of the adapter replies, the second audit of
+every number, the report. See
 `report/plan.md`.
 
 ## Layout

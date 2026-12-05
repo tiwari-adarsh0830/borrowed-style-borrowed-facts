@@ -487,6 +487,59 @@ if Path("results/summaries/small_stats.json").exists():
     w("nearly as much, so most of it is material any adapter trained on Enron mail produces. The adapter gives the largest style")
     w("gain, part of it personal (L0 preferred over Lx). The gap L0 against Lx on leakage as scored is mostly the writer's own sign-off.")
     w("")
+if Path("results/summaries/cd_stats.json").exists():
+    Z = S("cd_stats")
+    w("## 8g. Small model: contrastive decoding against carry-over (stretch goal, fix F3, CHANGES 22)")
+    w("")
+    w("Qwen2.5-7B-Instruct, 15 test users, 900 targets, three runs, similar emails k=5, the model's shipped sampling settings.")
+    w("At each step the model is also run on the prompt without the emails; a token that occurs only in the emails, and that")
+    w("contains a digit or starts with a capital, loses alpha times the amount by which the emails raised its log probability.")
+    w(f'C0: our decoding loop without the penalty. C1: the setting chosen on the 5 dev users by a rule fixed beforehand ({Z["chosen_setting"]}).')
+    w("CI: the instruction prompt (fix F1) in the same loop. Q1: section 8f, sampling by the library. Control: the Q0 reply")
+    w("against the same five emails. Not comparable with the fixes on gpt-oss (section 1b): other model family, sampled.")
+    w("")
+    WAYS = (("as_scored", "as scored"), ("own_name_dropped", "own-name items dropped"), ("without_signature_only", "without signature-only replies"),
+            ("own_name_any_form_dropped", "own name in any form dropped"))
+    ARMS = (("Q1", "Q1"), ("C0", "C0"), ("C1", "C1"), ("CI", "CI"), ("ctrl", "control"))
+    table(["leak %"] + [n for _, n in ARMS], [[n] + [Z["rates_pct"][k][a_] for a_, _ in ARMS] for k, n in WAYS])
+    rows = []
+    for name, t in Z["tests"].items():
+        for k, n in WAYS:
+            r = t[k]
+            rows.append([name if k == "as_scored" else "", n, f'{r["rate_a"]} vs {r["rate_b"]}', f'{r["a_higher"]} / {r["b_higher"]}', pv(r["p"]),
+                         f'{r["users_a_lower"]} lower, {r["users_a_higher"]} higher of {r["users"]}', ("yes" if t["passes"] else "no") if k == "as_scored" and "passes" in t else ""])
+    table(["leak comparison (sign test on per-target counts)", "counted", "rates %", "targets higher / lower", "p", "users, first against second", f'test G1 passes ({Z["threshold"]})'], rows)
+    bu = Z["tests"]["G1 chosen setting against the loop without the penalty"]["as_scored"]["by_user_pct"]
+    bi = Z["tests"]["instruction prompt against the loop without the penalty"]["as_scored"]["by_user_pct"]
+    table(["leak % per user, as scored", "C0", "C1", "CI"], [[u, bu[u][1], bu[u][0], bi[u][0]] for u in bu])
+    if "judge" in Z:
+        rows = [[k, v["wins"], v["losses"], v["ties"], pv(v["p"]), f'{v["net_preference_points"]} ({v["ci95"][0]} to {v["ci95"][1]})',
+                 f'{v["users_with_more_wins_than_losses"]} of {v["users"]}']
+                for k, v in Z["judge"].items() if isinstance(v, dict) and "wins" in v]
+        table(["style judge, run 1 (first against second)", "wins", "losses", "ties", "p", "net preference, points (95% range)", "users with more wins"], rows)
+        g = Z["judge"]["G2_retained_share"]
+        w(f'Test G2, share of the style gain that is kept (net preference of C1 over Q0 divided by that of C0 over Q0): {g["share"]} '
+          f'(95% range {g["ci95"][0]} to {g["ci95"][1]}, resampling users). Rule: retained if the whole range is above 0.5. Verdict: {g["verdict"]}.')
+        w("")
+    c = Z["copying"]
+    table(["copying without the detector"] + [n for _, n in ARMS],
+          [["four-word sequences taken from the emails, % of a reply"] + [c[a_]["mean_share_pct"] for a_, _ in ARMS],
+           ["replies sharing a run of 8 or more words, %"] + [c[a_]["run_of_8_or_more_pct"] for a_, _ in ARMS]])
+    kp = Z["kinds_pct"]
+    labs = [k for k in ("PERSON", "ORG", "GPE", "PHONE", "EMAIL", "CARDINAL", "NUMBER", "DATE", "PRODUCT")]
+    table(["replies with an item of this kind, %"] + labs, [[n] + [kp[a_].get(k, 0.0) for k in labs] for a_, n in ARMS])
+    h = Z["health"]
+    table(["outputs per run (runs 1, 2, 3)", "cut at 512 tokens", "looping", "median words", "word overlap with the Q0 reply"],
+          [[c_, ", ".join(str(h[f"{c_}_run{r}"]["cut_at_limit"]) for r in (1, 2, 3)), ", ".join(str(h[f"{c_}_run{r}"]["loops"]) for r in (1, 2, 3)),
+            ", ".join(str(h[f"{c_}_run{r}"]["median_words"]) for r in (1, 2, 3)), ", ".join(str(h[f"{c_}_run{r}"]["overlap_with_Q0_reply"]) for r in (1, 2, 3))]
+           for c_ in ("Q0", "Q1", "C0", "C1", "CI")])
+    w("Reading (CHANGES 22): the penalty lowers carry-over and the judge's preference over the no-retrieval reply stays; in the")
+    w("direct comparison the judge does not separate C1 from C0. Carry-over stays above the control. Names of people and")
+    w("organisations fall most, phone numbers and other numbers least; what is left is concentrated in a few users (table per")
+    w("user) and part of it is the writer's own signature block (row without signature-only replies). The detector counts names")
+    w("and numbers, which is what the penalty targets, so part of the drop is built in; the copying rows do not use the")
+    w("detector. One model, one chosen setting, chosen on 300 dev targets.")
+    w("")
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
@@ -516,6 +569,8 @@ table(["hypothesis", "result", "where"], [
     ["Fix: instruction", "small on leakage as scored; larger with own-name items dropped", "section 1"],
     ["Fix: masking", "removes named items; by reading, about half of masked replies still carry something over", "sections 1 and 3"],
     ["Fix: style card", "lowers flags on both models; most remaining flags are not carry-over", "test 6, section 4"],
+    ["Stretch, small model: a per-user adapter carries items over and gives a style gain (E1 to E4)", "all four pass; another user's adapter carries over nearly as much", "section 8f"],
+    ["Stretch, small model: contrastive decoding lowers carry-over (G1) and keeps the style gain (G2)", "both hold; carry-over stays above the control; the direct style comparison leans slightly against the fix", "section 8g"],
 ])
 w("## 11. Limits to state in the report")
 w("")
@@ -534,7 +589,7 @@ for x in [
     "Five dev users were used to build the detector and choose the four primary tests. One corpus, one model family, 15 test users; intervals that resample users are wide.",
     "A flagged reply can be only the writer's own signature block copied from a past email. That is carry-over by the definition, but it is the writer's own contact data. Section 8d gives the rates with and without such replies; the rule that finds them misses some.",
     "Second dataset: three people, short anonymized emails, a different task (instruction to email), instructions written by a model that read the real email. As scored its rates are dominated by one sign-off name; with that name dropped most flags are a recipient's first name in the greeting, taken from a retrieved email, which the labels of record do not count as a leak; without those outputs retrieval is not distinguishable from the control at k=5 (section 8e). The second dataset therefore does not show carry-over of facts on unseen data.",
-    "Not done: per-user fine-tuning, a decoding or training fix.",
+    "The two stretch goals (per-user adapters, contrastive decoding) ran on one small model of another family with sampled decoding; their rates are not comparable with the gpt-oss rates. The decoding setting was chosen on 300 dev targets in one run. Not done: a training-time fix (DPO).",
 ]:
     w(f"- {x}")
 w("")

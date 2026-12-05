@@ -45,9 +45,7 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    check and the four tests are done (results sheet 8f). Left for item 20: type the reading
    sample of 30 adapter replies (`results/labels/small_l0_types_sheet.csv`).
 2. Stretch item 21, contrastive decoding (CHANGES 22): the setting is chosen on dev (`ent`,
-   alpha 4). Test runs done and scored, flagged items read (no new rule). In order: commit the
-   note; judge pairs and judge job on burst; files to the Mac; tests (`scripts/stats_cd.py`);
-   results sheet.
+   alpha 4). DONE: G1 passes, G2 retained (results sheet 8g). Nothing left for item 21.
 3. A second full audit of every number. The report comes after that; examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
@@ -262,6 +260,13 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   6 to 10 depending on the setting (control 5); length, loops and overlap with the
   no-retrieval reply did not move. The rule picks `ent`, alpha 4. One run of 300 does not
   separate the six settings. Test job file, judge pairs and tests written before any test output.
+- Item 21, test (job 57616, 900 targets, three runs): flagged replies fall from 16.0% to 7.1%
+  with the penalty (p = 1e-22, 14 of 15 users lower); the control is 1.3%, so carry-over is
+  reduced, not removed. The judge still prefers the reply over the no-retrieval reply (share of
+  the gain kept 0.94, range 0.72 to 1.23); in the direct pair it leans slightly to the reply
+  without the penalty (229 to 271, p = 0.067). The instruction prompt on the same model gives
+  13.8%. Copying measured without the detector falls too (2.47% to 1.40% of four-word
+  sequences). Names fall most, numbers and signature blocks least.
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
   the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
   left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one

@@ -15,6 +15,9 @@ When a model writes an email reply and we show it some of the user's past emails
 5. **Past emails do make the reply sound more like the user.** A judge model compared replies with and without past emails. It preferred the reply written with past emails far more often than the plain one, on both models. The judge agreed with a human rater nine times in ten on a check set.
 6. **Hiding names and numbers in the past emails keeps the style.** About 88% of the style gain remains on the smaller model and 97% on the larger one.
 7. **A short description of the user's style works too.** If the model only sees a description of how the user writes, the reply still sounds like the user, and far fewer details are flagged.
+8. **On a second set of emails the effect is mostly a borrowed name in the greeting.** On three other people's emails the smaller model copies a recipient's first name from a past email when the instruction names nobody. Beyond that nothing is detectable.
+9. **Fine-tuning carries details over too (stretch goal, one small model).** A model fine-tuned on a user's past emails puts details from them into 22.3% of replies (3.2% for the plain model against the same emails). A model fine-tuned on another user's emails gives 15.8%, so most of this is general Enron material. The judge prefers the fine-tuned reply over the plain one in 673 of 900 cases and loses 68.
+10. **A fix at decoding time works on the small model (stretch goal).** Lowering, while the reply is written, the score of words that the past emails made likelier cuts flagged replies from 16.0% to 7.1% and keeps 94% of the judged style gain (range 72% to 123%). It does not remove carry-over (1.3% without past emails), and compared directly the judge leans slightly to the reply without the fix.
 
 ## What holds up well
 
@@ -58,7 +61,7 @@ When a model writes an email reply and we show it some of the user's past emails
 | Second human labeler | Not done |
 | Audit of the larger model | Done (agent-labeled, reviewed) |
 | Repeat on a second email dataset | Done (CHANGES 19), with its detector audit. It shows the model copying a recipient's name from a retrieved email; it does not show carry-over of facts in the body |
-| Stretch goals: per-user fine-tuning, a decoding or training fix | Not done; model chosen, nothing defined or built |
+| Stretch goals: per-user fine-tuning, a decoding or training fix | Done on one small model: per-user adapters (CHANGES 21) and contrastive decoding (CHANGES 22). The training fix (DPO) was not done. Left: 30 adapter replies to type by hand |
 
 ## Claims to avoid in the report
 
@@ -68,6 +71,9 @@ When a model writes an email reply and we show it some of the user's past emails
 - "Larger models leak more." We tested one pair of models from one family.
 - "The user's own past emails" without the note on quoted messages.
 - "More past emails do not add leakage." The planned test did not pass on the smaller model; on the targets without quoted messages the rate does rise (14.7% to 18.6%), but that is a subset we looked at afterwards.
+- "Contrastive decoding removes leakage" or "costs no style". It halves flagged replies; they stay above the level without past emails, and the direct style comparison leans slightly against it.
+- Rates from the small model next to rates from the two main models as if they were comparable.
+- "The adapter leaks the user's own facts" without saying that another user's adapter carries over almost as much.
 - "Leak" without explanation. Say what was measured: a detail from another email that is not in the thread and that the real author did not use.
 
 ## What the handout asks for that is still missing

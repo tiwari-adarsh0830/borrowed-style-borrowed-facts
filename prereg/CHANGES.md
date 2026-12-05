@@ -1816,3 +1816,50 @@ log and the output of `python scripts/stats_cd.py --items`, saved on burst as
 - The first attempt at the listing, at the end of `bash hpc/score_small.sh cd-test`, was
   terminated on node b-10-15; the cause is not known. The scoring before it had finished. The
   rerun of the listing alone on b-10-20 ended with exit code 0.
+
+RESULT (Dec 4; `python scripts/stats_cd.py` on the Mac after commit 83b9b93, from the three scored
+files and the 3,600 judged pairs of judge job on burst; `results/summaries/cd_stats.json`,
+results sheet section 8g). 900 targets, three runs.
+- G1 PASSES. Leak rate as scored: C1 7.1% against C0 16.0%; C1 higher for 31 targets, lower for
+  162, p = 1.3e-22; lower for 14 of 15 users, equal for one (bass-e). The other three ways of
+  counting agree: 6.3 against 12.8, 4.5 against 10.9, 6.0 against 12.3 (p below 2e-17 each).
+- G2: RETAINED by the rule. Judge, run 1: C0 over Q0 441 wins, 187 losses, 272 ties (net 28.2
+  points); C1 over Q0 433, 194, 273 (net 26.6). Retained share 0.941, 95% range 0.724 to
+  1.233, whole range above 0.5. In the direct pair the judge prefers C0 slightly: C1 229 wins,
+  271 losses, 400 ties, p = 0.067, net -4.7 points (range -10.8 to 1.0). So the gain over no
+  retrieval is kept, and a small loss against the unpenalised reply cannot be excluded.
+- Not a surprise outcome: the prediction of G1 held.
+- Reported, no test (p values given for orientation, no threshold was set for them):
+  - C1 stays above the control: 7.1% against 1.3% (p = 1e-16). The fix reduces carry-over, it
+    does not remove it.
+  - Instruction prompt in the same loop: CI 13.8% against C0 16.0% (p = 0.005); C1 against CI
+    7.1 against 13.8 (p = 3e-11). Judge CI over Q0: 423, 207, 270 (net 24.0).
+  - C0 against the library's sampling (Q1 of section 21): 16.0 against 15.9, p = 0.53. The
+    loop behaves like `model.generate` on the real model too.
+  - Copying without the detector (W4): share of a reply's four-word sequences taken from the
+    emails shown, C0 2.47%, C1 1.40%, CI 2.55%, control 0.37%; replies sharing a run of eight
+    or more words, C0 5.4%, C1 3.1%, CI 4.9%, control 0.1%. The drop is also there on a measure
+    that does not use the detector, and it is smaller there than on the detector.
+  - Kinds, % of replies with an item of the kind, C0 then C1: PERSON 7.0, 2.0; ORG 7.7, 2.6;
+    PHONE 3.8, 2.8; CARDINAL 3.6, 3.0; NUMBER 2.7, 2.4; EMAIL 2.0, 1.7. Names fall most,
+    numbers least.
+  - Per user as scored, C0 then C1: the largest remaining rates are cash-m 22.2, 19.4;
+    shackleton-s 25.0, 13.3; steffes-j 54.4, 12.2; presto-k 15.6, 10.0. The note on flagged
+    items above says that for C1 "most of what is left ... is the writer's own signature
+    block"; that was a reading of the most frequent items. By count, C1 goes from 7.1% to 4.5%
+    when signature-only replies and own-name items are not counted, so that part is about a
+    third of the flagged replies, not most (MISTAKES 46).
+  - Outputs: none empty or cut in any condition; looping per run 1 to 3 (C0), 3 to 5 (C1),
+    0 to 1 (CI); median 32 to 34 words everywhere; word overlap with the Q0 reply 0.271 to
+    0.275 (C0), 0.273 to 0.288 (C1), 0.256 to 0.260 (CI).
+- Reading. Penalising, at decoding time, the tokens that the retrieved emails made likelier
+  cuts flagged carry-over by more than half on this model and keeps the judged style gain over
+  the no-retrieval reply. It does better than the instruction prompt on the same model. It
+  leaves carry-over well above the control, and numbers and signature blocks are what it
+  reaches least.
+- What the report may not say: that the fix removes leakage; that it is free for style (the
+  direct pair leans to C0); that it compares with the fixes on gpt-oss; that `ent` alpha 4 is
+  the best setting (dev did not separate the settings); anything on why numbers survive,
+  without the token check named above.
+- Limits as stated in the definition, plus: the direction of G1 was visible in the listing of
+  flagged items before the test was computed (stated above); one judge run.
