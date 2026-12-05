@@ -855,6 +855,12 @@ over), and the categories were chosen with that list in view; no reply has a typ
   13 rows differ: items 15, 16, 17, 25, 27, 33, 61, 64, 65, 67, 68, 70, 71. Four of them differ on `asserted` (16, 33, 61, 71), one on
   whether a reply is S only (64); the rest differ on whether a T or a P is added. Adarsh
   decides these rows; the counts of record are computed after that.
+- DECISIONS AND COUNTS OF RECORD (written back during the second audit, section 24 part d, from
+  `results/labels/test_leaktypes_decisions_filled.csv` and `results/summaries/test_leak_types.json`;
+  the typing was closed in commit `038070a` on Dec 4 and this section never got the outcome).
+  In all 13 disputed rows the final label is the label of the first pass. The counts of record
+  are therefore the first-pass counts above: gpt-oss-20b 35 leak replies, only S 4, asserted 28;
+  gpt-oss-120b 36, only S 13, asserted 24; both 71, only S 17, asserted 52.
 
 ## 18. Added 2026-12-03: one table for all fixes, genericness for the style card (post hoc, descriptive)
 
@@ -2040,3 +2046,102 @@ is wanted in the report it gets a definition first, is committed, and is then co
 Still not covered after this audit, as stated in the definition: generation and the detector
 were not rerun; label files were taken as they are; files that exist on burst only were not
 checked.
+
+## 24. Added 2026-12-05: three follow-ups of the second audit (fixed before any of them is computed)
+
+Adarsh asked on Dec 5 for all three open points of section 23. Parts a to c below make new
+numbers or rerun things, so they are fixed here first. Part d is reading and needs no definition.
+While writing this section two more loose ends were found; they are stated under b and c.
+
+a. Direction by user for all six leak tests (`scripts/user_direction.py` ->
+   `results/summaries/test_user_direction.json`). For each test and each of the 15 test users:
+   the share of the user's replies with at least one carried-over item over the three runs,
+   first condition against second, on the rows the test uses. Reported: users with the first
+   higher, lower, equal. Two ways: as scored, and with the own-name items of section 6 dropped.
+   Descriptive, no test and no threshold.
+   Check built in: tests 1 to 5 as scored must give the counts stored in
+   `test_robustness.txt` (15 and 0, 9 and 5, 14 and 1, 1 and 14, 15 and 0); if not, stop and trace.
+   Already seen before this definition (MISTAKES 47): test 6 as scored, card lower for 11 of 15
+   users on gpt-oss-20b and 15 of 15 on gpt-oss-120b. Not seen: the own-name-dropped counts.
+
+b. The card pass-through table has no script. `results/summaries/test_card_passthrough.json`
+   (Dec 2; results sheet, section 4, "where the flags in style-card replies come from") was made
+   by a command that was never saved. Section 23 wrongly gave `scripts/score_cards.py` as its
+   source (MISTAKES 49). `scripts/card_passthrough.py` rebuilds it from the rule in the results
+   sheet: semantic k=5, three runs, own-name items dropped; a flagged reply counts as "with an
+   item that is in the card" if at least one flagged item occurs in the card shown for that
+   reply, as a sequence of whole words after lower-casing both texts and replacing every run of
+   characters other than letters and digits by one space; the card is cut as in the prompt.
+   How "in the card" was decided on Dec 2 is not recorded, so this matching rule is a choice made
+   now. Output: `results/summaries/test_card_passthrough_rebuilt.json`.
+   Rule for the outcome: if all six numbers of the Dec 2 file are reproduced, that file stays and
+   the script is recorded as its source. If not, both sets of numbers are reported side by side,
+   the results sheet uses the rebuilt file, and the Dec 2 file is kept and marked as replaced.
+   The share of flagged replies (7.0% and 9.2%) must in any case equal the own-name-dropped
+   card rate of `test_fixes_stats.json`.
+
+c. Spot checks on burst (`hpc/audit_spot.sh`, CPU, the environments of the original runs):
+   C1. The detector again on run 1 of the base variant for both models, on a copy of the
+       generation file: the scored rows and the summary must be byte-identical to the stored ones.
+   C2. The card scorer again on run 1 of both models: the two `*_cards.json` summaries.
+   C3. MAUVE again from the saved features (`scripts/mauve_run.py --score_only`): the scores
+       against `test_mauve_scores.json`. Found while writing this: the committed file has a
+       setting `q_size: 2700` that no committed version of the script writes, so the file was
+       made by a version of the script that is not in git, or was edited. The check therefore
+       also compares the file stored on burst with the committed one, and compares scores, not
+       bytes. If the means differ, the reading rule of section 14 (every variant above its
+       no-retrieval score in all five seeds) is evaluated again on the new scores and both sets
+       are reported.
+   C4. The detector again on the real replies of the test set (`scripts/human_baseline.py
+       --split test --as_shown`), whose summary the results sheet reads.
+   Rule: as in section 23. A file that does not reproduce is not overwritten; the difference is
+   traced and logged; no test, threshold or counting rule changes.
+   Not covered even after this: the other 22 Enron runs, the Panza and small-model runs and the
+   probe are not scored again; generation is not rerun.
+
+d. Reading, sentence by sentence against the summaries, of the parts section 23 left to the
+   script: the dated timeline of `PROGRESS.md`, the rows of `report/plan.md`, and the result
+   blocks of sections 5 to 21 of this file. Corrections follow the rule of section 23 and are
+   listed with old and new wording.
+
+READING DONE (part d, 2026-12-05, on the Mac at commit 00064ea, before parts a to c are computed).
+- Read against the result files, every number in the result blocks of: section 6 (test audit and
+  own-name sensitivity, including the 16 false alarms by item and the 36 and 34 of the sample,
+  recounted from the label and scored files), section 9 (mask check, 120b audit with its 17
+  false alarms by item, the two ratios), section 11, section 12 (validation and faithfulness;
+  the 72 cells recounted), section 13 (validation, the ten test-set lines with their length
+  figures, both H3 shares), section 14, section 15 (the four test-set lines, both smoke runs
+  from the dev summaries, the 63 item hits, the md5 of the probe list), section 16 (Q1 to Q5,
+  the seven Q1 lines by script), section 17, section 18, section 19 (as scored, the flag counts
+  per person recounted from the scored file, P1, G1, both audits), section 20 (W1 to W8, the
+  seven W8 lines by script), section 21 (training sets recounted from the files, the RESULT
+  block: 24 leak comparisons by script, cut and looping counts, judge, copying, loss, the 192
+  of the reading sample). Also the dated timeline of `PROGRESS.md` and all 22 rows of
+  `report/plan.md`.
+- Apart from correction 9 below, every number that has a result file agrees with it. No verdict
+  and no result file changes.
+- Numbers that have no file on the Mac and were therefore not checked (they come from job logs
+  on burst or from commands whose output was not kept): section 5, 2,508 of 3,000 mask prompts;
+  section 8, memory settings; section 10, the two smoke tests of the card prompt; section 12,
+  "14% of reply sentences" on the validation replies; section 15, which control passages were
+  refused; section 19, how often each person signs with which form, and the breakdown of the
+  audit's false alarms by kind; section 21, the first smoke run (job 57172), the decoding check
+  (job 57229) and "148 users, 83,568 sent emails, 22,679 usable pairs"; in PROGRESS, 23 of 50
+  outputs without a final answer under default reasoning (Nov 27).
+- Corrections from the reading (old, new):
+  9. PROGRESS: second-dataset rates as scored "21% to 24%" left out the cell with one similar
+     email (27.1% on gpt-oss-20b). Now "22% to 27% of outputs across the cells, 21% in the control".
+  10. PROGRESS: the last timeline entry still said of the stretch items "Nothing is defined or
+      built yet". Marked as an older entry; the stale sentence removed.
+  11. Plan, row 12: the memorization sentence got the same rewording as correction 2. Row 20: "the
+      raw corpus is not ... on the Mac" was stale since the download of Dec 4.
+  12. Section 17 of this file ended with "Adarsh decides these rows" and never got the outcome,
+      though the typing was closed on Dec 4. A block with the decisions (the first-pass label in
+      13 of 13 rows) and the counts of record was added.
+  13. Handoff note: "about half of the gap" was given as 15.1 points as scored against 7.9; the
+      two figures of section 20 are 14.9 (own-name items dropped) and 7.9. Corrected.
+- Not a correction, noted: the reading of section 22 says numbers and signature blocks are what
+  the decoding fix "reaches least". For numbers this is the table of kinds. For signature blocks
+  the support is thinner: signature-only replies go from 5.1 to 2.6 points (16.0 minus 10.9, 7.1
+  minus 4.5), the rest from 10.9 to 4.5, so they fall less than the rest, by about half against
+  about three fifths.

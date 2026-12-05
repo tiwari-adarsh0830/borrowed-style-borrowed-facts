@@ -68,8 +68,9 @@ DEV_STATS = ["dev_base_gptoss20b_rlow", "dev_base_gptoss20b_rlow_rep2", "dev_ins
 NOT_REGENERATED = {   # summary -> why it is not produced again here
     "*_summary.json of the leak scorer (13 files)": "scripts/score_leakage.py runs the detector, which needs spaCy; the numbers in these files are recomputed from the scored rows in scripts/audit_numbers.py",
     "memprobe_*_summary.json (6 files)": "the probe outputs are on burst only; the counts of the two test-set files are recomputed from the stored per-probe rows in scripts/audit_numbers.py; the four dev files only against their stored copy",
-    "test_card_*_cards.json (2 files), test_card_passthrough.json": "scripts/score_cards.py runs the detector (spaCy)",
-    "test_mauve_scores.json": "scripts/mauve_run.py needs the MAUVE package and a GPU",
+    "test_card_*_cards.json (2 files)": "scripts/score_cards.py runs the detector (spaCy); rerun on burst in section 24",
+    "test_card_passthrough.json": "made on Dec 2 by a command that was not kept as a script; rebuilt by scripts/card_passthrough.py (section 24)",
+    "test_mauve_scores.json": "scripts/mauve_run.py needs the MAUVE package; scores recomputed from the saved features on burst in section 24",
     "cd_dev_select.json": "copy of results/gen_small/dev_cd_select.json, written on burst by scripts/cd_select.py; the dev outputs are on burst only",
 }
 md5 = lambda p: hashlib.md5(open(p, "rb").read()).hexdigest()

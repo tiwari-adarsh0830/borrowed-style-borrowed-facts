@@ -16,7 +16,7 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (48) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (49) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
@@ -24,7 +24,7 @@ Last updated: Dec 4, 2026.
 | `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
-| `prereg/CHANGES.md` | Everything decided after the freeze, in 23 dated sections. Each measure is defined there before its data exists. |
+| `prereg/CHANGES.md` | Everything decided after the freeze, in 24 dated sections. Each measure is defined there before its data exists. |
 
 ## Status
 
@@ -128,6 +128,8 @@ Tests and breakdowns (all read saved files)
 | `stats_sampling.py` | 11 | `test_sampling_stats.json` |
 | `quoted_checks.py` | 16 | `test_quoted_checks.json` |
 | `stats.py`, `compare_variants.py` | 1 to 3 | dev-set files (single-run McNemar) |
+| `user_direction.py` | 24 | `test_user_direction.json` (for how many of the 15 users each leak test points the same way) |
+| `card_passthrough.py` | 24 | `test_card_passthrough_rebuilt.json` (rebuilds the Dec 2 table "where the flags in style-card replies come from", which had no script) |
 | `audit_regen.py`, `audit_numbers.py`, `audit_doc_numbers.py` | 23 | `audit2_regen.json`, `audit2_tests.json`, `audit2_docs.json` (second audit: summaries produced again, tests recomputed by a second implementation, hand-written numbers looked up) |
 
 Detector audits and human checks
@@ -192,6 +194,7 @@ from the repo root, always with `--export`:
 | `lora_smoke.sbatch`, `lora_decode_check.sbatch` | stretch goal: smoke run on the dev users (train 5 adapters, generate, score; `MICRO`); decoding check on the same targets |
 | `lora_fit.sbatch` | stretch goal: the loss check, after the test adapters exist |
 | `cd_dev.sbatch` | stretch goal: contrastive decoding on the dev users, seven settings; then `bash hpc/score_small.sh cd-dev` |
+| `audit_spot.sh` | second audit, spot checks on burst (CPU, in the terminal): detector, card scorer, MAUVE from saved features, detector on the real replies |
 | `cd_test.sbatch` | stretch goal: contrastive decoding on the test set, three conditions, three runs; then `bash hpc/score_small.sh cd-test` |
 | `lora_test.sbatch`, `score_small.sh` | stretch goal: 15 test adapters and three runs of the five conditions (`TRAIN`, `RUNS`); leak scoring afterwards on CPU (`bash hpc/score_small.sh dev` or `test`) |
 

@@ -396,3 +396,14 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     wrong. Rule: a sentence that counts things (passes, mistakes, goals done) is checked again
     whenever a result of that kind lands; and a figure quoted with a condition keeps its
     condition.
+
+49. **The audit named a source for a file without opening the script** (2026-12-05, CHANGES 23
+    and 24). The second audit listed `test_card_passthrough.json` as an output of
+    `scripts/score_cards.py` ("the card scorer runs the detector") and so filed it under "cannot
+    be produced again on the Mac". That script writes only the two `*_cards.json` files. The
+    pass-through file was made on Dec 2 by a command that was never saved as a script, which is
+    exactly the kind of loose end the audit was for, and the audit's structure check missed it
+    because it compared script names with the README, not result files with the code that
+    writes them. Found one day later while defining the burst spot check. Rule: for every
+    result file, find the line of code that writes it; a file whose writer cannot be found is a
+    finding, not an entry in a list of reasons.

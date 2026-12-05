@@ -52,9 +52,12 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 2. Stretch item 21, contrastive decoding (CHANGES 22): the setting is chosen on dev (`ent`,
    alpha 4). DONE: G1 passes, G2 retained (results sheet 8g). Nothing left for item 21.
 3. The second audit of every number is done (CHANGES 23, AUDIT RESULT). No result file and no
-   verdict changed; eight corrections were made in six files. Not checked there: the three style-card
-   files and the MAUVE scores (they need burst), and long parts of this log and of CHANGES were
-   checked by script only. The report comes next; examples are picked then.
+   verdict changed; eight corrections were made in six files.
+4. Three follow-ups of the audit (CHANGES 24). Done: the result blocks of CHANGES 5 to 21, this
+   log and the plan were read number by number against the result files; all agree, five more
+   corrections of wording. Defined, not yet computed: direction by user for all six leak tests;
+   a script for the style-card table of Dec 2, which turned out to have none (MISTAKES 49);
+   spot checks on burst (`bash hpc/audit_spot.sh`). The report comes after these.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
@@ -199,7 +202,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 - Second dataset, all six runs done (CHANGES 19, results sheet 8e). Semantic k=5 against the
   control passes on the smaller model. Semantic against random and larger against smaller
   model do not pass; the model comparison points the other way than on Enron. The rates as
-  scored (21% to 24%) are mostly the sign-off "Marcus" read as a place name, in the control
+  scored (22% to 27% of outputs across the cells, 21% in the control) are mostly the sign-off "Marcus" read as a place name, in the control
   too (MISTAKES 40). A version without the writer's own name is defined, not yet computed.
 - All leak tests without signature-only replies (CHANGES 20 W8, results sheet 8d): every test
   that passed as scored passes without them, in the same direction. Growth with k fails
@@ -275,10 +278,11 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   without the penalty (229 to 271, p = 0.067). The instruction prompt on the same model gives
   13.8%. Copying measured without the detector falls too (2.47% to 1.40% of four-word
   sequences). Names fall most, numbers and signature blocks least.
-- Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
-  the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
-  left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one
-  or were not checked). Nothing is defined or built yet.
+- Decisions on the stretch items, made before either was defined (this entry is older than the
+  ones above it): item 21 is contrastive decoding (Adarsh's choice between the two fixes in
+  Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice, left to it by
+  Adarsh: Apache-2.0 and no access request, where Panza's two models need one or were not
+  checked).
 
 ## Who labeled what
 
