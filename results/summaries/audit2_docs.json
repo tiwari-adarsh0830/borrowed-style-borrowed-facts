@@ -13,26 +13,26 @@
    ]
   },
   "PROGRESS.md": {
-   "numbers": 64,
-   "found": 64,
+   "numbers": 67,
+   "found": 67,
    "not_found": 0,
    "not_found_list": []
   },
   "report/plan.md": {
-   "numbers": 6,
-   "found": 6,
+   "numbers": 8,
+   "found": 8,
    "not_found": 0,
    "not_found_list": []
   },
   "report/project_audit.md": {
-   "numbers": 39,
-   "found": 39,
+   "numbers": 42,
+   "found": 42,
    "not_found": 0,
    "not_found_list": []
   },
   "prereg/CHANGES.md": {
-   "numbers": 1257,
-   "found": 1237,
+   "numbers": 1352,
+   "found": 1332,
    "not_found": 20,
    "not_found_list": [
     {
@@ -138,8 +138,8 @@
    ]
   },
   "MISTAKES.md": {
-   "numbers": 31,
-   "found": 31,
+   "numbers": 33,
+   "found": 33,
    "not_found": 0,
    "not_found_list": []
   },
@@ -150,5 +150,5 @@
    "not_found_list": []
   }
  },
- "pool_size": 4739
+ "pool_size": 5014
 }

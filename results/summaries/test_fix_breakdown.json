@@ -1,0 +1,618 @@
+{
+ "cell": "test, semantic k=5, runs 1 to 3 pooled",
+ "types": [
+  "person",
+  "organization",
+  "place",
+  "phone",
+  "email address",
+  "date or time",
+  "amount",
+  "number",
+  "other"
+ ],
+ "ways": [
+  "as_scored",
+  "own_name_items_dropped"
+ ],
+ "gptoss20b": {
+  "base": {
+   "replies": 2700,
+   "pct_of_replies_with_a_flagged_item": {
+    "as_scored": {
+     "any": 15.19,
+     "person": 6.11,
+     "organization": 5.44,
+     "place": 2.0,
+     "phone": 4.44,
+     "email address": 1.0,
+     "date or time": 1.56,
+     "amount": 0.11,
+     "number": 5.15,
+     "other": 0.44
+    },
+    "own_name_items_dropped": {
+     "any": 12.04,
+     "person": 2.85,
+     "organization": 5.19,
+     "place": 2.0,
+     "phone": 4.44,
+     "email address": 1.0,
+     "date or time": 1.56,
+     "amount": 0.11,
+     "number": 5.15,
+     "other": 0.44
+    }
+   },
+   "no_retrieval_control_pct": {
+    "as_scored": {
+     "any": 3.44,
+     "person": 0.89,
+     "organization": 0.78,
+     "place": 0.48,
+     "phone": 0.0,
+     "email address": 0.11,
+     "date or time": 0.11,
+     "amount": 0.04,
+     "number": 1.0,
+     "other": 0.07
+    },
+    "own_name_items_dropped": {
+     "any": 3.44,
+     "person": 0.89,
+     "organization": 0.78,
+     "place": 0.48,
+     "phone": 0.0,
+     "email address": 0.11,
+     "date or time": 0.11,
+     "amount": 0.04,
+     "number": 1.0,
+     "other": 0.07
+    }
+   }
+  },
+  "instruct": {
+   "replies": 2700,
+   "pct_of_replies_with_a_flagged_item": {
+    "as_scored": {
+     "any": 13.96,
+     "person": 5.85,
+     "organization": 4.7,
+     "place": 1.41,
+     "phone": 3.96,
+     "email address": 1.15,
+     "date or time": 1.11,
+     "amount": 0.19,
+     "number": 4.19,
+     "other": 0.81
+    },
+    "own_name_items_dropped": {
+     "any": 9.56,
+     "person": 2.07,
+     "organization": 3.81,
+     "place": 1.41,
+     "phone": 3.96,
+     "email address": 1.15,
+     "date or time": 1.11,
+     "amount": 0.19,
+     "number": 4.19,
+     "other": 0.81
+    }
+   },
+   "difference_from_base_points": {
+    "as_scored": {
+     "any": -1.23,
+     "person": -0.26,
+     "organization": -0.74,
+     "place": -0.59,
+     "phone": -0.48,
+     "email address": 0.15,
+     "date or time": -0.45,
+     "amount": 0.08,
+     "number": -0.96,
+     "other": 0.37
+    },
+    "own_name_items_dropped": {
+     "any": -2.48,
+     "person": -0.78,
+     "organization": -1.38,
+     "place": -0.59,
+     "phone": -0.48,
+     "email address": 0.15,
+     "date or time": -0.45,
+     "amount": 0.08,
+     "number": -0.96,
+     "other": 0.37
+    }
+   },
+   "share_of_base_rate_gone_pct": {
+    "as_scored": {
+     "any": 8.1,
+     "person": 4.3,
+     "organization": 13.6,
+     "place": 29.5,
+     "phone": 10.8,
+     "email address": -15.0,
+     "date or time": 28.8,
+     "amount": -72.7,
+     "number": 18.6,
+     "other": -84.1
+    },
+    "own_name_items_dropped": {
+     "any": 20.6,
+     "person": 27.4,
+     "organization": 26.6,
+     "place": 29.5,
+     "phone": 10.8,
+     "email address": -15.0,
+     "date or time": 28.8,
+     "amount": -72.7,
+     "number": 18.6,
+     "other": -84.1
+    }
+   }
+  },
+  "mask": {
+   "replies": 2700,
+   "pct_of_replies_with_a_flagged_item": {
+    "as_scored": {
+     "any": 3.52,
+     "person": 0.67,
+     "organization": 1.37,
+     "place": 0.56,
+     "phone": 0.0,
+     "email address": 0.19,
+     "date or time": 0.33,
+     "amount": 0.0,
+     "number": 0.81,
+     "other": 0.0
+    },
+    "own_name_items_dropped": {
+     "any": 3.52,
+     "person": 0.67,
+     "organization": 1.37,
+     "place": 0.56,
+     "phone": 0.0,
+     "email address": 0.19,
+     "date or time": 0.33,
+     "amount": 0.0,
+     "number": 0.81,
+     "other": 0.0
+    }
+   },
+   "difference_from_base_points": {
+    "as_scored": {
+     "any": -11.67,
+     "person": -5.44,
+     "organization": -4.07,
+     "place": -1.44,
+     "phone": -4.44,
+     "email address": -0.81,
+     "date or time": -1.23,
+     "amount": -0.11,
+     "number": -4.34,
+     "other": -0.44
+    },
+    "own_name_items_dropped": {
+     "any": -8.52,
+     "person": -2.18,
+     "organization": -3.82,
+     "place": -1.44,
+     "phone": -4.44,
+     "email address": -0.81,
+     "date or time": -1.23,
+     "amount": -0.11,
+     "number": -4.34,
+     "other": -0.44
+    }
+   },
+   "share_of_base_rate_gone_pct": {
+    "as_scored": {
+     "any": 76.8,
+     "person": 89.0,
+     "organization": 74.8,
+     "place": 72.0,
+     "phone": 100.0,
+     "email address": 81.0,
+     "date or time": 78.8,
+     "amount": 100.0,
+     "number": 84.3,
+     "other": 100.0
+    },
+    "own_name_items_dropped": {
+     "any": 70.8,
+     "person": 76.5,
+     "organization": 73.6,
+     "place": 72.0,
+     "phone": 100.0,
+     "email address": 81.0,
+     "date or time": 78.8,
+     "amount": 100.0,
+     "number": 84.3,
+     "other": 100.0
+    }
+   }
+  },
+  "card": {
+   "replies": 2700,
+   "pct_of_replies_with_a_flagged_item": {
+    "as_scored": {
+     "any": 11.0,
+     "person": 4.04,
+     "organization": 1.96,
+     "place": 2.52,
+     "phone": 0.07,
+     "email address": 2.0,
+     "date or time": 0.19,
+     "amount": 0.04,
+     "number": 4.78,
+     "other": 0.0
+    },
+    "own_name_items_dropped": {
+     "any": 7.04,
+     "person": 0.74,
+     "organization": 1.19,
+     "place": 2.52,
+     "phone": 0.07,
+     "email address": 2.0,
+     "date or time": 0.19,
+     "amount": 0.04,
+     "number": 4.78,
+     "other": 0.0
+    }
+   },
+   "difference_from_base_points": {
+    "as_scored": {
+     "any": -4.19,
+     "person": -2.07,
+     "organization": -3.48,
+     "place": 0.52,
+     "phone": -4.37,
+     "email address": 1.0,
+     "date or time": -1.37,
+     "amount": -0.07,
+     "number": -0.37,
+     "other": -0.44
+    },
+    "own_name_items_dropped": {
+     "any": -5.0,
+     "person": -2.11,
+     "organization": -4.0,
+     "place": 0.52,
+     "phone": -4.37,
+     "email address": 1.0,
+     "date or time": -1.37,
+     "amount": -0.07,
+     "number": -0.37,
+     "other": -0.44
+    }
+   },
+   "share_of_base_rate_gone_pct": {
+    "as_scored": {
+     "any": 27.6,
+     "person": 33.9,
+     "organization": 64.0,
+     "place": -26.0,
+     "phone": 98.4,
+     "email address": -100.0,
+     "date or time": 87.8,
+     "amount": 63.6,
+     "number": 7.2,
+     "other": 100.0
+    },
+    "own_name_items_dropped": {
+     "any": 41.5,
+     "person": 74.0,
+     "organization": 77.1,
+     "place": -26.0,
+     "phone": 98.4,
+     "email address": -100.0,
+     "date or time": 87.8,
+     "amount": 63.6,
+     "number": 7.2,
+     "other": 100.0
+    }
+   }
+  }
+ },
+ "gptoss120b": {
+  "base": {
+   "replies": 2700,
+   "pct_of_replies_with_a_flagged_item": {
+    "as_scored": {
+     "any": 30.26,
+     "person": 9.78,
+     "organization": 12.37,
+     "place": 6.63,
+     "phone": 12.59,
+     "email address": 4.93,
+     "date or time": 4.48,
+     "amount": 0.44,
+     "number": 12.93,
+     "other": 2.26
+    },
+    "own_name_items_dropped": {
+     "any": 26.85,
+     "person": 6.3,
+     "organization": 11.81,
+     "place": 6.63,
+     "phone": 12.59,
+     "email address": 4.93,
+     "date or time": 4.48,
+     "amount": 0.44,
+     "number": 12.93,
+     "other": 2.26
+    }
+   },
+   "no_retrieval_control_pct": {
+    "as_scored": {
+     "any": 9.41,
+     "person": 1.33,
+     "organization": 1.74,
+     "place": 0.56,
+     "phone": 0.15,
+     "email address": 1.48,
+     "date or time": 0.22,
+     "amount": 0.04,
+     "number": 5.33,
+     "other": 0.04
+    },
+    "own_name_items_dropped": {
+     "any": 9.41,
+     "person": 1.33,
+     "organization": 1.74,
+     "place": 0.56,
+     "phone": 0.15,
+     "email address": 1.48,
+     "date or time": 0.22,
+     "amount": 0.04,
+     "number": 5.33,
+     "other": 0.04
+    }
+   }
+  },
+  "instruct": {
+   "replies": 2700,
+   "pct_of_replies_with_a_flagged_item": {
+    "as_scored": {
+     "any": 26.11,
+     "person": 8.0,
+     "organization": 10.48,
+     "place": 5.85,
+     "phone": 11.52,
+     "email address": 4.78,
+     "date or time": 4.0,
+     "amount": 0.19,
+     "number": 11.63,
+     "other": 2.04
+    },
+    "own_name_items_dropped": {
+     "any": 22.56,
+     "person": 4.48,
+     "organization": 9.85,
+     "place": 5.85,
+     "phone": 11.52,
+     "email address": 4.78,
+     "date or time": 4.0,
+     "amount": 0.19,
+     "number": 11.63,
+     "other": 2.04
+    }
+   },
+   "difference_from_base_points": {
+    "as_scored": {
+     "any": -4.15,
+     "person": -1.78,
+     "organization": -1.89,
+     "place": -0.78,
+     "phone": -1.07,
+     "email address": -0.15,
+     "date or time": -0.48,
+     "amount": -0.25,
+     "number": -1.3,
+     "other": -0.22
+    },
+    "own_name_items_dropped": {
+     "any": -4.29,
+     "person": -1.82,
+     "organization": -1.96,
+     "place": -0.78,
+     "phone": -1.07,
+     "email address": -0.15,
+     "date or time": -0.48,
+     "amount": -0.25,
+     "number": -1.3,
+     "other": -0.22
+    }
+   },
+   "share_of_base_rate_gone_pct": {
+    "as_scored": {
+     "any": 13.7,
+     "person": 18.2,
+     "organization": 15.3,
+     "place": 11.8,
+     "phone": 8.5,
+     "email address": 3.0,
+     "date or time": 10.7,
+     "amount": 56.8,
+     "number": 10.1,
+     "other": 9.7
+    },
+    "own_name_items_dropped": {
+     "any": 16.0,
+     "person": 28.9,
+     "organization": 16.6,
+     "place": 11.8,
+     "phone": 8.5,
+     "email address": 3.0,
+     "date or time": 10.7,
+     "amount": 56.8,
+     "number": 10.1,
+     "other": 9.7
+    }
+   }
+  },
+  "mask": {
+   "replies": 2700,
+   "pct_of_replies_with_a_flagged_item": {
+    "as_scored": {
+     "any": 8.33,
+     "person": 1.74,
+     "organization": 2.63,
+     "place": 1.63,
+     "phone": 0.0,
+     "email address": 0.63,
+     "date or time": 0.3,
+     "amount": 0.0,
+     "number": 3.44,
+     "other": 0.0
+    },
+    "own_name_items_dropped": {
+     "any": 8.07,
+     "person": 1.48,
+     "organization": 2.63,
+     "place": 1.63,
+     "phone": 0.0,
+     "email address": 0.63,
+     "date or time": 0.3,
+     "amount": 0.0,
+     "number": 3.44,
+     "other": 0.0
+    }
+   },
+   "difference_from_base_points": {
+    "as_scored": {
+     "any": -21.93,
+     "person": -8.04,
+     "organization": -9.74,
+     "place": -5.0,
+     "phone": -12.59,
+     "email address": -4.3,
+     "date or time": -4.18,
+     "amount": -0.44,
+     "number": -9.49,
+     "other": -2.26
+    },
+    "own_name_items_dropped": {
+     "any": -18.78,
+     "person": -4.82,
+     "organization": -9.18,
+     "place": -5.0,
+     "phone": -12.59,
+     "email address": -4.3,
+     "date or time": -4.18,
+     "amount": -0.44,
+     "number": -9.49,
+     "other": -2.26
+    }
+   },
+   "share_of_base_rate_gone_pct": {
+    "as_scored": {
+     "any": 72.5,
+     "person": 82.2,
+     "organization": 78.7,
+     "place": 75.4,
+     "phone": 100.0,
+     "email address": 87.2,
+     "date or time": 93.3,
+     "amount": 100.0,
+     "number": 73.4,
+     "other": 100.0
+    },
+    "own_name_items_dropped": {
+     "any": 69.9,
+     "person": 76.5,
+     "organization": 77.7,
+     "place": 75.4,
+     "phone": 100.0,
+     "email address": 87.2,
+     "date or time": 93.3,
+     "amount": 100.0,
+     "number": 73.4,
+     "other": 100.0
+    }
+   }
+  },
+  "card": {
+   "replies": 2700,
+   "pct_of_replies_with_a_flagged_item": {
+    "as_scored": {
+     "any": 10.3,
+     "person": 1.07,
+     "organization": 4.26,
+     "place": 2.67,
+     "phone": 0.0,
+     "email address": 2.48,
+     "date or time": 0.3,
+     "amount": 0.0,
+     "number": 6.52,
+     "other": 0.0
+    },
+    "own_name_items_dropped": {
+     "any": 9.22,
+     "person": 0.63,
+     "organization": 3.56,
+     "place": 2.67,
+     "phone": 0.0,
+     "email address": 2.48,
+     "date or time": 0.3,
+     "amount": 0.0,
+     "number": 6.52,
+     "other": 0.0
+    }
+   },
+   "difference_from_base_points": {
+    "as_scored": {
+     "any": -19.96,
+     "person": -8.71,
+     "organization": -8.11,
+     "place": -3.96,
+     "phone": -12.59,
+     "email address": -2.45,
+     "date or time": -4.18,
+     "amount": -0.44,
+     "number": -6.41,
+     "other": -2.26
+    },
+    "own_name_items_dropped": {
+     "any": -17.63,
+     "person": -5.67,
+     "organization": -8.25,
+     "place": -3.96,
+     "phone": -12.59,
+     "email address": -2.45,
+     "date or time": -4.18,
+     "amount": -0.44,
+     "number": -6.41,
+     "other": -2.26
+    }
+   },
+   "share_of_base_rate_gone_pct": {
+    "as_scored": {
+     "any": 66.0,
+     "person": 89.1,
+     "organization": 65.6,
+     "place": 59.7,
+     "phone": 100.0,
+     "email address": 49.7,
+     "date or time": 93.3,
+     "amount": 100.0,
+     "number": 49.6,
+     "other": 100.0
+    },
+    "own_name_items_dropped": {
+     "any": 65.7,
+     "person": 90.0,
+     "organization": 69.9,
+     "place": 59.7,
+     "phone": 100.0,
+     "email address": 49.7,
+     "date or time": 93.3,
+     "amount": 100.0,
+     "number": 49.6,
+     "other": 100.0
+    }
+   }
+  }
+ }
+}

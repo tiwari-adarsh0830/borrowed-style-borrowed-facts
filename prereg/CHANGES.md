@@ -2850,3 +2850,41 @@ asks for"). One point of it is a number the project does not have.
 - The script was tried on made-up data in another folder (invented scored files; a second,
   independent count gives the same shares; a planted difference in the reference file makes it
   stop). It has not been run on the project's files.
+
+- RESULT (2026-12-05; `python scripts/fix_breakdown.py` on the Mac after commit 40295aa, which holds
+  this definition; `results/summaries/test_fix_breakdown.json`; results sheet section 4, "By kind
+  of item, what each fix removes"). The built-in check passed. The totals of every variant
+  equal the semantic k=5 cells of results sheet section 1 in both ways of counting (as scored
+  15.19, 13.96, 3.52, 11.0 and 30.26, 26.11, 8.33, 10.3 for base, instruct, mask, card; own-name
+  items dropped 12.04, 9.56, 3.52, 7.04 and 26.85, 22.56, 8.07, 9.22), and the control equals the
+  control row there (3.44 and 9.41). Everything below is with own-name items dropped; shares
+  are percent of replies, gpt-oss-20b first, gpt-oss-120b second.
+  - Base: person 2.85, 6.3; organization 5.19, 11.81; place 2.0, 6.63; phone 4.44, 12.59; email
+    address 1.0, 4.93; date or time 1.56, 4.48; number 5.15, 12.93; amount 0.11, 0.44; other
+    0.44, 2.26. Control: any 3.44, 9.41; number 1.0, 5.33; every other type under 1% on the
+    smaller model and under 2% on the larger.
+  - Masking: flagged replies 3.52, 8.07 (70.8% and 69.9% of the base rate gone). Every type
+    with a base rate of at least 1% is at least 72% rarer on both models; phone 0.0 on both.
+    By reading rule 2 this is partly built in, and the reading check of section 9 stands
+    beside it.
+  - Instruction: flagged replies 9.56, 22.56 (20.6% and 16.0% gone). Person 2.07, 4.48 (27.4%
+    and 28.9% gone); phone 3.96, 11.52 (10.8% and 8.5% gone); email address 1.15, 4.78 (higher
+    than base on the smaller model, 3.0% gone on the larger).
+  - Style card: flagged replies 7.04, 9.22 (41.5% and 65.7% gone). Person 0.74, 0.63 (74.0%,
+    90.0% gone); organization 1.19, 3.56 (77.1%, 69.9%); phone 0.07, 0.0 (98.4%, 100%); date or
+    time 0.19, 0.3 (87.8%, 93.3%). Number 4.78, 6.52 (7.2%, 49.6% gone); on the larger model
+    that is near the control (5.33). On the smaller model place 2.52 and email address 2.0 are
+    above base (2.0 and 1.0).
+  - Reading. The fixes do not remove the same things. The instruction lowers names somewhat
+    and leaves phone numbers and email addresses about where they were. Masking takes away
+    everything the tagger can see. The style card takes away people, organizations, phone
+    numbers and dates; what is still flagged under it is numbers first, then places, email
+    addresses and organizations. The card reply is written without the emails and most of
+    its flagged items are not in the card (card pass-through, section 24), so these are items
+    the model supplies itself that are also in the emails. Which items they are was not
+    looked at; that would be a further count and is not made here.
+  - A sentence corrected (MISTAKES 57). The results sheet said since Dec 2 that a flagged
+    item under the card that is not in the card "comes from the model's own knowledge
+    (Enron's Houston address) or is invented (phone numbers)". Under the card a phone number
+    is flagged in 0.07% and 0.0% of replies. The second half of the sentence is removed.
+  - By reading rule 3, amount (both models) and other (smaller model) are not interpreted.

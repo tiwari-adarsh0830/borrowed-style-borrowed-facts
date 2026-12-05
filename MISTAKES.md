@@ -492,3 +492,15 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     now gives both passes by model. Rule: a contrast read from labels is written down only
     after it is checked in each pass that exists; where the passes differ, the contrast is
     reported as depending on the reader.
+
+57. **A sentence in the results sheet that no number backed** (2026-12-02, found 2026-12-05,
+    CHANGES 26). Under the table of style-card flags the results sheet said that a flagged item
+    that is not in the card "comes from the model's own knowledge (Enron's Houston address) or
+    is invented (phone numbers)". It was written from a few replies that had been read, as if
+    it described the whole table. The breakdown by kind of item shows a phone number flagged
+    in 0.07% and 0.0% of style-card replies; what is flagged there is numbers, places, email
+    addresses and organizations. An invented number also cannot be flagged unless it happens
+    to be in an email. Found when the breakdown was computed for the rubric check; the second
+    half of the sentence is removed and the sheet points to the table. Rule: a sentence in the
+    results sheet that says what a group of replies contains rests on a count of that group,
+    or says how many replies were read.

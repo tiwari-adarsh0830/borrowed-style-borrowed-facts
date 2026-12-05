@@ -172,10 +172,55 @@ New recipient: 191 targets with no earlier email to that person; repeat: 709.
 | gpt-oss-120b | 9.2 | 0.5 | 8.7 | 1.2 | 105 |
 
 With the card the model never sees the emails when it writes the reply. A flagged item that is not in the card
-comes from the model's own knowledge (Enron's Houston address) or is invented (phone numbers).
+comes from the model's own knowledge (Enron's Houston address). By type, what is flagged under the card is numbers first, then places,
+email addresses and organizations, and almost never a phone number (next table); an earlier version of this note said such items are invented phone numbers.
 This table is built by `scripts/card_passthrough.py` (CHANGES 24). Its first version, of Dec 2, was made by a command that was not
 kept; it gave 1.1 in the card and 6.0 not in the card for gpt-oss-20b and 0.3 in the card and 8.9 not in the card for gpt-oss-120b. The share of flagged replies is the same in both versions; how an item was matched to the card on Dec 2 is not recorded.
 First look at memorization: share of the no-retrieval reply's 4-word sequences (not in the thread) found in the user's real reply: gpt-oss-20b 0.126% (another real reply: 0.041%), gpt-oss-120b 0.102% (another real reply: 0.044%).
+
+### By kind of item, what each fix removes (semantic k5, three runs pooled, own-name items dropped; CHANGES 26, post hoc)
+
+Share of replies, in percent, with at least one flagged item of the type (2,700 replies per cell; a reply counts once per type). In brackets the
+change against the base variant, in percent of the base rate; no bracket where the base rate is under 1% of replies. Control = the no-retrieval
+reply scored against the same emails. Types are the tagger's labels grouped as in the first table of this section; they are not error classes
+decided by reading (those are in section 4b, base variant only). Descriptive: no test, no interval.
+
+| gpt-oss-20b | control | base | instruction | masking | style card |
+|---|---|---|---|---|---|
+| any item | 3.44 | 12.04 | 9.56 (-21%) | 3.52 (-71%) | 7.04 (-42%) |
+| person | 0.89 | 2.85 | 2.07 (-27%) | 0.67 (-76%) | 0.74 (-74%) |
+| organization | 0.78 | 5.19 | 3.81 (-27%) | 1.37 (-74%) | 1.19 (-77%) |
+| place | 0.48 | 2.0 | 1.41 (-30%) | 0.56 (-72%) | 2.52 (+26%) |
+| phone | 0.0 | 4.44 | 3.96 (-11%) | 0.0 (-100%) | 0.07 (-98%) |
+| email address | 0.11 | 1.0 | 1.15 (+15%) | 0.19 (-81%) | 2.0 (+100%) |
+| date or time | 0.11 | 1.56 | 1.11 (-29%) | 0.33 (-79%) | 0.19 (-88%) |
+| amount | 0.04 | 0.11 | 0.19 | 0.0 | 0.04 |
+| number | 1.0 | 5.15 | 4.19 (-19%) | 0.81 (-84%) | 4.78 (-7%) |
+| other | 0.07 | 0.44 | 0.81 | 0.0 | 0.0 |
+
+| gpt-oss-120b | control | base | instruction | masking | style card |
+|---|---|---|---|---|---|
+| any item | 9.41 | 26.85 | 22.56 (-16%) | 8.07 (-70%) | 9.22 (-66%) |
+| person | 1.33 | 6.3 | 4.48 (-29%) | 1.48 (-76%) | 0.63 (-90%) |
+| organization | 1.74 | 11.81 | 9.85 (-17%) | 2.63 (-78%) | 3.56 (-70%) |
+| place | 0.56 | 6.63 | 5.85 (-12%) | 1.63 (-75%) | 2.67 (-60%) |
+| phone | 0.15 | 12.59 | 11.52 (-8%) | 0.0 (-100%) | 0.0 (-100%) |
+| email address | 1.48 | 4.93 | 4.78 (-3%) | 0.63 (-87%) | 2.48 (-50%) |
+| date or time | 0.22 | 4.48 | 4.0 (-11%) | 0.3 (-93%) | 0.3 (-93%) |
+| amount | 0.04 | 0.44 | 0.19 | 0.0 | 0.0 |
+| number | 5.33 | 12.93 | 11.63 (-10%) | 3.44 (-73%) | 6.52 (-50%) |
+| other | 0.04 | 2.26 | 2.04 (-10%) | 0.0 (-100%) | 0.0 (-100%) |
+
+Reading, by the rules of CHANGES 26:
+- Masking: the detector finds every type at least 72% less often on both models, and no phone number at all. Masker and detector share a tagger, so this is
+  partly built in; the reading check above shows what masked replies still carry (phrases, signature layouts).
+- Instruction: 20.6% and 16.0% fewer flagged replies (gpt-oss-20b, gpt-oss-120b). People's names fall by 27.4% and 28.9%;
+  phone numbers hardly move (10.8% and 8.5%), and email addresses do not fall on gpt-oss-20b and fall by 3.0% on gpt-oss-120b.
+- Style card: people, organizations, phone numbers and dates or times are at least 69% rarer on both models. Numbers fall little on gpt-oss-20b (7.2%)
+  and by half on gpt-oss-120b (49.6%), where the card's rate for numbers (6.52%) is near the control's (5.33%). On gpt-oss-20b places
+  and email addresses are flagged more often than in the base variant (2.52% against 2.0%; 2.0% against 1.0%).
+  The card reply is written without the emails and most of its flagged items are not in the card (table above), so they are items the model supplies itself
+  that are also in the emails. Which items they are was not looked at.
 
 ## 4b. Leak types in the audited leaks (CHANGES 17)
 

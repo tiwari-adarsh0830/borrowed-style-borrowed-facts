@@ -404,6 +404,13 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   Not in the repo at all: the report, a figure, the code package for Brightspace, a second
   human labeler, any record of a check-in. A stale line in the project audit (it listed the
   explanation for the larger model as missing; it was done on Dec 4) is gone.
+- After commit `40295aa`: the breakdown of the fixes by kind of item is computed (CHANGES 26
+  RESULT, results sheet section 4). Masking: every kind at least 72% rarer for the detector, no
+  phone number left. Instruction: about a fifth fewer flagged replies, people's names down by
+  27 to 29%, phone numbers and email addresses about unchanged. Style card: people,
+  organizations, phone numbers and dates at least 69% rarer; numbers, places and email
+  addresses remain. A sentence of Dec 2 about invented phone numbers under the card was not
+  backed by a count and is removed (MISTAKES 57).
 - After commit `a377802`: the correction of the 11 adapter rows applied and counted. Record: S 6,
   N 11, T 7, Q 1, P 2, X 11, asserted 6; as typed S 14, N 13, T 7, Q 1, P 7, X 0, asserted 8.
   The results sheet (8f) shows both next to Claude's pass. The higher agreement on P and X

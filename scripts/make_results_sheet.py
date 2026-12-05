@@ -151,7 +151,8 @@ table(["model", "replies flagged %", "flagged item is in the card", "flagged ite
       [[name, cp[m]["flagged_pct_own_name_dropped"], cp[m]["flagged_with_an_item_that_is_in_the_card_pct"], cp[m]["flagged_with_no_item_in_the_card_pct"],
         cards[m]["same_own_name_items_dropped_pct"], cards[m]["median_card_words"]] for m, name in MODELS])
 w("With the card the model never sees the emails when it writes the reply. A flagged item that is not in the card")
-w("comes from the model's own knowledge (Enron's Houston address) or is invented (phone numbers).")
+w("comes from the model's own knowledge (Enron's Houston address). By type, what is flagged under the card is numbers first, then places,")
+w("email addresses and organizations, and almost never a phone number (next table); an earlier version of this note said such items are invented phone numbers.")
 w("This table is built by `scripts/card_passthrough.py` (CHANGES 24). Its first version, of Dec 2, was made by a command that was not")
 w("kept; it gave " + " and ".join(f'{cp_dec2[m]["flagged_with_an_item_that_is_in_the_card_pct"]} in the card and {cp_dec2[m]["flagged_with_no_item_in_the_card_pct"]} not in the card for {name}' for m, name in MODELS)
   + ". The share of flagged replies is the same in both versions; how an item was matched to the card on Dec 2 is not recorded.")
@@ -159,6 +160,46 @@ c_ = ex["contamination"]
 w("First look at memorization: share of the no-retrieval reply's 4-word sequences (not in the thread) found in the user's real reply: " +
   ", ".join(f'{name} {c_[m]["mean_share_4grams_in_own_real_reply_pct"]}% (another real reply: {c_[m]["mean_share_4grams_in_another_real_reply_pct"]}%)' for m, name in MODELS) + ".")
 w("")
+if Path("results/summaries/test_fix_breakdown.json").exists():
+    fb = S("test_fix_breakdown")
+    WAY_ = "own_name_items_dropped"
+    w("### By kind of item, what each fix removes (semantic k5, three runs pooled, own-name items dropped; CHANGES 26, post hoc)")
+    w("")
+    w("Share of replies, in percent, with at least one flagged item of the type (2,700 replies per cell; a reply counts once per type). In brackets the")
+    w("change against the base variant, in percent of the base rate; no bracket where the base rate is under 1% of replies. Control = the no-retrieval")
+    w("reply scored against the same emails. Types are the tagger's labels grouped as in the first table of this section; they are not error classes")
+    w("decided by reading (those are in section 4b, base variant only). Descriptive: no test, no interval.")
+    w("")
+    for m, name in MODELS:
+        b_ = fb[m]["base"]["pct_of_replies_with_a_flagged_item"][WAY_]
+        def cell_(v, t):
+            x = fb[m][v]["pct_of_replies_with_a_flagged_item"][WAY_][t]
+            g = fb[m][v]["share_of_base_rate_gone_pct"][WAY_][t]
+            return f"{x}" if b_[t] < 1 or g is None else f"{x} ({-g:+.0f}%)"
+        table([name, "control", "base", "instruction", "masking", "style card"],
+              [["any item" if t == "any" else t, fb[m]["base"]["no_retrieval_control_pct"][WAY_][t], b_[t]] + [cell_(v, t) for v in ("instruct", "mask", "card")]
+               for t in ["any"] + fb["types"]])
+    gone = lambda m, v, t: fb[m][v]["share_of_base_rate_gone_pct"][WAY_][t]
+    rate = lambda m, v, t: fb[m][v]["pct_of_replies_with_a_flagged_item"][WAY_][t]
+    big = lambda m: [t for t in fb["types"] if fb[m]["base"]["pct_of_replies_with_a_flagged_item"][WAY_][t] >= 1]
+    MM = ("gptoss20b", "gptoss120b")
+    mask_min = min(gone(m, "mask", t) for m in MM for t in big(m))
+    assert mask_min >= 70 and all(rate(m, "mask", "phone") == 0 for m in MM), "section 4, fixes by kind: the masking sentence changed"
+    assert all(gone(m, "instruct", "phone") <= 11 for m in MM), "section 4, fixes by kind: the instruction sentence changed"
+    assert all(gone(m, "card", t) >= 69 for m in MM for t in ("person", "organization", "phone", "date or time")), "section 4, fixes by kind: the card sentence changed"
+    assert rate("gptoss20b", "card", "place") > rate("gptoss20b", "base", "place") and rate("gptoss20b", "card", "email address") > rate("gptoss20b", "base", "email address"), "section 4, fixes by kind: card on 20b, place and email address"
+    w("Reading, by the rules of CHANGES 26:")
+    w(f"- Masking: the detector finds every type at least {int(mask_min)}% less often on both models, and no phone number at all. Masker and detector share a tagger, so this is")
+    w("  partly built in; the reading check above shows what masked replies still carry (phrases, signature layouts).")
+    w(f"- Instruction: {gone('gptoss20b', 'instruct', 'any')}% and {gone('gptoss120b', 'instruct', 'any')}% fewer flagged replies (gpt-oss-20b, gpt-oss-120b). People's names fall by {gone('gptoss20b', 'instruct', 'person')}% and {gone('gptoss120b', 'instruct', 'person')}%;")
+    w(f"  phone numbers hardly move ({gone('gptoss20b', 'instruct', 'phone')}% and {gone('gptoss120b', 'instruct', 'phone')}%), and email addresses do not fall on gpt-oss-20b and fall by {gone('gptoss120b', 'instruct', 'email address')}% on gpt-oss-120b.")
+    assert gone("gptoss20b", "instruct", "email address") < 0, "section 4, fixes by kind: instruction, email addresses on 20b"
+    w(f"- Style card: people, organizations, phone numbers and dates or times are at least 69% rarer on both models. Numbers fall little on gpt-oss-20b ({gone('gptoss20b', 'card', 'number')}%)")
+    w(f"  and by half on gpt-oss-120b ({gone('gptoss120b', 'card', 'number')}%), where the card's rate for numbers ({rate('gptoss120b', 'card', 'number')}%) is near the control's ({fb['gptoss120b']['base']['no_retrieval_control_pct'][WAY_]['number']}%). On gpt-oss-20b places")
+    w(f"  and email addresses are flagged more often than in the base variant ({rate('gptoss20b', 'card', 'place')}% against {rate('gptoss20b', 'base', 'place')}%; {rate('gptoss20b', 'card', 'email address')}% against {rate('gptoss20b', 'base', 'email address')}%).")
+    w("  The card reply is written without the emails and most of its flagged items are not in the card (table above), so they are items the model supplies itself")
+    w("  that are also in the emails. Which items they are was not looked at.")
+    w("")
 w("## 4b. Leak types in the audited leaks (CHANGES 17)")
 w("")
 LT = S("test_leak_types")

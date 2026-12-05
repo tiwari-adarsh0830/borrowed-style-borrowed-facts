@@ -33,6 +33,7 @@
   "test_human_reference.json",
   "test_approp.json",
   "small_l0_types.json",
+  "test_fix_breakdown.json",
   "test_multirun_stats.json",
   "dev_base_gptoss20b_rlow_audit.json",
   "test_base_gptoss20b_rlow_run1_audit.json",
@@ -93,8 +94,8 @@
   "test_mauve_scores.json"
  ],
  "counts": {
-  "summary_files": 77,
-  "regenerated_identical": 52,
+  "summary_files": 78,
+  "regenerated_identical": 53,
   "copies_identical": 20,
   "problems": 0
  }
