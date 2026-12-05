@@ -1786,3 +1786,33 @@ TEST RUN, FILES AND ORDER (written after the dev choice, before any test output 
 - `scripts/stats_cd.py` was run once on made-up inputs outside the repo (the Q1 rows of section
   21 under the three new names, flags removed at random, random judge verdicts) to see that it
   runs; nothing from that run is kept.
+
+TEST RUNS DONE, FLAGGED ITEMS READ BEFORE ANY TEST (Dec 4, job 57616, commit 71007ac; from the job
+log and the output of `python scripts/stats_cd.py --items`, saved on burst as
+`results/gen_small/test_cd_items.txt`):
+- Job: nine stages, 900 outputs each, none empty, none cut at the token limit. Scoring: three
+  files of 4,500 rows, 3,600 scored rows each.
+- Check on the files: the Q1 rows scored again here give 429 flagged replies of 2,700 and the
+  control 36; the scored files of section 21 on the Mac give the same two counts.
+- The listing prints the number of flagged replies per condition, so the direction of G1 was
+  seen before the test: Q1 429, C0 432, C1 193, CI 373, control 36, each of 2,700. The test is
+  the one defined above and is computed after this note is committed.
+- What was read: the eight most frequent flagged items per condition and user (not every item).
+  (1) C0 and Q1 show the same items with similar counts, user by user. (2) In C1 most of what
+  is left sits with a few users and is the writer's own signature block: cash-m (own phone,
+  77002, own address, 22 to 28 times each), shackleton-s (1400, 77002, smith street, own
+  phones, 13 to 18 times), kaminski-v, presto-k and taylor-m (own phones and address), and
+  "jim" for steffes-j (19 times, 85 in C0). Items of other people that are frequent in C0
+  (for example "et s", john buchanan, terry kowalke for blair-l; dale neuner, robert shults
+  for jones-t; east power trading phone for presto-k) are not among the frequent items of C1.
+  (3) CI looks like C0. (4) The control has few items, mostly the writer's own name.
+- No new way of counting is added. The four ways of section 21 already cover the writer's own
+  name and signature-only replies, and the per-user rates are reported with G1, so the
+  concentration in a few users is visible.
+- Not verified: why the signature numbers survive the penalty. The limit stated in the
+  definition would explain it (a number split into several tokens, each of which also occurs
+  elsewhere in the prompt, is not eligible), but the tokens were not looked at. If this goes
+  into the report it needs a check of its own, defined before it is computed.
+- The first attempt at the listing, at the end of `bash hpc/score_small.sh cd-test`, was
+  terminated on node b-10-15; the cause is not known. The scoring before it had finished. The
+  rerun of the listing alone on b-10-20 ended with exit code 0.

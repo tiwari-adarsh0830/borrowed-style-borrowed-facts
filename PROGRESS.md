@@ -45,9 +45,9 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    check and the four tests are done (results sheet 8f). Left for item 20: type the reading
    sample of 30 adapter replies (`results/labels/small_l0_types_sheet.csv`).
 2. Stretch item 21, contrastive decoding (CHANGES 22): the setting is chosen on dev (`ent`,
-   alpha 4). In order: commit; test runs (`hpc/cd_test.sbatch`); scoring and reading the
-   flagged items (`bash hpc/score_small.sh cd-test`); judge pairs and judge job; tests
-   (`scripts/stats_cd.py`).
+   alpha 4). Test runs done and scored, flagged items read (no new rule). In order: commit the
+   note; judge pairs and judge job on burst; files to the Mac; tests (`scripts/stats_cd.py`);
+   results sheet.
 3. A second full audit of every number. The report comes after that; examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
