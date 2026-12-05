@@ -454,3 +454,25 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     was handed to Adarsh to do on the Mac. Rule: before starting a script that rewrites result
     files, know how long it takes and that the shell will let it finish; otherwise it is run
     where it can finish.
+
+54. **A counting rule with no provision for a sheet typed against the guide** (2026-12-05,
+    CHANGES 21, reading sample of the adapters). The rule Claude wrote before the typing says
+    the typed sheet is the record and rows where the two passes differ are listed, not decided,
+    "so that no further labeling is needed", and Claude told Adarsh there would be no further
+    decisions after the 30 rows. The rule assumed the sheet would follow the typing rule. The
+    sheet that came has P for "FYI" and S for the writer's own sign-off name or initials in 11
+    rows whose only flagged item is one the guide names as an example of X, and X nowhere. The
+    two rules now pull apart: the record stands as typed, and it does not follow the guide.
+    Found when the counts were run; both facts are written into CHANGES 21 and nothing was
+    changed. Rule: a rule that makes a label file the record also says what happens when a
+    label contradicts an example the guide spells out, and the labeling page checks what can
+    be checked (a row whose only flagged item is a listed false-alarm item).
+
+55. **Claude's own pass on the adapter sample departs from the guide** (2026-12-05, CHANGES 21).
+    The guide says asserted is 0 when an item only sits in the greeting. Claude's pass has
+    asserted 1 for a name that is the addressee in the greeting in four rows (3, 9, 25, 30).
+    It also typed "Houston" as X in row 6 and as T in rows 7 and 18. Found when the rows that
+    differ were read against the guide; the pass is not the record and is left as committed,
+    and both points are stated in CHANGES 21 next to the comparison. Rule: before a pass is
+    committed, each rule of the guide that has a yes or no test (greeting, sign-off, the same
+    item in several rows) is checked over the whole sheet.

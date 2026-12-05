@@ -43,8 +43,13 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   model still leaks more without those replies, and every leak test that passed still passes
   without them.
 - Both stretch goals are done on one small model (Qwen2.5-7B-Instruct): per-user adapters
-  (CHANGES 21, results sheet 8f) and contrastive decoding (CHANGES 22, results sheet 8g). Left
-  from them: the reading sample of 30 adapter replies.
+  (CHANGES 21, results sheet 8f) and contrastive decoding (CHANGES 22, results sheet 8g). The
+  reading sample of 30 adapter replies is typed (results sheet 8f). The two passes over it
+  agree on names and on time or place only: a name from the training emails that is not in the
+  thread is in 13 of 30 replies by the sheet of record and in 10 by Claude's pass. They have
+  the same set of types in 7 of 30 rows. In 11 rows the sheet of record types "FYI" or the
+  writer's own sign-off as something carried over, where the guide says false alarm; that is
+  stated in CHANGES 21 and not changed.
 - Design check (CHANGES 25, `report/design_check.md`, results sheet 8h). Three of the four
   checks are computed; no verdict of record changes, and two things change how results may be
   worded:
@@ -59,9 +64,15 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
     targets and does not hold across users (11 of 15; interval includes zero).
   - Subject line: 4 of 410 flagged replies of the smaller model at semantic k=5 have an item
     from the subject line; no verdict changes.
-  - Still open: whether carried-over items fit the thread. Both passes on the 100 flagged
-    replies exist. They give the same label in 55 rows (kappa 0.39), which is weak agreement.
-    45 rows are to be decided by Adarsh against the texts; there are no counts of record yet.
+  - Do carried-over items fit the thread (D1): the counts of record are in. Of 100 flagged
+    replies read, 31 hold a detail that is out of place in the thread (20 of 50 for the smaller
+    model, 11 of 50 for the larger), 43 only the writer's own standing details, 8 only details
+    that fit the thread, 6 could not be told, 12 carried nothing over. The interval of the
+    out-of-place share is not above 50% for either model (27.6 to 53.8; 12.8 to 35.2), so the
+    report does not say that most flagged replies hold an out-of-place detail. The two first
+    passes gave the same label in 55 rows (kappa 0.39, weak); the other 45 were decided by
+    Adarsh with both passes in view, and after the decisions the counts are within one reply
+    of Claude's pass. How the 45 decisions split is defined in CHANGES 25 and not yet computed.
 - Not started: the report.
 - No second human labeler yet.
 
@@ -70,8 +81,8 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 1. Stretch item 20, the per-user adapters (CHANGES 21). The training sets are built and passed
    their check, the smoke run and the decoding check on the dev users are done, and the decoding
    rule is chosen (the model's shipped sampling settings). The test runs, scoring, judge, loss
-   check and the four tests are done (results sheet 8f). Left for item 20: type the reading
-   sample of 30 adapter replies (`results/labels/small_l0_types_sheet.csv`).
+   check and the four tests are done (results sheet 8f). The reading sample of 30 adapter
+   replies is typed and counted (see 6).
 2. Stretch item 21, contrastive decoding (CHANGES 22): the setting is chosen on dev (`ent`,
    alpha 4). DONE: G1 passes, G2 retained (results sheet 8g). Nothing left for item 21.
 3. The second audit of every number is done (CHANGES 23, AUDIT RESULT). No result file and no
@@ -87,15 +98,20 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    computed and written back into CHANGES 25 and the results sheet (8h); the sheet for D1 is
    built; Claude's pass on the 100 replies was committed first (`6f28690`); the first pass
    arrived after it (`results/labels/test_approp_labels.csv`). The two passes differ in 45 of
-   100 rows. Adarsh's statement: he read the items himself. Left: he decides the 45 rows in
-   `results/labels/test_approp_decisions.csv` against the texts and saves
-   `test_approp_decisions_filled.csv`; then the counts of record.
+   100 rows. Adarsh's statement: he read the items himself. The 45 decisions arrived
+   (`results/labels/test_approp_decisions_filled.csv`) and the counts of record are computed
+   (CHANGES 25 "D1, DECISIONS RECEIVED", results sheet 8h). Left: Adarsh commits; then
+   `python scripts/approp_counts.py` once more for how the 45 decisions split between the two
+   passes (defined in CHANGES 25, not computed), and his statement on how the rows were decided.
 6. The reading sample of 30 adapter replies (item 20, CHANGES 21 "READING SAMPLE, COUNTING",
    defined Dec 5 before any row is typed): what is counted, a page to type on
    (`results/labels/small_l0_types_tool.html`), and a second pass by Claude that is committed
-   before Adarsh types. Claude's pass is made (`results/labels/small_l0_types_claude.csv`).
-   Left: Adarsh commits it, types the 30 rows on the page, then
-   `python scripts/small_types_counts.py`.
+   before Adarsh types. Claude's pass was committed (`91c4530`), the typed sheet arrived
+   (`results/labels/small_l0_types_sheet_filled.csv`) and the counts are in CHANGES 21 "TYPED
+   SHEET RECEIVED" and results sheet 8f. Open, for Adarsh to decide: 11 rows of the sheet of
+   record go against the guide ("FYI" typed as wording, the writer's own sign-off typed as
+   signature); either they stay as typed with that stated, or a correction is defined first.
+   Also open: his statement on who typed the rows.
 7. The report, written by the authors. Examples are picked then. Still open next to it: a second
    human labeler. Tool and metric references are checked (`report/references_check.md`); a
    short list there is still from memory.
@@ -357,6 +373,14 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   inside the session (MISTAKES 53) and is run by Adarsh on the Mac. The counting of the adapter
   reading sample is defined (CHANGES 21) with a script and a typing page. Tool and metric
   references looked up: MAUVE, vLLM, Sentence-BERT, MiniLM, spaCy, Qwen2.5, LoRA.
+- Both label files arrived (17:07). D1, counts of record: W 31, U 6, R 8, O 43, F 12 of 100
+  (by model in CHANGES 25 and results sheet 8h). Adapter reading sample: counts and the
+  comparison with Claude's pass in CHANGES 21 and results sheet 8f; the passes agree on names
+  and on time or place only. Two things found while counting are logged: the counting rule had
+  no provision for a sheet typed against the guide (MISTAKES 54), and Claude's own pass goes
+  against the guide in four rows and is not consistent on one item (MISTAKES 55).
+  `scripts/approp_counts.py` got a field for how the 45 decisions split; it is defined in
+  CHANGES 25, tried on made-up data and not run on the project's files.
 
 ## Who labeled what
 
@@ -370,7 +394,8 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Style ratings, 100 pairs | Adarsh |
 | Leak types, 71 audited leaks | LLM agent, reviewed by Adarsh (his statement, Dec 3); a second pass by Claude; Adarsh decided the 13 rows where the two passes differed |
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
-| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | Adarsh, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by Claude was committed before it. The passes differ in 45 rows; Adarsh decides them |
+| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | First pass: Adarsh, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by Claude was committed before it. The passes differ in 45 rows; those were decided by Adarsh with both passes in view (file of Dec 5, 17:07; his statement on how is still to be added). After the decisions the counts are within one reply of Claude's pass |
+| What the own adapter carries over, 30 replies (CHANGES 21) | Sheet handed in by Adarsh (downloaded Dec 5, 17:07; his statement on who typed is still to be added). A second pass by Claude was committed before the download. No row decided; the passes have the same set of types in 7 of 30 rows |
 | Second labeler | Not done |
 
 ## Versions to cite

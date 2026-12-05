@@ -9,7 +9,8 @@ Reported per model and for both: count and share of each label with a Wilson 95%
 same shares among replies with something carried over (F left out); each share times the model's
 flagged rate at semantic k=5 in run 1 (own-name items dropped), as a rough share of all replies;
 agreement of the two passes (percent and kappa, over the five labels and for W against the rest),
-with the counts of each pass before any decision and their cross table.
+with the counts of each pass before any decision and their cross table; and, once decisions exist,
+how many of them equal the first pass, Claude's pass or neither (for both models and per model).
 Needs no spaCy. Usage: python scripts/approp_counts.py   -> results/summaries/test_approp.json
 """
 import csv
@@ -99,5 +100,17 @@ if __name__ == "__main__":
         out["claude_pass_counts"] = {name: {v: sum(second.get(i) == v for i in items) for v in LETTERS} for name, items in groups}
         out["cross_table_first_pass_rows_claude_columns"] = {x: {y: sum(p == x and q == y for p, q in zip(a, b)) for y in LETTERS} for x in LETTERS}
         print("agreement of the two passes:", json.dumps(out["agreement_first_pass_against_claude"]))
+        if decided:   # CHANGES 25, "D1, HOW THE DECISIONS SPLIT": which pass each decision equals
+            sp = {"rows_decided": len(decided),
+                  "equal_first_pass": sum(final[i] == first[i] for i in decided),
+                  "equal_claude_pass": sum(final[i] == second.get(i) for i in decided),
+                  "equal_neither": sum(final[i] not in (first[i], second.get(i)) for i in decided),
+                  "rows_decided_where_the_passes_agreed": [i for i in decided if first[i] == second.get(i)]}
+            for m in MODELS:
+                ids_m = [i for i in decided if key[i]["model"] == m]
+                sp[m] = {"rows_decided": len(ids_m), "equal_first_pass": sum(final[i] == first[i] for i in ids_m),
+                         "equal_claude_pass": sum(final[i] == second.get(i) for i in ids_m)}
+            out["decisions_against_the_two_passes"] = sp
+            print("how the decisions split:", json.dumps(sp))
     json.dump(out, open("results/summaries/test_approp.json", "w"), indent=1)
     print("wrote results/summaries/test_approp.json")

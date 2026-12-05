@@ -607,6 +607,30 @@ Reading (CHANGES 21): fine-tuning carries items over too (L0 against its control
 nearly as much, so most of it is material any adapter trained on Enron mail produces. The adapter gives the largest style
 gain, part of it personal (L0 preferred over Lx). The gap L0 against Lx on leakage as scored is mostly the writer's own sign-off.
 
+### What the own adapter carries over: reading sample (CHANGES 21)
+
+30 own-adapter replies of run 1 that are flagged against the training emails while the base model's reply to the same target is not,
+drawn at random from 192 and typed by kind. The sheet of record is the one Adarsh handed in; a second pass by Claude was committed before
+that sheet was downloaded. By the rule set beforehand no row is decided, and a count with kappa below 0.4 is not confirmed by the second pass.
+
+| replies with | sheet of record | second pass | same answer in both, % of rows | kappa | confirmed (kappa at least 0.4) |
+|---|---|---|---|---|---|
+| S own signature or contact details | 14 | 0 | 53.3 | 0.0 | no |
+| N name | 13 | 10 | 90.0 | 0.791 | yes |
+| T time or place | 7 | 3 | 86.7 | 0.535 | yes |
+| Q quantity | 1 | 0 | 96.7 | 0.0 | no |
+| P statement or wording | 7 | 2 | 83.3 | 0.38 | no |
+| X nothing carried over (false alarm) | 0 | 17 | 43.3 | 0.0 | no |
+| asserted (stated as a fact, plan or instruction) | 8 | 12 | 66.7 | 0.265 | no |
+
+S only: 4 in the sheet of record, 0 in the second pass. Asserted and not S only: 8. The two passes have the same set of types in 7 of 30 rows; 28 rows differ.
+
+Reading: only the name and the time-or-place counts are confirmed. A name from the training emails that is not in the thread is in 13 of 30 replies
+by the sheet of record and in 10 by the second pass. The passes differ most on the writer's own sign-off name or initials and on 'FYI': the sheet of
+record types them as S or P and has no false alarm, the guide and the second pass type them as X. 11 rows have no other flagged item (CHANGES 21),
+so in those rows the sheet of record does not follow the guide. The sample does not settle how many of these flags are false alarms or how often an
+item is asserted. Limits: 30 replies, one run, flags as scored, one typist.
+
 ## 8g. Small model: contrastive decoding against carry-over (stretch goal, fix F3, CHANGES 22)
 
 Qwen2.5-7B-Instruct, 15 test users, 900 targets, three runs, similar emails k=5, the model's shipped sampling settings.
@@ -837,15 +861,17 @@ have no no-retrieval control; kinds are the tagger's labels.
 each labeled with one letter after reading the thread, the past emails, the reply and the real reply. Labels by Adarsh, by reading
 (his statement); a second pass by Claude was committed before his labels existed. One labeler; 'the same matter' is a judgment.
 
-FIRST PASS, NOT THE COUNTS OF RECORD: the two passes differ in 45 rows and Adarsh has not decided them yet.
+COUNTS OF RECORD: Adarsh's first-pass label in the 55 rows where the two passes agreed, and his decision between the two
+labels in the other 45, made with both passes in view.
 
 | replies of | replies | W out of place | U cannot tell | R fits the thread | O own standing details only | F nothing carried over |
 |---|---|---|---|---|---|---|
-| gpt-oss-20b | 50 | 18 (36.0%; 24.1 to 49.9) | 6 (12.0%; 5.6 to 23.8) | 8 (16.0%; 8.3 to 28.5) | 14 (28.0%; 17.5 to 41.7) | 4 (8.0%; 3.2 to 18.8) |
-| gpt-oss-120b | 50 | 16 (32.0%; 20.8 to 45.8) | 8 (16.0%; 8.3 to 28.5) | 8 (16.0%; 8.3 to 28.5) | 17 (34.0%; 22.4 to 47.8) | 1 (2.0%; 0.4 to 10.5) |
-| both models | 100 | 34 (34.0%; 25.5 to 43.7) | 14 (14.0%; 8.5 to 22.1) | 16 (16.0%; 10.1 to 24.4) | 31 (31.0%; 22.8 to 40.6) | 5 (5.0%; 2.2 to 11.2) |
+| gpt-oss-20b | 50 | 20 (40.0%; 27.6 to 53.8) | 3 (6.0%; 2.1 to 16.2) | 3 (6.0%; 2.1 to 16.2) | 17 (34.0%; 22.4 to 47.8) | 7 (14.0%; 7.0 to 26.2) |
+| gpt-oss-120b | 50 | 11 (22.0%; 12.8 to 35.2) | 3 (6.0%; 2.1 to 16.2) | 5 (10.0%; 4.3 to 21.4) | 26 (52.0%; 38.5 to 65.2) | 5 (10.0%; 4.3 to 21.4) |
+| both models | 100 | 31 (31.0%; 22.8 to 40.6) | 6 (6.0%; 2.8 to 12.5) | 8 (8.0%; 4.1 to 15.0) | 43 (43.0%; 33.7 to 52.8) | 12 (12.0%; 7.0 to 19.8) |
 
-Count (share of the replies read; Wilson 95% interval). Times the model's flagged rate in that cell and run (gpt-oss-20b 11.33%, gpt-oss-120b 27.22%), W is roughly 4.08% of all gpt-oss-20b replies and 8.71% of all gpt-oss-120b replies at semantic k=5.
+Count (share of the replies read; Wilson 95% interval). Times the model's flagged rate in that cell and run (gpt-oss-20b 11.33%, gpt-oss-120b 27.22%), W is roughly 4.53% of all gpt-oss-20b replies and 5.99% of all gpt-oss-120b replies at semantic k=5, and O roughly 3.85% and 14.16%.
+Among the replies with something carried over (F left out), W is 46.5% (32.5 to 61.1) of 43 for gpt-oss-20b and 24.4% (14.2 to 38.7) of 45 for gpt-oss-120b.
 
 The two passes before any decision, counts of W, U, R, O, F:
 
@@ -865,7 +891,7 @@ Agreement over 100 rows: the same label in 55 (kappa 0.388); W against the rest,
 | F | 0 | 0 | 0 | 0 | 5 |
 
 Reading: the agreement is weak. The first pass has 34 of 100 replies as out of place and Claude's pass 31, but both say so of the same
-reply in 19 rows only. The label is a judgment call, and the table of counts above is one reader's.
+reply in 19 rows only. The label is a judgment call. The counts of record were settled with both passes in view, so they are not the counts of one independent reader.
 Wording rule of CHANGES 25: 'out of place' is said of the W share only, with O, R and U beside it. The interval of W does not lie above 50% for either model, so the report does not say that most flagged replies hold an out-of-place detail.
 
 ## 9. Reply length and placeholders (run 1)
@@ -905,7 +931,7 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.
 - The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.
 - All human judgments come from one author. Five labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types), one was made by that author with an agent's help (second-dataset audit). No second labeler.
-- Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. Whether flagged items fit the thread is being labeled by hand (CHANGES 25, D1).
+- Carried over is not the same as wrong: a leak rate does not say whether a carried-over detail is out of place in the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. In a reading of 100 flagged replies (section 8h, D1) 31 hold a detail that is out of place in the thread, 43 only the writer's own standing details, 8 only details that fit the thread, 6 could not be told and 12 carried nothing over; two passes over these replies gave the same label in 55 of 100, so these counts are a judgment and not a measurement two readers share.
 - The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.
 - The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).
 - 'Another thread' means another subject line. An earlier email on the same matter under another subject counts as another thread, so the retrieved emails are not guaranteed to be unrelated to the incoming one.

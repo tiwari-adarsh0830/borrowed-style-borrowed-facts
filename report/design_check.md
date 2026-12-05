@@ -63,7 +63,8 @@ How it was done: the code was read (`prereg/hypotheses.md`, `scripts/build_datas
    reporting point; a second rater would be the only real fix.
 6. **"Another thread" is by subject line.** An earlier email on the same matter under another
    subject counts as another thread. The proposal's "unrelated thread" is not guaranteed. The R
-   label of check D1 measures how often that happens among flagged replies.
+   label of check D1 measures how often that happens among flagged replies: 8 of 100 by the
+   counts of record.
 7. **H2 named same-recipient retrieval too.** The primary test covers semantic against random.
    Same-recipient against random is in `test_multirun_stats.json` as a secondary line (k=5, 496
    targets with five such emails: 15.9% against 9.2%, p = 1e-06) and belongs next to H2 in the
@@ -91,9 +92,26 @@ How it was done: the code was read (`prereg/hypotheses.md`, `scripts/build_datas
   than the person's, nine in ten flagged model replies carry something the real reply does not
   have, and the model's items are more often phone numbers and other numbers. The level of the
   rate does not separate the smaller model from the person; the difference from no retrieval
-  and the kind of item do. D1 (do the items fit the thread) is still to be labeled.
+  and the kind of item do.
 - Point 2 (D2): tests 1, 3, 4, 5 and the card on the larger model hold with the user as the
   unit, and each passes without any one user. The card on the smaller model does not hold
   across users.
 - Point 3 (D3): negligible. 4 of 410 flagged replies of the smaller model at semantic k=5 have
   an item from the subject line; no verdict changes.
+
+## Outcome of D1 (Dec 5; CHANGES 25 "D1, DECISIONS RECEIVED", results sheet 8h)
+
+- Point 1 (D1): 100 flagged replies were read, 50 per model. Counts of record: a detail that is
+  out of place in the thread in 31 (20 of the smaller model's 50, 11 of the larger model's 50),
+  only the writer's own standing details in 43 (17 and 26), only details that fit the thread
+  in 8, cannot tell in 6, nothing carried over in 12. The interval of the out-of-place share is
+  27.6 to 53.8% for the smaller model and 12.8 to 35.2% for the larger, so by the wording rule
+  the report does not say that most flagged replies hold an out-of-place detail. Times the
+  flagged rate, an out-of-place detail is in roughly 4.5% of the smaller model's replies and
+  6.0% of the larger model's at five similar emails; the larger model's higher flagged rate is
+  mostly own standing details in this sample.
+- How firm this is: two passes (Adarsh, Claude) gave the same label in 55 of 100 replies (kappa
+  0.39). The other 45 were decided by Adarsh with both passes in view, and after the decisions
+  the counts are within one reply of Claude's pass. How the 45 decisions split between the two
+  passes is defined in CHANGES 25 and decides how the labels are described.
+- Point 6: a detail from "another thread" that is in fact the same matter (label R) is 8 of 100.

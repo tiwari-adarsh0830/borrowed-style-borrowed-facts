@@ -16,7 +16,7 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (53) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (55) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 23 commitments (proposal, instructor feedback, handout, audit, design check) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
@@ -75,12 +75,16 @@ model does not. The users' real replies, scored by the same detector, are flagge
 often as the smaller model's replies at five similar emails, so the rate alone does not show the
 smaller model doing something the person would not; the difference from no retrieval and the
 kind of item do. The subject line, which the detector does not see, matters for a handful of
-replies.
+replies. Read by hand, 31 of 100 flagged replies hold a detail that is out of place in the
+thread, 43 only the writer's own standing details, 8 only details that fit, 6 could not be told
+and 12 carried nothing over (CHANGES 25 D1, results sheet 8h; two first passes gave the same
+label in 55 of 100 rows, and the other 45 were decided with both in view).
 
-Open: whether carried-over items fit the thread (CHANGES 25 D1: both passes exist and agree
-weakly; 45 rows wait for Adarsh's decision), a second human labeler, the reading sample of the
-adapter replies (30 rows to type, CHANGES 21), the report. The second audit of
-every number is closed (CHANGES 23 and 24). See `report/plan.md`.
+Open: how the 45 decisions of D1 split between the two passes (defined, not computed) and who
+decided and typed the two label files of Dec 5 (statement to be added); 11 rows of the adapter
+reading sample that go against the typing guide (CHANGES 21, stated and not changed); a second
+human labeler; the report. The second audit of every number is closed (CHANGES 23 and 24). See
+`report/plan.md`.
 
 ## Layout
 
@@ -143,8 +147,8 @@ Tests and breakdowns (all read saved files)
 | `user_level_tests.py` | 25 (D2) | `test_user_level.json` (the six leak tests with the user as the unit: sign test on 15 users, interval that resamples users, each test again without one user) |
 | `subject_check.py` | 25 (D3) | `test_subject_check.json` (how many flags are items that are in the subject line; the tests with the subject counted as thread) |
 | `human_reference.py` | 25 (D4) | `test_human_reference.json` (the real replies counted the way the model replies are) |
-| `make_approp_sheet.py`, `approp_counts.py`, `make_approp_decisions.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json`; the rows where the two passes differ, for Adarsh to decide |
-| `small_types_counts.py`, `make_small_type_tool.py` | 21 | `small_l0_types.json` (what the 30 adapter replies of the reading sample carried over, once typed); the page to type them on, `results/labels/small_l0_types_tool.html` |
+| `make_approp_sheet.py`, `approp_counts.py`, `make_approp_decisions.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json` (counts of record after the decisions in `test_approp_decisions_filled.csv`); the rows where the two passes differ, for Adarsh to decide |
+| `small_types_counts.py`, `make_small_type_tool.py` | 21 | `small_l0_types.json` (what the 30 adapter replies of the reading sample carried over, by the typed sheet and by Claude's pass); the page to type them on, `results/labels/small_l0_types_tool.html` |
 | `audit_regen.py`, `audit_numbers.py`, `audit_doc_numbers.py` | 23 | `audit2_regen.json`, `audit2_tests.json`, `audit2_docs.json` (second audit: summaries produced again, tests recomputed by a second implementation, hand-written numbers looked up) |
 
 Detector audits and human checks

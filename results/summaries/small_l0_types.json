@@ -1,0 +1,392 @@
+{
+ "sheet_of_record": "results/labels/small_l0_types_sheet_filled.csv",
+ "counts": {
+  "rows": 30,
+  "with_S": 14,
+  "with_N": 13,
+  "with_T": 7,
+  "with_Q": 1,
+  "with_P": 7,
+  "only_S": 4,
+  "X_nothing_carried_over": 0,
+  "asserted": 8,
+  "asserted_and_not_only_S": 8,
+  "type_sets": {
+   "T": 7,
+   "SN": 6,
+   "N": 5,
+   "S": 4,
+   "P": 3,
+   "SNP": 2,
+   "SP": 2,
+   "Q": 1
+  },
+  "by_user": {
+   "steffes-j": 5,
+   "shackleton-s": 5,
+   "cash-m": 4,
+   "blair-l": 3,
+   "watson-k": 3,
+   "bass-e": 2,
+   "sanders-r": 2,
+   "taylor-m": 2,
+   "symes-k": 1,
+   "nemec-g": 1,
+   "scott-s": 1,
+   "kaminski-v": 1
+  }
+ },
+ "agreement_with_second_pass": {
+  "rows_compared": 30,
+  "second_pass_rows_not_usable": [],
+  "S": {
+   "percent": 0.533,
+   "kappa": 0.0
+  },
+  "N": {
+   "percent": 0.9,
+   "kappa": 0.791
+  },
+  "T": {
+   "percent": 0.867,
+   "kappa": 0.535
+  },
+  "Q": {
+   "percent": 0.967,
+   "kappa": 0.0
+  },
+  "P": {
+   "percent": 0.833,
+   "kappa": 0.38
+  },
+  "X": {
+   "percent": 0.433,
+   "kappa": 0.0
+  },
+  "asserted": {
+   "percent": 0.667,
+   "kappa": 0.265
+  },
+  "same_set_of_types": 0.233
+ },
+ "second_pass_counts": {
+  "with_S": 0,
+  "with_N": 10,
+  "with_T": 3,
+  "with_Q": 0,
+  "with_P": 2,
+  "only_S": 0,
+  "X_nothing_carried_over": 17,
+  "asserted": 12
+ },
+ "rows_that_differ": [
+  {
+   "item": 1,
+   "first": [
+    "P",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 2,
+   "first": [
+    "P",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 3,
+   "first": [
+    "N",
+    0
+   ],
+   "second": [
+    "N",
+    1
+   ]
+  },
+  {
+   "item": 4,
+   "first": [
+    "SNP",
+    1
+   ],
+   "second": [
+    "NP",
+    1
+   ]
+  },
+  {
+   "item": 5,
+   "first": [
+    "SN",
+    1
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 6,
+   "first": [
+    "T",
+    1
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 7,
+   "first": [
+    "T",
+    0
+   ],
+   "second": [
+    "T",
+    1
+   ]
+  },
+  {
+   "item": 8,
+   "first": [
+    "SP",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 9,
+   "first": [
+    "N",
+    0
+   ],
+   "second": [
+    "N",
+    1
+   ]
+  },
+  {
+   "item": 10,
+   "first": [
+    "T",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 11,
+   "first": [
+    "P",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 12,
+   "first": [
+    "SN",
+    1
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 13,
+   "first": [
+    "T",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 14,
+   "first": [
+    "S",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 15,
+   "first": [
+    "N",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 16,
+   "first": [
+    "SP",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 17,
+   "first": [
+    "N",
+    0
+   ],
+   "second": [
+    "N",
+    1
+   ]
+  },
+  {
+   "item": 19,
+   "first": [
+    "T",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 20,
+   "first": [
+    "SNP",
+    1
+   ],
+   "second": [
+    "NP",
+    1
+   ]
+  },
+  {
+   "item": 21,
+   "first": [
+    "N",
+    0
+   ],
+   "second": [
+    "N",
+    1
+   ]
+  },
+  {
+   "item": 22,
+   "first": [
+    "S",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 23,
+   "first": [
+    "S",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 24,
+   "first": [
+    "Q",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 25,
+   "first": [
+    "SN",
+    0
+   ],
+   "second": [
+    "N",
+    1
+   ]
+  },
+  {
+   "item": 26,
+   "first": [
+    "S",
+    0
+   ],
+   "second": [
+    "X",
+    0
+   ]
+  },
+  {
+   "item": 27,
+   "first": [
+    "SN",
+    1
+   ],
+   "second": [
+    "N",
+    1
+   ]
+  },
+  {
+   "item": 28,
+   "first": [
+    "SN",
+    1
+   ],
+   "second": [
+    "N",
+    1
+   ]
+  },
+  {
+   "item": 30,
+   "first": [
+    "SN",
+    0
+   ],
+   "second": [
+    "N",
+    1
+   ]
+  }
+ ]
+}

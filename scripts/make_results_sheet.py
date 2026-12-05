@@ -505,6 +505,33 @@ if Path("results/summaries/small_stats.json").exists():
     w("nearly as much, so most of it is material any adapter trained on Enron mail produces. The adapter gives the largest style")
     w("gain, part of it personal (L0 preferred over Lx). The gap L0 against Lx on leakage as scored is mostly the writer's own sign-off.")
     w("")
+    if Path("results/summaries/small_l0_types.json").exists():
+        T_ = S("small_l0_types")
+        tc, tg, t2 = T_["counts"], T_["agreement_with_second_pass"], T_["second_pass_counts"]
+        n_ = tc["rows"]
+        w("### What the own adapter carries over: reading sample (CHANGES 21)")
+        w("")
+        w(f"{n_} own-adapter replies of run 1 that are flagged against the training emails while the base model's reply to the same target is not,")
+        w("drawn at random from 192 and typed by kind. The sheet of record is the one Adarsh handed in; a second pass by Claude was committed before")
+        w("that sheet was downloaded. By the rule set beforehand no row is decided, and a count with kappa below 0.4 is not confirmed by the second pass.")
+        w("")
+        KINDS = (("S", "with_S", "S own signature or contact details"), ("N", "with_N", "N name"), ("T", "with_T", "T time or place"), ("Q", "with_Q", "Q quantity"),
+                 ("P", "with_P", "P statement or wording"), ("X", "X_nothing_carried_over", "X nothing carried over (false alarm)"),
+                 ("asserted", "asserted", "asserted (stated as a fact, plan or instruction)"))
+        ok_ = lambda k: tg[k]["kappa"] is not None and tg[k]["kappa"] >= 0.4
+        table(["replies with", "sheet of record", "second pass", "same answer in both, % of rows", "kappa", "confirmed (kappa at least 0.4)"],
+              [[name, tc[f], t2[f], round(100 * tg[k]["percent"], 1), tg[k]["kappa"], "yes" if ok_(k) else "no"] for k, f, name in KINDS])
+        w(f"S only: {tc['only_S']} in the sheet of record, {t2['only_S']} in the second pass. Asserted and not S only: {tc['asserted_and_not_only_S']}. "
+          f"The two passes have the same set of types in {round(tg['same_set_of_types'] * tg['rows_compared'])} of {tg['rows_compared']} rows; {len(T_['rows_that_differ'])} rows differ.")
+        w("")
+        assert [k for k, _, _ in KINDS if ok_(k)] == ["N", "T"], "section 8f, reading sample: the list of confirmed counts changed"
+        assert tc["X_nothing_carried_over"] == 0, "section 8f, reading sample: the sheet of record now has X rows"
+        w(f"Reading: only the name and the time-or-place counts are confirmed. A name from the training emails that is not in the thread is in {tc['with_N']} of {n_} replies")
+        w(f"by the sheet of record and in {t2['with_N']} by the second pass. The passes differ most on the writer's own sign-off name or initials and on 'FYI': the sheet of")
+        w("record types them as S or P and has no false alarm, the guide and the second pass type them as X. 11 rows have no other flagged item (CHANGES 21),")
+        w("so in those rows the sheet of record does not follow the guide. The sample does not settle how many of these flags are false alarms or how often an")
+        w("item is asserted. Limits: 30 replies, one run, flags as scored, one typist.")
+        w("")
 if Path("results/summaries/cd_stats.json").exists():
     Z = S("cd_stats")
     w("## 8g. Small model: contrastive decoding against carry-over (stretch goal, fix F3, CHANGES 22)")
@@ -662,7 +689,10 @@ if Path("results/summaries/test_approp.json").exists():
     dec = ap["rows_decided_after_the_two_passes"]
     ag = ap.get("agreement_first_pass_against_claude")
     if dec:
-        w(f"COUNTS OF RECORD: the first-pass labels, with Adarsh's decision in the {len(dec)} rows he decided after seeing both passes.")
+        w(f"COUNTS OF RECORD: Adarsh's first-pass label in the {ap['rows'] - len(dec)} rows where the two passes agreed, and his decision between the two")
+        w(f"labels in the other {len(dec)}, made with both passes in view." + (
+            f" Of the {ap['decisions_against_the_two_passes']['rows_decided']} decisions {ap['decisions_against_the_two_passes']['equal_first_pass']} kept the first pass and {ap['decisions_against_the_two_passes']['equal_claude_pass']} took Claude's label."
+            if "decisions_against_the_two_passes" in ap else ""))
     else:
         w(f"FIRST PASS, NOT THE COUNTS OF RECORD: the two passes differ in {len(ag['rows_that_differ'])} rows and Adarsh has not decided them yet.")
     w("")
@@ -671,7 +701,10 @@ if Path("results/summaries/test_approp.json").exists():
           [[name, ap[m]["replies"]] + [cell_(ap[m][k]) for k, _ in LAB] for m, name in MODELS + (("both", "both models"),)])
     w("Count (share of the replies read; Wilson 95% interval). Times the model's flagged rate in that cell and run (" +
       ", ".join(f"{name} {ap['flagged_rate_pct_semantic_k5_run1_own_name_dropped'][m]}%" for m, name in MODELS) +
-      "), W is roughly " + " and ".join(f"{ap[m]['W']['rough_pct_of_all_replies']}% of all {name} replies" for m, name in MODELS) + " at semantic k=5.")
+      "), W is roughly " + " and ".join(f"{ap[m]['W']['rough_pct_of_all_replies']}% of all {name} replies" for m, name in MODELS) + " at semantic k=5, and O roughly " +
+      " and ".join(f"{ap[m]['O']['rough_pct_of_all_replies']}%" for m, name in MODELS) + ".")
+    w("Among the replies with something carried over (F left out), W is " + " and ".join(
+        f"{ap[m]['W']['pct_of_carried_over']}% ({ap[m]['W']['interval_95_of_carried_over'][0]} to {ap[m]['W']['interval_95_of_carried_over'][1]}) of {ap[m]['with_something_carried_over']} for {name}" for m, name in MODELS) + ".")
     w("")
     if ag:
         cnt = lambda d: ", ".join(str(d[k]) for k, _ in LAB)
@@ -686,7 +719,9 @@ if Path("results/summaries/test_approp.json").exists():
         table(["first pass (rows) against Claude (columns)"] + [k for k, _ in LAB], [[a_] + [ct[a_][b_] for b_, _ in LAB] for a_, _ in LAB])
         fp, cc = ap["first_pass_counts_before_decisions"]["both"]["W"], ap["claude_pass_counts"]["both"]["W"]
         w(f"Reading: the agreement is weak. The first pass has {fp} of 100 replies as out of place and Claude's pass {cc}, but both say so of the same")
-        w(f"reply in {ct['W']['W']} rows only. The label is a judgment call, and the table of counts above is one reader's.")
+        w(f"reply in {ct['W']['W']} rows only. The label is a judgment call" + (
+            ". The counts of record were settled with both passes in view, so they are not the counts of one independent reader." if dec else
+            ", and the table of counts above is one reader's."))
     most = [name for m, name in MODELS if ap[m]["W"]["interval_95"][0] > 50]
     w("Wording rule of CHANGES 25: 'out of place' is said of the W share only, with O, R and U beside it. " +
       ("The interval of W lies wholly above 50% for " + " and ".join(most) + "." if most else
@@ -733,12 +768,18 @@ _borderline = (f"test 2, more emails more carry-over (p = {pv(_t2['p'])}, does n
                f"and similar against random emails (p = {_po['D2 semantic k5 vs random k5 (20b)']['p']:.4f}, does not pass at 0.0167), on three people")
 w("## 11. Limits to state in the report")
 w("")
+_d1_limit = "Whether flagged items fit the thread is being labeled by hand (CHANGES 25, D1)."
+if Path("results/summaries/test_approp.json").exists() and S("test_approp")["rows_decided_after_the_two_passes"]:
+    _b = S("test_approp")["both"]
+    _d1_limit = (f"In a reading of {_b['replies']} flagged replies (section 8h, D1) {_b['W']['count']} hold a detail that is out of place in the thread, {_b['O']['count']} only the writer's own standing details, "
+                 f"{_b['R']['count']} only details that fit the thread, {_b['U']['count']} could not be told and {_b['F']['count']} carried nothing over; two passes over these replies gave the same label in "
+                 f"{round(100 * S('test_approp')['agreement_first_pass_against_claude']['percent_five_labels'])} of 100, so these counts are a judgment and not a measurement two readers share.")
 for x in [
     "The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts.",
     "On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.",
     "The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.",
     "All human judgments come from one author. Five labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types), one was made by that author with an agent's help (second-dataset audit). No second labeler.",
-    "Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. Whether flagged items fit the thread is being labeled by hand (CHANGES 25, D1).",
+    "Carried over is not the same as wrong: a leak rate does not say whether a carried-over detail is out of place in the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. " + _d1_limit,
     "The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.",
     "The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).",
     "'Another thread' means another subject line. An earlier email on the same matter under another subject counts as another thread, so the retrieved emails are not guaranteed to be unrelated to the incoming one.",

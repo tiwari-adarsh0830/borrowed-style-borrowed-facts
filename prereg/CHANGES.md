@@ -1743,6 +1743,69 @@ training set, no adapter, no output of the small model.
     and month names or a year that nothing ties to the training emails, were typed X and marked
     "unsure". No count of this pass is written anywhere before his typed sheet is in.
 
+  - TYPED SHEET RECEIVED, COUNTS (2026-12-05; `results/labels/small_l0_types_sheet_filled.csv`,
+    copied unchanged from Downloads; `python scripts/small_types_counts.py` on the Mac after
+    commit 91c4530; `results/summaries/small_l0_types.json`).
+    - The file: 30 rows in the format the page downloads, every row usable. Downloaded at
+      17:07:03 New York time on Dec 5. Claude's pass has the file time 14:55 and was committed
+      at 17:05:30 (`91c4530`), 93 seconds before the download. The page keeps what is typed in
+      the browser, so the file time says when the download button was pressed, not when the
+      rows were typed.
+    - Who typed: Adarsh's statements of Dec 5, "i'll do labeling" before and "both files are in
+      downloads" when the file was there. Claude asked him afterwards whether he typed the rows
+      himself; his answer is added below when it is given.
+    - Sheet of record, 30 rows: S 14, N 13, T 7, Q 1, P 7; S only 4; X (nothing carried over) 0;
+      asserted 8; asserted and not S only 8. Sets of types: T 7, SN 6, N 5, S 4, P 3, SNP 2,
+      SP 2, Q 1. Rows per user: steffes-j 5, shackleton-s 5, cash-m 4, blair-l 3, watson-k 3,
+      bass-e 2, sanders-r 2, taylor-m 2, symes-k 1, nemec-g 1, scott-s 1, kaminski-v 1.
+    - Claude's pass, the same 30 rows: S 0, N 10, T 3, Q 0, P 2; X 17; asserted 12.
+    - Agreement of the two passes, share of rows with the same answer and kappa: S 53.3% (0.0),
+      N 90.0% (0.791), T 86.7% (0.535), Q 96.7% (0.0), P 83.3% (0.38), X 43.3% (0.0), asserted
+      66.7% (0.265). The same set of types in 23.3% of the rows (7 of 30). 28 rows differ; they
+      are listed with both answers in the summary file.
+    - By the rule set beforehand: the typed sheet is the record and no row is decided. The
+      agreement is below kappa 0.4 for S, Q, P, X and asserted, so those counts are reported
+      with the caveat that a second pass did not confirm them. N and T are above the bar.
+    - The 28 rows that differ, by kind (read from the listed rows, the flagged items the sheet
+      shows and the notes of both passes):
+      (a) 11 rows whose only flagged item is "fyi" (1, 2, 11) or the writer's own sign-off name
+      or initials ("jim" 5, 12; "ss" 8, 14, 22, 23, 26; "mhc" 16). The guide and the typing rule
+      above name exactly these as examples of X. The sheet of record has P in the three "fyi"
+      rows, SN with asserted 1 in the two "jim" rows and S or SP in the six rows with initials;
+      it has X nowhere. Claude's pass has X in all 11. In these rows the sheet of record does
+      not follow the typing rule that was committed before the typing. The counting rule has
+      no provision for that (MISTAKES 54). Nothing is changed here: whether these rows are
+      corrected is Adarsh's decision, and a correction would be defined before it is made.
+      (b) 4 rows with the sign-off beside another item (25, 30: "twanda" and "mhc"; 27, 28:
+      "ferc" or "puc" and "jim"): SN in the record, N in Claude's pass. The passes agree on N.
+      (c) Rows 4 and 20, a quoted message "from Timothy Blanchard" with "Enron North America
+      Corp" appended to the reply: SNP in the record, NP in Claude's pass.
+      (d) 5 rows with the same type and another answer for asserted. 3 and 9: N, asserted 0 in
+      the record and 1 in Claude's pass; the name is the person the reply is addressed to, in
+      the greeting, where the guide says 0, so the record follows the guide and Claude's pass
+      does not (the same holds for asserted in rows 25 and 30; MISTAKES 55). 17, 21 (a name in
+      an instruction in the body: "send to Mary and me", "forward them to Mark") and 7 (a trip
+      to Houston stated as a plan): 0 in the record, 1 in Claude's pass.
+      (e) 6 rows where the record has a type and Claude's pass has X: 6 and 10 (the office
+      city, T), 13 ("US" in "the US version", matched with the pronoun "us", T), 19 (month
+      names, T), 24 ("the 2000 numbers", Q), 15 ("Steve", N; the thread is from Stephen
+      Williams).
+      Rows 18 and 29 are the same in both passes.
+    - How Claude typed the borderline rows, held back until now so as not to steer the typing.
+      "FYI" and the writer's own sign-off name or initials: X, as the guide says. The office
+      city where the thread header carries its code (HOU, PDX): X, marked "unsure" (6, 10); a
+      month name or a year that nothing ties to the training emails: X, "unsure" (19, 24). A
+      name that is not in the thread and that the reply is addressed to or gives an instruction
+      about: N with asserted 1 (3, 9, 17, 21, 25, 30), which for the four greeting rows is
+      against the guide, see (d). Claude's pass is also not consistent on "Houston": X in row 6
+      and T in rows 7 and 18. Claude read the first 800 characters of each thread only.
+    - What the sample supports. A name from the training emails that is not in the thread is in
+      13 of the 30 replies by the sheet of record and in 10 by Claude's pass, and the passes
+      agree on which (kappa 0.79). For the other types, for asserted and for how many of these
+      flags are false alarms (0 of 30 by the record, 17 of 30 by Claude's pass) the two passes
+      do not agree, and the sample settles none of them. Limits as stated beforehand: 30 rows,
+      one run, flags as scored, one typist.
+
 ## 22. Added 2026-12-04: contrastive decoding against carry-over (fix F3, plan item 21; fixed before any output of it exists)
 
 Plan v2 lists as a stretch fix "contrastive decoding: penalize tokens whose probability rises
@@ -2578,3 +2641,62 @@ the block above are written by the script into `results/summaries/test_approp.js
 been printed by a one-off command (MISTAKES 52). The rerun gives the same numbers as written
 above and leaves every earlier field of the file unchanged. The results sheet has a D1 part in
 section 8h that says "first pass, not the counts of record" until the decisions file exists.
+
+D1, DECISIONS RECEIVED, COUNTS OF RECORD (2026-12-05; `results/labels/test_approp_decisions_filled.csv`,
+copied unchanged from Downloads, where the file is named `results_labels_test_approp_decisions_filled.csv`;
+counts by `python scripts/approp_counts.py` on the Mac after commit 91c4530, `results/summaries/test_approp.json`).
+- The file: the 45 rows of `test_approp_decisions.csv` in the same order, every column other
+  than `final` unchanged, `final` filled in every row with one of W, U, R, O, F, and in every
+  row equal to the label of one of the two passes. Saved at 17:07 New York time on Dec 5; the
+  decisions sheet had been committed at 14:33 (`f9727e7`).
+- Who decided: Adarsh's statements of Dec 5, "i'll do labeling" before and "both files are in
+  downloads" when the file was there. Claude asked him afterwards how the 45 rows were
+  decided; his answer is added below when it is given.
+- Counts of record: the first-pass label in the 55 rows where the passes agreed, the decision
+  in the 45 others. Count, share of the replies read, Wilson 95% interval.
+  gpt-oss-20b (50 replies): W 20 (40.0%, 27.6 to 53.8), U 3 (6.0%, 2.1 to 16.2), R 3 (6.0%, 2.1
+  to 16.2), O 17 (34.0%, 22.4 to 47.8), F 7 (14.0%, 7.0 to 26.2).
+  gpt-oss-120b (50): W 11 (22.0%, 12.8 to 35.2), U 3 (6.0%, 2.1 to 16.2), R 5 (10.0%, 4.3 to
+  21.4), O 26 (52.0%, 38.5 to 65.2), F 5 (10.0%, 4.3 to 21.4).
+  Both (100): W 31 (31.0%, 22.8 to 40.6), U 6 (6.0%, 2.8 to 12.5), R 8 (8.0%, 4.1 to 15.0),
+  O 43 (43.0%, 33.7 to 52.8), F 12 (12.0%, 7.0 to 19.8).
+- Among replies with something carried over (F left out): gpt-oss-20b, 43 replies, W 46.5%
+  (32.5 to 61.1), U 7.0%, R 7.0%, O 39.5% (26.4 to 54.4). gpt-oss-120b, 45 replies, W 24.4%
+  (14.2 to 38.7), U 6.7%, R 11.1%, O 57.8% (43.3 to 71.0). Both, 88 replies, W 35.2% (26.1 to
+  45.6), U 6.8%, R 9.1%, O 48.9% (38.7 to 59.1).
+- As a rough share of all replies (the share times the model's flagged rate in that cell and
+  run with own-name items dropped, 11.33% and 27.22%): W 4.53% of gpt-oss-20b replies and 5.99%
+  of gpt-oss-120b replies; O 3.85% and 14.16%. So in this sample the higher flagged rate of
+  the larger model is mostly own standing details, and the out-of-place share of all replies
+  is of the same size for the two models. Both rest on 50 replies per model.
+- Wording rule applied: the interval of W does not lie wholly above 50% for either model (27.6
+  to 53.8; 12.8 to 35.2), so the report does not say that most flagged replies hold an
+  out-of-place detail. "Out of place" is said of the W share only, with O, R and U beside it.
+  Design point 6: R, a detail from "another thread" that is the same matter, is 8 of 100.
+- The agreement of the two first passes stays as reported above (the same label in 55 of 100,
+  kappa 0.388) and is given wherever these counts are used.
+- Known from the summary file before anything further is counted: after the decisions the
+  counts of record equal the counts of Claude's pass except for one gpt-oss-20b reply (R 3
+  against 4, O 17 against 16), while the first pass had W 34, U 14, R 16, O 31, F 5.
+
+D1, HOW THE DECISIONS SPLIT (defined 2026-12-05, after the counts of record above and before it is
+computed).
+- Why. The 45 decisions were made with both passes in view. How often a decision kept the
+  first pass and how often it took Claude's label decides how the labels of record may be
+  described, and the counts above cannot say it exactly.
+- Counted (`scripts/approp_counts.py`, new field `decisions_against_the_two_passes` in
+  `results/summaries/test_approp.json`), descriptive: of the decided rows, how many final labels
+  equal the first pass, how many equal Claude's pass, how many equal neither; the first two
+  per model; and decided rows in which the two passes had agreed.
+- Already known: every final label equals one of the two passes and the decided rows are the
+  45 in which the passes differ (checks made when the file was received), so "neither" and the
+  last count are 0. From the counts above most decisions must have gone to Claude's label. The
+  exact split is not computed.
+- Rule, set now. If more than half of the 45 decisions equal Claude's label, the labels of
+  record are described wherever they are used as: Adarsh's first pass in the 55 rows where it
+  agreed with a second pass by Claude, and in the other 45 his choice between the two labels,
+  with the number of rows in which he took Claude's label. They are then not described as the
+  labels of one independent reader, and no agreement between the labels of record and
+  Claude's pass is reported as if it were a check.
+- The change to the script was tried on made-up data in another folder (15 decided rows with a
+  planted split of 4, 8 and 3). It has not been run on the project's files.

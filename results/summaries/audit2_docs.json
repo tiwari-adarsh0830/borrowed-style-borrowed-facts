@@ -6,33 +6,33 @@
    "not_found": 1,
    "not_found_list": [
     {
-     "line": 99,
+     "line": 103,
      "number": "41e1983",
      "text": "leakage.py                leak detector (spaCy NER + regexes), frozen at commit 41e1983"
     }
    ]
   },
   "PROGRESS.md": {
-   "numbers": 58,
-   "found": 58,
+   "numbers": 63,
+   "found": 63,
    "not_found": 0,
    "not_found_list": []
   },
   "report/plan.md": {
-   "numbers": 3,
-   "found": 3,
+   "numbers": 6,
+   "found": 6,
    "not_found": 0,
    "not_found_list": []
   },
   "report/project_audit.md": {
-   "numbers": 31,
-   "found": 31,
+   "numbers": 39,
+   "found": 39,
    "not_found": 0,
    "not_found_list": []
   },
   "prereg/CHANGES.md": {
-   "numbers": 1133,
-   "found": 1113,
+   "numbers": 1232,
+   "found": 1212,
    "not_found": 20,
    "not_found_list": [
     {
@@ -121,17 +121,17 @@
      "text": "2.1303. Lower at the end for all five. PASSES."
     },
     {
-     "line": 1812,
+     "line": 1882,
      "number": "510.5",
      "text": "targets): Q0 no output empty or cut, 1 looping; eligible tokens per prompt, median, 510.5 and"
     },
     {
-     "line": 1813,
+     "line": 1883,
      "number": "631.5",
      "text": "631.5 under `ent`, 918 and 1107.5 under `all`."
     },
     {
-     "line": 1813,
+     "line": 1883,
      "number": "1107.5",
      "text": "631.5 under `ent`, 918 and 1107.5 under `all`."
     }
@@ -144,11 +144,11 @@
    "not_found_list": []
   },
   "report/design_check.md": {
-   "numbers": 41,
-   "found": 41,
+   "numbers": 48,
+   "found": 48,
    "not_found": 0,
    "not_found_list": []
   }
  },
- "pool_size": 4734
+ "pool_size": 4733
 }
