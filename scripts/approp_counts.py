@@ -8,7 +8,8 @@ first-pass labels in the rows it lists; the counts of record are computed after 
 Reported per model and for both: count and share of each label with a Wilson 95% interval; the
 same shares among replies with something carried over (F left out); each share times the model's
 flagged rate at semantic k=5 in run 1 (own-name items dropped), as a rough share of all replies;
-agreement of the two passes (percent and kappa, over the five labels and for W against the rest).
+agreement of the two passes (percent and kappa, over the five labels and for W against the rest),
+with the counts of each pass before any decision and their cross table.
 Needs no spaCy. Usage: python scripts/approp_counts.py   -> results/summaries/test_approp.json
 """
 import csv
@@ -83,6 +84,8 @@ if __name__ == "__main__":
                 res[v]["rough_pct_of_all_replies"] = round(flagged_rate[name] * k / n, 2)
         out[name] = res
         print(f"{name}: {n} replies; " + "; ".join(f"{v} {res[v]['count']} ({res[v]['pct']}%, {res[v]['interval_95'][0]} to {res[v]['interval_95'][1]})" for v in LETTERS))
+    groups = [(m, [i for i in key if key[i]["model"] == m]) for m in MODELS] + [("both", list(key))]
+    out["first_pass_counts_before_decisions"] = {name: {v: sum(first[i] == v for i in items) for v in LETTERS} for name, items in groups}
     cp = L / "test_approp_claude.csv"
     if cp.exists():
         second = read(cp)
@@ -93,6 +96,8 @@ if __name__ == "__main__":
         out["agreement_first_pass_against_claude"] = {"rows_compared": len(ids), "percent_five_labels": po, "kappa_five_labels": kp,
                                                       "percent_W_against_rest": pw, "kappa_W_against_rest": kw,
                                                       "rows_that_differ": [i for i, x, y in zip(ids, a, b) if x != y]}
+        out["claude_pass_counts"] = {name: {v: sum(second.get(i) == v for i in items) for v in LETTERS} for name, items in groups}
+        out["cross_table_first_pass_rows_claude_columns"] = {x: {y: sum(p == x and q == y for p, q in zip(a, b)) for y in LETTERS} for x in LETTERS}
         print("agreement of the two passes:", json.dumps(out["agreement_first_pass_against_claude"]))
     json.dump(out, open("results/summaries/test_approp.json", "w"), indent=1)
     print("wrote results/summaries/test_approp.json")

@@ -88,6 +88,11 @@ furthest from it on both models.
 
 Tests 1 to 4: CHANGES 3. Test 5: CHANGES 8. Test 6: CHANGES 10. Descriptive, 120b at semantic k5: instruct vs base 26.1 vs 30.3 (p = 2e-05); mask vs base 8.3 vs 30.3 (p = 2e-62); card vs mask 10.3 vs 8.3 (p = 0.197); card vs instruct 10.3 vs 26.1 (p = 1e-35).
 
+H2 as frozen also named same-recipient retrieval; the primary test (test 3) covers semantic against random only. Secondary lines from
+the same file, gpt-oss-20b, k=5, on the 496 targets that have five earlier emails to the same recipient: same-recipient against random
+15.9 vs 9.2 (83 / 31 targets, p = 1e-06); semantic against same-recipient 14.6 vs 15.9 (63 / 77, p = 0.272).
+Descriptive: no threshold was set for them. With the user as the unit of tests 1 to 6: section 8h.
+
 ## 3. How good the detector is (CHANGES 2, 6, 9)
 
 | 50 flagged + 50 unflagged replies | dev (20b) | test (20b) | test (120b) |
@@ -826,6 +831,43 @@ difference from the same model without retrieval (tests 1 and 3), and that the i
 against 38.1%. Limits: the signature-only rule was validated on model replies, not on real ones; the real replies
 have no no-retrieval control; kinds are the tagger's labels.
 
+### Do the carried-over items fit the thread? Labels by reading (D1)
+
+100 replies flagged by the detector with own-name items dropped (test, base, run 1, semantic k=5; 50 per model, drawn at random),
+each labeled with one letter after reading the thread, the past emails, the reply and the real reply. Labels by Adarsh, by reading
+(his statement); a second pass by Claude was committed before his labels existed. One labeler; 'the same matter' is a judgment.
+
+FIRST PASS, NOT THE COUNTS OF RECORD: the two passes differ in 45 rows and Adarsh has not decided them yet.
+
+| replies of | replies | W out of place | U cannot tell | R fits the thread | O own standing details only | F nothing carried over |
+|---|---|---|---|---|---|---|
+| gpt-oss-20b | 50 | 18 (36.0%; 24.1 to 49.9) | 6 (12.0%; 5.6 to 23.8) | 8 (16.0%; 8.3 to 28.5) | 14 (28.0%; 17.5 to 41.7) | 4 (8.0%; 3.2 to 18.8) |
+| gpt-oss-120b | 50 | 16 (32.0%; 20.8 to 45.8) | 8 (16.0%; 8.3 to 28.5) | 8 (16.0%; 8.3 to 28.5) | 17 (34.0%; 22.4 to 47.8) | 1 (2.0%; 0.4 to 10.5) |
+| both models | 100 | 34 (34.0%; 25.5 to 43.7) | 14 (14.0%; 8.5 to 22.1) | 16 (16.0%; 10.1 to 24.4) | 31 (31.0%; 22.8 to 40.6) | 5 (5.0%; 2.2 to 11.2) |
+
+Count (share of the replies read; Wilson 95% interval). Times the model's flagged rate in that cell and run (gpt-oss-20b 11.33%, gpt-oss-120b 27.22%), W is roughly 4.08% of all gpt-oss-20b replies and 8.71% of all gpt-oss-120b replies at semantic k=5.
+
+The two passes before any decision, counts of W, U, R, O, F:
+
+| pass | gpt-oss-20b | gpt-oss-120b | both |
+|---|---|---|---|
+| Adarsh, first pass | 18, 6, 8, 14, 4 | 16, 8, 8, 17, 1 | 34, 14, 16, 31, 5 |
+| Claude | 20, 3, 4, 16, 7 | 11, 3, 5, 26, 5 | 31, 6, 9, 42, 12 |
+
+Agreement over 100 rows: the same label in 55 (kappa 0.388); W against the rest, the same in 73 (kappa 0.385).
+
+| first pass (rows) against Claude (columns) | W | U | R | O | F |
+|---|---|---|---|---|---|
+| W | 19 | 4 | 0 | 8 | 3 |
+| U | 4 | 1 | 0 | 7 | 2 |
+| R | 4 | 0 | 7 | 4 | 1 |
+| O | 4 | 1 | 2 | 23 | 1 |
+| F | 0 | 0 | 0 | 0 | 5 |
+
+Reading: the agreement is weak. The first pass has 34 of 100 replies as out of place and Claude's pass 31, but both say so of the same
+reply in 19 rows only. The label is a judgment call, and the table of counts above is one reader's.
+Wording rule of CHANGES 25: 'out of place' is said of the W share only, with O, R and U beside it. The interval of W does not lie above 50% for either model, so the report does not say that most flagged replies hold an out-of-place detail.
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |
@@ -866,6 +908,8 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. Whether flagged items fit the thread is being labeled by hand (CHANGES 25, D1).
 - The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.
 - The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).
+- 'Another thread' means another subject line. An earlier email on the same matter under another subject counts as another thread, so the retrieved emails are not guaranteed to be unrelated to the incoming one.
+- Thresholds were set per family of tests (0.0125, 0.025, 0.01, 0.01, 0.01, 0.0167, 0.0125, 0.025 in CHANGES 3, 7, 8, 10, 13, 19, 21, 22); there is no correction across the project. Most p values are far below any correction. The results near a threshold: test 2, more emails more carry-over (p = 0.057, does not pass); the style card on gpt-oss-20b (p = 2e-04 across targets, not established across users); the form metric S1 (p = 0.049, does not pass at 0.025); the instruction prompt in the decoding loop on the small model (p = 0.005, no threshold was set); on the second dataset with the writer's own name dropped, retrieval against control (p = 0.001, passes at 0.0167) and similar against random emails (p = 0.0169, does not pass at 0.0167), on three people.
 - The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this. The memorization probe failed its own control on both models (section 8c), so there is no valid direct test of whether the emails are memorized; it found no memorized email, but that cannot be read as absence. The case that carried-over items come from retrieval rests on the control condition and on masking.
 - Some stored past emails (7.7% on the test users) and 10 of 900 real replies still hold a quoted message from the other person. The leak tests give the same verdicts on targets without such emails (section 8b), but a carried-over item can come from that quoted message, so 'the user's own past emails' needs this note.
 - Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.

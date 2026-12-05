@@ -90,8 +90,14 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    100 rows. Adarsh's statement: he read the items himself. Left: he decides the 45 rows in
    `results/labels/test_approp_decisions.csv` against the texts and saves
    `test_approp_decisions_filled.csv`; then the counts of record.
-6. The report, written by the authors. Examples are picked then. Still open next to it: the
-   reading sample of 30 adapter replies (Adarsh types), a second human labeler.
+6. The reading sample of 30 adapter replies (item 20, CHANGES 21 "READING SAMPLE, COUNTING",
+   defined Dec 5 before any row is typed): what is counted, a page to type on
+   (`results/labels/small_l0_types_tool.html`), and a second pass by Claude that is committed
+   before Adarsh types. Left: Claude's pass, then Adarsh types, then
+   `python scripts/small_types_counts.py`.
+7. The report, written by the authors. Examples are picked then. Still open next to it: a second
+   human labeler. Tool and metric references are checked (`report/references_check.md`); a
+   short list there is still from memory.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
@@ -339,6 +345,17 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   items are more often phone numbers and other numbers. With the user as the unit five of the
   seven comparisons hold; the style card on the smaller model does not. The subject line
   matters for a handful of replies. The sheet for D1 (100 flagged replies) is built.
+
+- Everything else on Claude's side, while Adarsh decides the 45 rows of D1. The results sheet
+  got a D1 part in section 8h (first pass, not of record), the secondary H2 line for
+  same-recipient retrieval, and two limits (other thread by subject line; thresholds per family
+  with the results near a threshold). `scripts/approp_counts.py` now also writes the counts of
+  both passes and their cross table (MISTAKES 52). `scripts/audit_doc_numbers.py` again: every
+  hand-written number of the Dec 5 texts is found in the results; the 20 numbers of CHANGES it
+  does not find are the same 20 as on Dec 4. `scripts/audit_regen.py` could not be finished
+  inside the session (MISTAKES 53) and is run by Adarsh on the Mac. The counting of the adapter
+  reading sample is defined (CHANGES 21) with a script and a typing page. Tool and metric
+  references looked up: MAUVE, vLLM, Sentence-BERT, MiniLM, spaCy, Qwen2.5, LoRA.
 
 ## Who labeled what
 

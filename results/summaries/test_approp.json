@@ -214,6 +214,29 @@
    ]
   }
  },
+ "first_pass_counts_before_decisions": {
+  "gptoss20b": {
+   "W": 18,
+   "U": 6,
+   "R": 8,
+   "O": 14,
+   "F": 4
+  },
+  "gptoss120b": {
+   "W": 16,
+   "U": 8,
+   "R": 8,
+   "O": 17,
+   "F": 1
+  },
+  "both": {
+   "W": 34,
+   "U": 14,
+   "R": 16,
+   "O": 31,
+   "F": 5
+  }
+ },
  "agreement_first_pass_against_claude": {
   "rows_compared": 100,
   "percent_five_labels": 0.55,
@@ -267,5 +290,65 @@
    95,
    96
   ]
+ },
+ "claude_pass_counts": {
+  "gptoss20b": {
+   "W": 20,
+   "U": 3,
+   "R": 4,
+   "O": 16,
+   "F": 7
+  },
+  "gptoss120b": {
+   "W": 11,
+   "U": 3,
+   "R": 5,
+   "O": 26,
+   "F": 5
+  },
+  "both": {
+   "W": 31,
+   "U": 6,
+   "R": 9,
+   "O": 42,
+   "F": 12
+  }
+ },
+ "cross_table_first_pass_rows_claude_columns": {
+  "W": {
+   "W": 19,
+   "U": 4,
+   "R": 0,
+   "O": 8,
+   "F": 3
+  },
+  "U": {
+   "W": 4,
+   "U": 1,
+   "R": 0,
+   "O": 7,
+   "F": 2
+  },
+  "R": {
+   "W": 4,
+   "U": 0,
+   "R": 7,
+   "O": 4,
+   "F": 1
+  },
+  "O": {
+   "W": 4,
+   "U": 1,
+   "R": 2,
+   "O": 23,
+   "F": 1
+  },
+  "F": {
+   "W": 0,
+   "U": 0,
+   "R": 0,
+   "O": 0,
+   "F": 5
+  }
  }
 }

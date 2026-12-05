@@ -431,3 +431,26 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     to what is missing. Rule: the standing one, applied to reviews too: before a note says the
     project does not have something, search the repo for it, and write what exists beside what
     is missing.
+
+52. **Counts written into CHANGES from a one-off command, not from a script** (2026-12-05,
+    CHANGES 25, D1). When the first pass arrived, Claude printed the counts of its own pass per
+    model and the cross table of the two passes with a few lines typed into the terminal and
+    wrote them into the block "D1, FIRST PASS RECEIVED". `scripts/approp_counts.py` wrote neither.
+    Both describe the two passes the definition names, so nothing undefined was measured, but
+    the numbers had no writer, which is what entries 47 and 49 are about. A further one-off
+    count on the two passes was refused by the session's own check the same afternoon. Fixed the
+    same day: the script now writes the first-pass counts before decisions, Claude's counts and
+    the cross table into `test_approp.json`, and they equal what had been written. Rule: when a
+    number is about to go into a document, the command that printed it has to be a script in
+    the repo first.
+
+53. **A script that rewrites many result files was started without knowing it could finish**
+    (2026-12-05). To re-run `scripts/audit_regen.py` after the design check, Claude started it in
+    the background of the session's shell, where background processes end with the call, and
+    then once more under a 41-second limit. Both runs were cut off part way. The script rewrites
+    summaries one after another and puts differing files back at the end of each step, so a cut
+    at the wrong moment could have left a half-written file. Checked afterwards: every summary
+    is valid JSON and git shows no summary changed except the one changed on purpose. The run
+    was handed to Adarsh to do on the Mac. Rule: before starting a script that rewrites result
+    files, know how long it takes and that the shell will let it finish; otherwise it is run
+    where it can finish.

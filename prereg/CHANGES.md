@@ -1712,6 +1712,29 @@ training set, no adapter, no output of the small model.
   scored; 192 own-adapter replies are flagged while the base model's reply to the same target is
   not; 30 drawn with seed 20261204 into `results/labels/small_l0_types_sheet.csv` (key in
   `small_l0_types_key.jsonl`). To be typed with the types of section 17; who types is recorded.
+- READING SAMPLE, COUNTING (added 2026-12-05, before any row is typed; the sheet has 30 empty rows).
+  The definition above says what is typed and not what is counted, and the sample was drawn
+  from flags as scored, so unlike the sample of section 17 it can hold false alarms. Fixed now:
+  - Typing: `types` holds one or more of S, N, T, Q, P (guide of section 17), or X when nothing
+    was carried over (a false alarm of the detector, such as "FYI" or the writer's own sign-off
+    name); an empty cell with a note counts as X. `asserted` is 1 or 0 as in section 17, and 0
+    with X. Adarsh types; who typed is recorded. The typed sheet is saved as
+    `results/labels/small_l0_types_sheet_filled.csv`. A page to type on is built from the sheet
+    (`scripts/make_small_type_tool.py` -> `results/labels/small_l0_types_tool.html`; it shows
+    the same 30 rows and draws nothing new).
+  - Second pass: Claude types the same 30 rows without seeing his
+    (`results/labels/small_l0_types_claude.csv`), committed before his typed sheet exists.
+  - Counted (`scripts/small_types_counts.py` -> `results/summaries/small_l0_types.json`),
+    descriptive, no test: rows with each type, rows with S only, rows with X, rows asserted, rows
+    asserted and not S only, the sets of types, rows per user; agreement of the two passes per
+    type, for X and for asserted (percent and kappa), the share of rows with the same set of
+    types, and the rows that differ.
+  - Rule, set now: Adarsh's typed sheet is the record. Rows where the passes differ are listed
+    with both labels and are not decided, so that no further labeling is needed; if the
+    agreement on a type is below kappa 0.4, the count of that type is reported with that caveat.
+  - Limits, stated beforehand: 30 rows from one run; flags as scored; one typist; the adapter's
+    replies are compared with hundreds of training emails, so an item's source is shown as one
+    or two example lines only.
 
 ## 22. Added 2026-12-04: contrastive decoding against carry-over (fix F3, plan item 21; fixed before any output of it exists)
 
@@ -2514,8 +2537,9 @@ These are NOT the counts of record: 45 rows are still to be decided.
 - Claude's pass, the same counts. gpt-oss-20b: 20, 3, 4, 16, 7. gpt-oss-120b: 11, 3, 5, 26, 5.
   Both: 31, 6, 9, 42, 12.
 - Agreement of the two passes over 100 rows: the same label in 55 (kappa 0.388); W against the
-  rest, the same in 73 (kappa 0.385). By the usual reading that is weak agreement. The label is
-  not yet a measurement two readers share.
+  rest, the same in 73 (kappa 0.385). That is below the bar this project set for its other
+  agreement checks (0.4 for the style judge, 0.6 for the signature rule), so it is called weak
+  here. The label is not yet a measurement two readers share.
 - Where they differ (45 rows, listed in `results/labels/test_approp_decisions.csv`, written by
   `scripts/make_approp_decisions.py`). Rows = first pass, columns = Claude, in the order W, U,
   R, O, F: W 19, 4, 0, 8, 3; U 4, 1, 0, 7, 2; R 4, 0, 7, 4, 1; O 4, 1, 2, 23, 1; F 0, 0, 0, 0, 5.
@@ -2540,3 +2564,10 @@ These are NOT the counts of record: 45 rows are still to be decided.
 - Next, as fixed in the definition: Adarsh decides the 45 rows against the texts and saves
   `results/labels/test_approp_decisions_filled.csv` (columns item, final); the counts of record
   are computed after that. The agreement of the two first passes stays as reported here.
+
+D1, NOTE AFTER THE FIRST PASS (2026-12-05). `scripts/approp_counts.py` was extended so that the
+counts of the first pass before decisions, the counts of Claude's pass and the cross table of
+the block above are written by the script into `results/summaries/test_approp.json`; they had
+been printed by a one-off command (MISTAKES 52). The rerun gives the same numbers as written
+above and leaves every earlier field of the file unchanged. The results sheet has a D1 part in
+section 8h that says "first pass, not the counts of record" until the decisions file exists.

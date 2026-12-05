@@ -1,4 +1,4 @@
-# Reference check (Dec 3, 2026)
+# Reference check (Dec 3, 2026; tools and metrics added Dec 5)
 
 Every reference in `proposal/refs.bib`, the five fix references listed in Plan v2, and the one
 added for the memorization probe. Each was looked up on arXiv, the ACL Anthology or the venue's
@@ -35,11 +35,38 @@ bibliography of the report are in the last column.
 |---|---|---|---|
 | Carlini et al. 2023 | yes | Quantifying Memorization Across Neural Language Models. Carlini, Ippolito, Jagielski, Lee, Tramèr, Zhang. ICLR 2023; arXiv 2202.07646 | The extraction test behind the memorization probe |
 
-## Still to add when the report is written
+## Tools, models and metrics the report uses (looked up Dec 5, 2026)
 
-The report uses things the proposal did not cite: MAUVE, spaCy, vLLM, the sentence-embedding
-model (all-MiniLM-L6-v2), and the Panza data if the second-dataset run happens. Those need
-references too and have not been checked yet.
+The proposal did not cite these. Each was looked up on the venue's site, arXiv, the ACL Anthology
+or Zenodo, except where the last column says otherwise.
+
+| Reference | Exists | Confirmed as | Used for |
+|---|---|---|---|
+| MAUVE | yes | MAUVE: Measuring the Gap Between Neural Text and Human Text using Divergence Frontiers. Pillutla, Swayamdipta, Zellers, Thickstun, Welleck, Choi, Harchaoui. NeurIPS 2021 (Advances in Neural Information Processing Systems 34); arXiv 2102.01454 | The distribution-level style measure (CHANGES 14). Features in this project: gpt2-large |
+| vLLM | yes | Efficient Memory Management for Large Language Model Serving with PagedAttention. Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang, Stoica. SOSP 2023; doi 10.1145/3600006.3613165; arXiv 2309.06180 | Serving gpt-oss and Qwen for generation (version 0.30.0) |
+| Sentence-BERT | yes | Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. Reimers, Gurevych. EMNLP-IJCNLP 2019, pages 3982 to 3992; arXiv 1908.10084 | The sentence-transformers library behind semantic retrieval |
+| MiniLM | yes | MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers. Wang, Wei, Dong, Bao, Yang, Zhou. NeurIPS 2020; arXiv 2002.10957 | The model family of the embedding model `sentence-transformers/all-MiniLM-L6-v2` (that this model is built on a MiniLM checkpoint is from its model card as remembered, not looked up) |
+| spaCy | yes | spaCy: Industrial-strength Natural Language Processing in Python. Honnibal, Montani, Van Landeghem, Boyd. 2020. Zenodo, doi 10.5281/zenodo.1212303 (software; the DOI stands for all versions) | The tagger inside the detector and the masker. Give the version in the text: spaCy 3.8.18 with `en_core_web_sm` 3.8.0 |
+| Qwen2.5 | yes | Qwen2.5 Technical Report. Qwen Team (An Yang and 40 other authors). arXiv 2412.15115, December 2024 | The small model of both stretch goals (Qwen2.5-7B-Instruct) |
+| LoRA | yes | LoRA: Low-Rank Adaptation of Large Language Models. Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, Chen. arXiv 2106.09685 | The per-user adapters. Its venue, ICLR 2022, is from memory and was not confirmed in this lookup |
+| Panza data | yes | The Panza paper above (nicolicioiu2024panza); the emails come from its repository, `github.com/IST-DASLab/PanzaMail`, folder `data/` (`report/second_dataset_note.md`) | The second dataset. Not looked up again on Dec 5 |
+
+## Not looked up yet
+
+Written from memory. Each needs a lookup before it goes into the bibliography; none is needed
+unless the report cites it.
+
+- PEFT, the library used to train the adapters (Mangrulkar and others, 2022, software).
+- Transformers, the library (Wolf and others, EMNLP 2020 system demonstrations).
+- Nucleus sampling: Holtzman, Buys, Du, Forbes, Choi, "The Curious Case of Neural Text
+  Degeneration", ICLR 2020 (the one sampling run of CHANGES 11).
+- GPT-2, the feature model for MAUVE (Radford and others, 2019).
+- Flan-T5, the model inside the MiniCheck checker that was used (Chung and others, 2022).
+- Statistics: Cohen 1960 (kappa), Wilson 1927 (the interval used for audit precision and for the
+  labels of CHANGES 25), McNemar 1947 (dev-set tests and the masking check). If the report
+  puts a word on a kappa value ("fair", "moderate"), the scale it takes the word from needs a
+  citation too (Landis and Koch 1977 is the common one); CHANGES uses this project's own bars
+  instead (0.4 for the judge, 0.6 for the signature rule).
 
 One fact used in the second-dataset note, also checked: OpenAI's model page gives gpt-oss a
 knowledge cutoff of June 1, 2024.

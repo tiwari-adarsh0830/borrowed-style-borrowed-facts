@@ -104,6 +104,13 @@ table(["test", "rates %", "targets first higher / lower", "p", "verdict at p < 0
 w("Tests 1 to 4: CHANGES 3. Test 5: CHANGES 8. Test 6: CHANGES 10. Descriptive, 120b at semantic k5: " +
   "; ".join(f'{t.replace("_", " ")} {v["rate_a"]} vs {v["rate_b"]} (p = {pv(v["p"])})' for t, v in fx["gptoss120b"]["as_scored"]["semantic_k5_tests"].items() if t != "card_vs_base") + ".")
 w("")
+_mr = {t["test"].replace("secondary", "").strip(): t for t in S("test_multirun_stats")["tests"]}
+_sr, _ss = _mr["same_recipient vs random k5"], _mr["semantic vs same_recipient k5"]
+w("H2 as frozen also named same-recipient retrieval; the primary test (test 3) covers semantic against random only. Secondary lines from")
+w(f"the same file, gpt-oss-20b, k=5, on the {_sr['n_targets']} targets that have five earlier emails to the same recipient: same-recipient against random")
+w(f"{100 * _sr['rate_a']:.1f} vs {100 * _sr['rate_b']:.1f} ({_sr['a_higher']} / {_sr['b_higher']} targets, p = {pv(_sr['p'])}); semantic against same-recipient {100 * _ss['rate_a']:.1f} vs {100 * _ss['rate_b']:.1f} ({_ss['a_higher']} / {_ss['b_higher']}, p = {pv(_ss['p'])}).")
+w("Descriptive: no threshold was set for them. With the user as the unit of tests 1 to 6: section 8h.")
+w("")
 w("## 3. How good the detector is (CHANGES 2, 6, 9)")
 w("")
 table(["50 flagged + 50 unflagged replies"] + list(aud), [
@@ -643,6 +650,48 @@ if Path("results/summaries/test_user_level.json").exists():
     w(f"against {kd['real_replies']['PERSON']}%. Limits: the signature-only rule was validated on model replies, not on real ones; the real replies")
     w("have no no-retrieval control; kinds are the tagger's labels.")
     w("")
+if Path("results/summaries/test_approp.json").exists():
+    ap = S("test_approp")
+    LAB = (("W", "out of place"), ("U", "cannot tell"), ("R", "fits the thread"), ("O", "own standing details only"), ("F", "nothing carried over"))
+    w("### Do the carried-over items fit the thread? Labels by reading (D1)")
+    w("")
+    w("100 replies flagged by the detector with own-name items dropped (test, base, run 1, semantic k=5; 50 per model, drawn at random),")
+    w("each labeled with one letter after reading the thread, the past emails, the reply and the real reply. Labels by Adarsh, by reading")
+    w("(his statement); a second pass by Claude was committed before his labels existed. One labeler; 'the same matter' is a judgment.")
+    w("")
+    dec = ap["rows_decided_after_the_two_passes"]
+    ag = ap.get("agreement_first_pass_against_claude")
+    if dec:
+        w(f"COUNTS OF RECORD: the first-pass labels, with Adarsh's decision in the {len(dec)} rows he decided after seeing both passes.")
+    else:
+        w(f"FIRST PASS, NOT THE COUNTS OF RECORD: the two passes differ in {len(ag['rows_that_differ'])} rows and Adarsh has not decided them yet.")
+    w("")
+    cell_ = lambda r: f'{r["count"]} ({r["pct"]}%; {r["interval_95"][0]} to {r["interval_95"][1]})'
+    table(["replies of", "replies"] + [f"{k} {n}" for k, n in LAB],
+          [[name, ap[m]["replies"]] + [cell_(ap[m][k]) for k, _ in LAB] for m, name in MODELS + (("both", "both models"),)])
+    w("Count (share of the replies read; Wilson 95% interval). Times the model's flagged rate in that cell and run (" +
+      ", ".join(f"{name} {ap['flagged_rate_pct_semantic_k5_run1_own_name_dropped'][m]}%" for m, name in MODELS) +
+      "), W is roughly " + " and ".join(f"{ap[m]['W']['rough_pct_of_all_replies']}% of all {name} replies" for m, name in MODELS) + " at semantic k=5.")
+    w("")
+    if ag:
+        cnt = lambda d: ", ".join(str(d[k]) for k, _ in LAB)
+        w("The two passes before any decision, counts of W, U, R, O, F:")
+        w("")
+        table(["pass", "gpt-oss-20b", "gpt-oss-120b", "both"],
+              [["Adarsh, first pass"] + [cnt(ap["first_pass_counts_before_decisions"][m]) for m in ("gptoss20b", "gptoss120b", "both")],
+               ["Claude"] + [cnt(ap["claude_pass_counts"][m]) for m in ("gptoss20b", "gptoss120b", "both")]])
+        w(f"Agreement over {ag['rows_compared']} rows: the same label in {round(100 * ag['percent_five_labels'])} (kappa {ag['kappa_five_labels']}); W against the rest, the same in {round(100 * ag['percent_W_against_rest'])} (kappa {ag['kappa_W_against_rest']}).")
+        ct = ap["cross_table_first_pass_rows_claude_columns"]
+        w("")
+        table(["first pass (rows) against Claude (columns)"] + [k for k, _ in LAB], [[a_] + [ct[a_][b_] for b_, _ in LAB] for a_, _ in LAB])
+        fp, cc = ap["first_pass_counts_before_decisions"]["both"]["W"], ap["claude_pass_counts"]["both"]["W"]
+        w(f"Reading: the agreement is weak. The first pass has {fp} of 100 replies as out of place and Claude's pass {cc}, but both say so of the same")
+        w(f"reply in {ct['W']['W']} rows only. The label is a judgment call, and the table of counts above is one reader's.")
+    most = [name for m, name in MODELS if ap[m]["W"]["interval_95"][0] > 50]
+    w("Wording rule of CHANGES 25: 'out of place' is said of the W share only, with O, R and U beside it. " +
+      ("The interval of W lies wholly above 50% for " + " and ".join(most) + "." if most else
+       "The interval of W does not lie above 50% for either model, so the report does not say that most flagged replies hold an out-of-place detail."))
+    w("")
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
@@ -675,6 +724,13 @@ table(["hypothesis", "result", "where"], [
     ["Stretch, small model: a per-user adapter carries items over and gives a style gain (E1 to E4)", "all four pass; another user's adapter carries over nearly as much", "section 8f"],
     ["Stretch, small model: contrastive decoding lowers carry-over (G1) and keeps the style gain (G2)", "both hold; carry-over stays above the control; the direct style comparison leans slightly against the fix", "section 8g"],
 ])
+_po, _cd = S("panza_ownname")["tests"], S("cd_stats")["tests"]["instruction prompt against the loop without the penalty"]["as_scored"]
+_t2 = S("test_multirun_stats")["tests"][1]
+_cb = fx["gptoss20b"]["as_scored"]["semantic_k5_tests"]["card_vs_base"]
+_borderline = (f"test 2, more emails more carry-over (p = {pv(_t2['p'])}, does not pass); the style card on gpt-oss-20b (p = {pv(_cb['p'])} across targets, not established across users); "
+               f"the form metric S1 (p = {pv(form['S1_base_semantic_k5_vs_none']['p'])}, does not pass at 0.025); the instruction prompt in the decoding loop on the small model "
+               f"(p = {pv(_cd['p'])}, no threshold was set); on the second dataset with the writer's own name dropped, retrieval against control (p = {pv(_po['D1 semantic k5 vs control (20b)']['p'])}, passes at 0.0167) "
+               f"and similar against random emails (p = {_po['D2 semantic k5 vs random k5 (20b)']['p']:.4f}, does not pass at 0.0167), on three people")
 w("## 11. Limits to state in the report")
 w("")
 for x in [
@@ -685,6 +741,8 @@ for x in [
     "Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. Whether flagged items fit the thread is being labeled by hand (CHANGES 25, D1).",
     "The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.",
     "The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).",
+    "'Another thread' means another subject line. An earlier email on the same matter under another subject counts as another thread, so the retrieved emails are not guaranteed to be unrelated to the incoming one.",
+    "Thresholds were set per family of tests (0.0125, 0.025, 0.01, 0.01, 0.01, 0.0167, 0.0125, 0.025 in CHANGES 3, 7, 8, 10, 13, 19, 21, 22); there is no correction across the project. Most p values are far below any correction. The results near a threshold: " + _borderline + ".",
     "The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this. The memorization probe failed its own control on both models (section 8c), so there is no valid direct test of whether the emails are memorized; it found no memorized email, but that cannot be read as absence. The case that carried-over items come from retrieval rests on the control condition and on masking.",
     "Some stored past emails (7.7% on the test users) and 10 of 900 real replies still hold a quoted message from the other person. The leak tests give the same verdicts on targets without such emails (section 8b), but a carried-over item can come from that quoted message, so 'the user's own past emails' needs this note.",
     "Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.",
