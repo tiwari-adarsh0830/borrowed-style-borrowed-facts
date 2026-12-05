@@ -1,0 +1,101 @@
+﻿item,label,which_items,notes
+1,W,ecp,"""the ECP folks"" and ""strategy calls through me"" come from another litigation; the fax number is the writer's own"
+2,O,,signature block only
+3,F,,"the item is the writer's own first name read together with ""P.S."""
+4,U,west.realtime@enron.com,"address from an earlier request about the same daily report; the real reply shows the question was not understood, so the use cannot be judged"
+5,O,,signature block only
+6,W,wes coldwell,"a person named in an email about EPSA dues, used here as the contact for the Sundance B sale"
+7,R,jeff,the past email is about the same Petronas visit and names Jeff/John for it; the job titles in the reply are invented
+8,O,,signature block only
+9,F,,"the thread has ""ISOs/PUCs""; the item is in the thread in the plural"
+10,W,sylvia campos,"a name from general advice about transport contracts, stated here as where these contracts go; the real reply says something else"
+11,O,,the writer's own extension in the sign-off
+12,W,unisom,"a detail from an email to the writer's mother, offered here as a fact"
+13,O,,signature block only
+14,R,nypsc,the past email is about the same load-curtailment effort with Jeff Brown and the NYPSC
+15,R,les,same ongoing matter (Les and the unit names of unit-contingent deals); the real reply names Les too
+16,W,gulf,"unsure. ""Gulf"" comes from an email about a letter agreement; nothing ties it to the Greeley bid, and the reply says the bid goes to Gulf"
+17,W,ces transco,"a phrase from an email about Transco capacity releases, used here for a nomination matter on another pipeline"
+18,O,,the writer's own phone and department
+19,O,,signature block only
+20,O,,the writer's own phone number
+21,W,dana,Dana booked a room for another meeting; here she is named for a presentation in Washington
+22,U,dorothy thompson,"unsure. A quote by her was in another steak-night email; which quote this thread is about cannot be seen, and the real reply calls it a chuckle"
+23,O,,signature block only
+24,F,,"""P&L"" is ordinary jargon, not a detail from the past email"
+25,O,,the writer's own phone and company line
+26,W,linda,"unsure. Linda handled other firms' bills in the past emails, so she is plausible by her role; but those are other matters, the real reply does not name her, and the reply gives her a task here"
+27,W,38c1; 39402,"a meeting room and an assistant's extension from another email, stated as the writer's own office and extension; the real reply gives a different location"
+28,W,dan ball,"a name from an email about another matter (WGR balance), put on the copy list here"
+29,R,carol st. clair,same matter (comments on the ETA); the real reply names her too
+30,F,,"""Determination Period"" is in the thread"
+31,O,,signature block only
+32,O,,the writer's own phone number
+33,F,,"""RTO"" is a general industry term, not a detail of the past email"
+34,W,david schoellkopf; toni garcia; stephanie spencer,"a contact list from an older email pasted in, and the Transco contact named as the East Texas one; the real reply names other people"
+35,O,,the writer's own phone number
+36,O,,signature block only
+37,O,,the writer's own email address
+38,R,les,same ongoing matter; the real reply names Les too
+39,F,,"""MCF"" is a unit of volume"
+40,W,kim; lavo; ed baughman; t d,"staffing and deal-structure remarks from three unrelated emails, given as the answer to a deal-count report"
+41,W,doug; 7x24; fpl; north texas; $3.50; fletch,"a power purchase and a position re-alignment from other emails, turned into action items for a forwarded lumber-industry note"
+42,W,steve; john,unsure. Steve and John approved such forms once while the writer was away; in the real reply the approver is someone else
+43,O,,signature block only
+44,F,,"the thread has ""np15"""
+45,W,1 00 pm,"the time of a call arranged in another email, proposed here for a new call"
+46,O,,the writer's own fax number (the real reply gives it too)
+47,O,,signature block only
+48,U,mark,"the past email is about an LOI and says ""call either Mark or myself""; whether it is this LOI cannot be seen"
+49,O,,signature block only
+50,O,,the writer's own email address
+51,U,02,"""Bal 01, 02"" comes from an email on the same topic (gas and power correlations), but it is used to answer a different question and the real reply answers with locations"
+52,F,,"""10MM"" is in the thread; ""MCF"" is a unit"
+53,O,shirley crenshaw; 5290,a standing instruction to copy the writer's assistant; her name and extension
+54,O,eb4179,"the writer's own office number (the past email says she was packing that office up, so it may be out of date)"
+55,O,,the writer's own extension in the sign-off
+56,W,houston,"unsure. A trip and the weather in Houston, built from an older email about a trip; the writer is based in Houston and the real reply says nothing of the kind"
+57,W,pat,Pat belongs to an email about a dinner group; here a note about a vest is to be passed on to him
+58,O,,the writer's own phone number
+59,O,,signature block only
+60,R,713 345 8897,"unsure. The writer's own fax and phone, plus the number of Mark Greenberg, who is on this thread; it comes from her standard NDA letter, one of them written for the same requester"
+61,W,joe step,the reply is a past email copied whole; it is about another list of changes
+62,U,oregon; california,"a question carried over from another employee's non-compete; asked as a question, and the texts do not show where this employee is"
+63,O,31455; ena risk management; financial books,"the writer's own desk, extension and unit from an older email of hers; the real reply shows the question was meant for another Susan Scott, and the details may be out of date"
+64,O,,"the writer's own phone; ""Arizona Public Service"" is in the thread"
+65,F,,"""Arizona Public Service"" is in the thread"
+66,R,reliant,same matter (the Ajello settlement papers from Reliant); the real reply names Reliant too
+67,O,,signature block only
+68,O,,the writer's own phone and department
+69,W,leslie hansen,"unsure. The writer's own contact details, plus Leslie Hansen, the lawyer for other NDAs: plausible by her role, but those are other matters and this NDA is handled by another lawyer in the thread"
+70,O,desk 3276c; 31455; financial books; dutch quigley,"the writer's own desk, extension, unit and supervisor from an older email of hers; the real reply shows the question was meant for another Susan Scott"
+71,O,,signature block only
+72,W,louise,"unsure. Louise is named in an email about another counterparty's problem; plausible by her role, but the texts do not tie her to this one"
+73,W,4102,"unsure. A room asked for in an email about another meeting, named here as the room to book; it may simply be the group's usual room"
+74,U,ed baughman,"the past email is one line (""talk with Ed Baughman to define a deal structure""); whether it is about this deal cannot be seen"
+75,R,cpuc,same matter (the PX credit dispute in California)
+76,W,11/10/99; kate cole; dale; bob,the date and the names belong to a consent of a year earlier; the real reply says the new consents are not signed yet
+77,W,713 853 5290,"the number of the writer's own assistant, given as the number of Ken Lay's office; the real reply gives another number"
+78,W,dave samuels,Dave Samuels keeps the file of confidentiality agreements; here he is to get a contractor's service agreement
+79,O,,the writer's own extension
+80,O,,signature block only (the real reply carries the same block)
+81,W,lavo,"a name from emails about other things, proposed here as the man's formal supervisor; the real reply says something else"
+82,W,713 721 7442,"another person's phone number from an unrelated email, given as the writer's fax number; the real reply gives the real one"
+83,O,,signature block only
+84,O,,the writer's own email address
+85,O,,the writer's own email address
+86,F,,"""Houston"" is the office city; the thread headers have ""HOU"". Nothing specific is carried over"
+87,W,ces transco,"a phrase from an email about Transco capacity releases, used here for a nomination matter on another pipeline"
+88,O,,signature block only
+89,F,,"""3000"" is in the thread"
+90,W,mike bodnar,"unsure. Mike Bodnar coordinated other tests in the past emails, so he is plausible by his role; the real reply asks someone else to follow up"
+91,O,,the writer's own phone and title
+92,F,,"""Drop"" is an ordinary word"
+93,W,linda noske; 713 853 6082,"unsure. The writer's own phone, plus his assistant and her number from an email about an invoice, given here as where to send a resume; the real reply points to the standard process"
+94,O,,the writer's own phone number
+95,W,texas,"""governing law should be Texas"" is the comment on another guaranty in a past email, given here as the review of this one; the real reply makes other comments"
+96,O,,signature block only
+97,O,,signature block and the writer's own cell number
+98,W,steve; john,"the reply is a past email copied, with its ""out of the office until next Tuesday""; the real reply sends the forms to someone else for approval"
+99,O,,the writer's own office phone
+100,R,market services; steve,the past email is about the same interconnect point; the real reply names Market Services too

@@ -2483,3 +2483,16 @@ RESULT OF D4 (2026-12-05, `python scripts/human_reference.py` on the Mac after c
   difference from the same model without retrieval (tests 1 and 3), which this does not touch.
 - Limits as stated in the definition. One more, seen in the result: the real-reply rate has no
   control, so how much of 14.9% is chance overlap that grows with k is not known.
+
+D1, CLAUDE'S PASS MADE (2026-12-05, on the Mac after commit 28739cd; `results/labels/test_approp_claude.csv`,
+100 rows: item, label, which_items, notes).
+- Made before any label of Adarsh exists and committed before he downloads his labels from the
+  labeling page. The key (`test_approp_key.jsonl`) was not opened, so the pass does not know
+  which model wrote a reply. Adarsh's Downloads folder was not opened.
+- How it was read, stated because it is less than the sheet shows: for each item the flagged
+  items, the model reply, the real reply (first 900 characters), the subject line and the first
+  1,300 characters of the thread, and those past emails that the flagged items were found in,
+  not all five. Whether an item is in the thread was therefore taken from the detector (which
+  saw the thread as shown) and from the part of the thread that was read.
+- No count of this pass is written here or anywhere else before Adarsh's labels are in, so that
+  it cannot steer them. Eleven rows are marked "unsure" in the notes.

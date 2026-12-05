@@ -60,7 +60,7 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   - Subject line: 4 of 410 flagged replies of the smaller model at semantic k=5 have an item
     from the subject line; no verdict changes.
   - Still open: whether carried-over items fit the thread. The sheet of 100 flagged replies is
-    built; Claude's pass and Adarsh's labels are not made yet.
+    built and Claude's pass is made; Adarsh's labels are not made yet.
 - Not started: the report.
 - No second human labeler yet.
 
@@ -84,10 +84,11 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    closed (CHANGES 24, AUDIT CLOSED).
 5. Design check (CHANGES 25). Done: the definition was committed (`19845fc`); D2, D3 and D4 are
    computed and written back into CHANGES 25 and the results sheet (8h); the sheet for D1 is
-   built. Left, in order: Claude makes its pass on the 100 replies and Adarsh commits it;
-   Adarsh labels them in `results/labels/test_approp_tool.html` without opening the key or
-   Claude's pass, and downloads his labels file only after Claude's pass is committed; then the
-   D1 counts and the rows where the two passes differ.
+   built; Claude's pass on the 100 replies is made (`results/labels/test_approp_claude.csv`,
+   key not opened). Left, in order: Adarsh commits that file; he labels the 100 replies in
+   `results/labels/test_approp_tool.html` without opening the key or Claude's pass, and
+   downloads his labels file only after that commit; then the D1 counts and the rows where the
+   two passes differ.
 6. The report, written by the authors. Examples are picked then. Still open next to it: the
    reading sample of 30 adapter replies (Adarsh types), a second human labeler.
 
@@ -350,7 +351,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Style ratings, 100 pairs | Adarsh |
 | Leak types, 71 audited leaks | LLM agent, reviewed by Adarsh (his statement, Dec 3); a second pass by Claude; Adarsh decided the 13 rows where the two passes differed |
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
-| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | Sheet built Dec 5, not labeled yet. Planned: Adarsh by reading; a second pass by Claude, committed first |
+| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | Sheet built Dec 5. Claude's pass made Dec 5 (second pass, not the labels of record). Adarsh's labels: not made yet; planned by reading |
 | Second labeler | Not done |
 
 ## Versions to cite
