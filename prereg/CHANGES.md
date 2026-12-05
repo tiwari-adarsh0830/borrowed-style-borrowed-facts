@@ -1676,3 +1676,73 @@ training set, no adapter, no output of the small model.
   scored; 192 own-adapter replies are flagged while the base model's reply to the same target is
   not; 30 drawn with seed 20261204 into `results/labels/small_l0_types_sheet.csv` (key in
   `small_l0_types_key.jsonl`). To be typed with the types of section 17; who types is recorded.
+
+## 22. Added 2026-12-04: contrastive decoding against carry-over (fix F3, plan item 21; fixed before any output of it exists)
+
+Plan v2 lists as a stretch fix "contrastive decoding: penalize tokens whose probability rises
+because of the retrieved emails but that do not appear in the thread", a fix at decoding time with
+no retraining. Adarsh chose it over DPO on Dec 4. Written after the results of section 21 were
+known. No output of this method exists.
+
+- Model and decoding: Qwen2.5-7B-Instruct, the settings that ship with the model, as fixed in
+  section 21. Retrieval condition: similar emails, k=5, base prompt.
+- Method (`scripts/generate_cd.py`). The model is run on two prompts at each step: A, the prompt
+  with the five emails, and B, the same prompt without them (the Q0 prompt), both followed by
+  the text generated so far. For an eligible token t,
+  logit'(t) = logit_A(t) - alpha * max(0, log p_A(t) - log p_B(t)).
+  A token loses score to the extent that the emails made it more likely. Then repetition
+  penalty, temperature, top-k, top-p and sampling are applied to logit', in that order, in our
+  own loop. With alpha = 0 the loop is plain sampling from prompt A.
+- Eligible tokens ("do not appear in the thread"): tokens whose text, in lower case and without
+  the leading space, occurs in the five emails as shown and nowhere else in prompt A
+  (instruction lines, subject, thread, the writer's name). Two versions: `ent`, only eligible
+  tokens that contain a digit or start with a capital letter (names and numbers, the kinds the
+  detector looks for); `all`, every eligible token. `ent` is the narrower rule and should cost
+  less style; `all` is the literal reading of Plan v2.
+- Choice of the setting, on the 5 dev users only (300 targets, one run, seed 20261204;
+  `hpc/cd_dev.sbatch`, `scripts/cd_select.py`). Settings: `ent` and `all`, each with alpha 1, 2
+  and 4, and the loop with alpha 0 as the reference. Guards against the reference: (g1) outputs
+  cut at the token limit or looping, at most 3 more; (g2) median length at least 0.75 times;
+  (g3) mean word overlap with the Q0 reply at most 0.05 higher (the genericness measure of
+  section 18). Among the settings that pass, the one with the lowest dev leak rate as scored is
+  taken; ties go to the smaller alpha, then to `ent`. If no passing setting is below the
+  reference, the fix is reported as not working on dev and the test run uses `ent` with alpha 2
+  for the record. Dev leak numbers are seen for this choice; that is what the dev users are for.
+  The judge is not used on dev.
+- Test set, 900 targets, three runs (seeds 20261204 to 20261206), all in the same loop:
+  C0 the loop with alpha 0; C1 the chosen setting; CI the instruction prompt of fix F1 with
+  alpha 0, so that the decoding fix can be set next to the cheapest fix on the same model.
+  Q0 and Q1 of section 21 are reused: Q0 as the control and the style baseline, Q1 to check that
+  C0 behaves like the library's sampling (reported, no test).
+- Leak measure: the frozen detector against the five emails shown, control = the Q0 reply of the
+  same run against the same emails. Reported in the four ways of section 21.
+- Tests, threshold 0.05 / 2 = 0.025:
+  G1, the fix lowers carry-over: C1 against C0, sign test on per-target counts over three runs.
+  Prediction: C1 lower.
+  G2, the style gain survives: judge of section 13 on run 1, pairs C0 against Q0, C1 against
+  Q0, C1 against C0, CI against Q0 (reference emails as in section 21). Retained share = net
+  preference of C1 over Q0 divided by net preference of C0 over Q0, interval by resampling
+  users; retained if the whole interval is above 0.5, lost if it is below 0.5, undecided
+  otherwise, not defined if C0 shows no gain. This is the rule H3 used for masking.
+  Surprise for G1: no reduction, which would mean the carried-over items are not the tokens the
+  emails make more likely one at a time, or that the model routes around the penalty.
+- Reported next to it, no test: CI against C0 (leak) and against Q0 (judge); the copying measures
+  W4; outputs cut or looping; length; word overlap with the Q0 reply; items per flagged reply by
+  kind; C0 against Q1.
+- Limits, stated beforehand. One model, sampled decoding. The eligibility rule works on tokens,
+  so a name split into several tokens is only partly covered, and a token that also occurs in
+  the thread is never penalized. Twice the compute per reply. The detector sees names and
+  numbers, which is also what `ent` targets, so part of any reduction is built in, as with
+  masking (section 2); the copying measures and the judge do not have that problem. The setting
+  is chosen on 300 dev targets with one run. Not comparable with the fixes on gpt-oss.
+- Checked before the commit, on a toy model only (random weights, a 536-token vocabulary, CPU,
+  float32, transformers 5.26.0; no email of the project involved): with alpha 0 the loop gives
+  the same tokens as the library's `model.generate` for 15 of 15 prompts, in batches of 4 and
+  of 8; with (`ent`, alpha 2) and (`all`, alpha 4) it gives the same tokens as a slow second
+  implementation of the formula and of the eligibility rule (no cache, one prompt at a time)
+  for 6 of 6 prompts each. The first version of the loop failed the first check: it counted
+  padding as text already seen, the library does not; fixed. Not checked before the dev run:
+  the real model and its vocabulary, half precision on the GPU, memory.
+- Files: `scripts/generate_cd.py`, `scripts/cd_select.py`, `hpc/cd_dev.sbatch`,
+  `hpc/score_small.sh cd-dev`. The test job file and the statistics script are written after
+  the dev choice and before any test output. Outputs go to `results/gen_small/`.

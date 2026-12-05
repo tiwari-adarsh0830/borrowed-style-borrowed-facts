@@ -44,7 +44,9 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    rule is chosen (the model's shipped sampling settings). The test runs, scoring, judge, loss
    check and the four tests are done (results sheet 8f). Left for item 20: type the reading
    sample of 30 adapter replies (`results/labels/small_l0_types_sheet.csv`).
-2. Stretch item 21 (contrastive decoding), defined once item 20's base runs exist.
+2. Stretch item 21, contrastive decoding, is defined (CHANGES 22). In order: commit; dev run of
+   seven settings (`hpc/cd_dev.sbatch`); scoring and the choice of the setting
+   (`bash hpc/score_small.sh cd-dev`); test runs; tests.
 3. A second full audit of every number. The report comes after that; examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
@@ -251,6 +253,10 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   sign-offs are set aside, so most of it is general Enron material; the style gain is partly
   personal (own adapter preferred over another user's, 475 to 163). Fine-tuning does not give
   the style without the items.
+- Stretch item 21 defined (CHANGES 22): at each step the model is run with and without the
+  retrieved emails, and tokens from those emails lose score to the extent that the emails made
+  them likelier. The setting is chosen on the dev users by a fixed rule; two tests on the test
+  set (carry-over goes down, style gain stays). Code for the dev run written, nothing run.
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
   the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
   left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one

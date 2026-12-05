@@ -24,7 +24,7 @@ Last updated: Dec 4, 2026.
 | `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
-| `prereg/CHANGES.md` | Everything decided after the freeze, in 21 dated sections. Each measure is defined there before its data exists. |
+| `prereg/CHANGES.md` | Everything decided after the freeze, in 22 dated sections. Each measure is defined there before its data exists. |
 
 ## Status
 
@@ -143,6 +143,7 @@ Style, faithfulness, memorization
 | `panza_firstline.py` | 19 | Second dataset: which flagged outputs are flagged only in the first line (the greeting), and the tests without them (post hoc). |
 | `why_120b.py`, `signature_only.py`, `signature_tests.py` | 20 | What the larger model's extra carry-over consists of; replies that carry over only the writer's own signature block; all leak tests without them (post hoc). |
 | `build_lora_trainset.py` | 21 | Stretch goal: rebuilds each user's sent emails from the raw corpus, checks them against the stored ones, writes the training sets for the per-user adapters. |
+| `generate_cd.py`, `cd_select.py` | 22 | Stretch goal: contrastive decoding against carry-over (fix F3) and the choice of its setting on the dev users. |
 | `make_small_type_sheet.py` | 21 | Stretch goal: the reading sample of 30 adapter replies to be typed. |
 | `stats_small.py`, `make_style_pairs_small.py`, `fit_check.py` | 21 | Stretch goal: the four tests and tables for the small model; judge pairs for it; loss of the real reply under base model, own adapter and another user's adapter. |
 | `train_lora.py`, `generate_hf.py`, `score_trained.py` | 21 | Stretch goal: one LoRA adapter per user on Qwen2.5-7B-Instruct; replies from the base model and from adapters with the transformers generate call; leak scoring of adapter replies against the adapter's training emails. Settings in `src/emailleak/lora.py`. |
@@ -180,6 +181,7 @@ from the repo root, always with `--export`:
 | `panza_instructions.sbatch`, `gen_panza.sbatch` | second dataset: instructions, then generation and scoring (`MODEL`, `TAG`, `LIMIT`) |
 | `lora_smoke.sbatch`, `lora_decode_check.sbatch` | stretch goal: smoke run on the dev users (train 5 adapters, generate, score; `MICRO`); decoding check on the same targets |
 | `lora_fit.sbatch` | stretch goal: the loss check, after the test adapters exist |
+| `cd_dev.sbatch` | stretch goal: contrastive decoding on the dev users, seven settings; then `bash hpc/score_small.sh cd-dev` |
 | `lora_test.sbatch`, `score_small.sh` | stretch goal: 15 test adapters and three runs of the five conditions (`TRAIN`, `RUNS`); leak scoring afterwards on CPU (`bash hpc/score_small.sh dev` or `test`) |
 
 Settings of every main run: vLLM chat call, reasoning effort low, temperature 0, at most 2,048

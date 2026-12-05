@@ -23,7 +23,13 @@ elif [ "$1" = test ]; then
     echo "===== run $r: adapter conditions against the training emails (score_trained.py)"
     python scripts/score_trained.py --lora $S/test_lora_qwen7b_run$r.jsonl --base $S/test_base_qwen7b_run$r.jsonl --split test
   done
+elif [ "$1" = cd-dev ]; then
+  for n in cd0 cd_ent_a1 cd_ent_a2 cd_ent_a4 cd_all_a1 cd_all_a2 cd_all_a4; do
+    cat $S/dev_q0_qwen7b_full.jsonl $S/dev_$n.jsonl > $S/dev_${n}_forscore.jsonl      # the scorer takes the Q0 rows as control
+    python scripts/score_leakage.py --gen $S/dev_${n}_forscore.jsonl --split dev > $S/dev_${n}_score.log
+  done
+  python scripts/cd_select.py
 else
-  echo "usage: bash hpc/score_small.sh dev|test"; exit 1
+  echo "usage: bash hpc/score_small.sh dev|test|cd-dev"; exit 1
 fi
 echo "scoring done"
