@@ -16,13 +16,14 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (50) and the rule that came out of it. Read before changing anything. |
-| `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
+| `MISTAKES.md` | Every mistake made so far (51) and the rule that came out of it. Read before changing anything. |
+| `report/plan.md` | The 23 commitments (proposal, instructor feedback, handout, audit, design check) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
 | `report/second_dataset_note.md` | What Panza's email data contains and what a repeat on it would look like. |
 | `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
 | `report/project_audit.md` | Plain-language account of what was promised, what was found, and where the project is weak. |
+| `report/design_check.md` | Design check of Dec 5: what the design gets right, nine design problems with what already exists on each, and which need new numbers (CHANGES 25). |
 | `prereg/hypotheses.md` | Hypotheses H1 to H4, frozen Nov 29 before the first full run. |
 | `prereg/CHANGES.md` | Everything decided after the freeze, in 24 dated sections. Each measure is defined there before its data exists. |
 
@@ -130,6 +131,10 @@ Tests and breakdowns (all read saved files)
 | `stats.py`, `compare_variants.py` | 1 to 3 | dev-set files (single-run McNemar) |
 | `user_direction.py` | 24 | `test_user_direction.json` (for how many of the 15 users each leak test points the same way) |
 | `card_passthrough.py` | 24 | `test_card_passthrough_rebuilt.json` (rebuilds the Dec 2 table "where the flags in style-card replies come from", which had no script) |
+| `user_level_tests.py` | 25 (D2) | `test_user_level.json` (the six leak tests with the user as the unit: sign test on 15 users, interval that resamples users, each test again without one user) |
+| `subject_check.py` | 25 (D3) | `test_subject_check.json` (how many flags are items that are in the subject line; the tests with the subject counted as thread) |
+| `human_reference.py` | 25 (D4) | `test_human_reference.json` (the real replies counted the way the model replies are) |
+| `make_approp_sheet.py`, `approp_counts.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json` |
 | `audit_regen.py`, `audit_numbers.py`, `audit_doc_numbers.py` | 23 | `audit2_regen.json`, `audit2_tests.json`, `audit2_docs.json` (second audit: summaries produced again, tests recomputed by a second implementation, hand-written numbers looked up) |
 
 Detector audits and human checks

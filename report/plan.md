@@ -1,4 +1,4 @@
-# Plan to submission (written Dec 2, states updated Dec 4)
+# Plan to submission (written Dec 2, states updated Dec 5)
 
 Rule set by Adarsh on Dec 2: nothing promised in the proposal or asked for by Greg is dropped.
 Every result is validated and explainable. Each new measurement is defined in
@@ -32,6 +32,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 20 | Per-user LoRA model | Proposal stretch | Done except the reading sample. Decided Dec 4: runs on Qwen2.5-7B-Instruct (Apache-2.0; A left the choice to C). Checked on burst Dec 4: the model downloaded without a token to `models/qwen2.5-7b-instruct` (15.2 GB); env `fp` has transformers 5.24.1, torch 2.13.0, vLLM 0.30.0 and no `peft`; the raw corpus was downloaded again on Dec 4 and is in `data/raw/` on the Mac, not on burst | Defined Dec 4 (CHANGES 21): training set = all sent emails before the first test target, from a fresh download, checked against the stored emails; own environment `envs/lora`. Done so far: training sets (check passed), environment, smoke run and decoding check on dev users (the model's shipped sampling settings are used; greedy made adapter replies loop). Test runs, scoring, judge and loss check done; E1 to E4 all pass (results sheet 8f). Left: type the reading sample of 30 adapter replies (`results/labels/small_l0_types_sheet.csv`) | A types |
 | 21 | Contrastive decoding or DPO | Plan v2 stretch | Done (F3; DPO not done, by choice). Decided Dec 4 by A: F3, contrastive decoding (Plan v2: penalize tokens that become likelier because of the retrieved emails and are not in the thread). Same small model as item 20 | Defined Dec 4 (CHANGES 22); setting chosen on dev the same day (`ent`, alpha 4); test runs, scoring, judge and both tests done Dec 4: G1 passes, G2 retained (results sheet 8g). Left: nothing; a token check only if the report wants to explain why numbers survive | closed |
 | 22 | Quoted messages left inside past emails and real replies (MISTAKES 38) | Found Dec 3 | Done (CHANGES 16, results sheet 8b). No verdict changes. The report has to describe the past emails accurately | Nothing, except the wording in the report | |
+| 23 | Design check: does each measure mean what the report says | A, Dec 5 | Reading done (`report/design_check.md`). Four checks defined in CHANGES 25, none computed yet: D1 a person labels 100 flagged replies for whether the carried-over items fit the thread; D2 the six leak tests with the user as the unit; D3 how many flags are items from the subject line; D4 the real replies counted like the model replies | After the definition is committed: C runs D2, D3, D4 and builds the D1 sheet; A labels the 100 replies (`results/labels/test_approp_tool.html`); then the D1 counts. Reporting points 4, 5, 7, 8, 9 of the design note go into the report | A labels, C computes |
 
 Items 20 and 21 were written as stretch goals in the proposal and in Plan v2 ("so there is a
 result even if the stretch goals slip"). They are attempted last and reported either way.
@@ -49,8 +50,9 @@ memorization probe (ran, but failed its own control), fixes table, reference che
 What is left, in order:
 
 1. Stretch items 20 and 21: done Dec 4, except the reading sample of 30 adapter replies (A types).
-2. Second full audit of every number: done Dec 4 (CHANGES 23, AUDIT RESULT). Final results sheet: current.
-3. Report, written by A and S.
+2. Second full audit of every number: done Dec 4 and 5 (CHANGES 23 and 24). Final results sheet: current.
+3. Design check (item 23, CHANGES 25): commit of the definition, then D2 to D4, then the D1 labels and counts.
+4. Report, written by A and S.
 
 Can happen at any point: S labels the second-labeler sheet (item 3).
 
@@ -62,13 +64,17 @@ Can happen at any point: S labels the second-labeler sheet (item 3).
 3. How should AI use be described, given that code and analysis scripts were written with Claude
    and one labeling pass was produced by an LLM agent and reviewed by an author?
 
-## Part 4. Things that can still go wrong
+## Part 4. Things that can still go wrong (written Dec 3; two stale points corrected Dec 5)
 
-- Three labeling passes were produced by an LLM agent and reviewed by A (20b test audit, mask
-  check, 120b audit). The report has to say so, and that validation is weaker than a blind
-  human pass. Item 3 is the only way to get agreement between two people.
-- The David data has not been inspected. It could turn out harder than planned or unusable.
-  That is reported when it is found, not at the end.
+- Four labeling passes were produced by an LLM agent and reviewed by A (20b test audit, mask
+  check, 120b audit, leak types), and one was made by A with an agent's help (second-dataset
+  audit). The report has to say so, and that validation is weaker than a blind human pass.
+  Item 3 is the only way to get agreement between two people.
+- The second dataset has been run (item 13). It shows a borrowed recipient name, not carry-over
+  of facts; the report has to say that it does not replicate the Enron result.
+- The design check (item 23) can change how results are worded: if the real replies are flagged
+  as often as the model's, or if a test does not hold with the user as the unit, the report says
+  so by the rules fixed in CHANGES 25.
 - The memorization probe failed its validity check. The report has no direct test of
   memorization and has to say so; the argument that carried-over items come from retrieval
   rests on the control condition and on masking.

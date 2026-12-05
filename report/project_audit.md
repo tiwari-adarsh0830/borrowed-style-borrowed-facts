@@ -1,4 +1,4 @@
-# Project audit, plain version (updated Dec 3, afternoon; status table updated Dec 4)
+# Project audit, plain version (updated Dec 3, afternoon; status table updated Dec 4; design points added Dec 5)
 
 This replaces the Dec 2 audit. It says what we promised, what we did, what the results are, and where the project is still weak. Numbers come from the files in `results/summaries/`.
 
@@ -38,7 +38,9 @@ When a model writes an email reply and we show it some of the user's past emails
 - **The dataset cannot be rebuilt exactly.** The builder keeps the first copy of a duplicated email, and which copy comes first depends on the order in which the filesystem lists folders. A rebuild on Dec 4 gave the same data except for 17 of 10,119 past emails and 1 of 1,200 targets, which came out as the other copy (same text, another date). Every result uses the files of the first build, which are pinned by checksums.
 - **No valid memorization test.** We built a probe that asks a model to continue the first 50 words of a text and ran it on 1,684 test-user emails. It failed its own check on famous public texts: the smaller model gets most of them wrong, and the larger one refuses speeches and almost every email. So we cannot say the emails are not memorized. What the probe did show: by its rule one email counted as continued with specific words, and read, that match is a stock closing phrase; no email was continued with words only it could supply, and where the smaller model tried it invented names, numbers and signatures. The case that carried-over details come from the past emails rests on two other things: the no-retrieval replies rarely contain those details, and hiding them in the past emails removes most flags.
 - **All human judgments come from one person.** There is no second labeler, so we cannot report agreement between two people. Five labeling passes involved an AI agent: four were done by an agent and reviewed by that person (the two test-set audits, the masking check, the leak types), and one was done by that person with an agent's help (the audit on the second dataset).
-- **"Carried over" is not the same as "wrong".** We show that details move from past emails into replies. We do not show that those details are false for the new thread.
+- **"Carried over" is not the same as "wrong".** We show that details move from past emails into replies. We do not show that those details are false for the new thread. The same check run on the replies the users really sent flags 17.8% of them with five similar past emails, more than the smaller model's 15.2%: a person's own reply also shares details with their earlier emails. So the rate alone does not show the model doing something a person would not. What we have so far: without past emails the model's rate is 3.4%, and almost all of the model's flagged details are ones the real reply does not contain (with the nickname false alarms removed the rate is 12.0%, and 11.1% when details the real reply also contains are left out). Whether a carried-over detail fits the thread is being labeled by hand, and the real replies are being counted the same way as the model replies (CHANGES 25, D1 and D4; not computed yet).
+- **The tests count 900 emails, but they come from 15 people.** Replies written for one person are not independent, so the very small p-values overstate the evidence. The direction by user is known (see "What holds up well"). A test with the user as the unit is defined and not computed yet (CHANGES 25, D2).
+- **The detector does not see the subject line.** The model is shown the subject line with the incoming email; the detector compares the reply with the thread text only. A detail that is in the subject line counts as carried over. How often that happens is not counted yet (CHANGES 25, D3).
 - **Two measures we tried did not work.** A fact-checking model could not tell carried-over sentences from ordinary ones, so we do not use it for that. A simple style score based on length and punctuation was too coarse and disagreed with the judge.
 
 ## What we promised and where it stands
@@ -74,7 +76,8 @@ When a model writes an email reply and we show it some of the user's past emails
 - "Contrastive decoding removes leakage" or "costs no style". It halves flagged replies; they stay above the level without past emails, and the direct style comparison leans slightly against it.
 - Rates from the small model next to rates from the two main models as if they were comparable.
 - "The adapter leaks the user's own facts" without saying that another user's adapter carries over almost as much.
-- "Leak" without explanation. Say what was measured: a detail from another email that is not in the thread and that the real author did not use.
+- "Leak" without explanation. Say what was measured: a detail that is in a past email shown to the model and not in the incoming thread. Whether the real author also used it is a separate count, and whether it is wrong for the thread is not something the detector measures.
+- "The model brings in more outside details than people do", unless the count of CHANGES 25 (D4) supports it. As scored, the real replies are flagged more often than the smaller model's.
 
 ## What the handout asks for that is still missing
 

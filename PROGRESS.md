@@ -45,6 +45,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - Both stretch goals are done on one small model (Qwen2.5-7B-Instruct): per-user adapters
   (CHANGES 21, results sheet 8f) and contrastive decoding (CHANGES 22, results sheet 8g). Left
   from them: the reading sample of 30 adapter replies.
+- Design check (CHANGES 25, `report/design_check.md`): the reading is done. Four checks are
+  defined and none is computed yet: whether carried-over items fit the thread (100 replies to
+  label by hand), the leak tests with the user as the unit, the subject line, and the real
+  replies counted like the model replies.
 - Not started: the report.
 - No second human labeler yet.
 
@@ -66,7 +70,12 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    see the top of this file); spot checks on burst (the detector on one run per model, the card
    scorer, the detector on the real replies and MAUVE all reproduce exactly). The audit is
    closed (CHANGES 24, AUDIT CLOSED).
-5. The report, written by the authors. Examples are picked then. Still open next to it: the
+5. Design check (CHANGES 25). In order: Adarsh commits the definition; D2, D3 and D4 are
+   computed on the Mac and written back into CHANGES 25 and the results sheet; the sheet for D1
+   is built and Claude's pass is committed; Adarsh labels the 100 replies in
+   `results/labels/test_approp_tool.html` without opening the key or Claude's pass; then the D1
+   counts.
+6. The report, written by the authors. Examples are picked then. Still open next to it: the
    reading sample of 30 adapter replies (Adarsh types), a second human labeler.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
@@ -294,6 +303,20 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   Adarsh: Apache-2.0 and no access request, where Panza's two models need one or were not
   checked).
 
+### Dec 5: second audit closed, design check
+
+- Second audit of every number closed (CHANGES 23 and 24): no verdict changed, one reported
+  figure changed (the style-card table), thirteen corrections of wording. See "Next step",
+  points 3 and 4.
+- Design check (Adarsh: "We do need to check design too"). The code and the definitions were
+  read for whether each measure means what the report will say (`report/design_check.md`).
+  Nine design points; the main ones: the detector cannot tell an out-of-place detail from one
+  the writer would rightly use, and the users' real replies are flagged at 17.8% by the same
+  check; the tests count 900 emails from 15 people as independent; the detector does not see
+  the subject line the model is shown. Four checks defined in CHANGES 25 (D1 to D4), with their
+  scripts tried on made-up data only. Nothing computed yet. The first version of the note
+  understated what the project already has (MISTAKES 51).
+
 ## Who labeled what
 
 | Labels | Who |
@@ -306,6 +329,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Style ratings, 100 pairs | Adarsh |
 | Leak types, 71 audited leaks | LLM agent, reviewed by Adarsh (his statement, Dec 3); a second pass by Claude; Adarsh decided the 13 rows where the two passes differed |
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
+| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | Not labeled yet. Planned: Adarsh by reading; a second pass by Claude |
 | Second labeler | Not done |
 
 ## Versions to cite

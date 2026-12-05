@@ -416,3 +416,18 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     output that git does not track, which cost one round trip. Neither touched a result.
     Rule: a comparison first checks that both files exist and says MISSING when one does not;
     a cleanliness guard looks at tracked files only.
+
+51. **A design note that said the project lacks things it partly has** (2026-12-05, design check,
+    CHANGES 25). In the first pass of the design check Claude told Adarsh that the project audit
+    "does not list" the difference between carried over and wrong as a weakness, and proposed a
+    user-level test as if nothing at user level existed. The project audit has the line
+    "Carried over is not the same as wrong"; `test_robustness.txt` has intervals that resample
+    users for four rates (CHANGES 9); and the style judge tests carry a user-resampled interval
+    in their own definition (CHANGES 13). The note was written from a partial reading on GitHub
+    while the Mac was not connected, without a search for the words. What is really missing is
+    narrower: the real-reply rate is not named in the project audit, and there is no user-level
+    test or interval for the leak differences. Found the same day while writing the definitions,
+    before anything was computed; `report/design_check.md` and CHANGES 25 state what exists next
+    to what is missing. Rule: the standing one, applied to reviews too: before a note says the
+    project does not have something, search the repo for it, and write what exists beside what
+    is missing.
