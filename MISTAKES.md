@@ -407,3 +407,12 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     writes them. Found one day later while defining the burst spot check. Rule: for every
     result file, find the line of code that writes it; a file whose writer cannot be found is a
     finding, not an entry in a list of reasons.
+
+50. **A check that printed DIFFERS for a file that does not exist, and a guard that stopped on an
+    untracked file** (2026-12-05, `hpc/audit_spot.sh`, CHANGES 24). The spot-check script
+    compared the rerun summary of gpt-oss-120b with "the committed file" without first looking
+    whether that file is in the repo; it is not, and `cmp` on a missing file counts as a
+    difference. The same script refused to start because the burst repo held an old smoke
+    output that git does not track, which cost one round trip. Neither touched a result.
+    Rule: a comparison first checks that both files exist and says MISSING when one does not;
+    a cleanliness guard looks at tracked files only.

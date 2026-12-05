@@ -17,7 +17,10 @@ export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
 export LD_PRELOAD=$CONDA_PREFIX/lib/libstdc++.so.6
 A=$BASE/audit2
 mkdir -p $A
-same() { cmp -s "$1" "$2" && echo "SAME     $3" || echo "DIFFERS  $3   ($1 against $2)"; }
+same() {
+  [ -f "$1" ] && [ -f "$2" ] || { echo "MISSING  $3   ($([ -f "$1" ] || echo "$1 ")$([ -f "$2" ] || echo "$2")does not exist)"; return; }
+  cmp -s "$1" "$2" && echo "SAME     $3" || echo "DIFFERS  $3   ($1 against $2)"
+}
 echo "git: $(git log --oneline | head -n 1)   node: $(hostname)   $(date)"
 python -c "import spacy; print('spaCy', spacy.__version__, 'en_core_web_sm', spacy.load('en_core_web_sm').meta['version'])" 2>/dev/null
 

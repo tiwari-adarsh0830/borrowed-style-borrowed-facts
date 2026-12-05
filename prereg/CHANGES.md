@@ -2187,3 +2187,33 @@ RESULT OF PART B (2026-12-05, `python scripts/card_passthrough.py` on the Mac af
   gpt-oss-20b, 8.7 of 9.2 on gpt-oss-120b). The test of section 10 and every verdict are untouched.
 - This is the one number of the project that changed because of the audit, and it is written
   at the top of `PROGRESS.md`, as section 23 requires for changes; it is not a verdict.
+
+RESULT OF PART C (2026-12-05, `bash hpc/audit_spot.sh` on burst at commit e1fd8e5, node b-10-5;
+spaCy 3.8.18 with en_core_web_sm 3.8.0; from the output Adarsh pasted).
+- C1, the detector again on run 1 of the base variant: for gpt-oss-20b and for gpt-oss-120b the
+  scored rows and the summary are byte-identical to the stored ones. For gpt-oss-20b the summary
+  is also identical to the committed copy.
+- C2, the card scorer again: both `*_cards.json` summaries are byte-identical.
+- C4, the detector again on the real replies of the test set: the summary is byte-identical.
+- C3, MAUVE again from the saved features: all eleven means are equal to four decimals and the
+  five per-seed values are the same for every set. The reading rule of section 14 is unaffected.
+- No tracked file was changed by the checks.
+- Two lines of the output said DIFFERS. Neither is a difference in a result.
+  (1) "test_base_gptoss120b_rlow_run1 summary against the committed file": there is no such
+  committed file. The per-run summaries of gpt-oss-120b were never copied into
+  `results/summaries/` (only those of the 20b base, instruct and mask runs were). The script
+  compared against a file that does not exist and printed DIFFERS (MISTAKES 50).
+  (2) "MAUVE file stored on burst against the committed summary": the scores are identical, the
+  files are not. `results/summaries/test_mauve_scores.json` has the keys `source`, `settings`,
+  `scores` and `above_no_retrieval_in_all_seeds`, a setting `q_size`, and no `n` per set;
+  `scripts/mauve_run.py` writes `settings` and `scores` with an `n` per set. The committed file
+  says where it comes from in its own `source` field: "transcribed from
+  results/mauve/mauve_scores.json on burst (pasted Dec 3); per-seed values checked against the
+  pasted means". So it is a transcription of the script's output, made by Claude from a paste,
+  not a copy of the file and not the product of a lost command. The rerun now confirms every
+  per-seed value in it. The guess in the definition above (another script version, or an edit)
+  was wrong on both counts. Still open: whether the transcribed setting `q_size: 2700` is right
+  for every set; that needs the `n` values of the file on burst.
+- With this, the files that section 23 listed as not checked are checked: the two card files,
+  the MAUVE scores, the detector on one run per model, and the human baseline. Still not rerun,
+  as stated in part c: the other 22 Enron runs, the Panza and small-model runs, the probe.

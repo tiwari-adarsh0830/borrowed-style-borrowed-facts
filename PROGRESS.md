@@ -63,8 +63,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    log and the plan were read number by number against the result files (five more corrections
    of wording); direction by user for all six leak tests (results sheet section 8); a script
    for the style-card table of Dec 2, which had none (MISTAKES 49; the table changed slightly,
-   see the top of this file). Left: the spot checks on burst (`bash hpc/audit_spot.sh`). The
-   report comes after that.
+   see the top of this file); spot checks on burst (the detector on one run per model, the card
+   scorer, the detector on the real replies and MAUVE all reproduce exactly). Left: one detail of
+   the committed MAUVE file (a setting `q_size` that the script does not write). The report
+   comes after that.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
