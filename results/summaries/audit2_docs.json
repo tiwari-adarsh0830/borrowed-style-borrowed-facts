@@ -1,0 +1,148 @@
+{
+ "documents": {
+  "README.md": {
+   "numbers": 1,
+   "found": 0,
+   "not_found": 1,
+   "not_found_list": [
+    {
+     "line": 89,
+     "number": "41e1983",
+     "text": "leakage.py                leak detector (spaCy NER + regexes), frozen at commit 41e1983"
+    }
+   ]
+  },
+  "PROGRESS.md": {
+   "numbers": 45,
+   "found": 45,
+   "not_found": 0,
+   "not_found_list": []
+  },
+  "report/plan.md": {
+   "numbers": 3,
+   "found": 3,
+   "not_found": 0,
+   "not_found_list": []
+  },
+  "report/project_audit.md": {
+   "numbers": 25,
+   "found": 25,
+   "not_found": 0,
+   "not_found_list": []
+  },
+  "prereg/CHANGES.md": {
+   "numbers": 928,
+   "found": 908,
+   "not_found": 20,
+   "not_found_list": [
+    {
+     "line": 224,
+     "number": "37.9",
+     "text": "- Second smoke job (52914), same day: 0.97 was refused at startup because only 37.9 of 39.52"
+    },
+    {
+     "line": 224,
+     "number": "39.52",
+     "text": "- Second smoke job (52914), same day: 0.97 was refused at startup because only 37.9 of 39.52"
+    },
+    {
+     "line": 225,
+     "number": "0.959",
+     "text": "GiB per card is free (ceiling 0.959). Memory use for 120b is set to 0.955. If the cache is"
+    },
+    {
+     "line": 225,
+     "number": "0.955",
+     "text": "GiB per card is free (ceiling 0.959). Memory use for 120b is set to 0.955. If the cache is"
+    },
+    {
+     "line": 231,
+     "number": "0.955",
+     "text": "graphs off. The third smoke job (0.955 with CUDA graphs) had started and then run out of"
+    },
+    {
+     "line": 417,
+     "number": "0.9806",
+     "text": "package's README example returns labels [1, 0] with probabilities 0.9806 and 0.0071 in our"
+    },
+    {
+     "line": 555,
+     "number": "2202.07646",
+     "text": "(Carlini et al., ICLR 2023, arXiv 2202.07646): show the model the beginning of a text and see"
+    },
+    {
+     "line": 1498,
+     "number": "2.9054",
+     "text": "Rule (c), loss per token in the first and the last epoch: arnold-j 2.9054 and 2.3424; beck-s"
+    },
+    {
+     "line": 1498,
+     "number": "2.3424",
+     "text": "Rule (c), loss per token in the first and the last epoch: arnold-j 2.9054 and 2.3424; beck-s"
+    },
+    {
+     "line": 1499,
+     "number": "2.4904",
+     "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
+    },
+    {
+     "line": 1499,
+     "number": "2.0051",
+     "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
+    },
+    {
+     "line": 1499,
+     "number": "2.7875",
+     "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
+    },
+    {
+     "line": 1499,
+     "number": "2.3216",
+     "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
+    },
+    {
+     "line": 1499,
+     "number": "2.7554",
+     "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
+    },
+    {
+     "line": 1499,
+     "number": "2.3186",
+     "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
+    },
+    {
+     "line": 1499,
+     "number": "2.6093",
+     "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
+    },
+    {
+     "line": 1500,
+     "number": "2.1303",
+     "text": "2.1303. Lower at the end for all five. PASSES."
+    },
+    {
+     "line": 1781,
+     "number": "510.5",
+     "text": "targets): Q0 no output empty or cut, 1 looping; eligible tokens per prompt, median, 510.5 and"
+    },
+    {
+     "line": 1782,
+     "number": "631.5",
+     "text": "631.5 under `ent`, 918 and 1107.5 under `all`."
+    },
+    {
+     "line": 1782,
+     "number": "1107.5",
+     "text": "631.5 under `ent`, 918 and 1107.5 under `all`."
+    }
+   ]
+  },
+  "MISTAKES.md": {
+   "numbers": 31,
+   "found": 31,
+   "not_found": 0,
+   "not_found_list": []
+  }
+ },
+ "pool_size": 4093
+}

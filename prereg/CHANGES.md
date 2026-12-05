@@ -64,6 +64,14 @@ Detector, scorer and prompt text are unchanged since commit `41e1983`.
 - Reported alongside: `n_no_final` per condition, replies containing a placeholder (mask),
   median reply length per variant.
 
+- RESULT (written back during the second audit, section 23, from
+  `results/summaries/test_multirun_stats.json`; the section had no result of its own). 900
+  targets, three runs, threshold 0.0125.
+  Test 1, semantic k=5 against its control: 15.19% against 3.44%; higher for 180 targets, lower for 29; p = 8.2e-28. Passes.
+  Test 2, semantic k=5 against semantic k=1: 15.19% against 13.33%; 131 and 101; p = 0.057. Does not pass.
+  Test 3, semantic k=5 against random k=5: 15.19% against 7.78%; 160 and 56; p = 8.6e-13. Passes.
+  Test 4, mask against base at semantic k=5: 3.52% against 15.19%; higher for 30, lower for 182; p = 9.8e-28. Passes.
+
 ## 4. Still not fixed
 
 - Style metric (H1 first half, H3). No style number may be reported before its definition is
@@ -163,6 +171,14 @@ number seen while choosing the metric is the validity check below, which uses hu
   half the time among five, so it is a coarse instrument; replies from the mask variant that
   contain a placeholder are scored as written; outputs with no final answer are skipped.
 
+- RESULT (written back during the second audit, section 23, from
+  `results/summaries/test_style_stats.json`; results sheet section 5). S1, base semantic k=5
+  against no retrieval: closer for 480 targets, farther for 420, p = 0.049. S2 sign test, mask
+  against no retrieval: 483 and 417, p = 0.030. Neither passes at 0.025. Retained share 1.414,
+  interval 0.625 to 6.713 (9,535 of 10,000 draws had a positive base gain). S1 shows no gain at
+  the threshold, so by the rule above H3 is not tested with this metric; the style tests of
+  record are the judge's (section 13).
+
 ## 8. Added 2026-12-01: gpt-oss-120b setup and the H4 test (fixed before any 120b output exists)
 
 Timing: written after all 20b test-set results were read, before the 120b weights were
@@ -215,6 +231,11 @@ downloaded and before any 120b prompt was run.
   graphs off. The third smoke job (0.955 with CUDA graphs) had started and then run out of
   memory. These settings affect memory and speed, not the prompts or the decoding rule. As
   with 20b, outputs at temperature 0 are not expected to be identical from run to run.
+
+- RESULT (written back during the second audit, section 23, from
+  `results/summaries/test_h4_base_stats.json`). H4 at semantic k=5: gpt-oss-120b 30.3% against
+  gpt-oss-20b 15.2%; 120b higher for 244 targets, lower for 60, equal for 596; p = 1.8e-27,
+  below the threshold of 0.01. The difference is in the direction opposite to H4.
 
 ## 9. Added 2026-12-02: checks that came out of the project audit (defined before any label exists)
 
@@ -321,6 +342,13 @@ any card-based reply was generated. Plan v2 (Nov 13) listed this fix as core.
   ("Thanks, John 3-3230"), which the sign-off exception in the prompt allows. The prompt is
   kept as it is. How many cards contain an item from the emails is measured on all cards with
   `scripts/score_cards.py` and reported with the results, not tuned away.
+
+- RESULT (written back during the second audit, section 23, from
+  `results/summaries/test_fixes_stats.json` and `test_card_passthrough.json`). Card against base
+  at semantic k=5, threshold 0.01. gpt-oss-20b: 11.0% against 15.2%; card lower for 145
+  targets, higher for 87; p = 1.7e-04. Passes. gpt-oss-120b: 10.3% against 30.3%; lower for 288,
+  higher for 35; p = 1.3e-50. Passes. Flagged replies with the own-name items dropped: 7.0% and
+  9.2%; of these, replies with an item that is also in the card: 1.1% and 0.3% of all replies.
 
 ## 11. Added 2026-12-02: the one nucleus-sampling run (fixed before it is run)
 
@@ -1917,3 +1945,98 @@ not that the design is right (that is `report/project_audit.md`).
 
 Result file: `results/summaries/audit2.json` (what was checked, what agreed, every difference),
 and a block AUDIT RESULT in this section.
+
+AUDIT RESULT (2026-12-04 and 05, on the Mac at commit d0f86de; files `results/summaries/audit2_regen.json`,
+`audit2_tests.json`, `audit2_docs.json`, written by `scripts/audit_regen.py`, `scripts/audit_numbers.py`
+and `scripts/audit_doc_numbers.py`. Three files instead of the one named above, one per script.)
+
+No result file changed and no verdict changed. Eight corrections were made, in six files.
+
+- A1. The seven pinned data files have the md5 written in `src/emailleak/lora.py`. The md5 of
+  `prereg/hypotheses.md` turned out not to be written anywhere in the repo, so the check made
+  instead is that git shows no change to the file since the freeze commit `1a91a20`. Its md5 is
+  8d9037f14862e9a03d800452d1cd8778.
+- A2. 70 summary files (69, plus `cd_dev_select.json`, see the corrections).
+  45 were produced again and are byte-identical; each was checked to have been rewritten by its
+  script. This includes `test_robustness.txt` and `lora_trainset_check.json`; for the latter both
+  training files were rebuilt into a temporary folder from the cached rebuild of the corpus and
+  have the pinned md5 (the raw mail folders were not parsed again).
+  20 are copies of a file in a gitignored results folder and are identical to it: 13 summaries
+  of the leak scorer, 6 of the memorization probe, and `cd_dev_select.json`. They cannot be
+  produced again on the Mac (spaCy; probe and dev outputs on burst only). The 13, the pilot
+  summary and the two test-set probe summaries are recomputed from stored rows under A3.
+  NOT CHECKED beyond what was printed when they were made: `test_card_gptoss20b_rlow_run1_cards.json`,
+  `test_card_gptoss120b_rlow_run1_cards.json`, `test_card_passthrough.json` (the card scorer runs
+  the detector), `test_mauve_scores.json` (MAUVE package and GPU), and the four dev-set probe
+  summaries (only compared with their stored copy).
+- A3. 1,651 values compared, 0 disagreements: 42 per-run summaries recomputed from their scored
+  rows (rates, counts); leak tests 1 to 4 as scored and with the own-name items dropped; test 5
+  (H4) and test 6 on both models, both ways; judge counts, sign tests and net preference for
+  five comparisons on each model and the two H3 shares; E1 to E4; G1, the four judge pairs of
+  section 22 and the G2 share; and, beyond the list above, the counts of the two test-set
+  probe summaries. The checker was tried on a copy of the summaries with six values changed by
+  hand (a count, a rate in the fourth decimal, a p-value by 20%, a rate in the first decimal, a
+  tie count, a share in the third decimal): it reported all six.
+- A4. `report/results_sheet.md` came out byte-identical from the committed summaries (before the
+  one text correction below).
+- A5, by script. Numbers with a decimal point, percent sign or exponent, found / not found:
+  PROGRESS 45 / 0, plan 3 / 0, project audit 25 / 0, MISTAKES 31 / 0, this file about 900 / 20
+  (the count grows with this block), README 0 / 1, the numbers of the handoff note 83 / 0. The 21 not found, each read: a commit
+  hash in the README read as a number; in this file five GPU memory settings and three medians
+  of eligible tokens (from job logs), one example value of the MiniCheck package, one arXiv
+  number, and ten training losses of the smoke run of section 21 (from the log of job 57172,
+  which is on burst, not in the repo). None is a reported result.
+  Limits of this check: it does not cover whole numbers without a percent sign (counts such as
+  "673 of 900"), and "found" means the number exists somewhere among about 4,100 result numbers,
+  not that it is used for the right thing. One case shows it: "25.1%" in MISTAKES 33 belongs to
+  a check that was withdrawn and has no stored source, and it is "found" only because a dev
+  overlap value of 0.251 exists.
+- A5, by reading. Read against the summaries, sentence by sentence: the status part of the
+  README, the lists "What we found", "What holds up well" and "Where the project is weaker" of
+  `report/project_audit.md`, the "Current state" part of `PROGRESS.md`, the numbers of the
+  handoff note, and the dev table of section 22 against `dev_cd_select.json`. NOT read sentence
+  by sentence: the dated timeline of `PROGRESS.md`, the long rows of `report/plan.md`, and the
+  result blocks of sections 5 to 21 of this file (those only by the script).
+- A6. Every script and job file named in the README exists. Not named there were the three
+  audit scripts and `label_tool_template.html` (added); the three setup scripts are named with
+  their folder. MISTAKES is numbered 1 to 46 without gaps (before the two entries of this
+  audit). Nothing under a gitignored path is tracked. Every row of the plan has a state.
+  Sections 3, 7, 8 and 10 of this file defined tests and had no result written back; the
+  results existed in the summaries, the results sheet and later sections.
+
+Corrections (old, new):
+1. README: "Every mistake made so far (45)" was stale; it now gives the current count.
+2. README, PROGRESS, project audit: "the probe found no email-specific text reproduced" and
+   "found nothing memorized" left out that the probe's own rule counts one email of 1,684 as
+   reproduced with specific text (section 15: a stock closing phrase, not email-specific by
+   reading). Reworded to say both.
+3. Project audit: "the judge agreed with a human rater nine times in ten" held only for the 71
+   of 100 pairs where both named a winner (0.901); over all 100 pairs with ties counted the
+   agreement is 0.66. Reworded with both figures.
+4. README, project audit, results sheet (limits line, via `scripts/make_results_sheet.py`):
+   "three labeling passes were produced by an LLM agent" was written before the leak types and
+   the second-dataset audit existed. It is five passes that involved an agent: four produced by
+   an agent and reviewed by the author (20b test audit, masking check, 120b test audit, leak
+   types), one made by the author with an agent's help (second-dataset audit). The table "Who
+   labeled what" in PROGRESS had no row for the leak types; added. This matters for the
+   statement on AI use in the report.
+5. PROGRESS, "Current state": "Not started: the two stretch goals, the report" was stale; both
+   stretch goals are done.
+6. Project audit: "the direction is the same for 14 or 15 of the 15 users in every main
+   comparison except the one that failed" claimed more than was counted. The stored count
+   (`test_robustness.txt`) covers tests 1 to 5: 15, 9, 14, 14 and 15 of 15. Test 6 was never
+   counted by user. The sentence now says what was counted.
+7. Sections 3, 7, 8 and 10 of this file: a RESULT line was added to each from the summary file,
+   marked as written back during this audit.
+8. The dev table of section 22 had no committed source (`results/gen_small/` is ignored by git).
+   `dev_cd_select.json` was copied unchanged to `results/summaries/cd_dev_select.json`; the table
+   agrees with it in every cell.
+
+One thing done outside the rule of this file, stated plainly (MISTAKES 47): to check the
+sentence of correction 6, Claude counted the direction by user for test 6 on the spot. That count
+was not defined anywhere beforehand. It is not written into any document or result file. If it
+is wanted in the report it gets a definition first, is committed, and is then computed by script.
+
+Still not covered after this audit, as stated in the definition: generation and the detector
+were not rerun; label files were taken as they are; files that exist on burst only were not
+checked.

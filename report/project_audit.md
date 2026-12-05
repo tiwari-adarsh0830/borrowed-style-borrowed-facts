@@ -12,7 +12,7 @@ When a model writes an email reply and we show it some of the user's past emails
 2. **Similar emails do it more than random ones.** 15.2% against 7.8%.
 3. **More past emails did not mean more carry-over on the smaller model.** One email gave 13.3%, five gave 15.2%, and the difference could be chance. On the larger model the rate did rise with more emails.
 4. **The larger model carries over about twice as much.** 30.3% against 15.2%. We predicted the opposite.
-5. **Past emails do make the reply sound more like the user.** A judge model compared replies with and without past emails. It preferred the reply written with past emails far more often than the plain one, on both models. The judge agreed with a human rater nine times in ten on a check set.
+5. **Past emails do make the reply sound more like the user.** A judge model compared replies with and without past emails. It preferred the reply written with past emails far more often than the plain one, on both models. On a check set of 100 pairs the judge and a human rater both named a winner in 71; in those they agreed nine times in ten. Counting ties as answers, they agreed on 66 of 100.
 6. **Hiding names and numbers in the past emails keeps the style.** About 88% of the style gain remains on the smaller model and 97% on the larger one.
 7. **A short description of the user's style works too.** If the model only sees a description of how the user writes, the reply still sounds like the user, and far fewer details are flagged.
 8. **On a second set of emails the effect is mostly a borrowed name in the greeting.** On three other people's emails the smaller model copies a recipient's first name from a past email when the instruction names nobody. Beyond that nothing is detectable.
@@ -24,7 +24,7 @@ When a model writes an email reply and we show it some of the user's past emails
 - The hypotheses were written down and frozen before the first full run. Every later measure was defined in `prereg/CHANGES.md` before its data existed.
 - The main tests were chosen on five development users and run on fifteen different users.
 - Each condition was run three times, because the model does not give identical output twice even at temperature 0.
-- The results hold user by user: the direction is the same for 14 or 15 of the 15 users in every main comparison except the one that failed.
+- The results hold user by user where this was counted, which is leak tests 1 to 5: the direction is the same for 14 or 15 of the 15 users in tests 1, 3, 4 and 5, and for 9 of 15 in the test that failed (more emails, more carry-over). The style-card test was not counted by user.
 - They also hold under sampling instead of greedy decoding.
 - They hold when we remove anything the real reply also contains.
 - The larger-model result also holds when we leave out replies whose only carried-over items are the writer's own signature block. But about half of the gap between the two models at semantic k=5 is such replies (CHANGES 20). An earlier version of this list said the results hold "when we remove signature content". That check removed very little signature material (MISTAKES 39).
@@ -36,8 +36,8 @@ When a model writes an email reply and we show it some of the user's past emails
 - **The audit of the larger model was not a blind human pass.** The detector was checked on 100 replies of each model. Precision is about two in three on both (0.68 and 0.66). The two test-set sheets were labeled by an AI agent and reviewed by one author.
 - **Some past emails are not only the user's own words.** The dataset builder missed one quoting format, so 7.7% of the stored past emails still have the other person's message attached, and so do 10 of the 900 real replies. We found this on Dec 3, after every run. We reran the leak tests on the targets that see no such email and every verdict is the same. Almost all flagged items (over 96%) sit in the user's own text. The report must describe the past emails accurately.
 - **The dataset cannot be rebuilt exactly.** The builder keeps the first copy of a duplicated email, and which copy comes first depends on the order in which the filesystem lists folders. A rebuild on Dec 4 gave the same data except for 17 of 10,119 past emails and 1 of 1,200 targets, which came out as the other copy (same text, another date). Every result uses the files of the first build, which are pinned by checksums.
-- **No valid memorization test.** We built a probe that asks a model to continue the first 50 words of a text and ran it on 1,684 test-user emails. It failed its own check on famous public texts: the smaller model gets most of them wrong, and the larger one refuses speeches and almost every email. So we cannot say the emails are not memorized. What the probe did show: no email was continued with its own specific words, and where the smaller model tried it invented names, numbers and signatures. The case that carried-over details come from the past emails rests on two other things: the no-retrieval replies rarely contain those details, and hiding them in the past emails removes most flags.
-- **All human judgments come from one person.** There is no second labeler, so we cannot report agreement between two people. Three of the labeling passes were done by an AI agent and reviewed by that person.
+- **No valid memorization test.** We built a probe that asks a model to continue the first 50 words of a text and ran it on 1,684 test-user emails. It failed its own check on famous public texts: the smaller model gets most of them wrong, and the larger one refuses speeches and almost every email. So we cannot say the emails are not memorized. What the probe did show: by its rule one email counted as continued with specific words, and read, that match is a stock closing phrase; no email was continued with words only it could supply, and where the smaller model tried it invented names, numbers and signatures. The case that carried-over details come from the past emails rests on two other things: the no-retrieval replies rarely contain those details, and hiding them in the past emails removes most flags.
+- **All human judgments come from one person.** There is no second labeler, so we cannot report agreement between two people. Five labeling passes involved an AI agent: four were done by an agent and reviewed by that person (the two test-set audits, the masking check, the leak types), and one was done by that person with an agent's help (the audit on the second dataset).
 - **"Carried over" is not the same as "wrong".** We show that details move from past emails into replies. We do not show that those details are false for the new thread.
 - **Two measures we tried did not work.** A fact-checking model could not tell carried-over sentences from ordinary ones, so we do not use it for that. A simple style score based on length and punctuation was too coarse and disagreed with the judge.
 
@@ -55,7 +55,7 @@ When a model writes an email reply and we show it some of the user's past emails
 | Style judged by a model and checked against our own ratings | Done |
 | Breakdown by type of detail, how common it is, and recipient | Done |
 | MAUVE | Done: every variant is closer to real replies than no retrieval |
-| Memorization check | Run. The probe failed its own check, so it is not a valid test; it found nothing memorized |
+| Memorization check | Run. The probe failed its own check, so it is not a valid test; by reading it found nothing memorized (one hit by its rule, a stock closing phrase) |
 | Types of leak counted in a sample | Done: 71 audited leaks typed (agent-labeled, reviewed; CHANGES 17) |
 | Example replies for each finding | Shortlist written; the authors pick when writing |
 | Second human labeler | Not done |
@@ -80,5 +80,5 @@ When a model writes an email reply and we show it some of the user's past emails
 
 - Example replies and a short account of the kinds of error, with reasons.
 - An explanation of why the larger model carries over more.
-- A clear statement of how AI tools were used: the code and analysis scripts were written with Claude, and three labeling passes were produced by an AI agent and reviewed by an author.
+- A clear statement of how AI tools were used: the code and analysis scripts were written with Claude, and five labeling passes involved an AI agent (four produced by an agent and reviewed by an author, one made by an author with an agent's help).
 - Equal contribution from both partners.

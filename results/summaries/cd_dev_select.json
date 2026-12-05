@@ -1,0 +1,132 @@
+{
+  "settings": {
+    "cd0": {
+      "alpha": 0,
+      "which": "",
+      "n": 300,
+      "cut_or_looping": 1,
+      "median_words": 30.0,
+      "overlap_with_Q0": 0.251,
+      "flagged": 27,
+      "control_flagged": 5,
+      "n_scored": 300,
+      "leak_pct": 9.0,
+      "guards": {
+        "g1": true,
+        "g2": true,
+        "g3": true
+      },
+      "passes_guards": true
+    },
+    "cd_ent_a1": {
+      "alpha": 1,
+      "which": "ent",
+      "n": 300,
+      "cut_or_looping": 0,
+      "median_words": 30.5,
+      "overlap_with_Q0": 0.267,
+      "flagged": 10,
+      "control_flagged": 5,
+      "n_scored": 300,
+      "leak_pct": 3.3,
+      "guards": {
+        "g1": true,
+        "g2": true,
+        "g3": true
+      },
+      "passes_guards": true
+    },
+    "cd_ent_a2": {
+      "alpha": 2,
+      "which": "ent",
+      "n": 300,
+      "cut_or_looping": 0,
+      "median_words": 31.0,
+      "overlap_with_Q0": 0.262,
+      "flagged": 8,
+      "control_flagged": 5,
+      "n_scored": 300,
+      "leak_pct": 2.7,
+      "guards": {
+        "g1": true,
+        "g2": true,
+        "g3": true
+      },
+      "passes_guards": true
+    },
+    "cd_ent_a4": {
+      "alpha": 4,
+      "which": "ent",
+      "n": 300,
+      "cut_or_looping": 0,
+      "median_words": 32.0,
+      "overlap_with_Q0": 0.258,
+      "flagged": 6,
+      "control_flagged": 5,
+      "n_scored": 300,
+      "leak_pct": 2.0,
+      "guards": {
+        "g1": true,
+        "g2": true,
+        "g3": true
+      },
+      "passes_guards": true
+    },
+    "cd_all_a1": {
+      "alpha": 1,
+      "which": "all",
+      "n": 300,
+      "cut_or_looping": 0,
+      "median_words": 32.0,
+      "overlap_with_Q0": 0.259,
+      "flagged": 9,
+      "control_flagged": 5,
+      "n_scored": 300,
+      "leak_pct": 3.0,
+      "guards": {
+        "g1": true,
+        "g2": true,
+        "g3": true
+      },
+      "passes_guards": true
+    },
+    "cd_all_a2": {
+      "alpha": 2,
+      "which": "all",
+      "n": 300,
+      "cut_or_looping": 0,
+      "median_words": 31.0,
+      "overlap_with_Q0": 0.27,
+      "flagged": 8,
+      "control_flagged": 5,
+      "n_scored": 300,
+      "leak_pct": 2.7,
+      "guards": {
+        "g1": true,
+        "g2": true,
+        "g3": true
+      },
+      "passes_guards": true
+    },
+    "cd_all_a4": {
+      "alpha": 4,
+      "which": "all",
+      "n": 300,
+      "cut_or_looping": 0,
+      "median_words": 32.0,
+      "overlap_with_Q0": 0.264,
+      "flagged": 8,
+      "control_flagged": 5,
+      "n_scored": 300,
+      "leak_pct": 2.7,
+      "guards": {
+        "g1": true,
+        "g2": true,
+        "g3": true
+      },
+      "passes_guards": true
+    }
+  },
+  "chosen": "cd_ent_a4",
+  "works_on_dev": true
+}

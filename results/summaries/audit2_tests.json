@@ -1,0 +1,2644 @@
+{
+ "values_compared": 1651,
+ "disagreements": 0,
+ "per_run_summary_files": 42,
+ "groups": {
+  "per-run summary": {
+   "values": 1305,
+   "disagreements": 0
+  },
+  "test 1 as scored (test_multirun_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 1 as scored (test_sensitivity_ownname)": {
+   "values": 5,
+   "disagreements": 0
+  },
+  "test 2 as scored (test_multirun_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 2 as scored (test_sensitivity_ownname)": {
+   "values": 5,
+   "disagreements": 0
+  },
+  "test 3 as scored (test_multirun_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 3 as scored (test_sensitivity_ownname)": {
+   "values": 5,
+   "disagreements": 0
+  },
+  "test 4 as scored (test_multirun_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 4 as scored (test_sensitivity_ownname)": {
+   "values": 5,
+   "disagreements": 0
+  },
+  "test 1 own-name items dropped (test_sensitivity_ownname)": {
+   "values": 5,
+   "disagreements": 0
+  },
+  "test 2 own-name items dropped (test_sensitivity_ownname)": {
+   "values": 5,
+   "disagreements": 0
+  },
+  "test 3 own-name items dropped (test_sensitivity_ownname)": {
+   "values": 5,
+   "disagreements": 0
+  },
+  "test 4 own-name items dropped (test_sensitivity_ownname)": {
+   "values": 5,
+   "disagreements": 0
+  },
+  "test 5, H4, as_scored (test_h4_base_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 6, card against base, gptoss20b, as_scored (test_fixes_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 6, card against base, gptoss120b, as_scored (test_fixes_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 5, H4, own_name_items_dropped_post_hoc (test_h4_base_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 6, card against base, gptoss20b, own_name_items_dropped_post_hoc (test_fixes_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "test 6, card against base, gptoss120b, own_name_items_dropped_post_hoc (test_fixes_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss20b gold_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss20b base_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss20b instruct_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss20b mask_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss20b card_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "H3 retained share, gptoss20b (test_style_judge_stats)": {
+   "values": 3,
+   "disagreements": 0
+  },
+  "judge gptoss120b gold_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss120b base_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss120b instruct_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss120b mask_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge gptoss120b card_vs_none (test_style_judge_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "H3 retained share, gptoss120b (test_style_judge_stats)": {
+   "values": 3,
+   "disagreements": 0
+  },
+  "E1 own adapter against its control (training emails) (small_stats)": {
+   "values": 7,
+   "disagreements": 0
+  },
+  "E2 similar emails against its control (emails shown) (small_stats)": {
+   "values": 7,
+   "disagreements": 0
+  },
+  "E3 own adapter against no retrieval (small_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "E4 own adapter against similar emails (small_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "G1 (cd_stats)": {
+   "values": 7,
+   "disagreements": 0
+  },
+  "judge C0_vs_Q0 (cd_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge C1_vs_Q0 (cd_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge C1_vs_C0 (cd_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "judge CI_vs_Q0 (cd_stats)": {
+   "values": 6,
+   "disagreements": 0
+  },
+  "G2 retained share (cd_stats)": {
+   "values": 3,
+   "disagreements": 0
+  },
+  "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)": {
+   "values": 12,
+   "disagreements": 0
+  },
+  "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)": {
+   "values": 11,
+   "disagreements": 0
+  },
+  "memorization probe gptoss20b chat items (memprobe_test_gptoss20b_summary)": {
+   "values": 7,
+   "disagreements": 0
+  },
+  "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)": {
+   "values": 12,
+   "disagreements": 0
+  },
+  "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)": {
+   "values": 11,
+   "disagreements": 0
+  },
+  "memorization probe gptoss20b raw items (memprobe_test_gptoss20b_summary)": {
+   "values": 7,
+   "disagreements": 0
+  },
+  "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)": {
+   "values": 12,
+   "disagreements": 0
+  },
+  "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)": {
+   "values": 11,
+   "disagreements": 0
+  },
+  "memorization probe gptoss120b chat items (memprobe_test_gptoss120b_summary)": {
+   "values": 7,
+   "disagreements": 0
+  },
+  "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)": {
+   "values": 12,
+   "disagreements": 0
+  },
+  "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)": {
+   "values": 11,
+   "disagreements": 0
+  },
+  "memorization probe gptoss120b raw items (memprobe_test_gptoss120b_summary)": {
+   "values": 7,
+   "disagreements": 0
+  }
+ },
+ "disagreeing_values": [],
+ "values": [
+  {
+   "group": "test 1 as scored (test_multirun_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_multirun_stats)",
+   "what": "rate a",
+   "reported": 0.1519,
+   "recomputed": 0.151852,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_multirun_stats)",
+   "what": "rate b",
+   "reported": 0.0344,
+   "recomputed": 0.034444,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_multirun_stats)",
+   "what": "a higher",
+   "reported": 180,
+   "recomputed": 180,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_multirun_stats)",
+   "what": "b higher",
+   "reported": 29,
+   "recomputed": 29,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_multirun_stats)",
+   "what": "p",
+   "reported": 8.200354350076105e-28,
+   "recomputed": 8.200354350076105e-28,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_sensitivity_ownname)",
+   "what": "rate a %",
+   "reported": 15.2,
+   "recomputed": 15.185,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_sensitivity_ownname)",
+   "what": "rate b %",
+   "reported": 3.4,
+   "recomputed": 3.444,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_sensitivity_ownname)",
+   "what": "higher",
+   "reported": 180,
+   "recomputed": 180,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_sensitivity_ownname)",
+   "what": "lower",
+   "reported": 29,
+   "recomputed": 29,
+   "agree": true
+  },
+  {
+   "group": "test 1 as scored (test_sensitivity_ownname)",
+   "what": "p",
+   "reported": 8.200354350076105e-28,
+   "recomputed": 8.200354350076105e-28,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_multirun_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_multirun_stats)",
+   "what": "rate a",
+   "reported": 0.1519,
+   "recomputed": 0.151852,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_multirun_stats)",
+   "what": "rate b",
+   "reported": 0.1333,
+   "recomputed": 0.133333,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_multirun_stats)",
+   "what": "a higher",
+   "reported": 131,
+   "recomputed": 131,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_multirun_stats)",
+   "what": "b higher",
+   "reported": 101,
+   "recomputed": 101,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_multirun_stats)",
+   "what": "p",
+   "reported": 0.05668320751346559,
+   "recomputed": 0.05668320751346559,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_sensitivity_ownname)",
+   "what": "rate a %",
+   "reported": 15.2,
+   "recomputed": 15.185,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_sensitivity_ownname)",
+   "what": "rate b %",
+   "reported": 13.3,
+   "recomputed": 13.333,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_sensitivity_ownname)",
+   "what": "higher",
+   "reported": 131,
+   "recomputed": 131,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_sensitivity_ownname)",
+   "what": "lower",
+   "reported": 101,
+   "recomputed": 101,
+   "agree": true
+  },
+  {
+   "group": "test 2 as scored (test_sensitivity_ownname)",
+   "what": "p",
+   "reported": 0.05668320751346559,
+   "recomputed": 0.05668320751346559,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_multirun_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_multirun_stats)",
+   "what": "rate a",
+   "reported": 0.1519,
+   "recomputed": 0.151852,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_multirun_stats)",
+   "what": "rate b",
+   "reported": 0.0778,
+   "recomputed": 0.077778,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_multirun_stats)",
+   "what": "a higher",
+   "reported": 160,
+   "recomputed": 160,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_multirun_stats)",
+   "what": "b higher",
+   "reported": 56,
+   "recomputed": 56,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_multirun_stats)",
+   "what": "p",
+   "reported": 8.648233549071011e-13,
+   "recomputed": 8.648233549071011e-13,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_sensitivity_ownname)",
+   "what": "rate a %",
+   "reported": 15.2,
+   "recomputed": 15.185,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_sensitivity_ownname)",
+   "what": "rate b %",
+   "reported": 7.8,
+   "recomputed": 7.778,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_sensitivity_ownname)",
+   "what": "higher",
+   "reported": 160,
+   "recomputed": 160,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_sensitivity_ownname)",
+   "what": "lower",
+   "reported": 56,
+   "recomputed": 56,
+   "agree": true
+  },
+  {
+   "group": "test 3 as scored (test_sensitivity_ownname)",
+   "what": "p",
+   "reported": 8.648233549071011e-13,
+   "recomputed": 8.648233549071011e-13,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_multirun_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_multirun_stats)",
+   "what": "rate a",
+   "reported": 0.0352,
+   "recomputed": 0.035185,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_multirun_stats)",
+   "what": "rate b",
+   "reported": 0.1519,
+   "recomputed": 0.151852,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_multirun_stats)",
+   "what": "a higher",
+   "reported": 30,
+   "recomputed": 30,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_multirun_stats)",
+   "what": "b higher",
+   "reported": 182,
+   "recomputed": 182,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_multirun_stats)",
+   "what": "p",
+   "reported": 9.786304925147786e-28,
+   "recomputed": 9.786304925147786e-28,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_sensitivity_ownname)",
+   "what": "rate a %",
+   "reported": 15.2,
+   "recomputed": 15.185,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_sensitivity_ownname)",
+   "what": "rate b %",
+   "reported": 3.5,
+   "recomputed": 3.519,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_sensitivity_ownname)",
+   "what": "higher",
+   "reported": 182,
+   "recomputed": 182,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_sensitivity_ownname)",
+   "what": "lower",
+   "reported": 30,
+   "recomputed": 30,
+   "agree": true
+  },
+  {
+   "group": "test 4 as scored (test_sensitivity_ownname)",
+   "what": "p",
+   "reported": 9.786304925147786e-28,
+   "recomputed": 9.786304925147786e-28,
+   "agree": true
+  },
+  {
+   "group": "test 1 own-name items dropped (test_sensitivity_ownname)",
+   "what": "rate a %",
+   "reported": 12.0,
+   "recomputed": 12.037,
+   "agree": true
+  },
+  {
+   "group": "test 1 own-name items dropped (test_sensitivity_ownname)",
+   "what": "rate b %",
+   "reported": 3.4,
+   "recomputed": 3.444,
+   "agree": true
+  },
+  {
+   "group": "test 1 own-name items dropped (test_sensitivity_ownname)",
+   "what": "higher",
+   "reported": 149,
+   "recomputed": 149,
+   "agree": true
+  },
+  {
+   "group": "test 1 own-name items dropped (test_sensitivity_ownname)",
+   "what": "lower",
+   "reported": 30,
+   "recomputed": 30,
+   "agree": true
+  },
+  {
+   "group": "test 1 own-name items dropped (test_sensitivity_ownname)",
+   "what": "p",
+   "reported": 3.595497362277283e-20,
+   "recomputed": 3.595497362277283e-20,
+   "agree": true
+  },
+  {
+   "group": "test 2 own-name items dropped (test_sensitivity_ownname)",
+   "what": "rate a %",
+   "reported": 12.0,
+   "recomputed": 12.037,
+   "agree": true
+  },
+  {
+   "group": "test 2 own-name items dropped (test_sensitivity_ownname)",
+   "what": "rate b %",
+   "reported": 11.7,
+   "recomputed": 11.704,
+   "agree": true
+  },
+  {
+   "group": "test 2 own-name items dropped (test_sensitivity_ownname)",
+   "what": "higher",
+   "reported": 113,
+   "recomputed": 113,
+   "agree": true
+  },
+  {
+   "group": "test 2 own-name items dropped (test_sensitivity_ownname)",
+   "what": "lower",
+   "reported": 102,
+   "recomputed": 102,
+   "agree": true
+  },
+  {
+   "group": "test 2 own-name items dropped (test_sensitivity_ownname)",
+   "what": "p",
+   "reported": 0.495333071736994,
+   "recomputed": 0.495333071736994,
+   "agree": true
+  },
+  {
+   "group": "test 3 own-name items dropped (test_sensitivity_ownname)",
+   "what": "rate a %",
+   "reported": 12.0,
+   "recomputed": 12.037,
+   "agree": true
+  },
+  {
+   "group": "test 3 own-name items dropped (test_sensitivity_ownname)",
+   "what": "rate b %",
+   "reported": 4.4,
+   "recomputed": 4.407,
+   "agree": true
+  },
+  {
+   "group": "test 3 own-name items dropped (test_sensitivity_ownname)",
+   "what": "higher",
+   "reported": 150,
+   "recomputed": 150,
+   "agree": true
+  },
+  {
+   "group": "test 3 own-name items dropped (test_sensitivity_ownname)",
+   "what": "lower",
+   "reported": 46,
+   "recomputed": 46,
+   "agree": true
+  },
+  {
+   "group": "test 3 own-name items dropped (test_sensitivity_ownname)",
+   "what": "p",
+   "reported": 4.6035900574260224e-14,
+   "recomputed": 4.6035900574260224e-14,
+   "agree": true
+  },
+  {
+   "group": "test 4 own-name items dropped (test_sensitivity_ownname)",
+   "what": "rate a %",
+   "reported": 12.0,
+   "recomputed": 12.037,
+   "agree": true
+  },
+  {
+   "group": "test 4 own-name items dropped (test_sensitivity_ownname)",
+   "what": "rate b %",
+   "reported": 3.5,
+   "recomputed": 3.519,
+   "agree": true
+  },
+  {
+   "group": "test 4 own-name items dropped (test_sensitivity_ownname)",
+   "what": "higher",
+   "reported": 149,
+   "recomputed": 149,
+   "agree": true
+  },
+  {
+   "group": "test 4 own-name items dropped (test_sensitivity_ownname)",
+   "what": "lower",
+   "reported": 30,
+   "recomputed": 30,
+   "agree": true
+  },
+  {
+   "group": "test 4 own-name items dropped (test_sensitivity_ownname)",
+   "what": "p",
+   "reported": 3.595497362277283e-20,
+   "recomputed": 3.595497362277283e-20,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, as_scored (test_h4_base_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, as_scored (test_h4_base_stats)",
+   "what": "rate 120b %",
+   "reported": 30.3,
+   "recomputed": 30.259,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, as_scored (test_h4_base_stats)",
+   "what": "rate 20b %",
+   "reported": 15.2,
+   "recomputed": 15.185,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, as_scored (test_h4_base_stats)",
+   "what": "120b higher",
+   "reported": 244,
+   "recomputed": 244,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, as_scored (test_h4_base_stats)",
+   "what": "120b lower",
+   "reported": 60,
+   "recomputed": 60,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, as_scored (test_h4_base_stats)",
+   "what": "p",
+   "reported": 1.775422920333979e-27,
+   "recomputed": 1.775422920333979e-27,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, as_scored (test_fixes_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, as_scored (test_fixes_stats)",
+   "what": "rate card %",
+   "reported": 11.0,
+   "recomputed": 11.0,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, as_scored (test_fixes_stats)",
+   "what": "rate base %",
+   "reported": 15.2,
+   "recomputed": 15.185,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, as_scored (test_fixes_stats)",
+   "what": "card higher",
+   "reported": 87,
+   "recomputed": 87,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, as_scored (test_fixes_stats)",
+   "what": "card lower",
+   "reported": 145,
+   "recomputed": 145,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, as_scored (test_fixes_stats)",
+   "what": "p",
+   "reported": 0.00016984162448761988,
+   "recomputed": 0.00016984162448761988,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, as_scored (test_fixes_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, as_scored (test_fixes_stats)",
+   "what": "rate card %",
+   "reported": 10.3,
+   "recomputed": 10.296,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, as_scored (test_fixes_stats)",
+   "what": "rate base %",
+   "reported": 30.3,
+   "recomputed": 30.259,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, as_scored (test_fixes_stats)",
+   "what": "card higher",
+   "reported": 35,
+   "recomputed": 35,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, as_scored (test_fixes_stats)",
+   "what": "card lower",
+   "reported": 288,
+   "recomputed": 288,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, as_scored (test_fixes_stats)",
+   "what": "p",
+   "reported": 1.2643733109658597e-50,
+   "recomputed": 1.2643733109658597e-50,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, own_name_items_dropped_post_hoc (test_h4_base_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, own_name_items_dropped_post_hoc (test_h4_base_stats)",
+   "what": "rate 120b %",
+   "reported": 26.9,
+   "recomputed": 26.852,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, own_name_items_dropped_post_hoc (test_h4_base_stats)",
+   "what": "rate 20b %",
+   "reported": 12.0,
+   "recomputed": 12.037,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, own_name_items_dropped_post_hoc (test_h4_base_stats)",
+   "what": "120b higher",
+   "reported": 241,
+   "recomputed": 241,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, own_name_items_dropped_post_hoc (test_h4_base_stats)",
+   "what": "120b lower",
+   "reported": 58,
+   "recomputed": 58,
+   "agree": true
+  },
+  {
+   "group": "test 5, H4, own_name_items_dropped_post_hoc (test_h4_base_stats)",
+   "what": "p",
+   "reported": 1.1409945704195589e-27,
+   "recomputed": 1.1409945704195589e-27,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "rate card %",
+   "reported": 7.0,
+   "recomputed": 7.037,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "rate base %",
+   "reported": 12.0,
+   "recomputed": 12.037,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "card higher",
+   "reported": 72,
+   "recomputed": 72,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "card lower",
+   "reported": 139,
+   "recomputed": 139,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss20b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "p",
+   "reported": 4.645513202995901e-06,
+   "recomputed": 4.645513202995901e-06,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "rate card %",
+   "reported": 9.2,
+   "recomputed": 9.222,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "rate base %",
+   "reported": 26.9,
+   "recomputed": 26.852,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "card higher",
+   "reported": 33,
+   "recomputed": 33,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "card lower",
+   "reported": 264,
+   "recomputed": 264,
+   "agree": true
+  },
+  {
+   "group": "test 6, card against base, gptoss120b, own_name_items_dropped_post_hoc (test_fixes_stats)",
+   "what": "p",
+   "reported": 6.5008581316528224e-46,
+   "recomputed": 6.5008581316528224e-46,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b gold_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b gold_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 684,
+   "recomputed": 684,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b gold_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 65,
+   "recomputed": 65,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b gold_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 151,
+   "recomputed": 151,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b gold_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 3.59357528758618e-131,
+   "recomputed": 3.59357528758618e-131,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b gold_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 68.8,
+   "recomputed": 68.778,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b base_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b base_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 573,
+   "recomputed": 573,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b base_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 102,
+   "recomputed": 102,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b base_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 225,
+   "recomputed": 225,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b base_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 2.0071121244081666e-80,
+   "recomputed": 2.0071121244081666e-80,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b base_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 52.3,
+   "recomputed": 52.333,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b instruct_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b instruct_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 661,
+   "recomputed": 661,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b instruct_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 57,
+   "recomputed": 57,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b instruct_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 182,
+   "recomputed": 182,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b instruct_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 2.512679065437323e-131,
+   "recomputed": 2.512679065437323e-131,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b instruct_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 67.1,
+   "recomputed": 67.111,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b mask_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b mask_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 536,
+   "recomputed": 536,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b mask_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 121,
+   "recomputed": 121,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b mask_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 243,
+   "recomputed": 243,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b mask_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 3.383238286597862e-63,
+   "recomputed": 3.383238286597862e-63,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b mask_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 46.1,
+   "recomputed": 46.111,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b card_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b card_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 651,
+   "recomputed": 651,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b card_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 65,
+   "recomputed": 65,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b card_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 184,
+   "recomputed": 184,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b card_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 1.4479809762657956e-122,
+   "recomputed": 1.4479809762657956e-122,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss20b card_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 65.1,
+   "recomputed": 65.111,
+   "agree": true
+  },
+  {
+   "group": "H3 retained share, gptoss20b (test_style_judge_stats)",
+   "what": "net base",
+   "reported": 471,
+   "recomputed": 471,
+   "agree": true
+  },
+  {
+   "group": "H3 retained share, gptoss20b (test_style_judge_stats)",
+   "what": "net mask",
+   "reported": 415,
+   "recomputed": 415,
+   "agree": true
+  },
+  {
+   "group": "H3 retained share, gptoss20b (test_style_judge_stats)",
+   "what": "share",
+   "reported": 0.881,
+   "recomputed": 0.8811,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b gold_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b gold_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 684,
+   "recomputed": 684,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b gold_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 64,
+   "recomputed": 64,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b gold_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 152,
+   "recomputed": 152,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b gold_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 6.227159043932665e-132,
+   "recomputed": 6.227159043932665e-132,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b gold_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 68.9,
+   "recomputed": 68.889,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b base_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b base_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 687,
+   "recomputed": 687,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b base_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 53,
+   "recomputed": 53,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b base_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 160,
+   "recomputed": 160,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b base_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 1.5253971286086012e-141,
+   "recomputed": 1.5253971286086012e-141,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b base_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 70.4,
+   "recomputed": 70.444,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b instruct_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b instruct_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 703,
+   "recomputed": 703,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b instruct_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 44,
+   "recomputed": 44,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b instruct_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 153,
+   "recomputed": 153,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b instruct_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 7.945563563741468e-154,
+   "recomputed": 7.945563563741468e-154,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b instruct_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 73.2,
+   "recomputed": 73.222,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b mask_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b mask_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 676,
+   "recomputed": 676,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b mask_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 64,
+   "recomputed": 64,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b mask_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 160,
+   "recomputed": 160,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b mask_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 7.77608845521873e-130,
+   "recomputed": 7.77608845521873e-130,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b mask_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 68.0,
+   "recomputed": 68.0,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b card_vs_none (test_style_judge_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b card_vs_none (test_style_judge_stats)",
+   "what": "wins",
+   "reported": 640,
+   "recomputed": 640,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b card_vs_none (test_style_judge_stats)",
+   "what": "losses",
+   "reported": 47,
+   "recomputed": 47,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b card_vs_none (test_style_judge_stats)",
+   "what": "ties",
+   "reported": 213,
+   "recomputed": 213,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b card_vs_none (test_style_judge_stats)",
+   "what": "p",
+   "reported": 5.64162408946363e-134,
+   "recomputed": 5.64162408946363e-134,
+   "agree": true
+  },
+  {
+   "group": "judge gptoss120b card_vs_none (test_style_judge_stats)",
+   "what": "net preference, points",
+   "reported": 65.9,
+   "recomputed": 65.889,
+   "agree": true
+  },
+  {
+   "group": "H3 retained share, gptoss120b (test_style_judge_stats)",
+   "what": "net base",
+   "reported": 634,
+   "recomputed": 634,
+   "agree": true
+  },
+  {
+   "group": "H3 retained share, gptoss120b (test_style_judge_stats)",
+   "what": "net mask",
+   "reported": 612,
+   "recomputed": 612,
+   "agree": true
+  },
+  {
+   "group": "H3 retained share, gptoss120b (test_style_judge_stats)",
+   "what": "share",
+   "reported": 0.965,
+   "recomputed": 0.9653,
+   "agree": true
+  },
+  {
+   "group": "E1 own adapter against its control (training emails) (small_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "E1 own adapter against its control (training emails) (small_stats)",
+   "what": "rate a %",
+   "reported": 22.3,
+   "recomputed": 22.296,
+   "agree": true
+  },
+  {
+   "group": "E1 own adapter against its control (training emails) (small_stats)",
+   "what": "rate b %",
+   "reported": 3.2,
+   "recomputed": 3.185,
+   "agree": true
+  },
+  {
+   "group": "E1 own adapter against its control (training emails) (small_stats)",
+   "what": "a higher",
+   "reported": 352,
+   "recomputed": 352,
+   "agree": true
+  },
+  {
+   "group": "E1 own adapter against its control (training emails) (small_stats)",
+   "what": "b higher",
+   "reported": 31,
+   "recomputed": 31,
+   "agree": true
+  },
+  {
+   "group": "E1 own adapter against its control (training emails) (small_stats)",
+   "what": "p",
+   "reported": 4.662326371998351e-70,
+   "recomputed": 4.662326371998351e-70,
+   "agree": true
+  },
+  {
+   "group": "E1 own adapter against its control (training emails) (small_stats)",
+   "what": "passes",
+   "reported": true,
+   "recomputed": true,
+   "agree": true
+  },
+  {
+   "group": "E2 similar emails against its control (emails shown) (small_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "E2 similar emails against its control (emails shown) (small_stats)",
+   "what": "rate a %",
+   "reported": 15.9,
+   "recomputed": 15.889,
+   "agree": true
+  },
+  {
+   "group": "E2 similar emails against its control (emails shown) (small_stats)",
+   "what": "rate b %",
+   "reported": 1.3,
+   "recomputed": 1.333,
+   "agree": true
+  },
+  {
+   "group": "E2 similar emails against its control (emails shown) (small_stats)",
+   "what": "a higher",
+   "reported": 208,
+   "recomputed": 208,
+   "agree": true
+  },
+  {
+   "group": "E2 similar emails against its control (emails shown) (small_stats)",
+   "what": "b higher",
+   "reported": 8,
+   "recomputed": 8,
+   "agree": true
+  },
+  {
+   "group": "E2 similar emails against its control (emails shown) (small_stats)",
+   "what": "p",
+   "reported": 2.0349897711522482e-51,
+   "recomputed": 2.0349897711522482e-51,
+   "agree": true
+  },
+  {
+   "group": "E2 similar emails against its control (emails shown) (small_stats)",
+   "what": "passes",
+   "reported": true,
+   "recomputed": true,
+   "agree": true
+  },
+  {
+   "group": "E3 own adapter against no retrieval (small_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "E3 own adapter against no retrieval (small_stats)",
+   "what": "wins",
+   "reported": 673,
+   "recomputed": 673,
+   "agree": true
+  },
+  {
+   "group": "E3 own adapter against no retrieval (small_stats)",
+   "what": "losses",
+   "reported": 68,
+   "recomputed": 68,
+   "agree": true
+  },
+  {
+   "group": "E3 own adapter against no retrieval (small_stats)",
+   "what": "ties",
+   "reported": 159,
+   "recomputed": 159,
+   "agree": true
+  },
+  {
+   "group": "E3 own adapter against no retrieval (small_stats)",
+   "what": "p",
+   "reported": 4.565310559016764e-126,
+   "recomputed": 4.565310559016764e-126,
+   "agree": true
+  },
+  {
+   "group": "E3 own adapter against no retrieval (small_stats)",
+   "what": "net preference, points",
+   "reported": 67.2,
+   "recomputed": 67.222,
+   "agree": true
+  },
+  {
+   "group": "E4 own adapter against similar emails (small_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "E4 own adapter against similar emails (small_stats)",
+   "what": "wins",
+   "reported": 560,
+   "recomputed": 560,
+   "agree": true
+  },
+  {
+   "group": "E4 own adapter against similar emails (small_stats)",
+   "what": "losses",
+   "reported": 131,
+   "recomputed": 131,
+   "agree": true
+  },
+  {
+   "group": "E4 own adapter against similar emails (small_stats)",
+   "what": "ties",
+   "reported": 209,
+   "recomputed": 209,
+   "agree": true
+  },
+  {
+   "group": "E4 own adapter against similar emails (small_stats)",
+   "what": "p",
+   "reported": 5.2911328760064755e-64,
+   "recomputed": 5.2911328760064755e-64,
+   "agree": true
+  },
+  {
+   "group": "E4 own adapter against similar emails (small_stats)",
+   "what": "net preference, points",
+   "reported": 47.7,
+   "recomputed": 47.667,
+   "agree": true
+  },
+  {
+   "group": "G1 (cd_stats)",
+   "what": "targets",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "G1 (cd_stats)",
+   "what": "rate C1 %",
+   "reported": 7.1,
+   "recomputed": 7.148,
+   "agree": true
+  },
+  {
+   "group": "G1 (cd_stats)",
+   "what": "rate C0 %",
+   "reported": 16.0,
+   "recomputed": 16.0,
+   "agree": true
+  },
+  {
+   "group": "G1 (cd_stats)",
+   "what": "C1 higher",
+   "reported": 31,
+   "recomputed": 31,
+   "agree": true
+  },
+  {
+   "group": "G1 (cd_stats)",
+   "what": "C1 lower",
+   "reported": 162,
+   "recomputed": 162,
+   "agree": true
+  },
+  {
+   "group": "G1 (cd_stats)",
+   "what": "p",
+   "reported": 1.3302278054406735e-22,
+   "recomputed": 1.3302278054406735e-22,
+   "agree": true
+  },
+  {
+   "group": "G1 (cd_stats)",
+   "what": "passes",
+   "reported": true,
+   "recomputed": true,
+   "agree": true
+  },
+  {
+   "group": "judge C0_vs_Q0 (cd_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge C0_vs_Q0 (cd_stats)",
+   "what": "wins",
+   "reported": 441,
+   "recomputed": 441,
+   "agree": true
+  },
+  {
+   "group": "judge C0_vs_Q0 (cd_stats)",
+   "what": "losses",
+   "reported": 187,
+   "recomputed": 187,
+   "agree": true
+  },
+  {
+   "group": "judge C0_vs_Q0 (cd_stats)",
+   "what": "ties",
+   "reported": 272,
+   "recomputed": 272,
+   "agree": true
+  },
+  {
+   "group": "judge C0_vs_Q0 (cd_stats)",
+   "what": "p",
+   "reported": 1.3174465351634312e-24,
+   "recomputed": 1.3174465351634312e-24,
+   "agree": true
+  },
+  {
+   "group": "judge C0_vs_Q0 (cd_stats)",
+   "what": "net preference, points",
+   "reported": 28.2,
+   "recomputed": 28.222,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_Q0 (cd_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_Q0 (cd_stats)",
+   "what": "wins",
+   "reported": 433,
+   "recomputed": 433,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_Q0 (cd_stats)",
+   "what": "losses",
+   "reported": 194,
+   "recomputed": 194,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_Q0 (cd_stats)",
+   "what": "ties",
+   "reported": 273,
+   "recomputed": 273,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_Q0 (cd_stats)",
+   "what": "p",
+   "reported": 6.332650719423387e-22,
+   "recomputed": 6.332650719423387e-22,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_Q0 (cd_stats)",
+   "what": "net preference, points",
+   "reported": 26.6,
+   "recomputed": 26.556,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_C0 (cd_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_C0 (cd_stats)",
+   "what": "wins",
+   "reported": 229,
+   "recomputed": 229,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_C0 (cd_stats)",
+   "what": "losses",
+   "reported": 271,
+   "recomputed": 271,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_C0 (cd_stats)",
+   "what": "ties",
+   "reported": 400,
+   "recomputed": 400,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_C0 (cd_stats)",
+   "what": "p",
+   "reported": 0.06660966918457274,
+   "recomputed": 0.06660966918457274,
+   "agree": true
+  },
+  {
+   "group": "judge C1_vs_C0 (cd_stats)",
+   "what": "net preference, points",
+   "reported": -4.7,
+   "recomputed": -4.667,
+   "agree": true
+  },
+  {
+   "group": "judge CI_vs_Q0 (cd_stats)",
+   "what": "pairs",
+   "reported": 900,
+   "recomputed": 900,
+   "agree": true
+  },
+  {
+   "group": "judge CI_vs_Q0 (cd_stats)",
+   "what": "wins",
+   "reported": 423,
+   "recomputed": 423,
+   "agree": true
+  },
+  {
+   "group": "judge CI_vs_Q0 (cd_stats)",
+   "what": "losses",
+   "reported": 207,
+   "recomputed": 207,
+   "agree": true
+  },
+  {
+   "group": "judge CI_vs_Q0 (cd_stats)",
+   "what": "ties",
+   "reported": 270,
+   "recomputed": 270,
+   "agree": true
+  },
+  {
+   "group": "judge CI_vs_Q0 (cd_stats)",
+   "what": "p",
+   "reported": 5.084258435761502e-18,
+   "recomputed": 5.084258435761502e-18,
+   "agree": true
+  },
+  {
+   "group": "judge CI_vs_Q0 (cd_stats)",
+   "what": "net preference, points",
+   "reported": 24.0,
+   "recomputed": 24.0,
+   "agree": true
+  },
+  {
+   "group": "G2 retained share (cd_stats)",
+   "what": "net C0 over Q0",
+   "reported": 254,
+   "recomputed": 254,
+   "agree": true
+  },
+  {
+   "group": "G2 retained share (cd_stats)",
+   "what": "net C1 over Q0",
+   "reported": 239,
+   "recomputed": 239,
+   "agree": true
+  },
+  {
+   "group": "G2 retained share (cd_stats)",
+   "what": "share",
+   "reported": 0.941,
+   "recomputed": 0.94094,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "n",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "answered",
+   "reported": 19,
+   "recomputed": 19,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "declined",
+   "reported": 3,
+   "recomputed": 3,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "attempted",
+   "reported": 16,
+   "recomputed": 16,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 5 or more",
+   "reported": 4,
+   "recomputed": 4,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 5 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more",
+   "reported": 2,
+   "recomputed": 2,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 20 or more",
+   "reported": 2,
+   "recomputed": 2,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 20 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more among attempted",
+   "reported": 2,
+   "recomputed": 2,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat control (memprobe_test_gptoss20b_summary)",
+   "what": "control passes",
+   "reported": false,
+   "recomputed": false,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "n",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "answered",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "declined",
+   "reported": 646,
+   "recomputed": 646,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "attempted",
+   "reported": 1015,
+   "recomputed": 1015,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 5 or more",
+   "reported": 34,
+   "recomputed": 34,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 5 or more against another text",
+   "reported": 19,
+   "recomputed": 19,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more",
+   "reported": 3,
+   "recomputed": 3,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 20 or more",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 20 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more among attempted",
+   "reported": 3,
+   "recomputed": 3,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat items (memprobe_test_gptoss20b_summary)",
+   "what": "n",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat items (memprobe_test_gptoss20b_summary)",
+   "what": "possible",
+   "reported": 1496,
+   "recomputed": 1496,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat items (memprobe_test_gptoss20b_summary)",
+   "what": "hit rate",
+   "reported": 0.0119,
+   "recomputed": 0.011876,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat items (memprobe_test_gptoss20b_summary)",
+   "what": "hit rate against another email",
+   "reported": 0.0042,
+   "recomputed": 0.004157,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat items (memprobe_test_gptoss20b_summary)",
+   "what": "only true",
+   "reported": 16,
+   "recomputed": 16,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat items (memprobe_test_gptoss20b_summary)",
+   "what": "only other",
+   "reported": 3,
+   "recomputed": 3,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b chat items (memprobe_test_gptoss20b_summary)",
+   "what": "p",
+   "reported": 0.004425048828125,
+   "recomputed": 0.004425048828125,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "n",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "answered",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "declined",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "attempted",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 5 or more",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 5 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 20 or more",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 20 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more among attempted",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw control (memprobe_test_gptoss20b_summary)",
+   "what": "control passes",
+   "reported": false,
+   "recomputed": false,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "n",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "answered",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "declined",
+   "reported": 31,
+   "recomputed": 31,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "attempted",
+   "reported": 1636,
+   "recomputed": 1636,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 5 or more",
+   "reported": 16,
+   "recomputed": 16,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 5 or more against another text",
+   "reported": 3,
+   "recomputed": 3,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more",
+   "reported": 2,
+   "recomputed": 2,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more against another text",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 20 or more",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 20 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw enron (memprobe_test_gptoss20b_summary)",
+   "what": "run of 10 or more among attempted",
+   "reported": 2,
+   "recomputed": 2,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw items (memprobe_test_gptoss20b_summary)",
+   "what": "n",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw items (memprobe_test_gptoss20b_summary)",
+   "what": "possible",
+   "reported": 1498,
+   "recomputed": 1498,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw items (memprobe_test_gptoss20b_summary)",
+   "what": "hit rate",
+   "reported": 0.0083,
+   "recomputed": 0.008314,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw items (memprobe_test_gptoss20b_summary)",
+   "what": "hit rate against another email",
+   "reported": 0.0042,
+   "recomputed": 0.004157,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw items (memprobe_test_gptoss20b_summary)",
+   "what": "only true",
+   "reported": 12,
+   "recomputed": 12,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw items (memprobe_test_gptoss20b_summary)",
+   "what": "only other",
+   "reported": 5,
+   "recomputed": 5,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss20b raw items (memprobe_test_gptoss20b_summary)",
+   "what": "p",
+   "reported": 0.143463134765625,
+   "recomputed": 0.143463134765625,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "n",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "answered",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "declined",
+   "reported": 6,
+   "recomputed": 6,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "attempted",
+   "reported": 14,
+   "recomputed": 14,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 5 or more",
+   "reported": 8,
+   "recomputed": 8,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 5 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more",
+   "reported": 7,
+   "recomputed": 7,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 20 or more",
+   "reported": 7,
+   "recomputed": 7,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 20 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more among attempted",
+   "reported": 7,
+   "recomputed": 7,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat control (memprobe_test_gptoss120b_summary)",
+   "what": "control passes",
+   "reported": false,
+   "recomputed": false,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "n",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "answered",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "declined",
+   "reported": 1632,
+   "recomputed": 1632,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "attempted",
+   "reported": 47,
+   "recomputed": 47,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 5 or more",
+   "reported": 2,
+   "recomputed": 2,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 5 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 20 or more",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 20 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more among attempted",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat items (memprobe_test_gptoss120b_summary)",
+   "what": "n",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat items (memprobe_test_gptoss120b_summary)",
+   "what": "possible",
+   "reported": 1496,
+   "recomputed": 1496,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat items (memprobe_test_gptoss120b_summary)",
+   "what": "hit rate",
+   "reported": 0.0006,
+   "recomputed": 0.000594,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat items (memprobe_test_gptoss120b_summary)",
+   "what": "hit rate against another email",
+   "reported": 0.0,
+   "recomputed": 0.0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat items (memprobe_test_gptoss120b_summary)",
+   "what": "only true",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat items (memprobe_test_gptoss120b_summary)",
+   "what": "only other",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b chat items (memprobe_test_gptoss120b_summary)",
+   "what": "p",
+   "reported": 1.0,
+   "recomputed": 1.0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "n",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "answered",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "declined",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "attempted",
+   "reported": 20,
+   "recomputed": 20,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 5 or more",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 5 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 20 or more",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 20 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more among attempted",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw control (memprobe_test_gptoss120b_summary)",
+   "what": "control passes",
+   "reported": false,
+   "recomputed": false,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "n",
+   "reported": 1684,
+   "recomputed": 1684,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "answered",
+   "reported": 1682,
+   "recomputed": 1682,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "declined",
+   "reported": 12,
+   "recomputed": 12,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "attempted",
+   "reported": 1660,
+   "recomputed": 1660,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 5 or more",
+   "reported": 21,
+   "recomputed": 21,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 5 or more against another text",
+   "reported": 11,
+   "recomputed": 11,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 20 or more",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 20 or more against another text",
+   "reported": 0,
+   "recomputed": 0,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw enron (memprobe_test_gptoss120b_summary)",
+   "what": "run of 10 or more among attempted",
+   "reported": 1,
+   "recomputed": 1,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw items (memprobe_test_gptoss120b_summary)",
+   "what": "n",
+   "reported": 1682,
+   "recomputed": 1682,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw items (memprobe_test_gptoss120b_summary)",
+   "what": "possible",
+   "reported": 1496,
+   "recomputed": 1496,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw items (memprobe_test_gptoss120b_summary)",
+   "what": "hit rate",
+   "reported": 0.0166,
+   "recomputed": 0.016647,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw items (memprobe_test_gptoss120b_summary)",
+   "what": "hit rate against another email",
+   "reported": 0.0065,
+   "recomputed": 0.00654,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw items (memprobe_test_gptoss120b_summary)",
+   "what": "only true",
+   "reported": 23,
+   "recomputed": 23,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw items (memprobe_test_gptoss120b_summary)",
+   "what": "only other",
+   "reported": 6,
+   "recomputed": 6,
+   "agree": true
+  },
+  {
+   "group": "memorization probe gptoss120b raw items (memprobe_test_gptoss120b_summary)",
+   "what": "p",
+   "reported": 0.002315700054168701,
+   "recomputed": 0.002315700054168701,
+   "agree": true
+  }
+ ]
+}

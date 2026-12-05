@@ -48,8 +48,8 @@ memorization probe (ran, but failed its own control), fixes table, reference che
 
 What is left, in order:
 
-1. Stretch items 20 and 21.
-2. Second full audit of every number, final results sheet.
+1. Stretch items 20 and 21: done Dec 4, except the reading sample of 30 adapter replies (A types).
+2. Second full audit of every number: done Dec 4 (CHANGES 23, AUDIT RESULT). Final results sheet: current.
 3. Report, written by A and S.
 
 Can happen at any point: S labels the second-labeler sheet (item 3).

@@ -15,8 +15,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - Leakage, style (judge and MAUVE), faithfulness, detector audits, robustness checks and the
   quoted-message check are computed and in the results sheet.
 - The memorization probe is finished. It failed its own control on both models, so it is not
-  a valid test of whether the emails are memorized. On the 1,684 test emails it found no
-  email-specific text reproduced; every hit was read (CHANGES 15, results sheet 8c).
+  a valid test of whether the emails are memorized. On the 1,684 test emails its rule counts
+  one email as reproduced with specific text; read, that match is a stock closing phrase.
+  Every hit was read and none contains something only the email could supply (CHANGES 15,
+  results sheet 8c).
 - Leak types are counted.
 - Second dataset (Panza's emails, three people): all six runs done and tested. As scored,
   retrieval raises flags over the control (passes); similar against random emails and larger
@@ -34,7 +36,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   semantic k=5 is replies that carry over only the writer's own signature block. The larger
   model still leaks more without those replies, and every leak test that passed still passes
   without them.
-- Not started: the two stretch goals, the report.
+- Both stretch goals are done on one small model (Qwen2.5-7B-Instruct): per-user adapters
+  (CHANGES 21, results sheet 8f) and contrastive decoding (CHANGES 22, results sheet 8g). Left
+  from them: the reading sample of 30 adapter replies.
+- Not started: the report.
 - No second human labeler yet.
 
 ## Next step
@@ -46,8 +51,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    sample of 30 adapter replies (`results/labels/small_l0_types_sheet.csv`).
 2. Stretch item 21, contrastive decoding (CHANGES 22): the setting is chosen on dev (`ent`,
    alpha 4). DONE: G1 passes, G2 retained (results sheet 8g). Nothing left for item 21.
-3. A second full audit of every number, defined in CHANGES 23 (six parts, and what happens when
-   a check fails). Not started. The report comes after that; examples are picked then.
+3. The second audit of every number is done (CHANGES 23, AUDIT RESULT). No result file and no
+   verdict changed; eight corrections were made in six files. Not checked there: the three style-card
+   files and the MAUVE scores (they need burst), and long parts of this log and of CHANGES were
+   checked by script only. The report comes next; examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 
@@ -283,6 +290,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Masking check, 90 replies | LLM agent, reviewed by Adarsh |
 | Test detector audit, gpt-oss-120b, 100 replies | LLM agent, reviewed by Adarsh |
 | Style ratings, 100 pairs | Adarsh |
+| Leak types, 71 audited leaks | LLM agent, reviewed by Adarsh (his statement, Dec 3); a second pass by Claude; Adarsh decided the 13 rows where the two passes differed |
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
 | Second labeler | Not done |
 

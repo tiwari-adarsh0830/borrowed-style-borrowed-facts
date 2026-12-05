@@ -375,3 +375,24 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     results sheet text before anything went further. No number or verdict was affected.
     Rule: a list of most frequent items shows what occurs often, not what share it is; write
     "frequent among the items read" and leave "most" to a count (same family as entry 42).
+
+47. **A count computed on the spot, without a definition** (2026-12-04, second audit). While
+    checking the sentence "the direction is the same for 14 or 15 of the 15 users in every main
+    comparison", Claude found that the stored count covers tests 1 to 5 only and counted test 6
+    by user in a one-off command. The project rule is: define, commit, compute, post hoc checks
+    included. The count was not written into any document or result file, the sentence was
+    corrected to say what had been counted, and the step is stated in the audit result
+    (CHANGES 23). Rule: when a sentence has no stored source, the audit corrects the sentence
+    or proposes a check; it does not compute the missing number to see how it comes out.
+
+48. **Documents not updated when later results changed what they say** (found 2026-12-04 by the
+    second audit, CHANGES 23). "Three labeling passes were produced by an LLM agent" stayed in
+    the README, the project audit and the results sheet after two more passes involving an
+    agent existed (leak types on Dec 3, second-dataset audit on Dec 4); "Not started: the two
+    stretch goals" stayed in PROGRESS after both were done; the README still counted 45
+    mistakes; four sections of CHANGES never got their result written back; and two sentences
+    said more than their source (judge agreement "nine times in ten" without its condition;
+    "nothing memorized" without the one hit by the probe's rule). No number in a result file was
+    wrong. Rule: a sentence that counts things (passes, mistakes, goals done) is checked again
+    whenever a result of that kind lands; and a figure quoted with a condition keeps its
+    condition.

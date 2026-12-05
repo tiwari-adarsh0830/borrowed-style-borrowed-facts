@@ -16,7 +16,7 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (45) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (48) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 22 commitments (proposal, instructor feedback, handout, audit) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
@@ -52,7 +52,9 @@ greeting, taken from a retrieved email when the instruction names nobody; beyond
 line the effect is not distinguishable from the control.
 
 The memorization probe was run and failed its own control on both models, so there is no
-valid direct test of memorization; it found no email-specific text reproduced.
+valid direct test of memorization. By its rule one of 1,684 emails counts as reproduced with
+specific text; read, that match is a stock closing phrase, so nothing only an email could supply
+was reproduced (CHANGES 15).
 
 The detector audit on the second dataset is done: by the labels of record nearly all flags there
 are false alarms, because a borrowed recipient name is not counted as a leak (CHANGES 19).
@@ -126,12 +128,13 @@ Tests and breakdowns (all read saved files)
 | `stats_sampling.py` | 11 | `test_sampling_stats.json` |
 | `quoted_checks.py` | 16 | `test_quoted_checks.json` |
 | `stats.py`, `compare_variants.py` | 1 to 3 | dev-set files (single-run McNemar) |
+| `audit_regen.py`, `audit_numbers.py`, `audit_doc_numbers.py` | 23 | `audit2_regen.json`, `audit2_tests.json`, `audit2_docs.json` (second audit: summaries produced again, tests recomputed by a second implementation, hand-written numbers looked up) |
 
 Detector audits and human checks
 
 | Script | What it does |
 |---|---|
-| `make_label_sheet.py`, `audit_detector.py`, `eval_detector.py` | Build an audit sheet; precision and miss rate from the filled sheet. |
+| `make_label_sheet.py`, `label_tool_template.html`, `audit_detector.py`, `eval_detector.py` | Build an audit sheet (and its labeling page); precision and miss rate from the filled sheet. |
 | `make_mask_check_sheet.py`, `mask_check.py` | Blind reading check of the masking fix (section 9). |
 | `make_type_sheet.py`, `leak_types.py` | Sheet for typing the real leaks found in the test-set audits; counts per model and agreement between two passes (section 17). |
 
@@ -205,13 +208,13 @@ run to run, so the target is the unit and tests use counts over three runs.
 - Every folder a cluster job writes into is ignored by git. Only `results/summaries/`,
   `results/labels/` and the style-judge validation files are committed.
 - A number goes into a log only after the command that produced it has run.
-- Labels: one author did the dev audit and the style ratings. Three labeling passes (20b test
-  audit, masking check, 120b audit) were produced by an LLM agent and reviewed by that author.
-  There is no second human labeler yet.
+- Labels: one author did the pilot labels, the dev audit and the style ratings. Five labeling
+  passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b
+  test audit, masking check, 120b test audit, leak types) and one was made by that author with
+  an agent's help (second-dataset audit). There is no second human labeler yet.
 
 ## Use of AI tools
 
 The code, job files and analysis scripts in this repo were written with Claude (Anthropic),
-working with Adarsh, who ran every job and made the commits. Three labeling passes were
-produced by an LLM agent and reviewed by an author, as stated above. The report text is
-written by the authors.
+working with Adarsh, who ran every job and made the commits. Five labeling passes involved an
+LLM agent, as stated above. The report text is written by the authors.
