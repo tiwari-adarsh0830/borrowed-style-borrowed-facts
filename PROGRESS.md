@@ -46,7 +46,8 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    sample of 30 adapter replies (`results/labels/small_l0_types_sheet.csv`).
 2. Stretch item 21, contrastive decoding (CHANGES 22): the setting is chosen on dev (`ent`,
    alpha 4). DONE: G1 passes, G2 retained (results sheet 8g). Nothing left for item 21.
-3. A second full audit of every number. The report comes after that; examples are picked then.
+3. A second full audit of every number, defined in CHANGES 23 (six parts, and what happens when
+   a check fails). Not started. The report comes after that; examples are picked then.
 
 At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
 

@@ -1863,3 +1863,57 @@ results sheet section 8g). 900 targets, three runs.
   without the token check named above.
 - Limits as stated in the definition, plus: the direction of G1 was visible in the listing of
   flagged items before the test was computed (stated above); one judge run.
+
+## 23. Added 2026-12-04: second audit of every number (fixed before it is started)
+
+All runs are done (sections 1 to 22). Before the report is written every reported number is
+checked against the stored files. This section fixes what is checked and what happens when a
+check fails. No new measurement is made here; a check that needs one gets its own definition.
+
+What is checked, in this order:
+- A1, files of record. The md5 of `prereg/hypotheses.md` and of the data files pinned in
+  `src/emailleak/lora.py` are compared with the values written in this file.
+- A2, summaries regenerate. Every file in `results/summaries/` whose script runs on the Mac from
+  files stored there (no GPU, no spaCy, nothing that exists on burst only) is produced again and
+  compared with the committed file. The committed files are copied aside first; a file that
+  differs is listed with the keys that differ and the committed version is put back. Files that
+  cannot be regenerated on the Mac are listed with the reason; they are not counted as checked.
+- A3, second implementation of the tests. A new script, `scripts/audit_numbers.py`, written
+  without importing any statistics script of the project, recomputes from the scored files and
+  the judged pairs: the six leak tests of the main run and H4 (rates, counts of targets higher
+  and lower, sign-test p); the own-name sensitivity verdicts; the judge counts and the retained
+  shares (H3, G2); E1 to E4 of section 21; G1 of section 22. Agreement means: counts equal,
+  rates equal to the decimal that is reported, p equal to two significant digits, intervals
+  from resampling not compared (they depend on the random draws; the point values are).
+- A4, the results sheet. `scripts/make_results_sheet.py` must give `report/results_sheet.md`
+  again, byte for byte, from the committed summaries.
+- A5, numbers written by hand. Every number with a decimal point, a percent sign or an
+  exponent in `README.md`, `PROGRESS.md`, `report/plan.md`, `report/project_audit.md`, the
+  result blocks of this file and the handoff note is looked up in the results sheet and the
+  summaries by a script. Each number that is not found is read by a person or by Claude in its
+  sentence and is either traced to its source (named in the audit result) or corrected.
+- A6, structure. Every script and job file named in `README.md` exists and every script in
+  `scripts/` and `hpc/` is named there; every section of this file that defines a measure has
+  a result or says why not; every row of `report/plan.md` has a state; `MISTAKES.md` is
+  numbered without gaps; nothing under a gitignored path is tracked.
+
+What happens when a check fails (fixed now):
+- The result files are of record. A hand-written number that differs from its result file is
+  corrected in the document and listed in the audit result with old and new value.
+- A summary that does not regenerate is not overwritten. The difference is traced (changed
+  script, changed input, randomness without a seed). It is logged in `MISTAKES.md`. The report
+  uses the regenerated number only after the cause is known and written down here, and says so.
+- If A3 disagrees with a stats script, both are read until the reason is found; whichever is
+  wrong is fixed, the fix is listed, and the number is regenerated.
+- If any verdict of a test changes, that is written at the top of `PROGRESS.md` and in this
+  section in plain words. No test, threshold or counting rule is changed because of the audit.
+- Every failure is listed, also those that turn out to be harmless.
+
+Not covered, stated beforehand: generation is not rerun and the detector is not rerun (both need
+burst); label files are taken as they are; files that exist on burst only (raw per-condition
+outputs of section 22, dev outputs of sections 21 and 22, adapters) are not checked beyond
+what was printed when they were made; the audit checks that numbers are what the files say,
+not that the design is right (that is `report/project_audit.md`).
+
+Result file: `results/summaries/audit2.json` (what was checked, what agreed, every difference),
+and a block AUDIT RESULT in this section.
