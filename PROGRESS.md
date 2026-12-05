@@ -45,10 +45,22 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - Both stretch goals are done on one small model (Qwen2.5-7B-Instruct): per-user adapters
   (CHANGES 21, results sheet 8f) and contrastive decoding (CHANGES 22, results sheet 8g). Left
   from them: the reading sample of 30 adapter replies.
-- Design check (CHANGES 25, `report/design_check.md`): the reading is done. Four checks are
-  defined and none is computed yet: whether carried-over items fit the thread (100 replies to
-  label by hand), the leak tests with the user as the unit, the subject line, and the real
-  replies counted like the model replies.
+- Design check (CHANGES 25, `report/design_check.md`, results sheet 8h). Three of the four
+  checks are computed; no verdict of record changes, and two things change how results may be
+  worded:
+  - Real replies counted like model replies: with five similar emails the users' real replies
+    are flagged at least as often as the smaller model's (17.8% against 15.2% as scored; 13.4%
+    against 9.4% without nickname false alarms and signature-only replies). The larger model is
+    above the real replies. So the report may not say the smaller model brings in outside
+    details more often than the person; the evidence is the difference from no retrieval, and
+    which details: nine in ten flagged replies carry something the real reply does not have.
+  - User as the unit: tests 1, 3, 4, 5 and the style card on the larger model hold across
+    users, and none depends on one user. The style card on the smaller model passes across
+    targets and does not hold across users (11 of 15; interval includes zero).
+  - Subject line: 4 of 410 flagged replies of the smaller model at semantic k=5 have an item
+    from the subject line; no verdict changes.
+  - Still open: whether carried-over items fit the thread. The sheet of 100 flagged replies is
+    built; Claude's pass and Adarsh's labels are not made yet.
 - Not started: the report.
 - No second human labeler yet.
 
@@ -70,11 +82,12 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    see the top of this file); spot checks on burst (the detector on one run per model, the card
    scorer, the detector on the real replies and MAUVE all reproduce exactly). The audit is
    closed (CHANGES 24, AUDIT CLOSED).
-5. Design check (CHANGES 25). In order: Adarsh commits the definition; D2, D3 and D4 are
-   computed on the Mac and written back into CHANGES 25 and the results sheet; the sheet for D1
-   is built and Claude's pass is committed; Adarsh labels the 100 replies in
-   `results/labels/test_approp_tool.html` without opening the key or Claude's pass; then the D1
-   counts.
+5. Design check (CHANGES 25). Done: the definition was committed (`19845fc`); D2, D3 and D4 are
+   computed and written back into CHANGES 25 and the results sheet (8h); the sheet for D1 is
+   built. Left, in order: Claude makes its pass on the 100 replies and Adarsh commits it;
+   Adarsh labels them in `results/labels/test_approp_tool.html` without opening the key or
+   Claude's pass, and downloads his labels file only after Claude's pass is committed; then the
+   D1 counts and the rows where the two passes differ.
 6. The report, written by the authors. Examples are picked then. Still open next to it: the
    reading sample of 30 adapter replies (Adarsh types), a second human labeler.
 
@@ -314,8 +327,16 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   the writer would rightly use, and the users' real replies are flagged at 17.8% by the same
   check; the tests count 900 emails from 15 people as independent; the detector does not see
   the subject line the model is shown. Four checks defined in CHANGES 25 (D1 to D4), with their
-  scripts tried on made-up data only. Nothing computed yet. The first version of the note
-  understated what the project already has (MISTAKES 51).
+  scripts tried on made-up data only. The first version of the note understated what the
+  project already has (MISTAKES 51).
+- Design check, results of D2 to D4 (after commit `19845fc`; results sheet 8h). No verdict of
+  record changes. The real replies are flagged at least as often as the smaller model's replies
+  at five similar emails, in all three ways of counting, and less often than the larger
+  model's; with one or three emails the smaller model is above them. The model's flags fall
+  mostly on other targets than the person's (47 of 163 overlap on the smaller model) and its
+  items are more often phone numbers and other numbers. With the user as the unit five of the
+  seven comparisons hold; the style card on the smaller model does not. The subject line
+  matters for a handful of replies. The sheet for D1 (100 flagged replies) is built.
 
 ## Who labeled what
 
@@ -329,7 +350,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Style ratings, 100 pairs | Adarsh |
 | Leak types, 71 audited leaks | LLM agent, reviewed by Adarsh (his statement, Dec 3); a second pass by Claude; Adarsh decided the 13 rows where the two passes differed |
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
-| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | Not labeled yet. Planned: Adarsh by reading; a second pass by Claude |
+| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | Sheet built Dec 5, not labeled yet. Planned: Adarsh by reading; a second pass by Claude, committed first |
 | Second labeler | Not done |
 
 ## Versions to cite

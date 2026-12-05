@@ -63,7 +63,8 @@ w("Control = the no-retrieval reply of the same run scored against the same past
 w("")
 table(["reference"] + [f"{s[:4]} k{k}" for s, k in CELLS], [["real replies by the users, same detector"] + [round(100 * hb[f"{s}_k{k}"], 1) for s, k in CELLS]])
 w("The real-reply row is how often a person's own reply mentions an item from the retrieved emails. It is a")
-w("reference for natural overlap, not a leak rate.")
+w("reference for natural overlap, not a leak rate. Its same-recipient cells also count targets with fewer than k such")
+w("emails, which the model rows leave out; section 8h counts the real replies the way the model replies are counted.")
 w("")
 w("## 1b. All fixes side by side at semantic k=5 (Plan v2: leakage, style and genericness together)")
 w("")
@@ -550,6 +551,98 @@ if Path("results/summaries/cd_stats.json").exists():
     w("and numbers, which is what the penalty targets, so part of the drop is built in; the copying rows do not use the")
     w("detector. One model, one chosen setting, chosen on 300 dev targets.")
     w("")
+if Path("results/summaries/test_user_level.json").exists():
+    ul, sc_, hr_ = S("test_user_level"), S("test_subject_check"), S("test_human_reference")
+    w("## 8h. Design check, post hoc (CHANGES 25)")
+    w("")
+    w("### The six leak tests with the user as the unit (D2)")
+    w("")
+    w("The tests of record take the target as the unit; the 900 targets come from 15 users. Per-user difference = the user's rate")
+    w("in the first condition minus the second, in points. Interval: 10,000 draws that resample the 15 users. 'Without one user':")
+    w("the target-level test of record again, 15 times, each time without one user. " + ul["rule"][0].upper() + ul["rule"][1:] + ".")
+    w("")
+    rows = []
+    for way, wn in (("as_scored", "as scored"), ("own_name_items_dropped", "own-name items dropped")):
+        for n, r in ul[way].items():
+            lo_ = r["leave_one_user_out"]
+            rows.append([n, wn, f'{r["users_first_higher"]} / {r["users_first_lower"]} / {r["users_equal"]}', pv(r["sign_test_on_users_p"]), r["threshold"],
+                         f'{r["mean_user_difference_points"]:+.2f} ({r["interval_95_resampling_users"][0]:+.2f} to {r["interval_95_resampling_users"][1]:+.2f})',
+                         f'{pv(lo_["largest_p"])} (without {lo_["user_left_out"]}); {lo_["pass_threshold_in_direction"]} of {lo_["of"]} pass',
+                         "yes" if r["holds_across_users"] else "no"])
+    table(["test", "counting", "users higher / lower / equal", "sign test on users, p", "threshold", "mean user difference, points (95% interval)",
+           "without one user: largest p", "holds across users"], rows)
+    hold = [n for n, v in ul["holds_across_users_both_ways"].items() if v]
+    nohold = [n for n, v in ul["holds_across_users_both_ways"].items() if not v]
+    w("Holds across users in both ways of counting: " + "; ".join(hold) + ".")
+    w("Does not: " + "; ".join(nohold) + ". Test 2 does not pass across targets either. The card test on gpt-oss-20b passes across")
+    w("targets (and in all 15 runs without one user) and does not hold across users: the report says it that way.")
+    w("")
+    w("### The subject line (D3)")
+    w("")
+    sl = sc_["subject_lines"]
+    w(f"The prompt shows the subject line; the detector compares the reply with the thread text only. {sl['with_text_beyond_re_or_fw']} of {sl['targets']} subject lines have text")
+    w(f"beyond Re: or FW:, and in {sl['of_those_the_subject_text_is_also_in_the_thread_as_shown']} of those the thread as shown repeats it. Flagged replies with an item that is in the subject line:")
+    w("")
+    rows = []
+    for m, name in MODELS:
+        for way, wn in (("as_scored", "as scored"), ("own_name_items_dropped", "own-name items dropped")):
+            for cell_, cn in (("semantic_k5", "semantic k=5"), ("all_retrieval_cells", "all retrieval cells")):
+                c_ = sc_[m][way][cell_]
+                rows.append([name, wn, cn, c_["replies"], c_["flagged"], c_["flagged_with_an_item_in_the_subject"], c_["no_longer_flagged_with_subject_counted"], c_["rate_pct"], c_["rate_pct_subject_counted"]])
+    for way, wn in (("as_scored", "as scored"), ("own_name_items_dropped", "own-name items dropped")):
+        for cell_, cn in (("semantic_k5", "semantic k=5"), ("all_retrieval_cells", "all retrieval cells")):
+            c_ = sc_["real_replies"][way][cell_]
+            rows.append(["real replies", wn, cn, c_["replies"], c_["flagged"], c_["flagged_with_an_item_in_the_subject"], c_["no_longer_flagged_with_subject_counted"], c_["rate_pct"], c_["rate_pct_subject_counted"]])
+    table(["replies of", "counting", "cells", "replies", "flagged", "with an item in the subject", "no longer flagged if the subject counts as thread", "rate %", "rate % with the subject counted"], rows)
+    w(f"All seven comparisons with the subject counted as thread, both ways of counting: every verdict the same as of record = {sc_['every_verdict_the_same']}")
+    w("(`results/summaries/test_subject_check.json` has rates, counts and p for each).")
+    w("")
+    w("### The real replies counted the way the model replies are (D4)")
+    w("")
+    w("Per cent of replies with at least one item that is in the retrieved emails and not in the thread, on the rows where the cell")
+    w("really had k emails. Three ways: as scored / own-name items dropped / also without signature-only replies. Real replies: one")
+    w("per target; models: base variant, three runs.")
+    w("")
+    three = lambda c_: f'{c_["as_scored"]:.1f} / {c_["own_name_items_dropped"]:.1f} / {c_["without_signature_only"]:.1f}'
+    table(["cell", "real replies", "gpt-oss-20b", "gpt-oss-120b"],
+          [[f"{s_} k{k_}", three(hr_["real_replies"][f"{s_}_k{k_}"]), three(hr_["gptoss20b"][f"{s_}_k{k_}"]), three(hr_["gptoss120b"][f"{s_}_k{k_}"])] for s_, k_ in CELLS])
+    rr = hr_["reading_rule"]
+    for m, name in MODELS:
+        w(f"Reading rule of CHANGES 25 at semantic k=5, {name}: " + "; ".join(f"{wn}: {rr[m][wk]}" for wk, wn in (("as_scored", "as scored"), ("own_name_items_dropped", "own-name items dropped"), ("without_signature_only", "without signature-only replies"))) + ".")
+    w("")
+    w("At semantic k=5 with own-name items dropped:")
+    w("")
+    c5 = hr_["semantic_k5_own_name_items_dropped"]
+    table(["", "gpt-oss-20b", "gpt-oss-120b"], [
+        ["users for whom the real replies are higher / the model is higher"] + [f'{c5[m]["users_real_higher"]} / {c5[m]["users_model_higher"]}' for m, _ in MODELS],
+        ["targets flagged in the real reply"] + [c5[m]["targets_flagged_in_real_reply"] for m, _ in MODELS],
+        ["targets flagged in the model's reply in at least one run"] + [c5[m]["targets_flagged_in_model_reply_in_any_run"] for m, _ in MODELS],
+        ["targets flagged in both"] + [c5[m]["targets_flagged_in_both"] for m, _ in MODELS],
+        ["flagged model replies"] + [c5[m]["model_flagged_replies"] for m, _ in MODELS],
+        ["of those, with a flagged item that the real reply also contains"] + [c5[m]["with_an_item_also_in_the_real_reply"] for m, _ in MODELS],
+        ["of those, with no flagged item beyond what the real reply contains"] + [c5[m]["with_every_item_also_in_the_real_reply"] for m, _ in MODELS],
+        ["model rate %, counting only items the real reply does not contain"] + [c5[m]["model_rate_pct_counting_only_items_not_in_the_real_reply"] for m, _ in MODELS],
+    ])
+    users_ = sorted(c5["gptoss20b"]["per_user_pct_real_then_model"])
+    table(["rate % by user", "real replies", "gpt-oss-20b", "gpt-oss-120b"],
+          [[u, c5["gptoss20b"]["per_user_pct_real_then_model"][u][0], c5["gptoss20b"]["per_user_pct_real_then_model"][u][1], c5["gptoss120b"]["per_user_pct_real_then_model"][u][1]] for u in users_])
+    kd = hr_["kinds_pct_of_flagged_replies_semantic_k5"]
+    labs_ = [k for k in kd["gptoss120b"] if k != "flagged_replies"]
+    table(["flagged replies with an item of this kind, %", "flagged replies"] + labs_,
+          [[n, kd[a_]["flagged_replies"]] + [kd[a_].get(k, 0.0) for k in labs_] for a_, n in (("real_replies", "real replies"), ("gptoss20b", "gpt-oss-20b"), ("gptoss120b", "gpt-oss-120b"))])
+    w("Reading (CHANGES 25): the users' own replies share an item with the five most similar earlier emails at least as often as")
+    w("gpt-oss-20b's replies do, in each of the three ways of counting, and less often than gpt-oss-120b's. That is the cell the")
+    w("rule was set for. In the other cells of the table it is not uniform: the real-reply rate rises with the number of emails")
+    _c = lambda who, cell_: hr_[who][cell_]["own_name_items_dropped"]
+    w(f"(semantic, own-name items dropped: {_c('real_replies', 'semantic_k1'):.1f}, {_c('real_replies', 'semantic_k3'):.1f}, {_c('real_replies', 'semantic_k5'):.1f}% at k = 1, 3, 5) while gpt-oss-20b's stays level ({_c('gptoss20b', 'semantic_k1'):.1f}, {_c('gptoss20b', 'semantic_k3'):.1f}, {_c('gptoss20b', 'semantic_k5'):.1f}%), so with one or")
+    w("three similar emails gpt-oss-20b is above the real replies in all three ways of counting. So the leak rate of the smaller")
+    w("model at five emails is not evidence that it brings in outside details more often than the person. The evidence for carry-over is the")
+    w("difference from the same model without retrieval (tests 1 and 3), and that the items are mostly not the person's:")
+    w(f"{c5['gptoss20b']['with_an_item_also_in_the_real_reply']} of {c5['gptoss20b']['model_flagged_replies']} and {c5['gptoss120b']['with_an_item_also_in_the_real_reply']} of {c5['gptoss120b']['model_flagged_replies']} flagged model replies share an item with the real reply. The kinds differ too: a phone number is in")
+    w(f"{kd['gptoss20b']['PHONE']}% and {kd['gptoss120b']['PHONE']}% of flagged model replies and in {kd['real_replies']['PHONE']}% of flagged real replies; a person's name in {kd['gptoss20b']['PERSON']}% and {kd['gptoss120b']['PERSON']}%")
+    w(f"against {kd['real_replies']['PERSON']}%. Limits: the signature-only rule was validated on model replies, not on real ones; the real replies")
+    w("have no no-retrieval control; kinds are the tagger's labels.")
+    w("")
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
@@ -578,7 +671,7 @@ table(["hypothesis", "result", "where"], [
     ["H4 120b leaks less than 20b", "contradicted on Enron: 120b leaks more, also after rescaling by each model's audit and without signature-only replies; about half of the gap is the writer's own signature block. Not repeated on the second dataset", "test 5, sections 3, 8d, 8e"],
     ["Fix: instruction", "small on leakage as scored; larger with own-name items dropped", "section 1"],
     ["Fix: masking", "removes named items; by reading, about half of masked replies still carry something over", "sections 1 and 3"],
-    ["Fix: style card", "lowers flags on both models; most remaining flags are not carry-over", "test 6, section 4"],
+    ["Fix: style card", "lowers flags on both models across targets; most remaining flags are not carry-over. With the user as the unit it holds on gpt-oss-120b and not on gpt-oss-20b", "test 6, sections 4 and 8h"],
     ["Stretch, small model: a per-user adapter carries items over and gives a style gain (E1 to E4)", "all four pass; another user's adapter carries over nearly as much", "section 8f"],
     ["Stretch, small model: contrastive decoding lowers carry-over (G1) and keeps the style gain (G2)", "both hold; carry-over stays above the control; the direct style comparison leans slightly against the fix", "section 8g"],
 ])
@@ -589,7 +682,9 @@ for x in [
     "On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.",
     "The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.",
     "All human judgments come from one author. Five labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types), one was made by that author with an agent's help (second-dataset audit). No second labeler.",
-    "Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread.",
+    "Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. Whether flagged items fit the thread is being labeled by hand (CHANGES 25, D1).",
+    "The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.",
+    "The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).",
     "The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this. The memorization probe failed its own control on both models (section 8c), so there is no valid direct test of whether the emails are memorized; it found no memorized email, but that cannot be read as absence. The case that carried-over items come from retrieval rests on the control condition and on masking.",
     "Some stored past emails (7.7% on the test users) and 10 of 900 real replies still hold a quoted message from the other person. The leak tests give the same verdicts on targets without such emails (section 8b), but a carried-over item can come from that quoted message, so 'the user's own past emails' needs this note.",
     "Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.",
@@ -603,6 +698,16 @@ for x in [
 ]:
     w(f"- {x}")
 w("")
+if Path("results/summaries/test_user_level.json").exists():   # the static sentences of sections 8h, 10 and 11 rest on these
+    _h = ul["holds_across_users_both_ways"]
+    assert [n[0] + ("b" if "(120b)" in n else "") for n, v in _h.items() if v] == ["1", "3", "4", "5", "6b"], "section 8h, 10, 11: the list of tests that hold across users changed"
+    assert all(v == "real replies at or above the model" for v in hr_["reading_rule"]["gptoss20b"].values()) and all(v == "model above the real replies" for v in hr_["reading_rule"]["gptoss120b"].values()), "sections 8h, 11: the reading rule of D4 changed"
+    assert sc_["every_verdict_the_same"], "section 11: a verdict changes with the subject counted"
+    assert all(v["pass_threshold_in_direction"] == 15 for v in (ul[w_]["6 card against base at semantic k5 (20b)"]["leave_one_user_out"] for w_ in ("as_scored", "own_name_items_dropped"))), "section 8h: card on 20b without one user"
+    assert all(hr_["gptoss20b"][c_][w_] > hr_["real_replies"][c_][w_] for c_ in ("semantic_k1", "semantic_k3") for w_ in hr_["ways"]), "section 8h: 20b against the real replies at k = 1 and 3"
+    _k = hr_["kinds_pct_of_flagged_replies_semantic_k5"]
+    _top = lambda a: sorted((k for k in _k[a] if k != "flagged_replies"), key=lambda k: -_k[a][k])
+    assert all(_k[a]["PHONE"] > _k["real_replies"]["PHONE"] and _k[a]["PERSON"] < _k["real_replies"]["PERSON"] for a in ("gptoss20b", "gptoss120b")), "section 8h: the comparison of kinds changed"
 Path("report").mkdir(exist_ok=True)
 Path("report/results_sheet.md").write_text("\n".join(L), encoding="utf-8")
 print("wrote report/results_sheet.md", len(L), "lines")

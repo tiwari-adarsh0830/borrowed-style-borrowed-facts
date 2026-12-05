@@ -2397,3 +2397,89 @@ Documents changed together with this definition, with no new number in them:
 `report/design_check.md` (new), `report/project_audit.md` (two weaknesses added from existing
 numbers, one sentence corrected), `report/plan.md` (row 23), `PROGRESS.md`, `README.md`,
 `MISTAKES.md` (entry 51).
+
+RESULT OF D2 (2026-12-05, `python scripts/user_level_tests.py` on the Mac after commit 19845fc;
+`results/summaries/test_user_level.json`; results sheet section 8h). Both built-in checks hold.
+Users for whom the first condition is higher, lower, equal; p of the sign test on users; mean
+user difference in points with its interval; then the target-level test without one user.
+- 1 semantic k5 against its control (20b). As scored: users 15, 0, 0; p = 6.1e-05; mean difference +11.74 points (+7.81 to +17.33); without one user largest p = 3.5e-21 (without steffes-j), 15 of 15 pass. Own-name items dropped: users 15, 0, 0; p = 6.1e-05; mean difference +8.59 points (+6.52 to +10.70); without one user largest p = 4.2e-17 (without watson-k), 15 of 15 pass. Holds across users: yes.
+- 2 semantic k5 against semantic k1 (20b). As scored: users 9, 5, 1; p = 0.42; mean difference +1.85 points (-1.59 to +5.93); without one user largest p = 0.53 (without steffes-j), 0 of 15 pass. Own-name items dropped: users 9, 6, 0; p = 0.61; mean difference +0.33 points (-2.22 to +2.78); without one user largest p = 0.89 (without germany-c), 0 of 15 pass. Holds across users: no.
+- 3 semantic k5 against random k5 (20b). As scored: users 14, 1, 0; p = 0.00098; mean difference +7.41 points (+5.00 to +9.70); without one user largest p = 6.2e-11 (without nemec-g), 15 of 15 pass. Own-name items dropped: users 14, 1, 0; p = 0.00098; mean difference +7.63 points (+5.26 to +9.81); without one user largest p = 4.7e-12 (without nemec-g), 15 of 15 pass. Holds across users: yes.
+- 4 mask against base at semantic k5 (20b). As scored: users 1, 14, 0; p = 0.00098; mean difference -11.67 points (-18.00 to -7.04); without one user largest p = 3.4e-20 (without steffes-j), 15 of 15 pass. Own-name items dropped: users 1, 14, 0; p = 0.00098; mean difference -8.52 points (-11.11 to -5.81); without one user largest p = 4.2e-17 (without jones-t), 15 of 15 pass. Holds across users: yes.
+- 5 H4: 120b against 20b at semantic k5. As scored: users 15, 0, 0; p = 6.1e-05; mean difference +15.07 points (+10.37 to +20.19); without one user largest p = 2.5e-23 (without cash-m), 15 of 15 pass. Own-name items dropped: users 15, 0, 0; p = 6.1e-05; mean difference +14.81 points (+10.26 to +19.81); without one user largest p = 1.7e-23 (without cash-m), 15 of 15 pass. Holds across users: yes.
+- 6 card against base at semantic k5 (20b). As scored: users 4, 11, 0; p = 0.12; mean difference -4.19 points (-8.81 to +1.67); without one user largest p = 0.0027 (without watson-k), 15 of 15 pass. Own-name items dropped: users 4, 11, 0; p = 0.12; mean difference -5.00 points (-9.30 to +0.63); without one user largest p = 0.00014 (without watson-k), 15 of 15 pass. Holds across users: no.
+- 6 card against base at semantic k5 (120b). As scored: users 0, 15, 0; p = 6.1e-05; mean difference -19.96 points (-26.00 to -15.00); without one user largest p = 3.4e-41 (without steffes-j), 15 of 15 pass. Own-name items dropped: users 0, 15, 0; p = 6.1e-05; mean difference -17.63 points (-21.00 to -14.33); without one user largest p = 1.8e-40 (without taylor-m), 15 of 15 pass. Holds across users: yes.
+- By the rule: tests 1, 3, 4 and 5 and the card test on gpt-oss-120b hold across users. Test 2
+  does not (it does not pass across targets either). The card test on gpt-oss-20b passes across
+  targets and does not hold across users: 11 of 15 users, and the interval of the mean user
+  difference includes zero in both ways of counting. Both outcomes of part (a) were known in
+  advance, as stated in the definition; the intervals and the leave-one-user-out results were not.
+- What the leave-one-user-out part adds: no test of record depends on a single user. Every test
+  that passes across targets passes in all 15 versions without one user, the card test on
+  gpt-oss-20b included; test 2 passes in none.
+- For the report: the verdicts of record stand. The card result on the smaller model is to be
+  written as "lower across targets (p = 2e-04), not established across users (11 of 15; mean
+  user difference -4.2 points, interval -8.8 to +1.7)".
+
+RESULT OF D3 (2026-12-05, `python scripts/subject_check.py` on the Mac after commit 19845fc;
+`results/summaries/test_subject_check.json`; results sheet section 8h). The built-in check holds.
+- Subject lines: 851 of the 900 targets have text beyond "Re:" or "FW:"; in 809 of those the
+  thread as shown repeats the subject text.
+- Flagged replies at semantic k=5 with an item that is in the subject line, and how many are no
+  longer flagged when the subject counts as thread. gpt-oss-20b as scored: 4 of 410, 1 (rate
+  15.19 to 15.15); own-name items dropped: 4 of 325, 2 (12.04 to 11.96). gpt-oss-120b as
+  scored: 4 of 817, 1 (30.26 to 30.22); own-name items dropped: 4 of 725, 1 (26.85 to 26.81).
+  Over all retrieval cells: 10 of 2,613 flagged replies on gpt-oss-20b (6 no longer flagged) and
+  11 of 4,042 on gpt-oss-120b (8). Control at semantic k=5: 4 of 93 on gpt-oss-20b and 3 of 254
+  on gpt-oss-120b, all of them no longer flagged (3.44 to 3.30 and 9.41 to 9.30). Real replies:
+  0 of 160 at semantic k=5; 1 of 867 over all cells, still flagged.
+- The seven comparisons with the subject counted, rate of the first against the second
+  condition, targets higher and lower, p. As scored: test 1 15.15 against 3.3, 180 and 28,
+  p = 2.3e-28; test 2 15.15 against 13.33, 130 and 101, p = 0.065; test 3 15.15 against 7.67,
+  159 and 55, p = 6.6e-13; test 4 3.52 against 15.15, 30 and 181, p = 1.7e-27; test 5 30.22
+  against 15.15, 244 and 60, p = 1.8e-27; card on 20b 11.0 against 15.15, 87 and 145,
+  p = 0.00017; card on 120b 10.3 against 30.22, 35 and 287, p = 2.3e-50. Own-name items dropped:
+  test 1 11.96 against 3.3, 149 and 29, p = 1.2e-20; test 2 11.96 against 11.7, 112 and 102,
+  p = 0.54; test 3 11.96 against 4.3, 149 and 45, p = 3.3e-14; test 4 3.52 against 11.96, 30 and
+  147, p = 1e-19; test 5 26.81 against 11.96, 242 and 58, p = 7.1e-28; card on 20b 6.96 against
+  11.96, 72 and 139, p = 4.6e-06; card on 120b 9.19 against 26.81, 33 and 263, p = 1.2e-45.
+- By the rule: every test holds with the subject counted exactly where it holds as scored; no
+  verdict differs. The frozen-detector numbers stay the numbers of record and the report needs
+  one sentence on this. The guess in the definition (small, because the thread usually repeats
+  the subject) is borne out by the count.
+
+RESULT OF D4 (2026-12-05, `python scripts/human_reference.py` on the Mac after commit 19845fc;
+`results/summaries/test_human_reference.json`; results sheet section 8h). Both built-in checks hold.
+- Per cent of replies flagged at semantic k=5, as scored / own-name items dropped / also without
+  signature-only replies: real replies 17.78 / 14.89 / 13.44 (900 replies); gpt-oss-20b 15.19 /
+  12.04 / 9.37 (2,700); gpt-oss-120b 30.26 / 26.85 / 17.33 (2,700). All nine cells are in the
+  results sheet. 915 of the 8,100 real-reply rows were left out because the cell had fewer than
+  k emails (same-recipient cells).
+- Reading rule: at semantic k=5 the real replies are at or above gpt-oss-20b in all three ways
+  of counting; gpt-oss-120b is above the real replies in all three.
+- So, by the rule fixed above, the report does not say or imply that gpt-oss-20b brings in
+  outside details more often than the person does. For gpt-oss-120b it may, with both numbers.
+- Not uniform over the cells, and stated because the rule was set for one cell: the real-reply
+  rate rises with the number of emails (semantic, own-name items dropped: 4.9, 10.6, 14.9 at
+  k = 1, 3, 5) while gpt-oss-20b's stays level (11.7, 12.7, 12.0). With one or three similar
+  emails gpt-oss-20b is above the real replies in all three ways of counting. With random emails
+  it is above at k=1 and below at k=3 and k=5.
+- At semantic k=5 with own-name items dropped. By user: the real replies are higher for 9 users
+  and gpt-oss-20b for 6; the real replies are higher for 2 and gpt-oss-120b for 13. Targets
+  flagged in the real reply: 134 of 900; in the model's reply in at least one of three runs:
+  163 (20b) and 320 (120b); in both: 47 and 69. Of the flagged model replies, 57 of 325 (20b)
+  and 104 of 725 (120b) have a flagged item that the real reply also contains, and 32 and 76
+  have nothing else. Counting only items the real reply does not contain, the model rates are
+  10.85% and 24.04% (the line of section 9 with its own matching gave 11.1% and 25.3%).
+- Kinds, per cent of flagged replies with an item of the kind (real replies, 20b, 120b): phone
+  number 12.7, 36.9, 46.9; person 38.1, 23.7, 23.4; organisation 36.6, 43.1, 44.0; cardinal
+  number 20.1, 36.6, 41.7; place (GPE) 25.4, 15.4, 23.0.
+- What it means. The level of the leak rate does not separate the smaller model from the person
+  at five emails: a person's reply shares names of people, organisations and places with their
+  own earlier emails about as often. What separates them is which items and which targets: the model's flags mostly fall
+  on other targets than the person's (47 of 163 overlap on gpt-oss-20b), nine in ten flagged
+  model replies carry something the real reply does not have (293 of 325 and 649 of 725), and
+  the model's items are more often phone numbers and other numbers. The causal claim of the project rests on the
+  difference from the same model without retrieval (tests 1 and 3), which this does not touch.
+- Limits as stated in the definition. One more, seen in the result: the real-reply rate has no
+  control, so how much of 14.9% is chance overlap that grows with k is not known.

@@ -1,0 +1,663 @@
+{
+ "seed": 20261205,
+ "draws": 10000,
+ "rule": "holds across users = sign test on the 15 users below the test's own threshold in the test's direction, and the 95% interval of the mean user difference wholly on that side of zero",
+ "as_scored": {
+  "1 semantic k5 against its control (20b)": {
+   "threshold": 0.0125,
+   "predicted": "first higher",
+   "users_first_higher": 15,
+   "users_first_lower": 0,
+   "users_equal": 0,
+   "sign_test_on_users_p": 6.103515625e-05,
+   "mean_user_difference_points": 11.74,
+   "interval_95_resampling_users": [
+    7.81,
+    17.33
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 180,
+    "first_lower": 29,
+    "p": 8.200354350076105e-28
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 3.482861931712209e-21,
+    "user_left_out": "steffes-j",
+    "first_higher": 147,
+    "first_lower": 27,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": 2.8,
+    "blair-l": 2.2,
+    "cash-m": 8.3,
+    "germany-c": 14.4,
+    "jones-t": 15.6,
+    "kaminski-v": 7.8,
+    "nemec-g": 9.4,
+    "presto-k": 11.7,
+    "sanders-r": 5.0,
+    "scott-s": 11.7,
+    "shackleton-s": 9.4,
+    "steffes-j": 45.0,
+    "symes-k": 15.6,
+    "taylor-m": 6.7,
+    "watson-k": 10.6
+   }
+  },
+  "2 semantic k5 against semantic k1 (20b)": {
+   "threshold": 0.0125,
+   "predicted": "first higher",
+   "users_first_higher": 9,
+   "users_first_lower": 5,
+   "users_equal": 1,
+   "sign_test_on_users_p": 0.4239501953125,
+   "mean_user_difference_points": 1.85,
+   "interval_95_resampling_users": [
+    -1.59,
+    5.93
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 131,
+    "first_lower": 101,
+    "p": 0.05668320751346559
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 0.5327042213056808,
+    "user_left_out": "steffes-j",
+    "first_higher": 109,
+    "first_lower": 99,
+    "pass_threshold_in_direction": 0,
+    "of": 15
+   },
+   "holds_across_users": false,
+   "user_difference_points": {
+    "bass-e": -3.9,
+    "blair-l": -7.2,
+    "cash-m": 4.4,
+    "germany-c": 6.7,
+    "jones-t": 5.0,
+    "kaminski-v": 4.4,
+    "nemec-g": 5.6,
+    "presto-k": 3.9,
+    "sanders-r": -5.0,
+    "scott-s": 0.0,
+    "shackleton-s": 0.6,
+    "steffes-j": 23.3,
+    "symes-k": -7.8,
+    "taylor-m": 3.3,
+    "watson-k": -5.6
+   }
+  },
+  "3 semantic k5 against random k5 (20b)": {
+   "threshold": 0.0125,
+   "predicted": "first higher",
+   "users_first_higher": 14,
+   "users_first_lower": 1,
+   "users_equal": 0,
+   "sign_test_on_users_p": 0.0009765625,
+   "mean_user_difference_points": 7.41,
+   "interval_95_resampling_users": [
+    5.0,
+    9.7
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 160,
+    "first_lower": 56,
+    "p": 8.648233549071011e-13
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 6.17921602910866e-11,
+    "user_left_out": "nemec-g",
+    "first_higher": 149,
+    "first_lower": 56,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": -4.4,
+    "blair-l": 2.2,
+    "cash-m": 5.0,
+    "germany-c": 11.7,
+    "jones-t": 15.6,
+    "kaminski-v": 11.1,
+    "nemec-g": 13.3,
+    "presto-k": 8.3,
+    "sanders-r": 7.8,
+    "scott-s": 8.3,
+    "shackleton-s": 5.6,
+    "steffes-j": 5.6,
+    "symes-k": 9.4,
+    "taylor-m": 5.0,
+    "watson-k": 6.7
+   }
+  },
+  "4 mask against base at semantic k5 (20b)": {
+   "threshold": 0.0125,
+   "predicted": "first lower",
+   "users_first_higher": 1,
+   "users_first_lower": 14,
+   "users_equal": 0,
+   "sign_test_on_users_p": 0.0009765625,
+   "mean_user_difference_points": -11.67,
+   "interval_95_resampling_users": [
+    -18.0,
+    -7.04
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 30,
+    "first_lower": 182,
+    "p": 9.786304925147786e-28
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 3.3573606205539906e-20,
+    "user_left_out": "steffes-j",
+    "first_higher": 29,
+    "first_lower": 147,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": 1.7,
+    "blair-l": -3.9,
+    "cash-m": -12.8,
+    "germany-c": -13.3,
+    "jones-t": -16.1,
+    "kaminski-v": -10.0,
+    "nemec-g": -10.6,
+    "presto-k": -11.1,
+    "sanders-r": -6.1,
+    "scott-s": -4.4,
+    "shackleton-s": -15.0,
+    "steffes-j": -48.3,
+    "symes-k": -15.0,
+    "taylor-m": -1.1,
+    "watson-k": -8.9
+   }
+  },
+  "5 H4: 120b against 20b at semantic k5": {
+   "threshold": 0.01,
+   "predicted": "first higher",
+   "users_first_higher": 15,
+   "users_first_lower": 0,
+   "users_equal": 0,
+   "sign_test_on_users_p": 6.103515625e-05,
+   "mean_user_difference_points": 15.07,
+   "interval_95_resampling_users": [
+    10.37,
+    20.19
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 244,
+    "first_lower": 60,
+    "p": 1.775422920333979e-27
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 2.5451596002705448e-23,
+    "user_left_out": "cash-m",
+    "first_higher": 214,
+    "first_lower": 55,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": 16.7,
+    "blair-l": 7.8,
+    "cash-m": 36.7,
+    "germany-c": 2.2,
+    "jones-t": 13.3,
+    "kaminski-v": 6.7,
+    "nemec-g": 7.2,
+    "presto-k": 15.0,
+    "sanders-r": 22.2,
+    "scott-s": 18.3,
+    "shackleton-s": 31.7,
+    "steffes-j": 11.1,
+    "symes-k": 2.2,
+    "taylor-m": 24.4,
+    "watson-k": 10.6
+   }
+  },
+  "6 card against base at semantic k5 (20b)": {
+   "threshold": 0.01,
+   "predicted": "first lower",
+   "users_first_higher": 4,
+   "users_first_lower": 11,
+   "users_equal": 0,
+   "sign_test_on_users_p": 0.11846923828125,
+   "mean_user_difference_points": -4.19,
+   "interval_95_resampling_users": [
+    -8.81,
+    1.67
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 87,
+    "first_lower": 145,
+    "p": 0.00016984162448761988
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 0.002734243747079894,
+    "user_left_out": "watson-k",
+    "first_higher": 86,
+    "first_lower": 131,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": false,
+   "user_difference_points": {
+    "bass-e": 1.7,
+    "blair-l": -3.9,
+    "cash-m": 26.1,
+    "germany-c": -14.4,
+    "jones-t": -13.3,
+    "kaminski-v": -8.3,
+    "nemec-g": -8.9,
+    "presto-k": -11.1,
+    "sanders-r": 1.7,
+    "scott-s": -6.7,
+    "shackleton-s": 11.7,
+    "steffes-j": -6.1,
+    "symes-k": -13.9,
+    "taylor-m": -7.2,
+    "watson-k": -10.0
+   }
+  },
+  "6 card against base at semantic k5 (120b)": {
+   "threshold": 0.01,
+   "predicted": "first lower",
+   "users_first_higher": 0,
+   "users_first_lower": 15,
+   "users_equal": 0,
+   "sign_test_on_users_p": 6.103515625e-05,
+   "mean_user_difference_points": -19.96,
+   "interval_95_resampling_users": [
+    -26.0,
+    -15.0
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 35,
+    "first_lower": 288,
+    "p": 1.2643733109658597e-50
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 3.404195798192158e-41,
+    "user_left_out": "steffes-j",
+    "first_higher": 35,
+    "first_lower": 250,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": -14.4,
+    "blair-l": -11.1,
+    "cash-m": -5.6,
+    "germany-c": -18.9,
+    "jones-t": -27.2,
+    "kaminski-v": -7.8,
+    "nemec-g": -14.4,
+    "presto-k": -19.4,
+    "sanders-r": -23.3,
+    "scott-s": -30.0,
+    "shackleton-s": -15.6,
+    "steffes-j": -51.7,
+    "symes-k": -15.0,
+    "taylor-m": -29.4,
+    "watson-k": -15.6
+   }
+  }
+ },
+ "own_name_items_dropped": {
+  "1 semantic k5 against its control (20b)": {
+   "threshold": 0.0125,
+   "predicted": "first higher",
+   "users_first_higher": 15,
+   "users_first_lower": 0,
+   "users_equal": 0,
+   "sign_test_on_users_p": 6.103515625e-05,
+   "mean_user_difference_points": 8.59,
+   "interval_95_resampling_users": [
+    6.52,
+    10.7
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 149,
+    "first_lower": 30,
+    "p": 3.595497362277283e-20
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 4.156988971980213e-17,
+    "user_left_out": "watson-k",
+    "first_higher": 135,
+    "first_lower": 30,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": 2.8,
+    "blair-l": 1.7,
+    "cash-m": 8.3,
+    "germany-c": 14.4,
+    "jones-t": 15.6,
+    "kaminski-v": 7.8,
+    "nemec-g": 9.4,
+    "presto-k": 11.7,
+    "sanders-r": 5.0,
+    "scott-s": 7.8,
+    "shackleton-s": 6.1,
+    "steffes-j": 5.6,
+    "symes-k": 15.6,
+    "taylor-m": 6.7,
+    "watson-k": 10.6
+   }
+  },
+  "2 semantic k5 against semantic k1 (20b)": {
+   "threshold": 0.0125,
+   "predicted": "first higher",
+   "users_first_higher": 9,
+   "users_first_lower": 6,
+   "users_equal": 0,
+   "sign_test_on_users_p": 0.60723876953125,
+   "mean_user_difference_points": 0.33,
+   "interval_95_resampling_users": [
+    -2.22,
+    2.78
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 113,
+    "first_lower": 102,
+    "p": 0.495333071736994
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 0.8873030419814871,
+    "user_left_out": "germany-c",
+    "first_higher": 101,
+    "first_lower": 98,
+    "pass_threshold_in_direction": 0,
+    "of": 15
+   },
+   "holds_across_users": false,
+   "user_difference_points": {
+    "bass-e": -3.9,
+    "blair-l": -7.8,
+    "cash-m": 4.4,
+    "germany-c": 6.7,
+    "jones-t": 5.0,
+    "kaminski-v": 4.4,
+    "nemec-g": 5.6,
+    "presto-k": 3.9,
+    "sanders-r": -5.0,
+    "scott-s": 0.6,
+    "shackleton-s": -2.8,
+    "steffes-j": 3.9,
+    "symes-k": -7.8,
+    "taylor-m": 3.3,
+    "watson-k": -5.6
+   }
+  },
+  "3 semantic k5 against random k5 (20b)": {
+   "threshold": 0.0125,
+   "predicted": "first higher",
+   "users_first_higher": 14,
+   "users_first_lower": 1,
+   "users_equal": 0,
+   "sign_test_on_users_p": 0.0009765625,
+   "mean_user_difference_points": 7.63,
+   "interval_95_resampling_users": [
+    5.26,
+    9.81
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 150,
+    "first_lower": 46,
+    "p": 4.6035900574260224e-14
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 4.701657830090559e-12,
+    "user_left_out": "nemec-g",
+    "first_higher": 139,
+    "first_lower": 46,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": -4.4,
+    "blair-l": 3.3,
+    "cash-m": 5.0,
+    "germany-c": 11.7,
+    "jones-t": 15.6,
+    "kaminski-v": 11.1,
+    "nemec-g": 13.3,
+    "presto-k": 8.3,
+    "sanders-r": 7.8,
+    "scott-s": 8.3,
+    "shackleton-s": 7.2,
+    "steffes-j": 6.1,
+    "symes-k": 9.4,
+    "taylor-m": 5.0,
+    "watson-k": 6.7
+   }
+  },
+  "4 mask against base at semantic k5 (20b)": {
+   "threshold": 0.0125,
+   "predicted": "first lower",
+   "users_first_higher": 1,
+   "users_first_lower": 14,
+   "users_equal": 0,
+   "sign_test_on_users_p": 0.0009765625,
+   "mean_user_difference_points": -8.52,
+   "interval_95_resampling_users": [
+    -11.11,
+    -5.81
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 30,
+    "first_lower": 149,
+    "p": 3.595497362277283e-20
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 4.156988971980213e-17,
+    "user_left_out": "jones-t",
+    "first_higher": 30,
+    "first_lower": 135,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": 1.7,
+    "blair-l": -3.3,
+    "cash-m": -12.8,
+    "germany-c": -13.3,
+    "jones-t": -16.1,
+    "kaminski-v": -10.0,
+    "nemec-g": -10.6,
+    "presto-k": -11.1,
+    "sanders-r": -6.1,
+    "scott-s": -0.6,
+    "shackleton-s": -11.7,
+    "steffes-j": -8.9,
+    "symes-k": -15.0,
+    "taylor-m": -1.1,
+    "watson-k": -8.9
+   }
+  },
+  "5 H4: 120b against 20b at semantic k5": {
+   "threshold": 0.01,
+   "predicted": "first higher",
+   "users_first_higher": 15,
+   "users_first_lower": 0,
+   "users_equal": 0,
+   "sign_test_on_users_p": 6.103515625e-05,
+   "mean_user_difference_points": 14.81,
+   "interval_95_resampling_users": [
+    10.26,
+    19.81
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 241,
+    "first_lower": 58,
+    "p": 1.1409945704195589e-27
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 1.7095335353148653e-23,
+    "user_left_out": "cash-m",
+    "first_higher": 211,
+    "first_lower": 53,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": 16.7,
+    "blair-l": 6.7,
+    "cash-m": 36.7,
+    "germany-c": 2.2,
+    "jones-t": 13.3,
+    "kaminski-v": 6.7,
+    "nemec-g": 7.2,
+    "presto-k": 15.0,
+    "sanders-r": 22.2,
+    "scott-s": 13.3,
+    "shackleton-s": 28.3,
+    "steffes-j": 16.7,
+    "symes-k": 2.2,
+    "taylor-m": 24.4,
+    "watson-k": 10.6
+   }
+  },
+  "6 card against base at semantic k5 (20b)": {
+   "threshold": 0.01,
+   "predicted": "first lower",
+   "users_first_higher": 4,
+   "users_first_lower": 11,
+   "users_equal": 0,
+   "sign_test_on_users_p": 0.11846923828125,
+   "mean_user_difference_points": -5.0,
+   "interval_95_resampling_users": [
+    -9.3,
+    0.63
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 72,
+    "first_lower": 139,
+    "p": 4.645513202995901e-06
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 0.0001402315017482836,
+    "user_left_out": "watson-k",
+    "first_higher": 71,
+    "first_lower": 125,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": false,
+   "user_difference_points": {
+    "bass-e": 1.7,
+    "blair-l": -3.3,
+    "cash-m": 26.1,
+    "germany-c": -14.4,
+    "jones-t": -13.3,
+    "kaminski-v": -8.3,
+    "nemec-g": -8.9,
+    "presto-k": -11.1,
+    "sanders-r": 1.7,
+    "scott-s": -8.3,
+    "shackleton-s": 3.9,
+    "steffes-j": -9.4,
+    "symes-k": -13.9,
+    "taylor-m": -7.2,
+    "watson-k": -10.0
+   }
+  },
+  "6 card against base at semantic k5 (120b)": {
+   "threshold": 0.01,
+   "predicted": "first lower",
+   "users_first_higher": 0,
+   "users_first_lower": 15,
+   "users_equal": 0,
+   "sign_test_on_users_p": 6.103515625e-05,
+   "mean_user_difference_points": -17.63,
+   "interval_95_resampling_users": [
+    -21.0,
+    -14.33
+   ],
+   "target_level_of_record": {
+    "n_targets": 900,
+    "first_higher": 33,
+    "first_lower": 264,
+    "p": 6.5008581316528224e-46
+   },
+   "checked_against_stored_test": true,
+   "leave_one_user_out": {
+    "largest_p": 1.8135964412306517e-40,
+    "user_left_out": "taylor-m",
+    "first_higher": 31,
+    "first_lower": 237,
+    "pass_threshold_in_direction": 15,
+    "of": 15
+   },
+   "holds_across_users": true,
+   "user_difference_points": {
+    "bass-e": -14.4,
+    "blair-l": -10.0,
+    "cash-m": -5.6,
+    "germany-c": -18.9,
+    "jones-t": -27.2,
+    "kaminski-v": -7.8,
+    "nemec-g": -14.4,
+    "presto-k": -20.6,
+    "sanders-r": -23.3,
+    "scott-s": -21.1,
+    "shackleton-s": -16.7,
+    "steffes-j": -23.9,
+    "symes-k": -15.0,
+    "taylor-m": -29.4,
+    "watson-k": -16.1
+   }
+  }
+ },
+ "holds_across_users_both_ways": {
+  "1 semantic k5 against its control (20b)": true,
+  "2 semantic k5 against semantic k1 (20b)": false,
+  "3 semantic k5 against random k5 (20b)": true,
+  "4 mask against base at semantic k5 (20b)": true,
+  "5 H4: 120b against 20b at semantic k5": true,
+  "6 card against base at semantic k5 (20b)": false,
+  "6 card against base at semantic k5 (120b)": true
+ },
+ "built_in_checks": "by-user directions equal test_user_direction.json; target-level tests equal the stored tests of record"
+}

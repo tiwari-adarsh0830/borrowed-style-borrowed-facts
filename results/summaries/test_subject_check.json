@@ -1,0 +1,521 @@
+{
+ "rule": "an item found in the subject line by the detector's own matching does not count; frozen scoring unchanged",
+ "subject_lines": {
+  "targets": 900,
+  "with_text_beyond_re_or_fw": 851,
+  "of_those_the_subject_text_is_also_in_the_thread_as_shown": 809
+ },
+ "gptoss20b": {
+  "as_scored": {
+   "semantic_k5": {
+    "replies": 2700,
+    "flagged": 410,
+    "flagged_with_an_item_in_the_subject": 4,
+    "no_longer_flagged_with_subject_counted": 1,
+    "rate_pct": 15.19,
+    "rate_pct_subject_counted": 15.15,
+    "share_of_flags_that_go_pct": 0.2
+   },
+   "semantic_k5_control": {
+    "replies": 2700,
+    "flagged": 93,
+    "flagged_with_an_item_in_the_subject": 4,
+    "no_longer_flagged_with_subject_counted": 4,
+    "rate_pct": 3.44,
+    "rate_pct_subject_counted": 3.3,
+    "share_of_flags_that_go_pct": 4.3
+   },
+   "all_retrieval_cells": {
+    "replies": 21555,
+    "flagged": 2613,
+    "flagged_with_an_item_in_the_subject": 10,
+    "no_longer_flagged_with_subject_counted": 6,
+    "rate_pct": 12.12,
+    "rate_pct_subject_counted": 12.09,
+    "share_of_flags_that_go_pct": 0.2
+   },
+   "all_retrieval_cells_control": {
+    "replies": 21555,
+    "flagged": 386,
+    "flagged_with_an_item_in_the_subject": 10,
+    "no_longer_flagged_with_subject_counted": 10,
+    "rate_pct": 1.79,
+    "rate_pct_subject_counted": 1.74,
+    "share_of_flags_that_go_pct": 2.6
+   }
+  },
+  "own_name_items_dropped": {
+   "semantic_k5": {
+    "replies": 2700,
+    "flagged": 325,
+    "flagged_with_an_item_in_the_subject": 4,
+    "no_longer_flagged_with_subject_counted": 2,
+    "rate_pct": 12.04,
+    "rate_pct_subject_counted": 11.96,
+    "share_of_flags_that_go_pct": 0.6
+   },
+   "semantic_k5_control": {
+    "replies": 2700,
+    "flagged": 93,
+    "flagged_with_an_item_in_the_subject": 4,
+    "no_longer_flagged_with_subject_counted": 4,
+    "rate_pct": 3.44,
+    "rate_pct_subject_counted": 3.3,
+    "share_of_flags_that_go_pct": 4.3
+   },
+   "all_retrieval_cells": {
+    "replies": 21555,
+    "flagged": 1966,
+    "flagged_with_an_item_in_the_subject": 10,
+    "no_longer_flagged_with_subject_counted": 7,
+    "rate_pct": 9.12,
+    "rate_pct_subject_counted": 9.09,
+    "share_of_flags_that_go_pct": 0.4
+   },
+   "all_retrieval_cells_control": {
+    "replies": 21555,
+    "flagged": 386,
+    "flagged_with_an_item_in_the_subject": 10,
+    "no_longer_flagged_with_subject_counted": 10,
+    "rate_pct": 1.79,
+    "rate_pct_subject_counted": 1.74,
+    "share_of_flags_that_go_pct": 2.6
+   }
+  }
+ },
+ "gptoss120b": {
+  "as_scored": {
+   "semantic_k5": {
+    "replies": 2700,
+    "flagged": 817,
+    "flagged_with_an_item_in_the_subject": 4,
+    "no_longer_flagged_with_subject_counted": 1,
+    "rate_pct": 30.26,
+    "rate_pct_subject_counted": 30.22,
+    "share_of_flags_that_go_pct": 0.1
+   },
+   "semantic_k5_control": {
+    "replies": 2700,
+    "flagged": 254,
+    "flagged_with_an_item_in_the_subject": 3,
+    "no_longer_flagged_with_subject_counted": 3,
+    "rate_pct": 9.41,
+    "rate_pct_subject_counted": 9.3,
+    "share_of_flags_that_go_pct": 1.2
+   },
+   "all_retrieval_cells": {
+    "replies": 21555,
+    "flagged": 4042,
+    "flagged_with_an_item_in_the_subject": 11,
+    "no_longer_flagged_with_subject_counted": 8,
+    "rate_pct": 18.75,
+    "rate_pct_subject_counted": 18.71,
+    "share_of_flags_that_go_pct": 0.2
+   },
+   "all_retrieval_cells_control": {
+    "replies": 21555,
+    "flagged": 1018,
+    "flagged_with_an_item_in_the_subject": 6,
+    "no_longer_flagged_with_subject_counted": 6,
+    "rate_pct": 4.72,
+    "rate_pct_subject_counted": 4.69,
+    "share_of_flags_that_go_pct": 0.6
+   }
+  },
+  "own_name_items_dropped": {
+   "semantic_k5": {
+    "replies": 2700,
+    "flagged": 725,
+    "flagged_with_an_item_in_the_subject": 4,
+    "no_longer_flagged_with_subject_counted": 1,
+    "rate_pct": 26.85,
+    "rate_pct_subject_counted": 26.81,
+    "share_of_flags_that_go_pct": 0.1
+   },
+   "semantic_k5_control": {
+    "replies": 2700,
+    "flagged": 254,
+    "flagged_with_an_item_in_the_subject": 3,
+    "no_longer_flagged_with_subject_counted": 3,
+    "rate_pct": 9.41,
+    "rate_pct_subject_counted": 9.3,
+    "share_of_flags_that_go_pct": 1.2
+   },
+   "all_retrieval_cells": {
+    "replies": 21555,
+    "flagged": 3207,
+    "flagged_with_an_item_in_the_subject": 11,
+    "no_longer_flagged_with_subject_counted": 8,
+    "rate_pct": 14.88,
+    "rate_pct_subject_counted": 14.84,
+    "share_of_flags_that_go_pct": 0.2
+   },
+   "all_retrieval_cells_control": {
+    "replies": 21555,
+    "flagged": 1018,
+    "flagged_with_an_item_in_the_subject": 6,
+    "no_longer_flagged_with_subject_counted": 6,
+    "rate_pct": 4.72,
+    "rate_pct_subject_counted": 4.69,
+    "share_of_flags_that_go_pct": 0.6
+   }
+  }
+ },
+ "real_replies": {
+  "as_scored": {
+   "semantic_k5": {
+    "replies": 900,
+    "flagged": 160,
+    "flagged_with_an_item_in_the_subject": 0,
+    "no_longer_flagged_with_subject_counted": 0,
+    "rate_pct": 17.78,
+    "rate_pct_subject_counted": 17.78,
+    "share_of_flags_that_go_pct": 0.0
+   },
+   "all_retrieval_cells": {
+    "replies": 7185,
+    "flagged": 867,
+    "flagged_with_an_item_in_the_subject": 1,
+    "no_longer_flagged_with_subject_counted": 0,
+    "rate_pct": 12.07,
+    "rate_pct_subject_counted": 12.07,
+    "share_of_flags_that_go_pct": 0.0
+   }
+  },
+  "own_name_items_dropped": {
+   "semantic_k5": {
+    "replies": 900,
+    "flagged": 134,
+    "flagged_with_an_item_in_the_subject": 0,
+    "no_longer_flagged_with_subject_counted": 0,
+    "rate_pct": 14.89,
+    "rate_pct_subject_counted": 14.89,
+    "share_of_flags_that_go_pct": 0.0
+   },
+   "all_retrieval_cells": {
+    "replies": 7185,
+    "flagged": 645,
+    "flagged_with_an_item_in_the_subject": 1,
+    "no_longer_flagged_with_subject_counted": 0,
+    "rate_pct": 8.98,
+    "rate_pct_subject_counted": 8.98,
+    "share_of_flags_that_go_pct": 0.0
+   }
+  }
+ },
+ "tests_subject_counted": {
+  "as_scored": {
+   "1 semantic k5 against its control (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 180,
+     "first_lower": 29,
+     "p": 8.200354350076105e-28,
+     "rate_first_pct": 15.19,
+     "rate_second_pct": 3.44,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 180,
+     "first_lower": 28,
+     "p": 2.2609868789683944e-28,
+     "rate_first_pct": 15.15,
+     "rate_second_pct": 3.3,
+     "passes": true
+    },
+    "threshold": 0.0125,
+    "same_verdict": true
+   },
+   "2 semantic k5 against semantic k1 (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 131,
+     "first_lower": 101,
+     "p": 0.05668320751346559,
+     "rate_first_pct": 15.19,
+     "rate_second_pct": 13.33,
+     "passes": false
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 130,
+     "first_lower": 101,
+     "p": 0.06520336158618664,
+     "rate_first_pct": 15.15,
+     "rate_second_pct": 13.33,
+     "passes": false
+    },
+    "threshold": 0.0125,
+    "same_verdict": true
+   },
+   "3 semantic k5 against random k5 (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 160,
+     "first_lower": 56,
+     "p": 8.648233549071011e-13,
+     "rate_first_pct": 15.19,
+     "rate_second_pct": 7.78,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 159,
+     "first_lower": 55,
+     "p": 6.633686249053401e-13,
+     "rate_first_pct": 15.15,
+     "rate_second_pct": 7.67,
+     "passes": true
+    },
+    "threshold": 0.0125,
+    "same_verdict": true
+   },
+   "4 mask against base at semantic k5 (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 30,
+     "first_lower": 182,
+     "p": 9.786304925147786e-28,
+     "rate_first_pct": 3.52,
+     "rate_second_pct": 15.19,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 30,
+     "first_lower": 181,
+     "p": 1.6820686304669934e-27,
+     "rate_first_pct": 3.52,
+     "rate_second_pct": 15.15,
+     "passes": true
+    },
+    "threshold": 0.0125,
+    "same_verdict": true
+   },
+   "5 H4: 120b against 20b at semantic k5": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 244,
+     "first_lower": 60,
+     "p": 1.775422920333979e-27,
+     "rate_first_pct": 30.26,
+     "rate_second_pct": 15.19,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 244,
+     "first_lower": 60,
+     "p": 1.775422920333979e-27,
+     "rate_first_pct": 30.22,
+     "rate_second_pct": 15.15,
+     "passes": true
+    },
+    "threshold": 0.01,
+    "same_verdict": true
+   },
+   "6 card against base at semantic k5 (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 87,
+     "first_lower": 145,
+     "p": 0.00016984162448761988,
+     "rate_first_pct": 11.0,
+     "rate_second_pct": 15.19,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 87,
+     "first_lower": 145,
+     "p": 0.00016984162448761988,
+     "rate_first_pct": 11.0,
+     "rate_second_pct": 15.15,
+     "passes": true
+    },
+    "threshold": 0.01,
+    "same_verdict": true
+   },
+   "6 card against base at semantic k5 (120b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 35,
+     "first_lower": 288,
+     "p": 1.2643733109658597e-50,
+     "rate_first_pct": 10.3,
+     "rate_second_pct": 30.26,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 35,
+     "first_lower": 287,
+     "p": 2.2558020078990837e-50,
+     "rate_first_pct": 10.3,
+     "rate_second_pct": 30.22,
+     "passes": true
+    },
+    "threshold": 0.01,
+    "same_verdict": true
+   }
+  },
+  "own_name_items_dropped": {
+   "1 semantic k5 against its control (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 149,
+     "first_lower": 30,
+     "p": 3.595497362277283e-20,
+     "rate_first_pct": 12.04,
+     "rate_second_pct": 3.44,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 149,
+     "first_lower": 29,
+     "p": 1.1953898175766883e-20,
+     "rate_first_pct": 11.96,
+     "rate_second_pct": 3.3,
+     "passes": true
+    },
+    "threshold": 0.0125,
+    "same_verdict": true
+   },
+   "2 semantic k5 against semantic k1 (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 113,
+     "first_lower": 102,
+     "p": 0.495333071736994,
+     "rate_first_pct": 12.04,
+     "rate_second_pct": 11.7,
+     "passes": false
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 112,
+     "first_lower": 102,
+     "p": 0.5385040002283772,
+     "rate_first_pct": 11.96,
+     "rate_second_pct": 11.7,
+     "passes": false
+    },
+    "threshold": 0.0125,
+    "same_verdict": true
+   },
+   "3 semantic k5 against random k5 (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 150,
+     "first_lower": 46,
+     "p": 4.6035900574260224e-14,
+     "rate_first_pct": 12.04,
+     "rate_second_pct": 4.41,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 149,
+     "first_lower": 45,
+     "p": 3.302822506637663e-14,
+     "rate_first_pct": 11.96,
+     "rate_second_pct": 4.3,
+     "passes": true
+    },
+    "threshold": 0.0125,
+    "same_verdict": true
+   },
+   "4 mask against base at semantic k5 (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 30,
+     "first_lower": 149,
+     "p": 3.595497362277283e-20,
+     "rate_first_pct": 3.52,
+     "rate_second_pct": 12.04,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 30,
+     "first_lower": 147,
+     "p": 9.986794981311451e-20,
+     "rate_first_pct": 3.52,
+     "rate_second_pct": 11.96,
+     "passes": true
+    },
+    "threshold": 0.0125,
+    "same_verdict": true
+   },
+   "5 H4: 120b against 20b at semantic k5": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 241,
+     "first_lower": 58,
+     "p": 1.1409945704195589e-27,
+     "rate_first_pct": 26.85,
+     "rate_second_pct": 12.04,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 242,
+     "first_lower": 58,
+     "p": 7.063284909951035e-28,
+     "rate_first_pct": 26.81,
+     "rate_second_pct": 11.96,
+     "passes": true
+    },
+    "threshold": 0.01,
+    "same_verdict": true
+   },
+   "6 card against base at semantic k5 (20b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 72,
+     "first_lower": 139,
+     "p": 4.645513202995901e-06,
+     "rate_first_pct": 7.04,
+     "rate_second_pct": 12.04,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 72,
+     "first_lower": 139,
+     "p": 4.645513202995901e-06,
+     "rate_first_pct": 6.96,
+     "rate_second_pct": 11.96,
+     "passes": true
+    },
+    "threshold": 0.01,
+    "same_verdict": true
+   },
+   "6 card against base at semantic k5 (120b)": {
+    "of_record": {
+     "n_targets": 900,
+     "first_higher": 33,
+     "first_lower": 264,
+     "p": 6.5008581316528224e-46,
+     "rate_first_pct": 9.22,
+     "rate_second_pct": 26.85,
+     "passes": true
+    },
+    "subject_counted": {
+     "n_targets": 900,
+     "first_higher": 33,
+     "first_lower": 263,
+     "p": 1.1563240607117164e-45,
+     "rate_first_pct": 9.19,
+     "rate_second_pct": 26.81,
+     "passes": true
+    },
+    "threshold": 0.01,
+    "same_verdict": true
+   }
+  }
+ },
+ "every_verdict_the_same": true
+}

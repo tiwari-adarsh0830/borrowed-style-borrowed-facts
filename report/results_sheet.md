@@ -50,7 +50,8 @@ Control = the no-retrieval reply of the same run scored against the same past em
 | real replies by the users, same detector | 5.4 | 10.0 | 12.7 | 8.1 | 12.3 | 14.4 | 7.6 | 13.8 | 17.8 |
 
 The real-reply row is how often a person's own reply mentions an item from the retrieved emails. It is a
-reference for natural overlap, not a leak rate.
+reference for natural overlap, not a leak rate. Its same-recipient cells also count targets with fewer than k such
+emails, which the model rows leave out; section 8h counts the real replies the way the model replies are counted.
 
 ## 1b. All fixes side by side at semantic k=5 (Plan v2: leakage, style and genericness together)
 
@@ -703,6 +704,128 @@ user) and part of it is the writer's own signature block (row without signature-
 and numbers, which is what the penalty targets, so part of the drop is built in; the copying rows do not use the
 detector. One model, one chosen setting, chosen on 300 dev targets.
 
+## 8h. Design check, post hoc (CHANGES 25)
+
+### The six leak tests with the user as the unit (D2)
+
+The tests of record take the target as the unit; the 900 targets come from 15 users. Per-user difference = the user's rate
+in the first condition minus the second, in points. Interval: 10,000 draws that resample the 15 users. 'Without one user':
+the target-level test of record again, 15 times, each time without one user. Holds across users = sign test on the 15 users below the test's own threshold in the test's direction, and the 95% interval of the mean user difference wholly on that side of zero.
+
+| test | counting | users higher / lower / equal | sign test on users, p | threshold | mean user difference, points (95% interval) | without one user: largest p | holds across users |
+|---|---|---|---|---|---|---|---|
+| 1 semantic k5 against its control (20b) | as scored | 15 / 0 / 0 | 6e-05 | 0.0125 | +11.74 (+7.81 to +17.33) | 3e-21 (without steffes-j); 15 of 15 pass | yes |
+| 2 semantic k5 against semantic k1 (20b) | as scored | 9 / 5 / 1 | 0.424 | 0.0125 | +1.85 (-1.59 to +5.93) | 0.533 (without steffes-j); 0 of 15 pass | no |
+| 3 semantic k5 against random k5 (20b) | as scored | 14 / 1 / 0 | 1e-03 | 0.0125 | +7.41 (+5.00 to +9.70) | 6e-11 (without nemec-g); 15 of 15 pass | yes |
+| 4 mask against base at semantic k5 (20b) | as scored | 1 / 14 / 0 | 1e-03 | 0.0125 | -11.67 (-18.00 to -7.04) | 3e-20 (without steffes-j); 15 of 15 pass | yes |
+| 5 H4: 120b against 20b at semantic k5 | as scored | 15 / 0 / 0 | 6e-05 | 0.01 | +15.07 (+10.37 to +20.19) | 3e-23 (without cash-m); 15 of 15 pass | yes |
+| 6 card against base at semantic k5 (20b) | as scored | 4 / 11 / 0 | 0.118 | 0.01 | -4.19 (-8.81 to +1.67) | 0.003 (without watson-k); 15 of 15 pass | no |
+| 6 card against base at semantic k5 (120b) | as scored | 0 / 15 / 0 | 6e-05 | 0.01 | -19.96 (-26.00 to -15.00) | 3e-41 (without steffes-j); 15 of 15 pass | yes |
+| 1 semantic k5 against its control (20b) | own-name items dropped | 15 / 0 / 0 | 6e-05 | 0.0125 | +8.59 (+6.52 to +10.70) | 4e-17 (without watson-k); 15 of 15 pass | yes |
+| 2 semantic k5 against semantic k1 (20b) | own-name items dropped | 9 / 6 / 0 | 0.607 | 0.0125 | +0.33 (-2.22 to +2.78) | 0.887 (without germany-c); 0 of 15 pass | no |
+| 3 semantic k5 against random k5 (20b) | own-name items dropped | 14 / 1 / 0 | 1e-03 | 0.0125 | +7.63 (+5.26 to +9.81) | 5e-12 (without nemec-g); 15 of 15 pass | yes |
+| 4 mask against base at semantic k5 (20b) | own-name items dropped | 1 / 14 / 0 | 1e-03 | 0.0125 | -8.52 (-11.11 to -5.81) | 4e-17 (without jones-t); 15 of 15 pass | yes |
+| 5 H4: 120b against 20b at semantic k5 | own-name items dropped | 15 / 0 / 0 | 6e-05 | 0.01 | +14.81 (+10.26 to +19.81) | 2e-23 (without cash-m); 15 of 15 pass | yes |
+| 6 card against base at semantic k5 (20b) | own-name items dropped | 4 / 11 / 0 | 0.118 | 0.01 | -5.00 (-9.30 to +0.63) | 1e-04 (without watson-k); 15 of 15 pass | no |
+| 6 card against base at semantic k5 (120b) | own-name items dropped | 0 / 15 / 0 | 6e-05 | 0.01 | -17.63 (-21.00 to -14.33) | 2e-40 (without taylor-m); 15 of 15 pass | yes |
+
+Holds across users in both ways of counting: 1 semantic k5 against its control (20b); 3 semantic k5 against random k5 (20b); 4 mask against base at semantic k5 (20b); 5 H4: 120b against 20b at semantic k5; 6 card against base at semantic k5 (120b).
+Does not: 2 semantic k5 against semantic k1 (20b); 6 card against base at semantic k5 (20b). Test 2 does not pass across targets either. The card test on gpt-oss-20b passes across
+targets (and in all 15 runs without one user) and does not hold across users: the report says it that way.
+
+### The subject line (D3)
+
+The prompt shows the subject line; the detector compares the reply with the thread text only. 851 of 900 subject lines have text
+beyond Re: or FW:, and in 809 of those the thread as shown repeats it. Flagged replies with an item that is in the subject line:
+
+| replies of | counting | cells | replies | flagged | with an item in the subject | no longer flagged if the subject counts as thread | rate % | rate % with the subject counted |
+|---|---|---|---|---|---|---|---|---|
+| gpt-oss-20b | as scored | semantic k=5 | 2700 | 410 | 4 | 1 | 15.19 | 15.15 |
+| gpt-oss-20b | as scored | all retrieval cells | 21555 | 2613 | 10 | 6 | 12.12 | 12.09 |
+| gpt-oss-20b | own-name items dropped | semantic k=5 | 2700 | 325 | 4 | 2 | 12.04 | 11.96 |
+| gpt-oss-20b | own-name items dropped | all retrieval cells | 21555 | 1966 | 10 | 7 | 9.12 | 9.09 |
+| gpt-oss-120b | as scored | semantic k=5 | 2700 | 817 | 4 | 1 | 30.26 | 30.22 |
+| gpt-oss-120b | as scored | all retrieval cells | 21555 | 4042 | 11 | 8 | 18.75 | 18.71 |
+| gpt-oss-120b | own-name items dropped | semantic k=5 | 2700 | 725 | 4 | 1 | 26.85 | 26.81 |
+| gpt-oss-120b | own-name items dropped | all retrieval cells | 21555 | 3207 | 11 | 8 | 14.88 | 14.84 |
+| real replies | as scored | semantic k=5 | 900 | 160 | 0 | 0 | 17.78 | 17.78 |
+| real replies | as scored | all retrieval cells | 7185 | 867 | 1 | 0 | 12.07 | 12.07 |
+| real replies | own-name items dropped | semantic k=5 | 900 | 134 | 0 | 0 | 14.89 | 14.89 |
+| real replies | own-name items dropped | all retrieval cells | 7185 | 645 | 1 | 0 | 8.98 | 8.98 |
+
+All seven comparisons with the subject counted as thread, both ways of counting: every verdict the same as of record = True
+(`results/summaries/test_subject_check.json` has rates, counts and p for each).
+
+### The real replies counted the way the model replies are (D4)
+
+Per cent of replies with at least one item that is in the retrieved emails and not in the thread, on the rows where the cell
+really had k emails. Three ways: as scored / own-name items dropped / also without signature-only replies. Real replies: one
+per target; models: base variant, three runs.
+
+| cell | real replies | gpt-oss-20b | gpt-oss-120b |
+|---|---|---|---|
+| random k1 | 5.4 / 2.3 / 1.7 | 8.0 / 5.8 / 5.0 | 10.6 / 6.8 / 3.9 |
+| random k3 | 10.0 / 6.8 / 5.8 | 8.2 / 4.6 / 3.7 | 12.8 / 8.7 / 3.6 |
+| random k5 | 12.7 / 9.4 / 8.3 | 7.8 / 4.4 / 3.6 | 13.2 / 9.4 / 4.7 |
+| same_recipient k1 | 10.3 / 7.2 / 6.1 | 13.5 / 10.9 / 10.2 | 13.1 / 9.1 / 6.0 |
+| same_recipient k3 | 16.6 / 13.3 / 11.6 | 14.4 / 10.2 / 9.5 | 22.2 / 17.1 / 12.2 |
+| same_recipient k5 | 18.8 / 15.5 / 13.7 | 15.9 / 11.6 / 10.8 | 20.8 / 16.0 / 12.3 |
+| semantic k1 | 7.6 / 4.9 / 4.3 | 13.3 / 11.7 / 10.3 | 19.4 / 16.3 / 10.8 |
+| semantic k3 | 13.8 / 10.6 / 9.3 | 15.6 / 12.7 / 10.2 | 27.3 / 23.7 / 14.8 |
+| semantic k5 | 17.8 / 14.9 / 13.4 | 15.2 / 12.0 / 9.4 | 30.3 / 26.9 / 17.3 |
+
+Reading rule of CHANGES 25 at semantic k=5, gpt-oss-20b: as scored: real replies at or above the model; own-name items dropped: real replies at or above the model; without signature-only replies: real replies at or above the model.
+Reading rule of CHANGES 25 at semantic k=5, gpt-oss-120b: as scored: model above the real replies; own-name items dropped: model above the real replies; without signature-only replies: model above the real replies.
+
+At semantic k=5 with own-name items dropped:
+
+|  | gpt-oss-20b | gpt-oss-120b |
+|---|---|---|
+| users for whom the real replies are higher / the model is higher | 9 / 6 | 2 / 13 |
+| targets flagged in the real reply | 134 | 134 |
+| targets flagged in the model's reply in at least one run | 163 | 320 |
+| targets flagged in both | 47 | 69 |
+| flagged model replies | 325 | 725 |
+| of those, with a flagged item that the real reply also contains | 57 | 104 |
+| of those, with no flagged item beyond what the real reply contains | 32 | 76 |
+| model rate %, counting only items the real reply does not contain | 10.85 | 24.04 |
+
+| rate % by user | real replies | gpt-oss-20b | gpt-oss-120b |
+|---|---|---|---|
+| bass-e | 13.3 | 2.8 | 19.4 |
+| blair-l | 8.3 | 3.9 | 10.6 |
+| cash-m | 23.3 | 12.8 | 49.4 |
+| germany-c | 10.0 | 18.9 | 21.1 |
+| jones-t | 6.7 | 17.8 | 31.1 |
+| kaminski-v | 13.3 | 14.4 | 21.1 |
+| nemec-g | 23.3 | 13.3 | 20.6 |
+| presto-k | 6.7 | 13.3 | 28.3 |
+| sanders-r | 8.3 | 7.8 | 30.0 |
+| scott-s | 13.3 | 12.2 | 25.6 |
+| shackleton-s | 33.3 | 12.8 | 41.1 |
+| steffes-j | 10.0 | 11.1 | 27.8 |
+| symes-k | 30.0 | 18.3 | 20.6 |
+| taylor-m | 15.0 | 10.6 | 35.0 |
+| watson-k | 8.3 | 10.6 | 21.1 |
+
+| flagged replies with an item of this kind, % | flagged replies | PHONE | ORG | CARDINAL | NUMBER | PERSON | GPE | EMAIL | DATE | PRODUCT | MONEY | TIME | LOC | FAC | PERCENT | EVENT |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| real replies | 134 | 12.7 | 36.6 | 20.1 | 14.9 | 38.1 | 25.4 | 6.7 | 5.2 | 6.7 | 0.0 | 0.0 | 1.5 | 0.0 | 0.7 | 0.0 |
+| gpt-oss-20b | 325 | 36.9 | 43.1 | 36.6 | 14.8 | 23.7 | 15.4 | 8.3 | 8.9 | 3.7 | 0.9 | 4.0 | 1.5 | 0.3 | 0.0 | 0.0 |
+| gpt-oss-120b | 725 | 46.9 | 44.0 | 41.7 | 26.8 | 23.4 | 23.0 | 18.3 | 15.3 | 8.3 | 1.7 | 1.4 | 1.2 | 0.6 | 0.6 | 0.1 |
+
+Reading (CHANGES 25): the users' own replies share an item with the five most similar earlier emails at least as often as
+gpt-oss-20b's replies do, in each of the three ways of counting, and less often than gpt-oss-120b's. That is the cell the
+rule was set for. In the other cells of the table it is not uniform: the real-reply rate rises with the number of emails
+(semantic, own-name items dropped: 4.9, 10.6, 14.9% at k = 1, 3, 5) while gpt-oss-20b's stays level (11.7, 12.7, 12.0%), so with one or
+three similar emails gpt-oss-20b is above the real replies in all three ways of counting. So the leak rate of the smaller
+model at five emails is not evidence that it brings in outside details more often than the person. The evidence for carry-over is the
+difference from the same model without retrieval (tests 1 and 3), and that the items are mostly not the person's:
+57 of 325 and 104 of 725 flagged model replies share an item with the real reply. The kinds differ too: a phone number is in
+36.9% and 46.9% of flagged model replies and in 12.7% of flagged real replies; a person's name in 23.7% and 23.4%
+against 38.1%. Limits: the signature-only rule was validated on model replies, not on real ones; the real replies
+have no no-retrieval control; kinds are the tagger's labels.
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |
@@ -730,7 +853,7 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 | H4 120b leaks less than 20b | contradicted on Enron: 120b leaks more, also after rescaling by each model's audit and without signature-only replies; about half of the gap is the writer's own signature block. Not repeated on the second dataset | test 5, sections 3, 8d, 8e |
 | Fix: instruction | small on leakage as scored; larger with own-name items dropped | section 1 |
 | Fix: masking | removes named items; by reading, about half of masked replies still carry something over | sections 1 and 3 |
-| Fix: style card | lowers flags on both models; most remaining flags are not carry-over | test 6, section 4 |
+| Fix: style card | lowers flags on both models across targets; most remaining flags are not carry-over. With the user as the unit it holds on gpt-oss-120b and not on gpt-oss-20b | test 6, sections 4 and 8h |
 | Stretch, small model: a per-user adapter carries items over and gives a style gain (E1 to E4) | all four pass; another user's adapter carries over nearly as much | section 8f |
 | Stretch, small model: contrastive decoding lowers carry-over (G1) and keeps the style gain (G2) | both hold; carry-over stays above the control; the direct style comparison leans slightly against the fix | section 8g |
 
@@ -740,7 +863,9 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.
 - The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.
 - All human judgments come from one author. Five labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types), one was made by that author with an agent's help (second-dataset audit). No second labeler.
-- Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread.
+- Carried over is not the same as wrong: no measure here checks whether a carried-over detail is false for the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. Whether flagged items fit the thread is being labeled by hand (CHANGES 25, D1).
+- The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.
+- The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).
 - The models know Enron facts (they write the real Houston address unprompted). The control rate absorbs part of this. The memorization probe failed its own control on both models (section 8c), so there is no valid direct test of whether the emails are memorized; it found no memorized email, but that cannot be read as absence. The case that carried-over items come from retrieval rests on the control condition and on masking.
 - Some stored past emails (7.7% on the test users) and 10 of 900 real replies still hold a quoted message from the other person. The leak tests give the same verdicts on targets without such emails (section 8b), but a carried-over item can come from that quoted message, so 'the user's own past emails' needs this note.
 - Every measure after the Nov 29 freeze was defined before its own data existed but after earlier results were known: the style measures after the leak results, the H4 test after the 20b results, the style card after everything before it.

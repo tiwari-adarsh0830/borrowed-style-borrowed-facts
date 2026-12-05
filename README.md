@@ -69,9 +69,17 @@ decoding time the tokens that the retrieved emails made likelier cuts flagged ca
 than half and keeps the judged style gain over the no-retrieval reply; carry-over stays above the
 control.
 
-Open: a second human labeler, the reading sample of the adapter replies, the second audit of
-every number, the report. See
-`report/plan.md`.
+Design check (CHANGES 25, results sheet 8h, `report/design_check.md`): with the user as the unit,
+tests 1, 3, 4 and 5 and the style card on the larger model hold; the style card on the smaller
+model does not. The users' real replies, scored by the same detector, are flagged at least as
+often as the smaller model's replies at five similar emails, so the rate alone does not show the
+smaller model doing something the person would not; the difference from no retrieval and the
+kind of item do. The subject line, which the detector does not see, matters for a handful of
+replies.
+
+Open: whether carried-over items fit the thread (100 flagged replies to label, CHANGES 25 D1), a
+second human labeler, the reading sample of the adapter replies, the report. The second audit of
+every number is closed (CHANGES 23 and 24). See `report/plan.md`.
 
 ## Layout
 

@@ -79,5 +79,21 @@ How it was done: the code was read (`prereg/hypotheses.md`, `scripts/build_datas
 
 - New numbers: D1 to D4 in CHANGES 25, each defined before it is computed.
 - Reporting only: points 4, 5, 7, 8 and 9.
-- `report/project_audit.md` now lists points 1 and 2 under "Where the project is weaker" and no
+- `report/project_audit.md` lists points 1 to 3 under "Where the project is weaker" and no
   longer describes the primary measure as leaving out what the real author used.
+
+## Outcome of D2 to D4 (Dec 5; CHANGES 25, results sheet 8h)
+
+- Point 1 (D4): at five similar emails the real replies are flagged at least as often as the
+  smaller model's replies in all three ways of counting (17.8 / 14.9 / 13.4% against 15.2 /
+  12.0 / 9.4%) and less often than the larger model's (30.3 / 26.9 / 17.3%). With one or three
+  emails the smaller model is above the real replies. The flags fall mostly on other targets
+  than the person's, nine in ten flagged model replies carry something the real reply does not
+  have, and the model's items are more often phone numbers and other numbers. The level of the
+  rate does not separate the smaller model from the person; the difference from no retrieval
+  and the kind of item do. D1 (do the items fit the thread) is still to be labeled.
+- Point 2 (D2): tests 1, 3, 4, 5 and the card on the larger model hold with the user as the
+  unit, and each passes without any one user. The card on the smaller model does not hold
+  across users.
+- Point 3 (D3): negligible. 4 of 410 flagged replies of the smaller model at semantic k=5 have
+  an item from the subject line; no verdict changes.
