@@ -93,7 +93,8 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 6. The reading sample of 30 adapter replies (item 20, CHANGES 21 "READING SAMPLE, COUNTING",
    defined Dec 5 before any row is typed): what is counted, a page to type on
    (`results/labels/small_l0_types_tool.html`), and a second pass by Claude that is committed
-   before Adarsh types. Left: Claude's pass, then Adarsh types, then
+   before Adarsh types. Claude's pass is made (`results/labels/small_l0_types_claude.csv`).
+   Left: Adarsh commits it, types the 30 rows on the page, then
    `python scripts/small_types_counts.py`.
 7. The report, written by the authors. Examples are picked then. Still open next to it: a second
    human labeler. Tool and metric references are checked (`report/references_check.md`); a

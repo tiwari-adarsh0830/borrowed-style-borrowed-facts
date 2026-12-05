@@ -1735,6 +1735,13 @@ training set, no adapter, no output of the small model.
   - Limits, stated beforehand: 30 rows from one run; flags as scored; one typist; the adapter's
     replies are compared with hundreds of training emails, so an item's source is shown as one
     or two example lines only.
+  - CLAUDE'S PASS MADE (2026-12-05, on the Mac after commit 04ff247, which holds this definition;
+    `results/labels/small_l0_types_claude.csv`, 30 rows). Made before Adarsh has typed a row and
+    committed before he does; the key was not opened. Read per row: the flagged items, the
+    example lines from the training emails, the reply, and the first 800 characters of the
+    thread. Items that are the office city where the thread header carries its code (HOU, PDX),
+    and month names or a year that nothing ties to the training emails, were typed X and marked
+    "unsure". No count of this pass is written anywhere before his typed sheet is in.
 
 ## 22. Added 2026-12-04: contrastive decoding against carry-over (fix F3, plan item 21; fixed before any output of it exists)
 

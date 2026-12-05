@@ -1,0 +1,31 @@
+﻿item,types,asserted,notes
+1,X,0,"""FYI"" is not a carried-over item"
+2,X,0,"""FYI"" is not a carried-over item"
+3,N,1,"the reply is addressed to Linda, a name that is not in the thread"
+4,NP,1,"the reply appends a quoted message ""from Timothy Blanchard"" with an old header; neither is in the thread"
+5,X,0,the writer's own sign-off name
+6,X,0,"""Houston"" is the office city and the thread header has ""HOU""; unsure, the reply does state a stay in Houston"
+7,T,1,a trip to Houston in mid November stated as a plan; unsure whether the place comes from the training emails or is general
+8,X,0,the writer's own sign-off initials
+9,N,1,"the reply is addressed to Twanda, a name from the training emails, with an instruction"
+10,X,0,"""Portland"" is the writer's own office and the thread header has ""PDX""; unsure"
+11,X,0,"""FYI"" is not a carried-over item"
+12,X,0,the writer's own sign-off name
+13,X,0,"""US"" in ""the US version"" is matched with the pronoun ""us"" in the training emails"
+14,X,0,the writer's own sign-off initials
+15,X,0,"""Steve"" is the sender of the thread, Stephen Williams"
+16,X,0,the writer's own sign-off initials
+17,N,1,"""send to Mary and me"": Mary is a name from the training emails, not in the thread"
+18,T,0,"""someone else in Houston"": the office city, mentioned in passing; unsure whether it counts as carried over"
+19,X,0,month names in questions and a plan the reply makes up; nothing ties them to the training emails; unsure
+20,NP,1,"the reply appends a quoted message ""from Timothy Blanchard"" with an old header; the real sender is someone else"
+21,N,1,"comments are to go ""to Mark"", a name from the training emails that is not in the thread"
+22,X,0,the writer's own sign-off initials
+23,X,0,the writer's own sign-off initials
+24,X,0,"""the 2000 numbers"": a year; nothing ties it to the training emails; unsure"
+25,N,1,"addressed to Twanda with an instruction; ""MHC"" is the writer's own sign-off"
+26,X,0,the writer's own sign-off initials
+27,N,1,"FERC is named as a place where Edison will appear; an agency from the training emails; ""Jim"" is the writer's own sign-off; unsure, it is a general name in his work"
+28,N,1,"the PUC is named as taking a position; from the training emails; ""Jim"" is the writer's own sign-off; unsure"
+29,T,1,"""back in at 11:30"": a clock time that is in a training email about another meeting; could be chance"
+30,N,1,"addressed to Twanda with an instruction; ""MHC"" is the writer's own sign-off"
