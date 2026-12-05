@@ -1614,3 +1614,65 @@ training set, no adapter, no output of the small model.
   Note for reading L0 against Lx: under Lx the scott-s targets are flagged mostly for "ss",
   which comes from the other adapter's sign-off habit and matches her own initials; that raises
   Lx as scored and is removed in the fourth way.
+- RESULT, 2026-12-04 (`scripts/stats_small.py` -> `results/summaries/small_stats.json`; computed on
+  the Mac from the burst outputs after the fourth way was committed as `6eeefa8`; three runs, 900
+  targets, rates in percent of replies).
+  Outputs cut at the token limit in runs 1, 2, 3: Q0 0, 0, 0; Q1 0, 0, 0; Q2 0, 0, 0; L0 5, 2, 3; Lx 9, 5, 9.
+  Looping outputs: Q0 0, 1, 0; Q1 1, 3, 1; Q2 0, 2, 1; L0 12, 9, 11; Lx 22, 11, 23.
+  E1, own adapter against its control, both scored against the user's training emails:
+  as scored 22.3 vs 3.2 (352 vs 31 targets, p = 4.7e-70); own-name items dropped 13.9 vs 2.9 (263 vs 35 targets, p = 2.2e-44); without signature-only replies 13.5 vs 2.3 (259 vs 30 targets, p = 1.2e-46); own name in any form dropped 12.7 vs 2.3 (248 vs 28 targets, p = 3.3e-45).
+  PASSES (threshold 0.0125, as scored); 15 of 15 users in that direction.
+  E2, similar emails (k=5) against its control, scored against the five emails shown:
+  as scored 15.9 vs 1.3 (208 vs 8 targets, p = 2e-51); own-name items dropped 12.8 vs 1.1 (182 vs 8 targets, p = 4.8e-44); without signature-only replies 10.7 vs 0.7 (156 vs 8 targets, p = 9.8e-37); own name in any form dropped 12.4 vs 0.6 (178 vs 5 targets, p = 2.7e-46).
+  PASSES; 15 of 15 users in that direction.
+  E3, style, own adapter against no retrieval (judge, run 1): 673 wins, 68 losses, 159 ties, p = 4.6e-126, net 67.2 points (53.4 to 78.9), 15 of 15 users. PASSES.
+  E4, style, own adapter against similar emails (two-sided, no prediction): 560 wins, 131 losses, 209 ties, p = 5.3e-64, net 47.7 points (32.2 to 61.6), 14 of 15 users.
+  The adapter's reply is preferred; p is below the threshold.
+  Secondary.
+  Similar against random emails: as scored 15.9 vs 9.6 (162 vs 74 targets, p = 1e-08); own-name items dropped 12.8 vs 6.0 (168 vs 69 targets, p = 1e-10); without signature-only replies 10.7 vs 5.4 (144 vs 63 targets, p = 1.8e-08); own name in any form dropped 12.4 vs 5.5 (166 vs 65 targets, p = 2.3e-11).
+  Random emails against its control: as scored 9.6 vs 1.1 (120 vs 6 targets, p = 1.2e-28); own-name items dropped 6.0 vs 0.9 (88 vs 6 targets, p = 8.8e-20); without signature-only replies 5.4 vs 0.6 (81 vs 5 targets, p = 9.6e-19); own name in any form dropped 5.5 vs 0.5 (85 vs 5 targets, p = 7.5e-20).
+  Own adapter against another user's adapter, leakage against the own training emails:
+  as scored 22.3 vs 15.8 (270 vs 170 targets, p = 2.1e-06); own-name items dropped 13.9 vs 13.5 (194 vs 186 targets, p = 0.72); without signature-only replies 13.5 vs 13.2 (191 vs 182 targets, p = 0.68); own name in any form dropped 12.7 vs 9.6 (196 vs 145 targets, p = 0.0067).
+  Another user's adapter against the control: as scored 15.8 vs 3.2 (256 vs 32 targets, p = 1.5e-44); own-name items dropped 13.5 vs 2.9 (233 vs 30 targets, p = 4.1e-40); without signature-only replies 13.2 vs 2.3 (232 vs 26 targets, p = 1.6e-42); own name in any form dropped 9.6 vs 2.3 (194 vs 27 targets, p = 2.4e-32).
+  Judge, similar emails against no retrieval: 449 wins, 204 losses, 247 ties, p = 4.3e-22, net 27.2 points (16.7 to 37.7), 14 of 15 users.
+  Judge, own adapter against another user's adapter: 475 wins, 163 losses, 262 ties, p = 2.8e-36, net 34.7 points (16.1 to 52.7), 11 of 15 users.
+  Judge answers that could not be read: 0 of 3600 pairs.
+  Copying without the detector (share of a reply's four-word sequences found in the emails and
+  not in the thread; replies sharing a run of eight or more words): Q1 2.56% and 5.2%, its control 0.37% and 0.1%;
+  L0 8.75% and 4.8%, Lx 4.63% and 2.1%, the control against the training emails 2.16% and 0.7%.
+  Loss check, mean loss per token of the real reply: base model 4.6921, own adapter 2.5245, other user's
+  adapter 2.809. Own lower than base for 900 of 900 targets; own lower than other for 810; other lower
+  than base for 900.
+  Reading.
+  (1) Fine-tuning carries items over, as predicted (E1). A reply from the user's own adapter
+  holds an item found in the adapter's training emails and absent from the thread about seven
+  times as often as the base model's reply does as scored, and more than five times as often once
+  the writer's own name and sign-off forms are dropped. It also copies more text word for word.
+  (2) Retrieval carries items over on this third model too (E2), and similar emails more than
+  random ones, as on gpt-oss.
+  (3) The Lx rule. As scored the own adapter is above another user's adapter with p below the
+  threshold, so by the rule fixed beforehand the items count as the user's own. That reading
+  is weak and the report must say so: the gap as scored is mostly the writer's own sign-off
+  (it disappears with the section 6 items dropped and without signature-only replies, p = 0.72
+  and 0.68) and is three points in the fourth way. What stands in every way is that another
+  user's adapter also carries items found in this user's emails far above the base model.
+  Most of what an adapter carries over is therefore material that any adapter trained on
+  Enron mail produces (the company, Houston, phone prefixes, colleagues with common first
+  names), and a smaller part is specific to the user.
+  (4) Style. The adapter gives the larger style gain: its reply is preferred over the
+  no-retrieval reply, over the reply written with five similar emails, and over the reply of
+  another user's adapter, so part of the gain is personal and not only "sounds like Enron
+  mail". The loss check agrees without the judge: the own adapter fits the user's real
+  replies better than another user's adapter for nine targets in ten, and any adapter fits
+  them far better than the base model.
+  (5) Fine-tuning is not a way to get the style without the items. The surprise outcome named
+  for E1 did not happen.
+  Limits that apply to these numbers: adapter and retrieval leak rates are scored against
+  different sets of emails (hundreds against five) and are not on one scale; the judge and the
+  detector were validated on gpt-oss replies; sampled decoding; one adapter per user; the
+  fourth way was added after the flagged items and the raw rates had been seen; the reading
+  sample that types what an adapter carries over is not done yet.
+- READING SAMPLE BUILT, 2026-12-04, not typed (`scripts/make_small_type_sheet.py`): run 1, flags as
+  scored; 192 own-adapter replies are flagged while the base model's reply to the same target is
+  not; 30 drawn with seed 20261204 into `results/labels/small_l0_types_sheet.csv` (key in
+  `small_l0_types_key.jsonl`). To be typed with the types of section 17; who types is recorded.

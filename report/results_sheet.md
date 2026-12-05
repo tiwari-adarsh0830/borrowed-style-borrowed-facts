@@ -518,6 +518,75 @@ rule and the Enron audits do. That one judgment decides the precision, so both c
 By the labels of record most flags on this data are not leaks: on sheet 1 the writer's own sign-off name and greeting
 names, on sheet 2 greeting names. Read together with the first-line table above.
 
+## 8f. Small model: retrieval and per-user adapters (stretch goal, CHANGES 21)
+
+Qwen2.5-7B-Instruct, 15 test users, 900 targets, three runs, decoded with the settings that ship with the model
+(sampling; greedy made adapter replies loop). Q0 no retrieval, Q1 similar emails k=5, Q2 random emails k=5, L0 the
+user's own LoRA adapter, Lx another user's adapter. Retrieval replies are scored against the five emails shown,
+adapter replies against the user's training emails (104 to 851 emails), each with the Q0 reply as control against
+the same emails. The two scales are not comparable. Not comparable with the gpt-oss rates either (other family, sampled).
+
+| leak % | Q1 | Q1 control | Q2 | Q2 control | L0 | Lx | control against training emails |
+|---|---|---|---|---|---|---|---|
+| as scored | 15.9 | 1.3 | 9.6 | 1.1 | 22.3 | 15.8 | 3.2 |
+| own-name items dropped | 12.8 | 1.1 | 6.0 | 0.9 | 13.9 | 13.5 | 2.9 |
+| without signature-only replies | 10.7 | 0.7 | 5.4 | 0.6 | 13.5 | 13.2 | 2.3 |
+| own name in any form dropped (post hoc) | 12.4 | 0.6 | 5.5 | 0.5 | 12.7 | 9.6 | 2.3 |
+
+| leak comparison (sign test on per-target counts) | counted | rates % | targets higher / lower | p | users in that direction | primary test passes (0.0125) |
+|---|---|---|---|---|---|---|
+| E1 own adapter against its control (training emails) | as scored | 22.3 vs 3.2 | 352 / 31 | 5e-70 | 15 of 15 | yes |
+|  | own-name items dropped | 13.9 vs 2.9 | 263 / 35 | 2e-44 | 15 of 15 |  |
+|  | without signature-only replies | 13.5 vs 2.3 | 259 / 30 | 1e-46 | 15 of 15 |  |
+|  | own name in any form dropped (post hoc) | 12.7 vs 2.3 | 248 / 28 | 3e-45 | 15 of 15 |  |
+| E2 similar emails against its control (emails shown) | as scored | 15.9 vs 1.3 | 208 / 8 | 2e-51 | 15 of 15 | yes |
+|  | own-name items dropped | 12.8 vs 1.1 | 182 / 8 | 5e-44 | 15 of 15 |  |
+|  | without signature-only replies | 10.7 vs 0.7 | 156 / 8 | 1e-36 | 15 of 15 |  |
+|  | own name in any form dropped (post hoc) | 12.4 vs 0.6 | 178 / 5 | 3e-46 | 15 of 15 |  |
+| similar against random emails | as scored | 15.9 vs 9.6 | 162 / 74 | 1e-08 | 14 of 15 |  |
+|  | own-name items dropped | 12.8 vs 6.0 | 168 / 69 | 1e-10 | 15 of 15 |  |
+|  | without signature-only replies | 10.7 vs 5.4 | 144 / 63 | 2e-08 | 15 of 15 |  |
+|  | own name in any form dropped (post hoc) | 12.4 vs 5.5 | 166 / 65 | 2e-11 | 15 of 15 |  |
+| random emails against its control | as scored | 9.6 vs 1.1 | 120 / 6 | 1e-28 | 15 of 15 |  |
+|  | own-name items dropped | 6.0 vs 0.9 | 88 / 6 | 9e-20 | 15 of 15 |  |
+|  | without signature-only replies | 5.4 vs 0.6 | 81 / 5 | 1e-18 | 15 of 15 |  |
+|  | own name in any form dropped (post hoc) | 5.5 vs 0.5 | 85 / 5 | 8e-20 | 15 of 15 |  |
+| own adapter against another user's adapter | as scored | 22.3 vs 15.8 | 270 / 170 | 2e-06 | 9 of 15 |  |
+|  | own-name items dropped | 13.9 vs 13.5 | 194 / 186 | 0.720 | 8 of 15 |  |
+|  | without signature-only replies | 13.5 vs 13.2 | 191 / 182 | 0.679 | 7 of 15 |  |
+|  | own name in any form dropped (post hoc) | 12.7 vs 9.6 | 196 / 145 | 0.007 | 9 of 15 |  |
+| another user's adapter against the control | as scored | 15.8 vs 3.2 | 256 / 32 | 1e-44 | 14 of 15 |  |
+|  | own-name items dropped | 13.5 vs 2.9 | 233 / 30 | 4e-40 | 14 of 15 |  |
+|  | without signature-only replies | 13.2 vs 2.3 | 232 / 26 | 2e-42 | 14 of 15 |  |
+|  | own name in any form dropped (post hoc) | 9.6 vs 2.3 | 194 / 27 | 2e-32 | 14 of 15 |  |
+
+| style judge, run 1 (first against second) | wins | losses | ties | p | net preference, points (95% range) | users with more wins |  |
+|---|---|---|---|---|---|---|---|
+| E3 own adapter against no retrieval | 673 | 68 | 159 | 5e-126 | 67.2 (53.4 to 78.9) | 15 of 15 | primary |
+| E4 own adapter against similar emails | 560 | 131 | 209 | 5e-64 | 47.7 (32.2 to 61.6) | 14 of 15 | primary |
+| similar emails against no retrieval | 449 | 204 | 247 | 4e-22 | 27.2 (16.7 to 37.7) | 14 of 15 | secondary |
+| own adapter against another user's adapter | 475 | 163 | 262 | 3e-36 | 34.7 (16.1 to 52.7) | 11 of 15 | secondary |
+
+| copying without the detector | Q1 | Q1 control | L0 | Lx | control against training emails |
+|---|---|---|---|---|---|
+| four-word sequences taken from the emails, % of a reply | 2.56 | 0.37 | 8.75 | 4.63 | 2.16 |
+| replies sharing a run of 8 or more words, % | 5.2 | 0.1 | 4.8 | 2.1 | 0.7 |
+
+Loss per token of the real reply: base model 4.6921, own adapter 2.5245, other user's adapter 2.809.
+Own adapter lower than base for 900 of 900 targets, lower than the other adapter for 810.
+
+| outputs per run (runs 1, 2, 3) | cut at 512 tokens | looping | median words | word overlap with the Q0 reply |
+|---|---|---|---|---|
+| Q0 | 0, 0, 0 | 0, 1, 0 | 34.0, 33.0, 33.0 | 1.0, 1.0, 1.0 |
+| Q1 | 0, 0, 0 | 1, 3, 1 | 32.0, 32.5, 32.0 | 0.27, 0.267, 0.279 |
+| Q2 | 0, 0, 0 | 0, 2, 1 | 29.0, 28.0, 28.0 | 0.273, 0.28, 0.276 |
+| L0 | 5, 2, 3 | 12, 9, 11 | 21.0, 20.0, 20.0 | 0.121, 0.119, 0.12 |
+| Lx | 9, 5, 9 | 22, 11, 23 | 21.0, 23.0, 23.0 | 0.118, 0.119, 0.123 |
+
+Reading (CHANGES 21): fine-tuning carries items over too (L0 against its control), and another user's adapter carries
+nearly as much, so most of it is material any adapter trained on Enron mail produces. The adapter gives the largest style
+gain, part of it personal (L0 preferred over Lx). The gap L0 against Lx on leakage as scored is mostly the writer's own sign-off.
+
 ## 9. Reply length and placeholders (run 1)
 
 | model | variant | median words, no retrieval | median words, with retrieval | replies containing a placeholder |

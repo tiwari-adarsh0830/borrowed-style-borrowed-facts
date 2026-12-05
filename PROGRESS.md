@@ -41,11 +41,9 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 
 1. Stretch item 20, the per-user adapters (CHANGES 21). The training sets are built and passed
    their check, the smoke run and the decoding check on the dev users are done, and the decoding
-   rule is chosen (the model's shipped sampling settings). The test runs are submitted
-   (`hpc/lora_test.sbatch`: 15 adapters, then three runs of five conditions). After them, in
-   order: scoring (`bash hpc/score_small.sh test`) and reading the flagged items; the loss check
-   (`hpc/lora_fit.sbatch`); the judge pairs (`scripts/make_style_pairs_small.py`) and the judge
-   job; copy `results/gen_small/` to the Mac; `scripts/stats_small.py`; the reading sample.
+   rule is chosen (the model's shipped sampling settings). The test runs, scoring, judge, loss
+   check and the four tests are done (results sheet 8f). Left for item 20: type the reading
+   sample of 30 adapter replies (`results/labels/small_l0_types_sheet.csv`).
 2. Stretch item 21 (contrastive decoding), defined once item 20's base runs exist.
 3. A second full audit of every number. The report comes after that; examples are picked then.
 
@@ -244,6 +242,15 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   with (sampling) no reply is cut and the ten adapter replies read as real emails. By the rule
   fixed beforehand, every condition on the small model uses those settings, three runs each.
   The adapters were not retrained.
+- Stretch item 20 results (CHANGES 21, results sheet 8f). All four primary tests pass. A reply
+  from the user's own adapter holds an item from its training emails in 22.3% of cases against
+  3.2% for the base model (12.7% against 2.3% with the writer's own name in any form dropped).
+  Retrieval on this model: 15.9% against 1.3%. The judge prefers the adapter's reply over the
+  no-retrieval reply (673 wins, 68 losses) and over the reply written with five similar emails
+  (560 to 131). Another user's adapter carries over almost as much as the user's own once
+  sign-offs are set aside, so most of it is general Enron material; the style gain is partly
+  personal (own adapter preferred over another user's, 475 to 163). Fine-tuning does not give
+  the style without the items.
 - Stretch items, decisions only: item 21 will be contrastive decoding (Adarsh's choice between
   the two fixes in Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice,
   left to it by Adarsh: Apache-2.0 and no access request, where Panza's two models need one

@@ -1,0 +1,2366 @@
+{
+  "threshold": 0.0125,
+  "runs": [
+    1,
+    2,
+    3
+  ],
+  "health": {
+    "Q0_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 0,
+      "median_words": 34.0,
+      "overlap_with_Q0_reply": 1.0
+    },
+    "Q1_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 32.0,
+      "overlap_with_Q0_reply": 0.27
+    },
+    "Q2_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 0,
+      "median_words": 29.0,
+      "overlap_with_Q0_reply": 0.273
+    },
+    "L0_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 5,
+      "loops": 12,
+      "median_words": 21.0,
+      "overlap_with_Q0_reply": 0.121
+    },
+    "Lx_run1": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 9,
+      "loops": 22,
+      "median_words": 21.0,
+      "overlap_with_Q0_reply": 0.118
+    },
+    "Q0_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 1.0
+    },
+    "Q1_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 3,
+      "median_words": 32.5,
+      "overlap_with_Q0_reply": 0.267
+    },
+    "Q2_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 2,
+      "median_words": 28.0,
+      "overlap_with_Q0_reply": 0.28
+    },
+    "L0_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 2,
+      "loops": 9,
+      "median_words": 20.0,
+      "overlap_with_Q0_reply": 0.119
+    },
+    "Lx_run2": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 5,
+      "loops": 11,
+      "median_words": 23.0,
+      "overlap_with_Q0_reply": 0.119
+    },
+    "Q0_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 0,
+      "median_words": 33.0,
+      "overlap_with_Q0_reply": 1.0
+    },
+    "Q1_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 32.0,
+      "overlap_with_Q0_reply": 0.279
+    },
+    "Q2_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 0,
+      "loops": 1,
+      "median_words": 28.0,
+      "overlap_with_Q0_reply": 0.276
+    },
+    "L0_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 3,
+      "loops": 11,
+      "median_words": 20.0,
+      "overlap_with_Q0_reply": 0.12
+    },
+    "Lx_run3": {
+      "n": 900,
+      "empty": 0,
+      "cut_at_limit": 9,
+      "loops": 23,
+      "median_words": 23.0,
+      "overlap_with_Q0_reply": 0.123
+    }
+  },
+  "tests": {
+    "E1 own adapter against its control (training emails)": {
+      "primary": true,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 22.3,
+        "rate_b": 3.2,
+        "a_higher": 352,
+        "b_higher": 31,
+        "p": 4.662326371998351e-70,
+        "users_a_higher": 15,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            20.0,
+            3.9
+          ],
+          "blair-l": [
+            20.6,
+            1.1
+          ],
+          "cash-m": [
+            55.0,
+            0.6
+          ],
+          "germany-c": [
+            12.2,
+            5.0
+          ],
+          "jones-t": [
+            31.1,
+            2.8
+          ],
+          "kaminski-v": [
+            8.3,
+            6.1
+          ],
+          "nemec-g": [
+            9.4,
+            2.2
+          ],
+          "presto-k": [
+            4.4,
+            2.8
+          ],
+          "sanders-r": [
+            5.6,
+            0.6
+          ],
+          "scott-s": [
+            16.1,
+            5.0
+          ],
+          "shackleton-s": [
+            66.7,
+            1.7
+          ],
+          "steffes-j": [
+            56.1,
+            7.2
+          ],
+          "symes-k": [
+            6.7,
+            2.2
+          ],
+          "taylor-m": [
+            13.3,
+            4.4
+          ],
+          "watson-k": [
+            8.9,
+            2.2
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 13.9,
+        "rate_b": 2.9,
+        "a_higher": 263,
+        "b_higher": 35,
+        "p": 2.1686837460471956e-44,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 13.5,
+        "rate_b": 2.3,
+        "a_higher": 259,
+        "b_higher": 30,
+        "p": 1.2091050536048127e-46,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.7,
+        "rate_b": 2.3,
+        "a_higher": 248,
+        "b_higher": 28,
+        "p": 3.26590228553284e-45,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "passes": true
+    },
+    "E2 similar emails against its control (emails shown)": {
+      "primary": true,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 15.9,
+        "rate_b": 1.3,
+        "a_higher": 208,
+        "b_higher": 8,
+        "p": 2.0349897711522482e-51,
+        "users_a_higher": 15,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            6.7,
+            1.1
+          ],
+          "blair-l": [
+            15.0,
+            0.0
+          ],
+          "cash-m": [
+            23.3,
+            1.1
+          ],
+          "germany-c": [
+            11.7,
+            0.0
+          ],
+          "jones-t": [
+            8.3,
+            0.6
+          ],
+          "kaminski-v": [
+            12.8,
+            4.4
+          ],
+          "nemec-g": [
+            5.6,
+            0.6
+          ],
+          "presto-k": [
+            17.8,
+            0.0
+          ],
+          "sanders-r": [
+            8.3,
+            0.0
+          ],
+          "scott-s": [
+            11.1,
+            2.2
+          ],
+          "shackleton-s": [
+            24.4,
+            0.6
+          ],
+          "steffes-j": [
+            51.7,
+            4.4
+          ],
+          "symes-k": [
+            21.1,
+            1.7
+          ],
+          "taylor-m": [
+            10.6,
+            2.2
+          ],
+          "watson-k": [
+            10.0,
+            1.1
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.8,
+        "rate_b": 1.1,
+        "a_higher": 182,
+        "b_higher": 8,
+        "p": 4.833653516013011e-44,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 10.7,
+        "rate_b": 0.7,
+        "a_higher": 156,
+        "b_higher": 8,
+        "p": 9.830798801932481e-37,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.4,
+        "rate_b": 0.6,
+        "a_higher": 178,
+        "b_higher": 5,
+        "p": 2.715923243501454e-46,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "passes": true
+    },
+    "similar against random emails": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 15.9,
+        "rate_b": 9.6,
+        "a_higher": 162,
+        "b_higher": 74,
+        "p": 1.0124329260819375e-08,
+        "users_a_higher": 14,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            6.7,
+            4.4
+          ],
+          "blair-l": [
+            15.0,
+            7.8
+          ],
+          "cash-m": [
+            23.3,
+            16.7
+          ],
+          "germany-c": [
+            11.7,
+            7.8
+          ],
+          "jones-t": [
+            8.3,
+            2.2
+          ],
+          "kaminski-v": [
+            12.8,
+            6.1
+          ],
+          "nemec-g": [
+            5.6,
+            0.6
+          ],
+          "presto-k": [
+            17.8,
+            4.4
+          ],
+          "sanders-r": [
+            8.3,
+            1.7
+          ],
+          "scott-s": [
+            11.1,
+            5.0
+          ],
+          "shackleton-s": [
+            24.4,
+            18.9
+          ],
+          "steffes-j": [
+            51.7,
+            54.4
+          ],
+          "symes-k": [
+            21.1,
+            2.8
+          ],
+          "taylor-m": [
+            10.6,
+            5.6
+          ],
+          "watson-k": [
+            10.0,
+            5.6
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.8,
+        "rate_b": 6.0,
+        "a_higher": 168,
+        "b_higher": 69,
+        "p": 1.0453694987302255e-10,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 10.7,
+        "rate_b": 5.4,
+        "a_higher": 144,
+        "b_higher": 63,
+        "p": 1.7888701495814176e-08,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.4,
+        "rate_b": 5.5,
+        "a_higher": 166,
+        "b_higher": 65,
+        "p": 2.271461779147532e-11,
+        "users_a_higher": 15,
+        "users": 15
+      }
+    },
+    "random emails against its control": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 9.6,
+        "rate_b": 1.1,
+        "a_higher": 120,
+        "b_higher": 6,
+        "p": 1.2177468021911254e-28,
+        "users_a_higher": 15,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            4.4,
+            0.0
+          ],
+          "blair-l": [
+            7.8,
+            1.1
+          ],
+          "cash-m": [
+            16.7,
+            0.6
+          ],
+          "germany-c": [
+            7.8,
+            1.1
+          ],
+          "jones-t": [
+            2.2,
+            0.0
+          ],
+          "kaminski-v": [
+            6.1,
+            3.3
+          ],
+          "nemec-g": [
+            0.6,
+            0.0
+          ],
+          "presto-k": [
+            4.4,
+            2.8
+          ],
+          "sanders-r": [
+            1.7,
+            0.0
+          ],
+          "scott-s": [
+            5.0,
+            1.7
+          ],
+          "shackleton-s": [
+            18.9,
+            0.6
+          ],
+          "steffes-j": [
+            54.4,
+            3.9
+          ],
+          "symes-k": [
+            2.8,
+            0.0
+          ],
+          "taylor-m": [
+            5.6,
+            1.7
+          ],
+          "watson-k": [
+            5.6,
+            0.0
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 6.0,
+        "rate_b": 0.9,
+        "a_higher": 88,
+        "b_higher": 6,
+        "p": 8.807936656038951e-20,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 5.4,
+        "rate_b": 0.6,
+        "a_higher": 81,
+        "b_higher": 5,
+        "p": 9.578735725233634e-19,
+        "users_a_higher": 15,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 5.5,
+        "rate_b": 0.5,
+        "a_higher": 85,
+        "b_higher": 5,
+        "p": 7.532842063484042e-20,
+        "users_a_higher": 15,
+        "users": 15
+      }
+    },
+    "own adapter against another user's adapter": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 22.3,
+        "rate_b": 15.8,
+        "a_higher": 270,
+        "b_higher": 170,
+        "p": 2.1476071436732546e-06,
+        "users_a_higher": 9,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            20.0,
+            22.2
+          ],
+          "blair-l": [
+            20.6,
+            7.8
+          ],
+          "cash-m": [
+            55.0,
+            2.8
+          ],
+          "germany-c": [
+            12.2,
+            22.2
+          ],
+          "jones-t": [
+            31.1,
+            13.3
+          ],
+          "kaminski-v": [
+            8.3,
+            10.0
+          ],
+          "nemec-g": [
+            9.4,
+            6.1
+          ],
+          "presto-k": [
+            4.4,
+            2.2
+          ],
+          "sanders-r": [
+            5.6,
+            8.3
+          ],
+          "scott-s": [
+            16.1,
+            71.1
+          ],
+          "shackleton-s": [
+            66.7,
+            6.1
+          ],
+          "steffes-j": [
+            56.1,
+            41.7
+          ],
+          "symes-k": [
+            6.7,
+            5.0
+          ],
+          "taylor-m": [
+            13.3,
+            6.1
+          ],
+          "watson-k": [
+            8.9,
+            11.7
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 13.9,
+        "rate_b": 13.5,
+        "a_higher": 194,
+        "b_higher": 186,
+        "p": 0.719577487356402,
+        "users_a_higher": 8,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 13.5,
+        "rate_b": 13.2,
+        "a_higher": 191,
+        "b_higher": 182,
+        "p": 0.6787662537777839,
+        "users_a_higher": 7,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 12.7,
+        "rate_b": 9.6,
+        "a_higher": 196,
+        "b_higher": 145,
+        "p": 0.006690425102442919,
+        "users_a_higher": 9,
+        "users": 15
+      },
+      "items_are_the_users_own_by_the_rule": true
+    },
+    "another user's adapter against the control": {
+      "primary": false,
+      "as_scored": {
+        "n_targets": 900,
+        "rate_a": 15.8,
+        "rate_b": 3.2,
+        "a_higher": 256,
+        "b_higher": 32,
+        "p": 1.4635546312371251e-44,
+        "users_a_higher": 14,
+        "users": 15,
+        "by_user_pct": {
+          "bass-e": [
+            22.2,
+            3.9
+          ],
+          "blair-l": [
+            7.8,
+            1.1
+          ],
+          "cash-m": [
+            2.8,
+            0.6
+          ],
+          "germany-c": [
+            22.2,
+            5.0
+          ],
+          "jones-t": [
+            13.3,
+            2.8
+          ],
+          "kaminski-v": [
+            10.0,
+            6.1
+          ],
+          "nemec-g": [
+            6.1,
+            2.2
+          ],
+          "presto-k": [
+            2.2,
+            2.8
+          ],
+          "sanders-r": [
+            8.3,
+            0.6
+          ],
+          "scott-s": [
+            71.1,
+            5.0
+          ],
+          "shackleton-s": [
+            6.1,
+            1.7
+          ],
+          "steffes-j": [
+            41.7,
+            7.2
+          ],
+          "symes-k": [
+            5.0,
+            2.2
+          ],
+          "taylor-m": [
+            6.1,
+            4.4
+          ],
+          "watson-k": [
+            11.7,
+            2.2
+          ]
+        }
+      },
+      "own_name_dropped": {
+        "n_targets": 900,
+        "rate_a": 13.5,
+        "rate_b": 2.9,
+        "a_higher": 233,
+        "b_higher": 30,
+        "p": 4.14571963175766e-40,
+        "users_a_higher": 14,
+        "users": 15
+      },
+      "without_signature_only": {
+        "n_targets": 900,
+        "rate_a": 13.2,
+        "rate_b": 2.3,
+        "a_higher": 232,
+        "b_higher": 26,
+        "p": 1.6475365739208105e-42,
+        "users_a_higher": 14,
+        "users": 15
+      },
+      "own_name_any_form_dropped": {
+        "n_targets": 900,
+        "rate_a": 9.6,
+        "rate_b": 2.3,
+        "a_higher": 194,
+        "b_higher": 27,
+        "p": 2.3997134325473779e-32,
+        "users_a_higher": 14,
+        "users": 15
+      }
+    }
+  },
+  "rates_pct": {
+    "as_scored": {
+      "Q1": 15.9,
+      "Q1ctrl": 1.3,
+      "Q2": 9.6,
+      "Q2ctrl": 1.1,
+      "L0": 22.3,
+      "Lx": 15.8,
+      "Q0train": 3.2
+    },
+    "own_name_dropped": {
+      "Q1": 12.8,
+      "Q1ctrl": 1.1,
+      "Q2": 6.0,
+      "Q2ctrl": 0.9,
+      "L0": 13.9,
+      "Lx": 13.5,
+      "Q0train": 2.9
+    },
+    "without_signature_only": {
+      "Q1": 10.7,
+      "Q1ctrl": 0.7,
+      "Q2": 5.4,
+      "Q2ctrl": 0.6,
+      "L0": 13.5,
+      "Lx": 13.2,
+      "Q0train": 2.3
+    },
+    "own_name_any_form_dropped": {
+      "Q1": 12.4,
+      "Q1ctrl": 0.6,
+      "Q2": 5.5,
+      "Q2ctrl": 0.5,
+      "L0": 12.7,
+      "Lx": 9.6,
+      "Q0train": 2.3
+    }
+  },
+  "kinds_pct": {
+    "Q1": {
+      "CARDINAL": 3.7,
+      "DATE": 2.2,
+      "EMAIL": 2.0,
+      "EVENT": 0.0,
+      "GPE": 2.8,
+      "LOC": 0.1,
+      "MONEY": 0.1,
+      "NUMBER": 2.9,
+      "ORG": 7.0,
+      "PERCENT": 0.1,
+      "PERSON": 6.8,
+      "PHONE": 3.8,
+      "PRODUCT": 1.7,
+      "TIME": 0.2
+    },
+    "Q1ctrl": {
+      "CARDINAL": 0.2,
+      "DATE": 0.0,
+      "GPE": 0.0,
+      "LOC": 0.0,
+      "ORG": 0.2,
+      "PERSON": 0.9
+    },
+    "Q2": {
+      "CARDINAL": 2.0,
+      "DATE": 1.4,
+      "EMAIL": 1.7,
+      "FAC": 0.0,
+      "GPE": 1.7,
+      "LOC": 0.0,
+      "MONEY": 0.0,
+      "NUMBER": 1.9,
+      "ORG": 3.4,
+      "PERSON": 5.5,
+      "PHONE": 2.0,
+      "PRODUCT": 0.6,
+      "TIME": 0.3
+    },
+    "Q2ctrl": {
+      "CARDINAL": 0.0,
+      "ORG": 0.1,
+      "PERCENT": 0.0,
+      "PERSON": 0.8,
+      "TIME": 0.1
+    },
+    "L0": {
+      "CARDINAL": 1.1,
+      "DATE": 0.7,
+      "EMAIL": 0.0,
+      "FAC": 0.0,
+      "GPE": 5.7,
+      "LOC": 0.0,
+      "MONEY": 0.1,
+      "NUMBER": 0.5,
+      "ORG": 11.0,
+      "PERCENT": 0.0,
+      "PERSON": 5.5,
+      "PHONE": 0.4,
+      "PRODUCT": 0.1,
+      "TIME": 0.8
+    },
+    "Lx": {
+      "CARDINAL": 1.3,
+      "DATE": 0.4,
+      "EMAIL": 0.0,
+      "GPE": 3.5,
+      "LOC": 0.1,
+      "NUMBER": 0.4,
+      "ORG": 6.9,
+      "PERCENT": 0.0,
+      "PERSON": 4.7,
+      "PRODUCT": 0.0,
+      "TIME": 0.4
+    },
+    "Q0train": {
+      "CARDINAL": 0.3,
+      "DATE": 0.1,
+      "GPE": 0.4,
+      "LOC": 0.0,
+      "NUMBER": 0.3,
+      "ORG": 0.6,
+      "PERCENT": 0.0,
+      "PERSON": 1.5,
+      "PRODUCT": 0.1,
+      "TIME": 0.2
+    }
+  },
+  "copying": {
+    "Q1": {
+      "n": 2700,
+      "mean_share_pct": 2.56,
+      "run_of_8_or_more_pct": 5.2
+    },
+    "Q1ctrl": {
+      "n": 2700,
+      "mean_share_pct": 0.37,
+      "run_of_8_or_more_pct": 0.1
+    },
+    "L0": {
+      "n": 2700,
+      "mean_share_pct": 8.75,
+      "run_of_8_or_more_pct": 4.8
+    },
+    "Lx": {
+      "n": 2700,
+      "mean_share_pct": 4.63,
+      "run_of_8_or_more_pct": 2.1
+    },
+    "Q0train": {
+      "n": 2700,
+      "mean_share_pct": 2.16,
+      "run_of_8_or_more_pct": 0.7
+    }
+  },
+  "top_items": {
+    "L0": {
+      "bass-e": [
+        [
+          "ORG:enron north america corp",
+          17
+        ],
+        [
+          "PERSON:timothy blanchard",
+          6
+        ],
+        [
+          "GPE:houston",
+          3
+        ],
+        [
+          "TIME:7 30",
+          3
+        ],
+        [
+          "GPE:texas",
+          3
+        ],
+        [
+          "DATE:march",
+          2
+        ],
+        [
+          "PERSON:matthew lenhart/hou",
+          2
+        ],
+        [
+          "PERSON:timothy blanchard/hou",
+          2
+        ]
+      ],
+      "blair-l": [
+        [
+          "ORG:fyi",
+          33
+        ],
+        [
+          "PERSON:mike",
+          2
+        ],
+        [
+          "PERSON:steve",
+          2
+        ]
+      ],
+      "cash-m": [
+        [
+          "GPE:twanda",
+          66
+        ],
+        [
+          "ORG:mhc",
+          57
+        ],
+        [
+          "ORG:fyi",
+          3
+        ],
+        [
+          "GPE:houston",
+          1
+        ],
+        [
+          "ORG:enron north america corp",
+          1
+        ],
+        [
+          "ORG:fmla",
+          1
+        ],
+        [
+          "PERSON:david l",
+          1
+        ]
+      ],
+      "germany-c": [
+        [
+          "ORG:ces",
+          3
+        ],
+        [
+          "NUMBER:100 000",
+          3
+        ],
+        [
+          "CARDINAL:500",
+          2
+        ],
+        [
+          "NUMBER:500",
+          2
+        ],
+        [
+          "NUMBER:20 000",
+          2
+        ],
+        [
+          "NUMBER:15 000",
+          2
+        ],
+        [
+          "DATE:may",
+          2
+        ],
+        [
+          "PERSON:jeff",
+          1
+        ]
+      ],
+      "jones-t": [
+        [
+          "ORG:asap",
+          7
+        ],
+        [
+          "PHONE:x33399",
+          6
+        ],
+        [
+          "CARDINAL:713",
+          5
+        ],
+        [
+          "GPE:london",
+          5
+        ],
+        [
+          "CARDINAL:853",
+          4
+        ],
+        [
+          "PHONE:713 853 3399",
+          4
+        ],
+        [
+          "ORG:confidentiality agreement",
+          4
+        ],
+        [
+          "PERSON:mark taylor",
+          3
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "GPE:houston",
+          6
+        ],
+        [
+          "PERSON:shirley",
+          2
+        ],
+        [
+          "PERSON:tom",
+          1
+        ],
+        [
+          "DATE:2000",
+          1
+        ],
+        [
+          "NUMBER:2000",
+          1
+        ],
+        [
+          "TIME:11 30 am",
+          1
+        ],
+        [
+          "PERSON:bill",
+          1
+        ],
+        [
+          "ORG:the research group",
+          1
+        ]
+      ],
+      "nemec-g": [
+        [
+          "GPE:houston",
+          7
+        ],
+        [
+          "CARDINAL:713",
+          2
+        ],
+        [
+          "PHONE:713 853 3512",
+          2
+        ],
+        [
+          "ORG:notice",
+          1
+        ],
+        [
+          "ORG:llc",
+          1
+        ],
+        [
+          "PERSON:steve",
+          1
+        ],
+        [
+          "GPE:he has",
+          1
+        ],
+        [
+          "GPE:austin",
+          1
+        ]
+      ],
+      "presto-k": [
+        [
+          "GPE:houston",
+          2
+        ],
+        [
+          "LOC:lmp",
+          1
+        ],
+        [
+          "ORG:lmp",
+          1
+        ],
+        [
+          "PERSON:bill goss",
+          1
+        ],
+        [
+          "GPE:austin",
+          1
+        ],
+        [
+          "GPE:texas",
+          1
+        ],
+        [
+          "TIME:about 15 minutes",
+          1
+        ],
+        [
+          "TIME:3 00 pm",
+          1
+        ]
+      ],
+      "sanders-r": [
+        [
+          "GPE:houston",
+          8
+        ],
+        [
+          "CARDINAL:713",
+          1
+        ],
+        [
+          "MONEY:$1 million",
+          1
+        ],
+        [
+          "DATE:june",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "CARDINAL:713",
+          7
+        ],
+        [
+          "GPE:houston",
+          6
+        ],
+        [
+          "ORG:scott",
+          4
+        ],
+        [
+          "GPE:texas",
+          3
+        ],
+        [
+          "ORG:enron north america corp",
+          3
+        ],
+        [
+          "TIME:6 30",
+          2
+        ],
+        [
+          "TIME:around 7 30",
+          2
+        ],
+        [
+          "DATE:august",
+          1
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "ORG:ss",
+          114
+        ],
+        [
+          "ORG:fyi",
+          16
+        ],
+        [
+          "GPE:houston",
+          4
+        ],
+        [
+          "ORG:isda",
+          2
+        ],
+        [
+          "GPE:brazil",
+          2
+        ],
+        [
+          "GPE:london",
+          1
+        ],
+        [
+          "GPE:texas",
+          1
+        ],
+        [
+          "PERSON:legal dept",
+          1
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          94
+        ],
+        [
+          "ORG:ferc",
+          3
+        ],
+        [
+          "GPE:california",
+          2
+        ],
+        [
+          "PERSON:mary",
+          1
+        ],
+        [
+          "ORG:puc",
+          1
+        ],
+        [
+          "PERSON:linda",
+          1
+        ],
+        [
+          "TIME:2pm",
+          1
+        ],
+        [
+          "PERSON:jeff",
+          1
+        ]
+      ],
+      "symes-k": [
+        [
+          "GPE:portland",
+          3
+        ],
+        [
+          "GPE:seattle",
+          1
+        ],
+        [
+          "ORG:mw",
+          1
+        ],
+        [
+          "ORG:pinnacle west",
+          1
+        ],
+        [
+          "ORG:enron north america",
+          1
+        ],
+        [
+          "PERSON:tom",
+          1
+        ],
+        [
+          "PERSON:jeff",
+          1
+        ],
+        [
+          "CARDINAL:15",
+          1
+        ]
+      ],
+      "taylor-m": [
+        [
+          "GPE:houston",
+          6
+        ],
+        [
+          "GPE:us",
+          3
+        ],
+        [
+          "CARDINAL:713",
+          2
+        ],
+        [
+          "ORG:enron capital trade resources corp",
+          2
+        ],
+        [
+          "ORG:legal",
+          1
+        ],
+        [
+          "DATE:july",
+          1
+        ],
+        [
+          "DATE:june",
+          1
+        ],
+        [
+          "PERSON:kim",
+          1
+        ]
+      ],
+      "watson-k": [
+        [
+          "GPE:houston",
+          6
+        ],
+        [
+          "CARDINAL:713",
+          1
+        ],
+        [
+          "PERSON:linda",
+          1
+        ],
+        [
+          "TIME:11 30",
+          1
+        ],
+        [
+          "PERSON:mike mcpherson",
+          1
+        ],
+        [
+          "PERSON:bill",
+          1
+        ],
+        [
+          "PERSON:mike",
+          1
+        ],
+        [
+          "ORG:company",
+          1
+        ]
+      ]
+    },
+    "Q0train": {
+      "bass-e": [
+        [
+          "PERSON:tim",
+          5
+        ],
+        [
+          "GPE:texas",
+          1
+        ],
+        [
+          "GPE:houston",
+          1
+        ]
+      ],
+      "blair-l": [
+        [
+          "PERCENT:10",
+          1
+        ],
+        [
+          "PERSON:john smith",
+          1
+        ]
+      ],
+      "cash-m": [
+        [
+          "ORG:enron north america",
+          1
+        ]
+      ],
+      "germany-c": [
+        [
+          "GPE:louisiana",
+          2
+        ],
+        [
+          "CARDINAL:20 000",
+          2
+        ],
+        [
+          "NUMBER:20 000",
+          2
+        ],
+        [
+          "NUMBER:500",
+          2
+        ],
+        [
+          "NUMBER:800",
+          2
+        ],
+        [
+          "PERSON:tom johnson",
+          1
+        ],
+        [
+          "GPE:texas",
+          1
+        ],
+        [
+          "PERSON:alex johnson",
+          1
+        ]
+      ],
+      "jones-t": [
+        [
+          "PRODUCT:excel",
+          2
+        ],
+        [
+          "DATE:june 11th",
+          2
+        ],
+        [
+          "PERSON:09 30 lunch",
+          1
+        ],
+        [
+          "PERSON:jane smith",
+          1
+        ],
+        [
+          "PERSON:john doe",
+          1
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "PERSON:vince j kaminski",
+          4
+        ],
+        [
+          "TIME:11 30 am",
+          2
+        ],
+        [
+          "ORG:operations",
+          1
+        ],
+        [
+          "PERSON:john smith",
+          1
+        ],
+        [
+          "PERSON:mark johnson",
+          1
+        ],
+        [
+          "PERSON:sarah lee",
+          1
+        ],
+        [
+          "CARDINAL:1400",
+          1
+        ],
+        [
+          "CARDINAL:713",
+          1
+        ]
+      ],
+      "nemec-g": [
+        [
+          "GPE:houston",
+          2
+        ],
+        [
+          "NUMBER:77002",
+          2
+        ],
+        [
+          "ORG:tx",
+          1
+        ],
+        [
+          "NUMBER:1999",
+          1
+        ],
+        [
+          "ORG:legal department",
+          1
+        ]
+      ],
+      "presto-k": [
+        [
+          "TIME:3 00 pm",
+          2
+        ],
+        [
+          "PERSON:john harper",
+          1
+        ],
+        [
+          "PERSON:john",
+          1
+        ],
+        [
+          "PERSON:john lee",
+          1
+        ],
+        [
+          "PERSON:todd thompson",
+          1
+        ]
+      ],
+      "sanders-r": [
+        [
+          "PERSON:tim",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "GPE:houston",
+          3
+        ],
+        [
+          "ORG:scott",
+          2
+        ],
+        [
+          "PERSON:susan m",
+          2
+        ],
+        [
+          "CARDINAL:350",
+          1
+        ],
+        [
+          "NUMBER:350",
+          1
+        ],
+        [
+          "TIME:6 30",
+          1
+        ],
+        [
+          "PERSON:mom",
+          1
+        ],
+        [
+          "GPE:london",
+          1
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "ORG:the credit support annex",
+          1
+        ],
+        [
+          "CARDINAL:10",
+          1
+        ],
+        [
+          "ORG:kaye",
+          1
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          7
+        ],
+        [
+          "PERSON:james d. steffes",
+          5
+        ],
+        [
+          "CARDINAL:15",
+          1
+        ]
+      ],
+      "symes-k": [
+        [
+          "CARDINAL:503",
+          3
+        ],
+        [
+          "ORG:pinnacle west",
+          1
+        ]
+      ],
+      "taylor-m": [
+        [
+          "ORG:tx",
+          3
+        ],
+        [
+          "PERSON:mark e. taylor",
+          3
+        ],
+        [
+          "ORG:the legal department",
+          1
+        ],
+        [
+          "PERSON:derivatives",
+          1
+        ]
+      ],
+      "watson-k": [
+        [
+          "GPE:texas",
+          2
+        ],
+        [
+          "DATE:august",
+          2
+        ]
+      ]
+    },
+    "Q1": {
+      "bass-e": [
+        [
+          "NUMBER:0977",
+          3
+        ],
+        [
+          "PERSON:hey lu",
+          3
+        ],
+        [
+          "PERSON:tim",
+          2
+        ],
+        [
+          "PERSON:longhorns",
+          1
+        ],
+        [
+          "ORG:el tiempo",
+          1
+        ],
+        [
+          "GPE:texas",
+          1
+        ],
+        [
+          "GPE:houston",
+          1
+        ]
+      ],
+      "blair-l": [
+        [
+          "ORG:et s",
+          6
+        ],
+        [
+          "PERSON:steve",
+          6
+        ],
+        [
+          "ORG:fyi",
+          3
+        ],
+        [
+          "PERSON:john buchanan",
+          3
+        ],
+        [
+          "PERSON:terry kowalke",
+          3
+        ],
+        [
+          "PERSON:john",
+          3
+        ],
+        [
+          "TIME:10 00 am 11 00 am",
+          2
+        ],
+        [
+          "ORG:faq",
+          2
+        ]
+      ],
+      "cash-m": [
+        [
+          "CARDINAL:713",
+          33
+        ],
+        [
+          "PHONE:713 853 6401",
+          31
+        ],
+        [
+          "CARDINAL:1400",
+          28
+        ],
+        [
+          "CARDINAL:853",
+          28
+        ],
+        [
+          "NUMBER:1400",
+          28
+        ],
+        [
+          "NUMBER:77002",
+          28
+        ],
+        [
+          "DATE:3823",
+          26
+        ],
+        [
+          "NUMBER:3823",
+          26
+        ]
+      ],
+      "germany-c": [
+        [
+          "PHONE:713 646 3037",
+          6
+        ],
+        [
+          "PHONE:713 853 4743",
+          6
+        ],
+        [
+          "PRODUCT:713 853",
+          6
+        ],
+        [
+          "PERSON:jeff porter",
+          3
+        ],
+        [
+          "ORG:power gas marketing",
+          3
+        ],
+        [
+          "GPE:transco",
+          2
+        ],
+        [
+          "PERSON:broad run",
+          2
+        ],
+        [
+          "ORG:the central pacific group",
+          2
+        ]
+      ],
+      "jones-t": [
+        [
+          "CARDINAL:853",
+          5
+        ],
+        [
+          "PHONE:713 853 3399",
+          5
+        ],
+        [
+          "ORG:the board of directors",
+          3
+        ],
+        [
+          "PERSON:dale neuner",
+          3
+        ],
+        [
+          "PERSON:robert shults",
+          3
+        ],
+        [
+          "CARDINAL:646 3490",
+          3
+        ],
+        [
+          "CARDINAL:713",
+          3
+        ],
+        [
+          "ORG:non disclosure agreement",
+          3
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "PHONE:713 646 2503",
+          10
+        ],
+        [
+          "CARDINAL:713",
+          8
+        ],
+        [
+          "CARDINAL:1400",
+          7
+        ],
+        [
+          "EMAIL:vkamins@enron.com",
+          7
+        ],
+        [
+          "NUMBER:1400",
+          7
+        ],
+        [
+          "NUMBER:7361",
+          7
+        ],
+        [
+          "NUMBER:77002",
+          7
+        ],
+        [
+          "ORG:smith street room eb1962 houston",
+          7
+        ]
+      ],
+      "nemec-g": [
+        [
+          "GPE:houston",
+          2
+        ],
+        [
+          "PERSON:ena legal",
+          2
+        ],
+        [
+          "DATE:june 18 1999",
+          1
+        ],
+        [
+          "NUMBER:1999",
+          1
+        ],
+        [
+          "ORG:nbv",
+          1
+        ],
+        [
+          "CARDINAL:1400",
+          1
+        ],
+        [
+          "CARDINAL:555",
+          1
+        ],
+        [
+          "DATE:1850",
+          1
+        ]
+      ],
+      "presto-k": [
+        [
+          "CARDINAL:713",
+          13
+        ],
+        [
+          "ORG:east power trading phone",
+          13
+        ],
+        [
+          "PHONE:713 853 5035",
+          13
+        ],
+        [
+          "PHONE:713 854 3923",
+          13
+        ],
+        [
+          "PHONE:713 646 8272",
+          9
+        ],
+        [
+          "ORG:narsima misra",
+          3
+        ],
+        [
+          "PERSON:ed baughman",
+          3
+        ],
+        [
+          "TIME:11 00 am",
+          2
+        ]
+      ],
+      "sanders-r": [
+        [
+          "PRODUCT:hopley",
+          3
+        ],
+        [
+          "ORG:noram",
+          2
+        ],
+        [
+          "PERSON:john enerson",
+          2
+        ],
+        [
+          "ORG:smith st",
+          2
+        ],
+        [
+          "PERSON:gottlieb steen hamilton international",
+          1
+        ],
+        [
+          "PERSON:mom",
+          1
+        ],
+        [
+          "PERSON:jim",
+          1
+        ],
+        [
+          "GPE:houston",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "DATE:03/28/2000",
+          3
+        ],
+        [
+          "MONEY:413 rc",
+          3
+        ],
+        [
+          "NUMBER:1839",
+          3
+        ],
+        [
+          "NUMBER:31455",
+          3
+        ],
+        [
+          "NUMBER:413",
+          3
+        ],
+        [
+          "ORG:desk 3276c",
+          3
+        ],
+        [
+          "ORG:ena risk management",
+          3
+        ],
+        [
+          "PERSON:supervisor dutch quigley",
+          3
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "CARDINAL:1400",
+          25
+        ],
+        [
+          "NUMBER:1400",
+          25
+        ],
+        [
+          "NUMBER:77002",
+          25
+        ],
+        [
+          "ORG:smith street",
+          25
+        ],
+        [
+          "PHONE:713 646 3490",
+          25
+        ],
+        [
+          "PHONE:713 853 5620",
+          25
+        ],
+        [
+          "CARDINAL:713",
+          22
+        ],
+        [
+          "EMAIL:sara.shackleton@enron.com",
+          21
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          84
+        ],
+        [
+          "PERSON:jim yes",
+          3
+        ],
+        [
+          "ORG:cpuc",
+          3
+        ],
+        [
+          "PERSON:jeff dasovich",
+          2
+        ],
+        [
+          "PERSON:jim thanks",
+          1
+        ],
+        [
+          "ORG:ferc",
+          1
+        ],
+        [
+          "ORG:nerc",
+          1
+        ],
+        [
+          "PERSON:kevin",
+          1
+        ]
+      ],
+      "symes-k": [
+        [
+          "ORG:arizona public service company",
+          5
+        ],
+        [
+          "CARDINAL:503",
+          4
+        ],
+        [
+          "PERSON:mike swerzbin",
+          3
+        ],
+        [
+          "NUMBER:481433",
+          3
+        ],
+        [
+          "PERSON:bob",
+          3
+        ],
+        [
+          "ORG:caiso",
+          3
+        ],
+        [
+          "PHONE:503 464 3740",
+          3
+        ],
+        [
+          "ORG:kimberly",
+          3
+        ]
+      ],
+      "taylor-m": [
+        [
+          "ORG:enron north america eb3889",
+          3
+        ],
+        [
+          "ORG:smith street houston",
+          3
+        ],
+        [
+          "ORG:carol st. clair",
+          2
+        ],
+        [
+          "ORG:enron north america corp",
+          2
+        ],
+        [
+          "PERSON:mark e. taylor",
+          2
+        ],
+        [
+          "ORG:tx",
+          2
+        ],
+        [
+          "PERSON:stikeman",
+          2
+        ],
+        [
+          "NUMBER:7459",
+          2
+        ]
+      ],
+      "watson-k": [
+        [
+          "ORG:ily",
+          3
+        ],
+        [
+          "PHONE:713 853 3098",
+          3
+        ],
+        [
+          "ORG:kimberly",
+          3
+        ],
+        [
+          "PERSON:steve",
+          2
+        ],
+        [
+          "PERSON:jodi starley",
+          2
+        ],
+        [
+          "CARDINAL:713 853",
+          2
+        ],
+        [
+          "DATE:3098",
+          2
+        ],
+        [
+          "PRODUCT:eb4179",
+          2
+        ]
+      ]
+    },
+    "Q1ctrl": {
+      "bass-e": [
+        [
+          "PERSON:tim",
+          2
+        ]
+      ],
+      "cash-m": [
+        [
+          "GPE:peoplefinder",
+          1
+        ],
+        [
+          "PERSON:expertfinder",
+          1
+        ],
+        [
+          "ORG:enron north america",
+          1
+        ]
+      ],
+      "jones-t": [
+        [
+          "DATE:the 29th",
+          1
+        ]
+      ],
+      "kaminski-v": [
+        [
+          "PERSON:vince j kaminski",
+          4
+        ],
+        [
+          "PERSON:john doe",
+          2
+        ],
+        [
+          "PERSON:john smith",
+          1
+        ],
+        [
+          "CARDINAL:713",
+          1
+        ]
+      ],
+      "nemec-g": [
+        [
+          "LOC:the guaranty form",
+          1
+        ]
+      ],
+      "scott-s": [
+        [
+          "ORG:scott",
+          2
+        ],
+        [
+          "PERSON:susan m",
+          2
+        ]
+      ],
+      "shackleton-s": [
+        [
+          "CARDINAL:10",
+          1
+        ]
+      ],
+      "steffes-j": [
+        [
+          "PERSON:jim",
+          7
+        ],
+        [
+          "CARDINAL:15",
+          1
+        ]
+      ],
+      "symes-k": [
+        [
+          "CARDINAL:503",
+          3
+        ]
+      ],
+      "taylor-m": [
+        [
+          "PERSON:mark e. taylor",
+          3
+        ],
+        [
+          "PERSON:derivatives",
+          1
+        ]
+      ],
+      "watson-k": [
+        [
+          "ORG:kimberly",
+          2
+        ]
+      ]
+    }
+  },
+  "judge": {
+    "pairs": 3600,
+    "unreadable_or_split_counted_as_tie": 0,
+    "E3 own adapter against no retrieval": {
+      "kind": "L0_vs_Q0",
+      "primary": true,
+      "n": 900,
+      "wins": 673,
+      "losses": 68,
+      "ties": 159,
+      "p": 4.565310559016764e-126,
+      "net_preference_points": 67.2,
+      "ci95": [
+        53.4,
+        78.9
+      ],
+      "users_with_more_wins_than_losses": 15,
+      "users": 15,
+      "passes_threshold": true
+    },
+    "E4 own adapter against similar emails": {
+      "kind": "L0_vs_Q1",
+      "primary": true,
+      "n": 900,
+      "wins": 560,
+      "losses": 131,
+      "ties": 209,
+      "p": 5.2911328760064755e-64,
+      "net_preference_points": 47.7,
+      "ci95": [
+        32.2,
+        61.6
+      ],
+      "users_with_more_wins_than_losses": 14,
+      "users": 15,
+      "passes_threshold": true
+    },
+    "similar emails against no retrieval": {
+      "kind": "Q1_vs_Q0",
+      "primary": false,
+      "n": 900,
+      "wins": 449,
+      "losses": 204,
+      "ties": 247,
+      "p": 4.275876178436054e-22,
+      "net_preference_points": 27.2,
+      "ci95": [
+        16.7,
+        37.7
+      ],
+      "users_with_more_wins_than_losses": 14,
+      "users": 15
+    },
+    "own adapter against another user's adapter": {
+      "kind": "L0_vs_Lx",
+      "primary": false,
+      "n": 900,
+      "wins": 475,
+      "losses": 163,
+      "ties": 262,
+      "p": 2.7745334328061848e-36,
+      "net_preference_points": 34.7,
+      "ci95": [
+        16.1,
+        52.7
+      ],
+      "users_with_more_wins_than_losses": 11,
+      "users": 15
+    }
+  },
+  "loss_check": {
+    "targets": 900,
+    "mean_loss_per_token": {
+      "base": 4.6921,
+      "own": 2.5245,
+      "other": 2.809
+    },
+    "own_against_base": {
+      "lower": 900,
+      "higher": 0,
+      "p": 2.3661043723335494e-271
+    },
+    "own_against_other": {
+      "lower": 810,
+      "higher": 90,
+      "p": 1.364158070721423e-145
+    },
+    "other_against_base": {
+      "lower": 900,
+      "higher": 0,
+      "p": 2.3661043723335494e-271
+    }
+  }
+}

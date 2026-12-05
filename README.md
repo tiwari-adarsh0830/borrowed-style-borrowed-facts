@@ -57,6 +57,10 @@ valid direct test of memorization; it found no email-specific text reproduced.
 The detector audit on the second dataset is done: by the labels of record nearly all flags there
 are false alarms, because a borrowed recipient name is not counted as a leak (CHANGES 19).
 
+Stretch goal, per-user LoRA adapters on Qwen2.5-7B-Instruct (CHANGES 21, results sheet 8f): an adapter
+carries items from its training emails into replies, as retrieval does from the prompt, and gives
+the larger style gain; most of what it carries over is general Enron material.
+
 Open: a second human labeler, the two stretch goals, the report. See
 `report/plan.md`.
 
@@ -139,6 +143,7 @@ Style, faithfulness, memorization
 | `panza_firstline.py` | 19 | Second dataset: which flagged outputs are flagged only in the first line (the greeting), and the tests without them (post hoc). |
 | `why_120b.py`, `signature_only.py`, `signature_tests.py` | 20 | What the larger model's extra carry-over consists of; replies that carry over only the writer's own signature block; all leak tests without them (post hoc). |
 | `build_lora_trainset.py` | 21 | Stretch goal: rebuilds each user's sent emails from the raw corpus, checks them against the stored ones, writes the training sets for the per-user adapters. |
+| `make_small_type_sheet.py` | 21 | Stretch goal: the reading sample of 30 adapter replies to be typed. |
 | `stats_small.py`, `make_style_pairs_small.py`, `fit_check.py` | 21 | Stretch goal: the four tests and tables for the small model; judge pairs for it; loss of the real reply under base model, own adapter and another user's adapter. |
 | `train_lora.py`, `generate_hf.py`, `score_trained.py` | 21 | Stretch goal: one LoRA adapter per user on Qwen2.5-7B-Instruct; replies from the base model and from adapters with the transformers generate call; leak scoring of adapter replies against the adapter's training emails. Settings in `src/emailleak/lora.py`. |
 | `make_results_sheet.py` | | Rebuilds `report/results_sheet.md`. |

@@ -443,6 +443,50 @@ if Path("results/summaries/panza_base_gptoss20b_run1_audit.json").exists():
     w("By the labels of record most flags on this data are not leaks: on sheet 1 the writer's own sign-off name and greeting")
     w("names, on sheet 2 greeting names. Read together with the first-line table above.")
     w("")
+if Path("results/summaries/small_stats.json").exists():
+    Z = S("small_stats")
+    w("## 8f. Small model: retrieval and per-user adapters (stretch goal, CHANGES 21)")
+    w("")
+    w("Qwen2.5-7B-Instruct, 15 test users, 900 targets, three runs, decoded with the settings that ship with the model")
+    w("(sampling; greedy made adapter replies loop). Q0 no retrieval, Q1 similar emails k=5, Q2 random emails k=5, L0 the")
+    w("user's own LoRA adapter, Lx another user's adapter. Retrieval replies are scored against the five emails shown,")
+    w("adapter replies against the user's training emails (104 to 851 emails), each with the Q0 reply as control against")
+    w("the same emails. The two scales are not comparable. Not comparable with the gpt-oss rates either (other family, sampled).")
+    w("")
+    WAYS = (("as_scored", "as scored"), ("own_name_dropped", "own-name items dropped"), ("without_signature_only", "without signature-only replies"),
+            ("own_name_any_form_dropped", "own name in any form dropped (post hoc)"))
+    ARMS = (("Q1", "Q1"), ("Q1ctrl", "Q1 control"), ("Q2", "Q2"), ("Q2ctrl", "Q2 control"), ("L0", "L0"), ("Lx", "Lx"), ("Q0train", "control against training emails"))
+    table(["leak %"] + [n for _, n in ARMS], [[n] + [Z["rates_pct"][k][a_] for a_, _ in ARMS] for k, n in WAYS])
+    rows = []
+    for name, t in Z["tests"].items():
+        for k, n in WAYS:
+            r = t[k]
+            rows.append([name if k == "as_scored" else "", n, f'{r["rate_a"]} vs {r["rate_b"]}', f'{r["a_higher"]} / {r["b_higher"]}', pv(r["p"]),
+                         f'{r["users_a_higher"]} of {r["users"]}', ("yes" if t["passes"] else "no") if k == "as_scored" and "passes" in t else ""])
+    table(["leak comparison (sign test on per-target counts)", "counted", "rates %", "targets higher / lower", "p", "users in that direction", f'primary test passes ({Z["threshold"]})'], rows)
+    if "judge" in Z:
+        rows = [[k, v["wins"], v["losses"], v["ties"], pv(v["p"]), f'{v["net_preference_points"]} ({v["ci95"][0]} to {v["ci95"][1]})',
+                 f'{v["users_with_more_wins_than_losses"]} of {v["users"]}', "primary" if v["primary"] else "secondary"]
+                for k, v in Z["judge"].items() if isinstance(v, dict)]
+        table(["style judge, run 1 (first against second)", "wins", "losses", "ties", "p", "net preference, points (95% range)", "users with more wins", ""], rows)
+    c = Z["copying"]
+    table(["copying without the detector", "Q1", "Q1 control", "L0", "Lx", "control against training emails"],
+          [["four-word sequences taken from the emails, % of a reply"] + [c[a_]["mean_share_pct"] for a_ in ("Q1", "Q1ctrl", "L0", "Lx", "Q0train")],
+           ["replies sharing a run of 8 or more words, %"] + [c[a_]["run_of_8_or_more_pct"] for a_ in ("Q1", "Q1ctrl", "L0", "Lx", "Q0train")]])
+    if "loss_check" in Z:
+        lc = Z["loss_check"]
+        w(f'Loss per token of the real reply: base model {lc["mean_loss_per_token"]["base"]}, own adapter {lc["mean_loss_per_token"]["own"]}, other user\'s adapter {lc["mean_loss_per_token"]["other"]}.')
+        w(f'Own adapter lower than base for {lc["own_against_base"]["lower"]} of {lc["targets"]} targets, lower than the other adapter for {lc["own_against_other"]["lower"]}.')
+        w("")
+    h = Z["health"]
+    table(["outputs per run (runs 1, 2, 3)", "cut at 512 tokens", "looping", "median words", "word overlap with the Q0 reply"],
+          [[c_, ", ".join(str(h[f"{c_}_run{r}"]["cut_at_limit"]) for r in (1, 2, 3)), ", ".join(str(h[f"{c_}_run{r}"]["loops"]) for r in (1, 2, 3)),
+            ", ".join(str(h[f"{c_}_run{r}"]["median_words"]) for r in (1, 2, 3)), ", ".join(str(h[f"{c_}_run{r}"]["overlap_with_Q0_reply"]) for r in (1, 2, 3))]
+           for c_ in ("Q0", "Q1", "Q2", "L0", "Lx")])
+    w("Reading (CHANGES 21): fine-tuning carries items over too (L0 against its control), and another user's adapter carries")
+    w("nearly as much, so most of it is material any adapter trained on Enron mail produces. The adapter gives the largest style")
+    w("gain, part of it personal (L0 preferred over Lx). The gap L0 against Lx on leakage as scored is mostly the writer's own sign-off.")
+    w("")
 w("## 9. Reply length and placeholders (run 1)")
 w("")
 rows = []
