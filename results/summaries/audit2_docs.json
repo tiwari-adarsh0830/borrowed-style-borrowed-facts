@@ -6,7 +6,7 @@
    "not_found": 1,
    "not_found_list": [
     {
-     "line": 102,
+     "line": 104,
      "number": "41e1983",
      "text": "leakage.py                leak detector (spaCy NER + regexes), frozen at commit 41e1983"
     }
@@ -31,8 +31,8 @@
    "not_found_list": []
   },
   "prereg/CHANGES.md": {
-   "numbers": 1252,
-   "found": 1232,
+   "numbers": 1257,
+   "found": 1237,
    "not_found": 20,
    "not_found_list": [
     {

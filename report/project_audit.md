@@ -79,10 +79,25 @@ When a model writes an email reply and we show it some of the user's past emails
 - "Leak" without explanation. Say what was measured: a detail that is in a past email shown to the model and not in the incoming thread. Whether the real author also used it is a separate count, and whether it is wrong for the thread is not something the detector measures.
 - "The smaller model brings in more outside details than people do." With five past emails the real replies are flagged at least as often in every way of counting (CHANGES 25, D4). For the larger model the sentence is supported, with both numbers.
 - "The style card lowers carry-over on both models" without the user-level line: on the smaller model it holds across emails and not across people (CHANGES 25, D2).
+- A difference between the two models in how often a carried-over detail is out of place. The two readings of the 100 flagged replies disagree on it (CHANGES 25, D1).
+- "Most flagged replies contain a wrong detail." About a third hold a detail that is out of place; the largest group is the writer's own signature details.
+- Counts from the reading sample of the adapters without saying which version (as typed, after the correction) and that only the name and the time-or-place counts are confirmed by a second pass.
 
-## What the handout asks for that is still missing
+## What the handout asks for, checked line by line against `fp.pdf` (Dec 5)
 
-- Example replies and a short account of the kinds of error, with reasons.
-- An explanation of why the larger model carries over more.
-- A clear statement of how AI tools were used: the code and analysis scripts were written with Claude, and seven labeling passes involved an AI agent (four produced by an agent and reviewed by an author, three made by an author with an agent's help or check).
-- Equal contribution from both partners.
+| The handout says | Where it stands |
+|---|---|
+| A paper in conference style with abstract, introduction, the idea, technical details, results, baselines, analysis and discussion, sources cited throughout (5 to 10 papers); about 6 to 8 pages without references; one PDF on Gradescope | Not started. The authors write it. 15 references are looked up and correct (`report/references_check.md`), plus the tools. The results fill far more than 8 pages, so the main text needs a core and the rest an appendix |
+| Code uploaded on Brightspace, "just the most important stuff", no large data | Not packaged yet. The tracked repo is 296 files, 12 MB |
+| Due Dec 14, 11:59pm, no slip days | Fixed from outside |
+| Scope: was the work enough for the charge | `report/plan.md` lists 24 commitments from the proposal, the feedback and the handout. All are done except three: a second human labeler (item 3), picking the examples (item 16, at writing time) and the breakdown of the fixes by kind of item (item 24). Both stretch goals were run |
+| Clarity: a core idea or hypothesis, how it was tested, related work, results presented coherently | Depends on the report. There is no figure in the repo yet; every number is in tables (`report/results_sheet.md`) |
+| Soundness: sound idea, convincing implementation, correct experimental design | Hypotheses frozen before the first run, tests chosen on 5 users and run on 15 others, three runs, detector audits, a second audit of every number, a design check (CHANGES 23 to 25). Open: no second human labeler. The limits are listed above and in results sheet section 11 |
+| "Motivate them by providing examples and analysis" | 137-line shortlist of examples (`report/examples_shortlist.md`); the authors pick when writing |
+| "If things worked, what error classes are reduced?" | Totals per fix exist. By kind of item only the base variant is broken down. Which kinds each fix removes is defined in CHANGES 26 and not computed yet |
+| "If things didn't work, why might that be?" | Each failure has its account: the larger model carrying over more (CHANGES 20), more emails not adding carry-over on the smaller model, the fact-checking model and the simple style score failing validation, the memorization probe failing its control, the second dataset not repeating the result |
+| "A baseline from the literature, your own baseline, your best model, and possibly results of ablation experiments" (for a system paper) | Own baselines: no past emails, random past emails, the users' real replies. Ablations: number of emails, retrieval type, sampling, the four variants. From the literature: the fixes (masking, instruction, contrastive decoding) and per-user fine-tuning. No published system was rerun as a baseline; this is an analysis paper and should say so |
+| AI may be used for code and exploration; a report drafted by an LLM is penalized ("heavily deduct points for LLM jargon") | The report text has to be the authors' own. The AI-use statement is in the README: code and scripts written with Claude, seven labeling passes involved an agent. The lab question on how to describe this has no recorded answer |
+| "All partners should contribute equally"; external resources cited | Cannot be checked from the repo. The second-labeler sheet is ready for the second author |
+| "You will lose points on the check-in" | The repo has no record of a check-in or its date (question 1 of plan Part 3 has no recorded answer) |
+| Proposal, 10 points | Turned in (`proposal/proposal.pdf`); its grade is not recorded here |

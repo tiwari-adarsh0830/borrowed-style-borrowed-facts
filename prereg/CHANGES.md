@@ -2809,3 +2809,44 @@ commit eba15d4, which holds the definition; field `decisions_against_the_two_pas
   finding. What the two passes share: about a third of the 100 flagged replies read hold an
   out-of-place detail (34 and 31), and fewer than half for either model in either pass, so
   the wording rule gives the same result with either pass.
+
+## 26. Added 2026-12-05: which kinds of item each fix removes (post hoc, descriptive; defined before it is computed)
+
+Adarsh asked for a check against the grading text of the handout (`fp.pdf`): "see rubric make
+sure i dint lose any mark here". The handout says under Results/Analysis: "If things worked,
+what error classes are reduced?" The check is in `report/project_audit.md` ("What the handout
+asks for"). One point of it is a number the project does not have.
+
+- What exists. The total rate of flagged replies for each fix (results sheet sections 1 and
+  1b). The kinds of flagged item for the base variant only: section 4 (gpt-oss-20b, as a share
+  of flagged replies) and section 8d (both models, by tagger label, as scored). Where the flags
+  of style-card replies come from (card pass-through, CHANGES 10 and 24). What masked replies
+  still carry by reading (CHANGES 9). The read leak types of section 17 (71 audited leaks,
+  base variant).
+- What is missing. By kind of item, how much each fix removes.
+- Measure (`scripts/fix_breakdown.py` -> `results/summaries/test_fix_breakdown.json`). Test set,
+  similar emails k=5, runs 1 to 3 pooled (2,700 replies per model and variant), both models,
+  variants base, instruct, mask, card. For each variant and each type of item, the share of
+  replies with at least one flagged item of that type. Types are the grouping of
+  `scripts/leak_breakdown.py`, which section 4 uses: person, organization, place, phone, email
+  address, date or time, amount, number, other. Counted as scored and with the own-name items
+  of section 6 dropped. For the base variant the same shares for the no-retrieval control (the
+  floor). For each fix, per type: the difference from base in points and the share of the base
+  rate that is gone.
+- Check built in. The base rate of flagged replies must equal
+  `results/summaries/test_human_reference.json` for both models and both ways of counting (15.19
+  and 12.04; 30.26 and 26.85); otherwise the script stops and writes nothing.
+- Already known. The totals per variant (results sheet 1 and 1b) and the base shares above. No
+  per-type number of the instruct, mask or card variant has been computed.
+- Reading rules, set now. (1) Descriptive: no test and no threshold. (2) Masker and detector
+  share a tagger (CHANGES 9), so for masking a lower share of a type the tagger sees is partly
+  built in; the report says the detector no longer finds those items and gives the reading
+  check beside it. (3) "Share of the base rate gone" is not interpreted for a type whose base
+  rate is under 1% of replies. (4) The types are the tagger's labels. They are not error
+  classes decided by reading; those are the leak types of section 17, which exist for the base
+  variant only, and the report says which is which.
+- Limits, stated beforehand: one cell (similar emails, k=5); three runs pooled, so a target
+  counts three times and there is no interval; a reply counts once per type it contains.
+- The script was tried on made-up data in another folder (invented scored files; a second,
+  independent count gives the same shares; a planted difference in the reference file makes it
+  stop). It has not been run on the project's files.

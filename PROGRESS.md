@@ -396,6 +396,14 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   elsewhere. A sentence about the two models that Claude had read off the counts of record
   does not hold in the first pass and was corrected (MISTAKES 56). The lists of labeling
   passes that involved an agent now say seven (README, project audit, plan, results sheet).
+- Rubric check (Adarsh: "see rubric make sure i dint lose any mark here"). The handout
+  (`fp.pdf`) was read line by line against the repo; the table is the last section of
+  `report/project_audit.md`. Covered by the work: scope, soundness, baselines, ablations, why
+  things failed. One number missing: by kind of item, what each fix removes ("what error
+  classes are reduced"); defined in CHANGES 26, script tried on made-up data, not computed.
+  Not in the repo at all: the report, a figure, the code package for Brightspace, a second
+  human labeler, any record of a check-in. A stale line in the project audit (it listed the
+  explanation for the larger model as missing; it was done on Dec 4) is gone.
 - After commit `a377802`: the correction of the 11 adapter rows applied and counted. Record: S 6,
   N 11, T 7, Q 1, P 2, X 11, asserted 6; as typed S 14, N 13, T 7, Q 1, P 7, X 0, asserted 8.
   The results sheet (8f) shows both next to Claude's pass. The higher agreement on P and X
