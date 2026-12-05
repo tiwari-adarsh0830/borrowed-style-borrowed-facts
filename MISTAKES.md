@@ -476,3 +476,16 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     and both points are stated in CHANGES 21 next to the comparison. Rule: before a pass is
     committed, each rule of the guide that has a yes or no test (greeting, sign-off, the same
     item in several rows) is checked over the whole sheet.
+
+56. **A reading of D1 taken from the counts of record alone** (2026-12-05, CHANGES 25). When the
+    counts of record came, Claude wrote into CHANGES 25 and the design note that the larger
+    model's higher flagged rate is mostly own standing details and that the out-of-place share
+    of all replies is the same size for the two models. At that moment the summary file already
+    showed that the counts of record were Claude's own pass in all but one reply, and the
+    first pass says otherwise (out of place 18 and 16 of 50, against 20 and 11). The sentence
+    was a finding read off one reader's labels, and that reader was Claude. Found the same
+    evening when the split of the decisions was computed (44 of 45 took Claude's label).
+    Corrected in CHANGES 25 by a dated note, in the design note and in the results sheet, which
+    now gives both passes by model. Rule: a contrast read from labels is written down only
+    after it is checked in each pass that exists; where the passes differ, the contrast is
+    reported as depending on the reader.

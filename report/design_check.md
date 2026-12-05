@@ -108,10 +108,13 @@ How it was done: the code was read (`prereg/hypotheses.md`, `scripts/build_datas
   27.6 to 53.8% for the smaller model and 12.8 to 35.2% for the larger, so by the wording rule
   the report does not say that most flagged replies hold an out-of-place detail. Times the
   flagged rate, an out-of-place detail is in roughly 4.5% of the smaller model's replies and
-  6.0% of the larger model's at five similar emails; the larger model's higher flagged rate is
-  mostly own standing details in this sample.
+  6.0% of the larger model's at five similar emails.
 - How firm this is: two passes (Adarsh, Claude) gave the same label in 55 of 100 replies (kappa
-  0.39). The other 45 were decided by Adarsh with both passes in view, and after the decisions
-  the counts are within one reply of Claude's pass. How the 45 decisions split between the two
-  passes is defined in CHANGES 25 and decides how the labels are described.
+  0.39). The other 45 were decided by Adarsh with both passes in view and checked with an LLM
+  agent (his statement); 44 of the 45 decisions took Claude's label. So the counts of record
+  are Claude's pass in 99 of 100 rows and are described that way (rule of CHANGES 25).
+  Adarsh's first pass has out of place in 34 of 100 (18 and 16 of 50) and own details only in
+  31 (14 and 17). Both passes put the out-of-place share at about a third and under half for
+  either model. They differ on the contrast between the models, so none is claimed; an
+  earlier version of this note read one off the counts of record (MISTAKES 56).
 - Point 6: a detail from "another thread" that is in fact the same matter (label R) is 8 of 100.

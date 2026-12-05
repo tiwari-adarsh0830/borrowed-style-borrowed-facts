@@ -71,8 +71,12 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
     out-of-place share is not above 50% for either model (27.6 to 53.8; 12.8 to 35.2), so the
     report does not say that most flagged replies hold an out-of-place detail. The two first
     passes gave the same label in 55 rows (kappa 0.39, weak); the other 45 were decided by
-    Adarsh with both passes in view, and after the decisions the counts are within one reply
-    of Claude's pass. How the 45 decisions split is defined in CHANGES 25 and not yet computed.
+    Adarsh with both passes in view (and checked with an LLM agent, his statement), and 44 of
+    the 45 decisions took Claude's label. So the counts of record are Claude's pass in 99 of
+    100 rows and are described that way. What stands apart from Claude's pass is Adarsh's first
+    pass: out of place 34 of 100 (18 and 16 of 50). The two passes share that about a third of
+    flagged replies hold an out-of-place detail and fewer than half for either model; they do
+    not share the contrast between the models, which is not reported as a finding.
 - Not started: the report.
 - No second human labeler yet.
 
@@ -100,9 +104,9 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    arrived after it (`results/labels/test_approp_labels.csv`). The two passes differ in 45 of
    100 rows. Adarsh's statement: he read the items himself. The 45 decisions arrived
    (`results/labels/test_approp_decisions_filled.csv`) and the counts of record are computed
-   (CHANGES 25 "D1, DECISIONS RECEIVED", results sheet 8h). Left: Adarsh commits; then
-   `python scripts/approp_counts.py` once more for how the 45 decisions split between the two
-   passes (defined in CHANGES 25, not computed), and his statement on how the rows were decided.
+   (CHANGES 25 "D1, DECISIONS RECEIVED", results sheet 8h). How the 45 decisions split was
+   defined, committed (`eba15d4`) and then computed: 1 kept the first pass, 44 took Claude's
+   label. His statement on the decisions: made by him and checked with an agent. D1 is closed.
 6. The reading sample of 30 adapter replies (item 20, CHANGES 21 "READING SAMPLE, COUNTING",
    defined Dec 5 before any row is typed): what is counted, a page to type on
    (`results/labels/small_l0_types_tool.html`), and a second pass by Claude that is committed
@@ -110,8 +114,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    (`results/labels/small_l0_types_sheet_filled.csv`) and the counts are in CHANGES 21 "TYPED
    SHEET RECEIVED" and results sheet 8f. Open, for Adarsh to decide: 11 rows of the sheet of
    record go against the guide ("FYI" typed as wording, the writer's own sign-off typed as
-   signature); either they stay as typed with that stated, or a correction is defined first.
-   Also open: his statement on who typed the rows.
+   signature). Adarsh decided to correct them. The correction is defined in CHANGES 21
+   ("CORRECTION OF ROWS TYPED AGAINST THE GUIDE": by rule, the typed sheet stays unchanged, both
+   versions reported) and is applied after he commits the definition. His statement on who
+   typed: he did, and checked with an agent.
 7. The report, written by the authors. Examples are picked then. Still open next to it: a second
    human labeler. Tool and metric references are checked (`report/references_check.md`); a
    short list there is still from memory.
@@ -381,6 +387,12 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   against the guide in four rows and is not consistent on one item (MISTAKES 55).
   `scripts/approp_counts.py` got a field for how the 45 decisions split; it is defined in
   CHANGES 25, tried on made-up data and not run on the project's files.
+- After commit `eba15d4`: the split of the 45 decisions computed (1 first pass, 44 Claude).
+  Adarsh's statement on both label files: "yes, i did it and verified with agent". The labels
+  of record of D1 are now described as his first pass where the passes agreed and his choice
+  elsewhere. A sentence about the two models that Claude had read off the counts of record
+  does not hold in the first pass and was corrected (MISTAKES 56). The lists of labeling
+  passes that involved an agent now say seven (README, project audit, plan, results sheet).
 
 ## Who labeled what
 
@@ -394,8 +406,8 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Style ratings, 100 pairs | Adarsh |
 | Leak types, 71 audited leaks | LLM agent, reviewed by Adarsh (his statement, Dec 3); a second pass by Claude; Adarsh decided the 13 rows where the two passes differed |
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
-| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | First pass: Adarsh, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by Claude was committed before it. The passes differ in 45 rows; those were decided by Adarsh with both passes in view (file of Dec 5, 17:07; his statement on how is still to be added). After the decisions the counts are within one reply of Claude's pass |
-| What the own adapter carries over, 30 replies (CHANGES 21) | Sheet handed in by Adarsh (downloaded Dec 5, 17:07; his statement on who typed is still to be added). A second pass by Claude was committed before the download. No row decided; the passes have the same set of types in 7 of 30 rows |
+| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | First pass: Adarsh, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by Claude was committed before it. The passes differ in 45 rows; those were decided by Adarsh with both passes in view and checked with an LLM agent (his statement, Dec 5). 44 of the 45 decisions took Claude's label, so the labels of record equal Claude's pass in 99 of 100 rows |
+| What the own adapter carries over, 30 replies (CHANGES 21) | Typed by Adarsh and checked with an LLM agent (his statement, Dec 5; downloaded 17:07). A second pass by Claude was committed before the download. No row decided; the passes have the same set of types in 7 of 30 rows |
 | Second labeler | Not done |
 
 ## Versions to cite

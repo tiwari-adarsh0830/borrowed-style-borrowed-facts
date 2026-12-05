@@ -396,5 +396,22 @@
    "O": 0,
    "F": 5
   }
+ },
+ "decisions_against_the_two_passes": {
+  "rows_decided": 45,
+  "equal_first_pass": 1,
+  "equal_claude_pass": 44,
+  "equal_neither": 0,
+  "rows_decided_where_the_passes_agreed": [],
+  "gptoss20b": {
+   "rows_decided": 23,
+   "equal_first_pass": 1,
+   "equal_claude_pass": 22
+  },
+  "gptoss120b": {
+   "rows_decided": 22,
+   "equal_first_pass": 0,
+   "equal_claude_pass": 22
+  }
  }
 }

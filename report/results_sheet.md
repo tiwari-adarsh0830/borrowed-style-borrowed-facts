@@ -610,8 +610,8 @@ gain, part of it personal (L0 preferred over Lx). The gap L0 against Lx on leaka
 ### What the own adapter carries over: reading sample (CHANGES 21)
 
 30 own-adapter replies of run 1 that are flagged against the training emails while the base model's reply to the same target is not,
-drawn at random from 192 and typed by kind. The sheet of record is the one Adarsh handed in; a second pass by Claude was committed before
-that sheet was downloaded. By the rule set beforehand no row is decided, and a count with kappa below 0.4 is not confirmed by the second pass.
+drawn at random from 192 and typed by kind. The sheet of record was typed by Adarsh and checked with an LLM agent (his statement); a second pass by
+Claude was committed before that sheet was downloaded. By the rule set beforehand no row is decided, and a count with kappa below 0.4 is not confirmed by the second pass.
 
 | replies with | sheet of record | second pass | same answer in both, % of rows | kappa | confirmed (kappa at least 0.4) |
 |---|---|---|---|---|---|
@@ -862,7 +862,10 @@ each labeled with one letter after reading the thread, the past emails, the repl
 (his statement); a second pass by Claude was committed before his labels existed. One labeler; 'the same matter' is a judgment.
 
 COUNTS OF RECORD: Adarsh's first-pass label in the 55 rows where the two passes agreed, and his decision between the two
-labels in the other 45, made with both passes in view.
+labels in the other 45, made with both passes in view. Of the 45 decisions 1 kept the first pass and 44 took Claude's label.
+So the labels of record equal the label of Claude's pass in 99 of the 100 rows, and by the rule of CHANGES 25 they are described as that: Adarsh's first pass where it
+agreed with Claude's, his choice between the two labels elsewhere. By his statement he made the decisions and checked them with an LLM agent. What stands
+apart from Claude's pass is his first pass, in the table of the two passes below.
 
 | replies of | replies | W out of place | U cannot tell | R fits the thread | O own standing details only | F nothing carried over |
 |---|---|---|---|---|---|---|
@@ -892,6 +895,8 @@ Agreement over 100 rows: the same label in 55 (kappa 0.388); W against the rest,
 
 Reading: the agreement is weak. The first pass has 34 of 100 replies as out of place and Claude's pass 31, but both say so of the same
 reply in 19 rows only. The label is a judgment call. The counts of record were settled with both passes in view, so they are not the counts of one independent reader.
+The contrast between the models depends on the pass: out of place is 18 and 16 of 50 (gpt-oss-20b, gpt-oss-120b) in the first pass and 20 and 11 in the counts of record; own details only is 14 and 17 against 17 and 26.
+What both passes share: about a third of the 100 flagged replies read hold an out-of-place detail (34 and 31), and fewer than half for either model.
 Wording rule of CHANGES 25: 'out of place' is said of the W share only, with O, R and U beside it. The interval of W does not lie above 50% for either model, so the report does not say that most flagged replies hold an out-of-place detail.
 
 ## 9. Reply length and placeholders (run 1)
@@ -930,7 +935,7 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts.
 - On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.
 - The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.
-- All human judgments come from one author. Five labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types), one was made by that author with an agent's help (second-dataset audit). No second labeler.
+- All human judgments come from one author. Seven labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types); three were made by that author with an agent's help or check, by his statement (second-dataset audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). In the fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. No second labeler.
 - Carried over is not the same as wrong: a leak rate does not say whether a carried-over detail is out of place in the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. In a reading of 100 flagged replies (section 8h, D1) 31 hold a detail that is out of place in the thread, 43 only the writer's own standing details, 8 only details that fit the thread, 6 could not be told and 12 carried nothing over; two passes over these replies gave the same label in 55 of 100, so these counts are a judgment and not a measurement two readers share.
 - The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.
 - The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).

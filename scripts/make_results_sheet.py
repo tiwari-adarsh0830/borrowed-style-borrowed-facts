@@ -512,8 +512,8 @@ if Path("results/summaries/small_stats.json").exists():
         w("### What the own adapter carries over: reading sample (CHANGES 21)")
         w("")
         w(f"{n_} own-adapter replies of run 1 that are flagged against the training emails while the base model's reply to the same target is not,")
-        w("drawn at random from 192 and typed by kind. The sheet of record is the one Adarsh handed in; a second pass by Claude was committed before")
-        w("that sheet was downloaded. By the rule set beforehand no row is decided, and a count with kappa below 0.4 is not confirmed by the second pass.")
+        w("drawn at random from 192 and typed by kind. The sheet of record was typed by Adarsh and checked with an LLM agent (his statement); a second pass by")
+        w("Claude was committed before that sheet was downloaded. By the rule set beforehand no row is decided, and a count with kappa below 0.4 is not confirmed by the second pass.")
         w("")
         KINDS = (("S", "with_S", "S own signature or contact details"), ("N", "with_N", "N name"), ("T", "with_T", "T time or place"), ("Q", "with_Q", "Q quantity"),
                  ("P", "with_P", "P statement or wording"), ("X", "X_nothing_carried_over", "X nothing carried over (false alarm)"),
@@ -693,6 +693,12 @@ if Path("results/summaries/test_approp.json").exists():
         w(f"labels in the other {len(dec)}, made with both passes in view." + (
             f" Of the {ap['decisions_against_the_two_passes']['rows_decided']} decisions {ap['decisions_against_the_two_passes']['equal_first_pass']} kept the first pass and {ap['decisions_against_the_two_passes']['equal_claude_pass']} took Claude's label."
             if "decisions_against_the_two_passes" in ap else ""))
+        if "decisions_against_the_two_passes" in ap:
+            sp_ = ap["decisions_against_the_two_passes"]
+            assert sp_["equal_claude_pass"] > sp_["rows_decided"] / 2 and sp_["equal_neither"] == 0, "section 8h, D1: the description of the labels of record rests on this split"
+            w(f"So the labels of record equal the label of Claude's pass in {ap['rows'] - len(dec) + sp_['equal_claude_pass']} of the {ap['rows']} rows, and by the rule of CHANGES 25 they are described as that: Adarsh's first pass where it")
+            w("agreed with Claude's, his choice between the two labels elsewhere. By his statement he made the decisions and checked them with an LLM agent. What stands")
+            w("apart from Claude's pass is his first pass, in the table of the two passes below.")
     else:
         w(f"FIRST PASS, NOT THE COUNTS OF RECORD: the two passes differ in {len(ag['rows_that_differ'])} rows and Adarsh has not decided them yet.")
     w("")
@@ -722,6 +728,12 @@ if Path("results/summaries/test_approp.json").exists():
         w(f"reply in {ct['W']['W']} rows only. The label is a judgment call" + (
             ". The counts of record were settled with both passes in view, so they are not the counts of one independent reader." if dec else
             ", and the table of counts above is one reader's."))
+        if dec:
+            f1 = ap["first_pass_counts_before_decisions"]
+            w(f"The contrast between the models depends on the pass: out of place is {f1['gptoss20b']['W']} and {f1['gptoss120b']['W']} of 50 (gpt-oss-20b, gpt-oss-120b) in the first pass and "
+              f"{ap['gptoss20b']['W']['count']} and {ap['gptoss120b']['W']['count']} in the counts of record; own details only is {f1['gptoss20b']['O']} and {f1['gptoss120b']['O']} against {ap['gptoss20b']['O']['count']} and {ap['gptoss120b']['O']['count']}.")
+            w(f"What both passes share: about a third of the 100 flagged replies read hold an out-of-place detail ({f1['both']['W']} and {ap['claude_pass_counts']['both']['W']}), and fewer than half for either model.")
+            assert max(f1[m]["W"] for m in ("gptoss20b", "gptoss120b")) < 25 and max(ap["claude_pass_counts"][m]["W"] for m in ("gptoss20b", "gptoss120b")) < 25, "section 8h, D1: 'fewer than half for either model' no longer holds in both passes"
     most = [name for m, name in MODELS if ap[m]["W"]["interval_95"][0] > 50]
     w("Wording rule of CHANGES 25: 'out of place' is said of the W share only, with O, R and U beside it. " +
       ("The interval of W lies wholly above 50% for " + " and ".join(most) + "." if most else
@@ -769,6 +781,10 @@ _borderline = (f"test 2, more emails more carry-over (p = {pv(_t2['p'])}, does n
 w("## 11. Limits to state in the report")
 w("")
 _d1_limit = "Whether flagged items fit the thread is being labeled by hand (CHANGES 25, D1)."
+_d1_who = ""
+if Path("results/summaries/test_approp.json").exists() and "decisions_against_the_two_passes" in S("test_approp"):
+    _sp = S("test_approp")["decisions_against_the_two_passes"]
+    _d1_who = f"In the fit-the-thread labels {_sp['equal_claude_pass']} of the {_sp['rows_decided']} decisions took the label of Claude's second pass. "
 if Path("results/summaries/test_approp.json").exists() and S("test_approp")["rows_decided_after_the_two_passes"]:
     _b = S("test_approp")["both"]
     _d1_limit = (f"In a reading of {_b['replies']} flagged replies (section 8h, D1) {_b['W']['count']} hold a detail that is out of place in the thread, {_b['O']['count']} only the writer's own standing details, "
@@ -778,7 +794,7 @@ for x in [
     "The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts.",
     "On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.",
     "The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.",
-    "All human judgments come from one author. Five labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types), one was made by that author with an agent's help (second-dataset audit). No second labeler.",
+    "All human judgments come from one author. Seven labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types); three were made by that author with an agent's help or check, by his statement (second-dataset audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). " + _d1_who + "No second labeler.",
     "Carried over is not the same as wrong: a leak rate does not say whether a carried-over detail is out of place in the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. " + _d1_limit,
     "The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.",
     "The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).",

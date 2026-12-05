@@ -16,7 +16,7 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (55) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (56) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 23 commitments (proposal, instructor feedback, handout, audit, design check) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
@@ -78,12 +78,13 @@ kind of item do. The subject line, which the detector does not see, matters for 
 replies. Read by hand, 31 of 100 flagged replies hold a detail that is out of place in the
 thread, 43 only the writer's own standing details, 8 only details that fit, 6 could not be told
 and 12 carried nothing over (CHANGES 25 D1, results sheet 8h; two first passes gave the same
-label in 55 of 100 rows, and the other 45 were decided with both in view).
+label in 55 of 100 rows; in the other 45 Adarsh chose between the two labels and took Claude's
+in 44, so these counts are Claude's pass in all but one row, and his first pass has 34 of 100
+as out of place).
 
-Open: how the 45 decisions of D1 split between the two passes (defined, not computed) and who
-decided and typed the two label files of Dec 5 (statement to be added); 11 rows of the adapter
-reading sample that go against the typing guide (CHANGES 21, stated and not changed); a second
-human labeler; the report. The second audit of every number is closed (CHANGES 23 and 24). See
+Open: 11 rows of the adapter reading sample that go against the typing guide (CHANGES 21; a
+correction by rule is defined and is applied after the definition is committed); a second human
+labeler; the report. The second audit of every number is closed (CHANGES 23 and 24). See
 `report/plan.md`.
 
 ## Layout
@@ -148,7 +149,7 @@ Tests and breakdowns (all read saved files)
 | `subject_check.py` | 25 (D3) | `test_subject_check.json` (how many flags are items that are in the subject line; the tests with the subject counted as thread) |
 | `human_reference.py` | 25 (D4) | `test_human_reference.json` (the real replies counted the way the model replies are) |
 | `make_approp_sheet.py`, `approp_counts.py`, `make_approp_decisions.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json` (counts of record after the decisions in `test_approp_decisions_filled.csv`); the rows where the two passes differ, for Adarsh to decide |
-| `small_types_counts.py`, `make_small_type_tool.py` | 21 | `small_l0_types.json` (what the 30 adapter replies of the reading sample carried over, by the typed sheet and by Claude's pass); the page to type them on, `results/labels/small_l0_types_tool.html` |
+| `small_types_counts.py`, `small_types_correct.py`, `make_small_type_tool.py` | 21 | `small_l0_types.json` (what the 30 adapter replies of the reading sample carried over, by the typed sheet and by Claude's pass); the page to type them on, `results/labels/small_l0_types_tool.html` |
 | `audit_regen.py`, `audit_numbers.py`, `audit_doc_numbers.py` | 23 | `audit2_regen.json`, `audit2_tests.json`, `audit2_docs.json` (second audit: summaries produced again, tests recomputed by a second implementation, hand-written numbers looked up) |
 
 Detector audits and human checks
@@ -230,13 +231,16 @@ run to run, so the target is the unit and tests use counts over three runs.
 - Every folder a cluster job writes into is ignored by git. Only `results/summaries/`,
   `results/labels/` and the style-judge validation files are committed.
 - A number goes into a log only after the command that produced it has run.
-- Labels: one author did the pilot labels, the dev audit and the style ratings. Five labeling
-  passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b
-  test audit, masking check, 120b test audit, leak types) and one was made by that author with
-  an agent's help (second-dataset audit). There is no second human labeler yet.
+- Labels: one author did the pilot labels, the dev audit, the style ratings and the first pass
+  of the fit-the-thread labels. Seven labeling passes involved an LLM agent: four were produced
+  by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak
+  types) and three were made by that author with an agent's help or check (second-dataset
+  audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). In the
+  fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. There is
+  no second human labeler yet.
 
 ## Use of AI tools
 
 The code, job files and analysis scripts in this repo were written with Claude (Anthropic),
-working with Adarsh, who ran every job and made the commits. Five labeling passes involved an
+working with Adarsh, who ran every job and made the commits. Seven labeling passes involved an
 LLM agent, as stated above. The report text is written by the authors.

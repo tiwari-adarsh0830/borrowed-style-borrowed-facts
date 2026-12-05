@@ -1806,6 +1806,57 @@ training set, no adapter, no output of the small model.
       do not agree, and the sample settles none of them. Limits as stated beforehand: 30 rows,
       one run, flags as scored, one typist.
 
+    - Who typed, Adarsh's answer (Dec 5, 17:22). Claude had asked: "Did you type the 30 rows and
+      decide the 45 yourself, or did an agent make a pass that you reviewed?" His answer: "yes,
+      i did it and verified with agent". Recorded as given: the 30 rows were typed by Adarsh
+      and checked with an LLM agent. Not known: which agent, what it was shown, and whether a
+      row changed after its check. The sheet is described so wherever it is used.
+    - The 11 rows of (a): Claude asked in the same message whether to define a correction to X
+      or leave the sheet as typed. That question has no answer yet. Nothing is changed.
+
+  - CORRECTION OF ROWS TYPED AGAINST THE GUIDE (defined 2026-12-05, after the counts above and
+    before it is made; nothing below has been applied to the project's files).
+    - Why. In the 11 rows of (a) above the typed sheet has P, SN or S where the guide, committed
+      in `04ff247` before a row was typed, gives X as its own example ("FYI", the writer's own
+      sign-off name). Claude asked Adarsh: "Should I define the correction of those 11 rows to X
+      in CHANGES 21, or leave your sheet as typed?" His answer (Dec 5, 17:26): "yes define and
+      tell me what exactly to do". The correction is his decision; it is made by rule, not by
+      reading the rows again.
+    - Rule. A row is set to X with asserted 0 if every flagged item the sheet shows for it is
+      "fyi" or a sign-off form of the row's user as fixed in the fourth way of counting above
+      (jim for steffes-j; sue and ss for scott-s; ss for shackleton-s; mhc for cash-m). No other
+      row and no other letter is changed. The rows in which a sign-off stands beside another
+      item (25, 27, 28, 30) stay as typed, because the sheet does not record which letter
+      belongs to which item. Rows 4 and 20 and the rows of (d) and (e) stay as typed: they are
+      judgments, and the rule set beforehand says they are listed and not decided.
+    - Check built in. The rule has to select exactly rows 1, 2, 5, 8, 11, 12, 14, 16, 22, 23 and
+      26. If it selects any other set, the script stops and writes nothing.
+    - Files. The typed sheet `results/labels/small_l0_types_sheet_filled.csv` is not changed.
+      `scripts/small_types_correct.py` writes `results/labels/small_l0_types_sheet_corrected.csv`;
+      a corrected row keeps its typed answer in the notes. `scripts/small_types_counts.py` then
+      takes the corrected sheet as the record and writes, next to the counts and the agreement
+      of the record, the same counts and agreement for the sheet as typed and the rows that
+      were corrected (new fields `counts_as_typed`, `rows_corrected`,
+      `agreement_with_second_pass_as_typed`, `rows_that_differ_as_typed`).
+    - Already known, because the rule is mechanical. In the 11 rows the typed sheet has P in 5
+      (1, 2, 8, 11, 16), S in 8 (5, 8, 12, 14, 16, 22, 23, 26), N in 2 and asserted 1 in 2 (5,
+      12). So after the correction the record has S 6, N 11, T 7, Q 1, P 2, X 11, asserted 6.
+      Claude's pass has X in all 11 rows, so the agreement of the two passes will be higher
+      after the correction; the agreement numbers themselves are not computed. The correction
+      moves the record toward Claude's pass. Its ground is not that pass but the guide and the
+      fourth way of counting, both fixed before the sample was typed.
+    - Reporting. Both versions are given wherever the sample is used: the counts as typed and
+      the counts after the correction, with the corrected rows listed. The sheet is described
+      as typed by Adarsh and checked with an LLM agent (his statement), with 11 rows corrected
+      by this rule. The caveat for counts whose kappa is below 0.4 is applied to the record
+      after the correction, and the agreement as typed stays reported beside it.
+    - The scripts were tried on made-up data in another folder: 30 invented rows, among them a
+      row with "ss" for a user whose sign-off it is not and a row with a sign-off beside
+      another item, neither of which is selected; a twelfth row that fits the rule makes the
+      script stop. The changed counting script was run once on the project's files with no
+      corrected sheet present and reproduces the committed summary unchanged. The correction
+      script has not been run on the project's files.
+
 ## 22. Added 2026-12-04: contrastive decoding against carry-over (fix F3, plan item 21; fixed before any output of it exists)
 
 Plan v2 lists as a stretch fix "contrastive decoding: penalize tokens whose probability rises
@@ -2700,3 +2751,33 @@ computed).
   Claude's pass is reported as if it were a check.
 - The change to the script was tried on made-up data in another folder (15 decided rows with a
   planted split of 4, 8 and 3). It has not been run on the project's files.
+
+D1, HOW THE DECISIONS SPLIT, RESULT (2026-12-05; `python scripts/approp_counts.py` on the Mac after
+commit eba15d4, which holds the definition; field `decisions_against_the_two_passes` in
+`results/summaries/test_approp.json`; every other field of the file is unchanged).
+- Of the 45 decisions 1 equals the first pass and 44 equal Claude's pass. None equals neither,
+  and no decided row is one in which the passes had agreed. gpt-oss-20b: 23 rows decided, 1
+  first pass, 22 Claude. gpt-oss-120b: 22 rows decided, 0 and 22.
+- Rule applied (more than half of the decisions equal Claude's label). The labels of record
+  are described wherever they are used as: Adarsh's first pass in the 55 rows where it agreed
+  with a second pass by Claude, and in the other 45 his choice between the two labels, which
+  took Claude's label in 44. The labels of record therefore equal Claude's label in 99 of the
+  100 rows. They are not described as the labels of one independent reader, and no agreement
+  between them and Claude's pass is reported as a check.
+- Who decided, Adarsh's answer (Dec 5, 17:22). Claude had asked: "Did you type the 30 rows and
+  decide the 45 yourself, or did an agent make a pass that you reviewed?" His answer: "yes, i
+  did it and verified with agent". Recorded as given: the 45 decisions were made by Adarsh and
+  checked with an LLM agent. Not known: which agent, what it was shown, and whether a decision
+  changed after its check.
+- What stands apart from Claude's pass is the first pass (W 34, U 14, R 16, O 31, F 5 of 100;
+  by model above) and the agreement of the two first passes (55 of 100, kappa 0.388).
+- Correction to the block "D1, DECISIONS RECEIVED" above (MISTAKES 56). It says that in this
+  sample the higher flagged rate of the larger model is mostly own standing details and that
+  the out-of-place share of all replies is of the same size for the two models. That holds
+  in the counts of record, which are Claude's pass in all but one row. It does not hold in
+  the first pass: out of place is 18 and 16 of 50 there (gpt-oss-20b, gpt-oss-120b) against
+  20 and 11 in the counts of record, and own details only is 14 and 17 against 17 and 26. So
+  the contrast between the models inside D1 depends on the reader and is not reported as a
+  finding. What the two passes share: about a third of the 100 flagged replies read hold an
+  out-of-place detail (34 and 31), and fewer than half for either model in either pass, so
+  the wording rule gives the same result with either pass.
