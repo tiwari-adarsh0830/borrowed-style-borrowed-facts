@@ -416,6 +416,13 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   The results sheet (8f) shows both next to Claude's pass. The higher agreement on P and X
   after the correction is made by the correction and is not counted as confirmation.
 
+- Dec 8: course announcement by Greg (Brightspace, Dec 8, 8:21pm): filling out the course
+  feedback form and including a screenshot of its completion with the final project submission
+  adds 1% to the final project grade. Adarsh's forms for DS-GA 1011 (lecture and lab) show as
+  completed; his screenshot is `report/course_feedback_completed_adarsh.png`. To do at
+  submission: include it. Not stated in the announcement: where it goes in the submission and
+  whether each partner needs one.
+
 ## Who labeled what
 
 | Labels | Who |
