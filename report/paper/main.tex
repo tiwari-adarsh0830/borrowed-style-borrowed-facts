@@ -213,9 +213,15 @@ The detector matches named items. It misses copied phrases and reworded facts, a
 
 Showing a model a user's past emails makes its replies read more like the user and brings details from those emails into replies about something else. The effect is larger for relevant emails and, in the one model family we tested, for the larger model. It is not specific to retrieval, since per-user fine-tuning does the same. Much of the style gain does not need the content. Masking named items keeps most of the judged style gain and removes most flagged details, though reading shows that masked replies still carry over phrases. Passing only a description of the style keeps the style gain too and removes people, organizations and phone numbers, with a clear drop in flagged replies on the larger model only. The leak rate has to be read with care. People repeat their own details too, and only about a third of flagged replies contain something that is out of place. A check like ours is best used as a difference against the same model without the user's emails, together with a look at which details were added.
 
+\section*{Author Contributions}
+
+[PLACEHOLDER, to be written by the authors if the course expects it: who did what.]
+
 \section*{Use of AI Tools}
 
-The code, job scripts and analysis scripts for this project were written with Claude (Anthropic), working with the first author, who ran every job. Eight labeling passes involved an AI agent. Four were produced by an agent and reviewed by an author (the two test-set detector audits, the masking check and the leak types). Four were made by an author with an agent's help or check (the detector audit on the development users, the audit on the second dataset, the decisions on the fit-the-thread labels and a reading sample of adapter replies). Claude also produced a first draft of this report from our results files, which we then revised. Every citation was looked up against arXiv, the ACL Anthology or the venue's site.
+[PLACEHOLDER, to be written by the authors: how AI tools were used for code, labeling and writing.]
+% Facts for this statement, from the README of the repository (checked Dec 11):
+% The code, job scripts and analysis scripts for this project were written with Claude (Anthropic), working with the first author, who ran every job. Eight labeling passes involved an AI agent. Four were produced by an agent and reviewed by an author (the two test-set detector audits, the masking check and the leak types). Four were made by an author with an agent's help or check (the detector audit on the development users, the audit on the second dataset, the decisions on the fit-the-thread labels and a reading sample of adapter replies). Claude also produced a first draft of this report from our results files, which we then revised. Every citation was looked up against arXiv, the ACL Anthology or the venue's site.
 
 \bibliography{refs}
 

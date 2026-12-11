@@ -453,6 +453,15 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   project audit said every verdict is the same on the clean targets (MISTAKES 59). An
   Overleaf-ready copy of the paper folder is in Drive.
 
+- Dec 11, later. The report draft now has placeholders for the author contributions and the
+  AI-use statement (Adarsh writes both; the facts stay as comments in `main.tex`). One page of
+  instructions for the second labeler: `results/labels/SECOND_LABELER_INSTRUCTIONS.md`, with a
+  copy and the labeling page in Drive. Her file has to be saved under another name than the
+  first labels, because the page downloads under the name the first labels already use. The
+  agreement script is not written yet; it is written when her file is in. Greg allows a git
+  link for the code (Adarsh, Dec 11), so the repo needs a last cleanup and has to be made
+  visible to the graders. Midterm score of 79 includes the curve (Adarsh, Dec 11).
+
 ## Who labeled what
 
 | Labels | Who |
