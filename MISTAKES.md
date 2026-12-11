@@ -504,3 +504,22 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     half of the sentence is removed and the sheet points to the table. Rule: a sentence in the
     results sheet that says what a group of replies contains rests on a count of that group,
     or says how many replies were read.
+
+58. **The count of labeling passes that involved an agent left out the dev audit** (2026-12-05,
+    found 2026-12-11). README, project audit, plan and results sheet said seven passes involved
+    an LLM agent. CHANGES 2 and results sheet section 3 say the dev detector audit was labeled
+    by an author and checked by an LLM agent, with three labels changed after the check. The
+    lists were built from the passes labeled by an agent and from Adarsh's statements of Dec 3
+    to 5, and the dev audit was never added. Found while checking the AI-use statement of the
+    report draft against CHANGES. Corrected to eight in all five places and in the draft. Rule:
+    a count of items across the project is rebuilt from the sections that define the items,
+    not from the previous count plus the new ones.
+
+59. **"Every verdict is the same" for the targets without quoted messages** (2026-12-03, found
+    2026-12-11). The project audit said so, and the first draft of the report repeated it.
+    Results sheet 8b and CHANGES 16 say something narrower: every test that passed also passes
+    on the clean targets, and test 2, which did not pass on all targets, is below its threshold
+    there (18.6% against 14.7%, p = 0.007), a post hoc subset result that leaves the verdict of
+    record as it is. Found when each sentence of the draft was read against its source.
+    Corrected in the project audit and in the draft. Rule: a summary sentence about a table is
+    checked against every row of that table, including the rows that did not pass.

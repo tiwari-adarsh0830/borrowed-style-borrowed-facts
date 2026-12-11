@@ -69,7 +69,7 @@ Can happen at any point: S labels the second-labeler sheet (item 3).
 ## Part 4. Things that can still go wrong (written Dec 3; two stale points corrected Dec 5)
 
 - Four labeling passes were produced by an LLM agent and reviewed by A (20b test audit, mask
-  check, 120b audit, leak types), and three were made by A with an agent's help or check
+  check, 120b audit, leak types), and four were made by A with an agent's help or check (the dev detector audit and the three that follow)
   (second-dataset audit, the 45 decisions of D1, the adapter reading sample); in D1, 44 of the
   45 decisions took C's label. The report has to say so, and that validation is weaker than a blind human pass.
   Item 3 is the only way to get agreement between two people.

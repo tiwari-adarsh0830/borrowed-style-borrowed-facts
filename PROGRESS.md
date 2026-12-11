@@ -437,12 +437,28 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   Nine leftover copies of project files in Downloads were deleted the same day at Adarsh's
   request, each first checked to be identical to the copy in the repo.
 
+- Dec 11, review of the report draft against the sources (Adarsh: "verify and reverify
+  everything ... find inconsistency in your report"). Every number of `report/paper/main.tex`
+  is found in the result files (`audit_doc_numbers.py`, 0 not found), and every claim was read
+  against its source. Corrected in the draft: the abstract and the conclusion said the style
+  description removes most flagged details (true on the larger model only); "every verdict is
+  the same" on targets without quoted messages (test 2 is below its threshold there); 71
+  "flagged" leaks (4 of the 71 were unflagged replies); the adapter's user-specific part
+  (not settled: p = 0.72 and p = 0.007 in two ways of counting); the direct style comparison
+  for contrastive decoding was missing; the direction of two rows in the user-level table; an
+  email-address row missing from the kinds table; post hoc analyses were not marked as such;
+  several wordings stronger than the source. Bibliography: all author names now checked on
+  arXiv. Found in the repo while checking and corrected: the count of labeling passes that
+  involved an agent left out the dev detector audit (eight, not seven; MISTAKES 58), and the
+  project audit said every verdict is the same on the clean targets (MISTAKES 59). An
+  Overleaf-ready copy of the paper folder is in Drive.
+
 ## Who labeled what
 
 | Labels | Who |
 |---|---|
 | 50 pilot replies, dev (Nov 29) | Adarsh |
-| Dev detector audit, 100 replies (Nov 29; redone Dec 1, 94 of 100 the same) | Adarsh |
+| Dev detector audit, 100 replies (Nov 29; redone Dec 1, 94 of 100 the same) | Adarsh, checked by an LLM agent (CHANGES 2: 9 disagreements re-examined, 3 labels changed) |
 | Test detector audit, gpt-oss-20b, 100 replies | LLM agent, reviewed by Adarsh |
 | Masking check, 90 replies | LLM agent, reviewed by Adarsh |
 | Test detector audit, gpt-oss-120b, 100 replies | LLM agent, reviewed by Adarsh |

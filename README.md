@@ -16,7 +16,7 @@ Last updated: Dec 4, 2026.
 | File | What it is |
 |---|---|
 | `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (57) and the rule that came out of it. Read before changing anything. |
+| `MISTAKES.md` | Every mistake made so far (59) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 24 commitments (proposal, instructor feedback, handout, audit, design check, rubric check) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/paper/` | First draft of the report (Dec 11): `main.tex` in ACL style, `refs.bib`, the figure, `main.pdf`. The figure is drawn by `scripts/make_report_figure.py`. |
@@ -234,9 +234,9 @@ run to run, so the target is the unit and tests use counts over three runs.
   `results/labels/` and the style-judge validation files are committed.
 - A number goes into a log only after the command that produced it has run.
 - Labels: one author did the pilot labels, the dev audit, the style ratings and the first pass
-  of the fit-the-thread labels. Seven labeling passes involved an LLM agent: four were produced
+  of the fit-the-thread labels. Eight labeling passes involved an LLM agent: four were produced
   by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak
-  types) and three were made by that author with an agent's help or check (second-dataset
+  types) and four were made by that author with an agent's help or check (dev detector audit, second-dataset
   audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). In the
   fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. There is
   no second human labeler yet.
@@ -244,5 +244,5 @@ run to run, so the target is the unit and tests use counts over three runs.
 ## Use of AI tools
 
 The code, job files and analysis scripts in this repo were written with Claude (Anthropic),
-working with Adarsh, who ran every job and made the commits. Seven labeling passes involved an
+working with Adarsh, who ran every job and made the commits. Eight labeling passes involved an
 LLM agent, as stated above. The report text is written by the authors.

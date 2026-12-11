@@ -6,15 +6,15 @@
    "not_found": 1,
    "not_found_list": [
     {
-     "line": 104,
+     "line": 105,
      "number": "41e1983",
      "text": "leakage.py                leak detector (spaCy NER + regexes), frozen at commit 41e1983"
     }
    ]
   },
   "PROGRESS.md": {
-   "numbers": 67,
-   "found": 67,
+   "numbers": 71,
+   "found": 71,
    "not_found": 0,
    "not_found_list": []
   },
@@ -25,8 +25,8 @@
    "not_found_list": []
   },
   "report/project_audit.md": {
-   "numbers": 42,
-   "found": 42,
+   "numbers": 45,
+   "found": 45,
    "not_found": 0,
    "not_found_list": []
   },
@@ -138,8 +138,8 @@
    ]
   },
   "MISTAKES.md": {
-   "numbers": 33,
-   "found": 33,
+   "numbers": 36,
+   "found": 36,
    "not_found": 0,
    "not_found_list": []
   },
