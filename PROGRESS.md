@@ -423,6 +423,20 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   submission: include it. Not stated in the announcement: where it goes in the submission and
   whether each partner needs one.
 
+- Dec 11: first draft of the report, at Adarsh's request ("start working on report in the format
+  that was asked"). `report/paper/main.tex` in the ACL style of the proposal, with `refs.bib`,
+  one figure (`scripts/make_report_figure.py`, drawn from the results sheet) and `main.pdf`
+  (8 pages; about 6.5 pages of main text, then the AI-use statement, references and an
+  appendix). Every number was taken from `report/results_sheet.md`, `prereg/CHANGES.md` or
+  `report/examples_shortlist.md` as read on Dec 11, not from earlier notes. The handout and
+  the course page were read again first: the handout says writing the report with an LLM is
+  "not recommended" and that LLM jargon is marked down heavily, so the draft is a starting
+  point that the authors have to rewrite in their own words. To check by the authors: the
+  AI-use statement (it says the draft was revised by them), first names in six new bibliography
+  entries (from memory), Peng et al. (surnames only) and Richardson et al. (first author only).
+  Nine leftover copies of project files in Downloads were deleted the same day at Adarsh's
+  request, each first checked to be identical to the copy in the repo.
+
 ## Who labeled what
 
 | Labels | Who |

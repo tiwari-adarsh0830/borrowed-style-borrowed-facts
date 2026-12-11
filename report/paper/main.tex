@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+\title{Borrowed Style, Borrowed Facts: Cross-Thread Leakage\\in Retrieval-Personalized Email Replies}
+
+\author{Adarsh Tiwari \and Sheetal Sood \\
+  New York University \\
+  \texttt{\{at7095,ss21040\}@nyu.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Writing assistants often personalize a reply by putting some of the user's past emails in the prompt. We measure what else comes along. On 900 real replies from 15 Enron users, a model that sees five similar past emails writes replies that a judge model prefers as closer to the user's style, and 15.2\% of those replies contain a name, number or date that is in a past email and not in the incoming thread. Without past emails the same check gives 3.4\%. Similar emails cause more of this than random ones, and the larger of two models from the same family carries over twice as much, the opposite of what we predicted. Hiding names and numbers in the past emails, or replacing the emails with a short description of the user's style, removes most flagged details and keeps most of the style gain. We also show what the leak rate cannot say. The users' own replies are flagged about as often as the smaller model's, and when flagged replies are read only about a third contain a detail that is out of place. Hypotheses and tests were fixed before the test users were run.
+\end{abstract}
+
+\section{Introduction}
+
+A common way to make a language model write like a particular person is to retrieve a few things that person wrote earlier and show them to the model as examples \citep{salemi2024lamp}. For email this is attractive because greetings, sign-offs, length and tone are easy to pick up from examples. But a past email is not only style. It also holds the content of another conversation, with its names, dates, amounts and commitments. A model that imitates the example may bring that content into a reply where it does not belong.
+
+Here is one case from our data. The incoming email says ``let me know when you can meet next week to discuss these issues.'' One of the retrieved past emails, about a different meeting, says ``I would like to meet with a member from each team Friday, September 14, at 2:00 \ldots{} We can meet in my office.'' The model replies ``I'm available to meet next week on Friday, September 14 at 2:00 pm in my office.'' The date, the hour and the room all come from the other meeting, and September 14 was the day after the incoming email, not the next week.
+
+We call this cross-thread leakage and ask three questions. How much style match does retrieval buy? How often does it carry details from other threads into the reply, and does that depend on how the past emails are chosen? Can the style gain be kept without the carry-over?
+
+We study this on the Enron corpus \citep{klimt2004enron} with gpt-oss-20b and gpt-oss-120b \citep{openai2025gptoss}. Our contributions are these.
+\begin{itemize}
+\item A measure of leakage with a matched control. The reply written without past emails is scored against the same past emails, which gives the rate at which such details appear by chance or from the model's own knowledge.
+\item Tests fixed in advance on separate users. Retrieval raises leakage from 3.4\% to 15.2\%, similar emails leak about twice as much as random ones, and the larger model leaks twice as much as the smaller one.
+\item Three fixes compared on leakage and style together, with a breakdown of which kinds of detail each one removes.
+\item Checks on what the measure means. The users' real replies are flagged about as often as the smaller model's replies, most flagged model replies contain something the real reply does not, and by reading about a third of flagged replies hold a detail that is out of place.
+\end{itemize}
+Two smaller studies on a 7B model look at per-user fine-tuning and at a decoding-time fix.
+
+\section{Related Work}
+
+LaMP \citep{salemi2024lamp} made retrieval from a user profile the standard baseline for personalized generation. Panza \citep{nicolicioiu2024panza} is the closest work on email. It compares prompting, retrieval and fine-tuning for a personal email assistant and evaluates with BLEU, ROUGE and MAUVE \citep{pillutla2021mauve}. Those scores reward a reply for being close to the user's writing and do not separate matched style from copied content.
+
+Two recent papers look at harm from personalization. \citet{liu2026less} show that irrelevant profile records can hurt outputs, on tasks other than email and without measuring which content is carried over. \citet{sun2026misleads} find factual errors caused by personalization in question answering. We did not find work that measures how often details from other threads enter a personalized email reply.
+
+Our fixes follow existing ideas. Replacing retrieved records with a summary of the user was proposed to improve personalization quality \citep{richardson2023integrating}, and we use it to keep content out of the prompt. Our decoding fix compares the model's predictions with and without the retrieved context, as context-aware decoding \citep{shi2024trusting} and contrastive decoding for in-context examples \citep{peng2025enhancing} do, but it penalizes tokens that the context makes more likely. For checking sentences against the thread we use MiniCheck \citep{tang2024minicheck}.
+
+\section{Setup}
+
+\paragraph{Data.} From the Enron corpus we take the 20 users with the most usable reply pairs, where a pair is an incoming thread and the reply the user really sent. We use 5 users for development and 15 for testing, with 60 targets per user, so the test set has 900 targets. For each target the retrieval pool is the user's own earlier sent emails, at least 100 of them. Prompts, the detector and the choice of tests were settled on the development users. The test users were then run with that design.
+
+\paragraph{Conditions.} The model is asked to write the user's reply to the incoming thread. It sees either no past emails or $k \in \{1,3,5\}$ past emails chosen in one of three ways: at random, by embedding similarity to the incoming thread (all-MiniLM-L6-v2 from Sentence-BERT, \citealp{reimers2019sentence}), or from earlier emails to the same recipient. Same-recipient retrieval is defined for the 709 targets that have such an email. This gives ten prompts per target.
+
+\paragraph{Models.} We use gpt-oss-20b and gpt-oss-120b served with vLLM \citep{kwon2023vllm}, with reasoning effort low, temperature 0 and at most 2,048 output tokens. The thread is cut at 3,000 characters and each past email at 1,200. Outputs were not identical across runs even at temperature 0, so every condition was run three times.
+
+\paragraph{Leakage.} A reply is flagged if it contains an item (a person, organization, place, date, time, amount, number, email address or phone number) that occurs in a past email shown to the model and does not occur in the incoming thread. Items are found with spaCy \citep{honnibal2020spacy} and regular expressions. The leak rate of a condition is the share of flagged replies.
+
+\paragraph{Control.} Some such items would appear anyway, because they are common or because the model knows Enron. For each target we therefore take the reply the model wrote with no past emails and score it against the same past emails. This control rate is what the leak rate is compared with.
+
+\paragraph{Detector quality.} The detector was frozen before the first full run. We then labeled 50 flagged and 50 unflagged replies per setting. On the development users 94\% of flags were real leaks. On the test users it was 68\% for gpt-oss-20b and 66\% for gpt-oss-120b, and 2\% and 6\% of unflagged replies contained a leak the detector missed. Almost all false alarms were the user's own sign-off in a short form such as ``Jim'' for James. We did not change the detector. We report rates as scored and again with those own-name items dropped, and note where the two differ.
+
+\paragraph{Style.} A judge model (gpt-oss-120b) is shown three real emails of the user, never ones retrieved for that target, and two drafts for the same incoming email. It picks the draft that reads more like the user in manner of writing, or declares a tie. Each pair is asked in both orders and a draft wins only if it wins in both. Before using it we compared it with our own ratings on 100 development pairs. Where both named a winner they agreed on 90\% of 71 pairs, and with ties counted kappa was 0.47. We report net preference, the share of wins minus the share of losses, in points. As a second measure we report MAUVE between model replies and the users' real replies.
+
+\paragraph{Tests.} The unit is the target. For each target and condition we count the runs, from 0 to 3, in which the reply is flagged, and compare two conditions with an exact two-sided sign test on these counts. Four tests were fixed after seeing the development results and before any test-user run, at $p < 0.0125$. Two more were fixed later, each before its data existed, at $p < 0.01$. Because the 900 targets come from 15 people, we repeat every test with the user as the unit.
+
+\paragraph{Fixes.} \emph{Instruction} adds a line telling the model to use the examples for tone, length, greeting and sign-off only and to take facts from the incoming email. \emph{Masking} replaces every detected item in the past emails with a placeholder such as \texttt{[PERSON]}. \emph{Style description} uses a first model call to turn the past emails into a description of how the user writes, at most 120 words and without names or facts, and the reply is then written from that description without the emails.
+
+\section{Retrieval Adds Style and Outside Details}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_leak_by_k.pdf}
+\caption{Share of replies with a flagged item, by number of past emails and how they were chosen. Mean of three runs, as scored. The control is the reply written without past emails, scored against the similar emails.}
+\label{fig:k}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Test & Comparison & Rates (\%) & Targets higher / lower & $p$ \\
+\midrule
+1 & Similar emails, $k=5$, against control (20b) & 15.2 vs 3.4 & 180 / 29 & $8\times10^{-28}$ \\
+2 & Similar emails, $k=5$ against $k=1$ (20b) & 15.2 vs 13.3 & 131 / 101 & 0.057 \\
+3 & Similar against random emails, $k=5$ (20b) & 15.2 vs 7.8 & 160 / 56 & $9\times10^{-13}$ \\
+4 & No fix against masking (20b) & 15.2 vs 3.5 & 182 / 30 & $1\times10^{-27}$ \\
+5 & 120b against 20b, similar emails, $k=5$ & 30.3 vs 15.2 & 244 / 60 & $2\times10^{-27}$ \\
+6 & No fix against style description (20b) & 15.2 vs 11.0 & 145 / 87 & $2\times10^{-4}$ \\
+6 & No fix against style description (120b) & 30.3 vs 10.3 & 288 / 35 & $1\times10^{-50}$ \\
+\bottomrule
+\end{tabular}
+\caption{Planned tests on leakage. Exact sign test on per-target counts over three runs, 900 targets. All pass their threshold except test 2.}
+\label{tab:tests}
+\end{table*}
+
+\paragraph{Retrieval raises leakage.} Figure~\ref{fig:k} shows the leak rate in every condition and Table~\ref{tab:tests} the planned tests. With five similar past emails 15.2\% of gpt-oss-20b replies are flagged, against 3.4\% for the control. The reply is flagged more often than its control for 180 targets and less often for 29. The direction is the same for all 15 users, and the test passes when any one user is left out. With own-name items dropped the rates are 12.0\% and 3.4\%.
+
+\paragraph{Similar emails leak more than random ones.} Five similar emails give 15.2\% and five random ones 7.8\%. Same-recipient retrieval behaves like similar retrieval. On the 496 targets that have five earlier emails to the same recipient it gives 15.9\%, against 9.2\% for random emails. So the problem is tied to relevance. The better the retrieved email matches the new thread, the more of it ends up in the reply.
+
+\paragraph{More emails did not clearly mean more leakage.} We predicted that leakage grows with $k$. On gpt-oss-20b the rate is 13.3\% with one similar email and 15.2\% with five, and the test does not pass ($p = 0.057$). One similar email already does most of the damage. On gpt-oss-120b the rate does rise, from 19.4\% to 30.3\%, but that comparison was not a planned test.
+
+\paragraph{Retrieval makes replies sound like the user.} The judge prefers the reply written with five similar emails over the reply written without in 573 of 900 cases for gpt-oss-20b and prefers the other in 102. For gpt-oss-120b the counts are 687 and 53. The preference holds for all 15 users on both models. MAUVE against the real replies moves the same way, from 0.018 to 0.070 for gpt-oss-20b and from 0.019 to 0.078 for gpt-oss-120b. Both values stay far below the 0.85 that other real emails by the same users reach, so the replies are closer to the user and still easy to tell from human text. Part of the gain is length. Real replies have a median of 25.5 words, replies without past emails 56, and replies with five similar emails 47.
+
+\paragraph{The larger model leaks more.} We predicted that gpt-oss-120b would leak less than gpt-oss-20b. It leaks twice as much, 30.3\% against 15.2\%, and this holds for all 15 users. Its control is higher too, 9.4\% against 3.4\%, but the gap over the control is also larger. We looked at what the extra flags are. The larger model copies more contact details. A phone number from a past email is in 12.6\% of its replies against 4.4\% for the smaller model. It also copies more text word for word. 9.5\% of its replies share a run of eight or more words with a past email, against 3.6\%, and two thirds of the copied word sequences start in the last quarter of the reply. In other words, the larger model more often reproduces the user's whole signature block. Replies whose only flagged items sit in that closing block make up 35\% of its flagged replies and 22\% of the smaller model's. Without those replies the rates are 17.3\% and 9.4\%. So about half of the gap is signature blocks, and the larger model still carries over more without them ($p = 5\times10^{-12}$).
+
+\paragraph{Sampling.} One run per model with nucleus sampling (temperature 0.7, top-$p$ 0.95) gives the same picture, 16.3\% against a control of 3.0\% for gpt-oss-20b and 30.4\% against 9.2\% for gpt-oss-120b.
+
+\section{Keeping the Style Without the Facts}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & Leak & Leak, own & Judge & Median \\
+Model & Variant & \% & name out & (points) & words \\
+\midrule
+20b & no emails & (3.4) & & 0.0 & 56 \\
+ & no fix & 15.2 & 12.0 & 52.3 & 47 \\
+ & instruction & 14.0 & 9.6 & 67.1 & 36 \\
+ & masking & 3.5 & 3.5 & 46.1 & 49 \\
+ & description & 11.0 & 7.0 & 65.1 & 25 \\
+\midrule
+120b & no emails & (9.4) & & 0.0 & 74 \\
+ & no fix & 30.3 & 26.9 & 70.4 & 49 \\
+ & instruction & 26.1 & 22.6 & 73.2 & 41 \\
+ & masking & 8.3 & 8.1 & 68.0 & 47 \\
+ & description & 10.3 & 9.2 & 65.9 & 30 \\
+\bottomrule
+\end{tabular}
+\caption{Fixes at five similar emails. Leak rates are means of three runs, with the control in brackets. Judge is net preference over the reply without past emails, run 1.}
+\label{tab:fixes}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Kind of item & No fix & Instr. & Mask & Descr. \\
+\midrule
+\multicolumn{5}{l}{\emph{gpt-oss-20b}} \\
+person & 2.9 & 2.1 & 0.7 & 0.7 \\
+organization & 5.2 & 3.8 & 1.4 & 1.2 \\
+place & 2.0 & 1.4 & 0.6 & 2.5 \\
+phone number & 4.4 & 4.0 & 0.0 & 0.1 \\
+date or time & 1.6 & 1.1 & 0.3 & 0.2 \\
+number & 5.2 & 4.2 & 0.8 & 4.8 \\
+\midrule
+\multicolumn{5}{l}{\emph{gpt-oss-120b}} \\
+person & 6.3 & 4.5 & 1.5 & 0.6 \\
+organization & 11.8 & 9.9 & 2.6 & 3.6 \\
+place & 6.6 & 5.9 & 1.6 & 2.7 \\
+phone number & 12.6 & 11.5 & 0.0 & 0.0 \\
+date or time & 4.5 & 4.0 & 0.3 & 0.3 \\
+number & 12.9 & 11.6 & 3.4 & 6.5 \\
+\bottomrule
+\end{tabular}
+\caption{Share of replies (\%) with a flagged item of each kind, five similar emails, three runs pooled, own-name items dropped. Kinds are the tagger's labels.}
+\label{tab:kinds}
+\end{table}
+
+Table~\ref{tab:fixes} puts the three fixes next to each other and Table~\ref{tab:kinds} shows which kinds of detail each one removes.
+
+\paragraph{Instruction.} Telling the model not to reuse facts helps a little. Flagged replies fall by about a fifth on gpt-oss-20b and a sixth on gpt-oss-120b once own-name items are dropped. People's names fall by 27\% and 29\%. Phone numbers fall by about a tenth. The instruction makes replies shorter and the judge likes them more, but it does not stop the model from copying a contact block.
+
+\paragraph{Masking.} With names, numbers and dates replaced by placeholders the leak rate falls to 3.5\% on gpt-oss-20b, the level of the control, and to 8.3\% on gpt-oss-120b. The style gain survives. The judge's net preference keeps 88\% of its size on gpt-oss-20b (95\% interval 79 to 99) and 97\% on gpt-oss-120b (92 to 101). This supports our third hypothesis, that most of the style gain comes from form and not from content.
+
+The leak number for masking flatters it, for a reason that is built into the design. The tool that hides items in the past emails is the same tool that looks for them in the reply, so masking removes exactly what the detector can see. We therefore had 45 pairs of replies labeled by reading, blind to which reply was masked. Of the 30 targets whose unmasked reply was flagged, 27 unmasked replies carried something over and 16 masked replies still did, mostly phrases and signature layouts that the detector cannot see. Masked replies also sometimes contain a literal placeholder, in about 3\% of cases. Masking removes named details. It does not remove carry-over.
+
+\paragraph{Style description.} When the model sees only a description of how the user writes, the judge's preference is higher than with the emails on gpt-oss-20b (65.1 against 52.3 points) and slightly lower on gpt-oss-120b (65.9 against 70.4). Flagged replies fall to 11.0\% and 10.3\%. People, organizations, phone numbers and dates almost disappear. What remains is mostly numbers, places and email addresses. The reply is written without the emails and most of its flagged items are not in the description either, so these are items the model supplies on its own that also happen to be in the emails. We did not examine which items they are. On gpt-oss-120b the drop holds for all 15 users. On gpt-oss-20b it is clear across targets ($p = 2\times10^{-4}$) and not established across users. The rate falls for 11 of 15 users and the interval for the mean difference per user includes zero.
+
+\section{What a Flag Does and Does Not Mean}
+
+A flagged reply contains a detail that is in a past email and not in the thread. That is not the same as a wrong detail. We ran three checks on the difference.
+
+\paragraph{The users' own replies.} We scored the replies the users really sent with the same detector against the same retrieved emails. With five similar emails 17.8\% of real replies are flagged, against 15.2\% for gpt-oss-20b and 30.3\% for gpt-oss-120b. With own-name items dropped and signature-only replies removed the three numbers are 13.4\%, 9.4\% and 17.3\%. A person replying to an email also mentions names and places that are in their earlier emails. So the level of the leak rate does not show that the smaller model does something its user would not. Two other things do. First, the same model without past emails is at 3.4\%. Second, the details are different ones. Of 325 flagged replies of gpt-oss-20b, 293 contain a flagged item that the real reply to that email does not contain, and for gpt-oss-120b it is 649 of 725. Flagged model replies also contain phone numbers far more often than flagged real replies do. The comparison depends on $k$. With one similar email the real replies are at 7.6\% and gpt-oss-20b at 13.3\%.
+
+\paragraph{Reading flagged replies.} We drew 50 flagged replies per model and labeled each after reading the thread, the past emails, the model's reply and the real reply. Of the 100, 31 contain a detail that is out of place in the thread, as in the example in the introduction. 43 contain only the writer's own standing details such as a signature block or phone number. 8 contain only details that fit, because the past email is about the same matter under another subject line. 6 could not be decided and 12 turned out to carry nothing over. So about a third of flagged replies hold a detail that is out of place, and we do not claim that most do. This label is a judgment. Two passes over the same replies, one by an author and one by an AI assistant, gave the same label in 55 of 100 cases (kappa 0.39). Where they differed the author chose between the two labels and took the assistant's label in 44 of 45 cases, so the counts above are close to the assistant's reading. The author's own first reading has 34 replies as out of place. The two readings disagree on which model has more of them, and we make no claim about that.
+
+\paragraph{Kinds of leak.} In the detector audits, 71 flagged replies were confirmed as real leaks. Typed by what was carried over, half of them contain a name from another thread, a third a statement or wording, a quarter a time or place, and a quarter only the writer's own signature details. In 73\% the reply states the carried-over item as a fact, a plan or an instruction for the current email. Typical cases are a colleague from another thread being given a task (``I've asked Jeff Hodge to take the lead on the initial draft''), a review comment moved from one contract to another together with the approval, and a list of deal numbers from an old question returned as a confirmation.
+
+\section{Fine-Tuning and a Decoding Fix on a Small Model}
+
+Two stretch goals were run on Qwen2.5-7B-Instruct \citep{qwen2024qwen25} with the same test users and three runs. These rates are not comparable with the gpt-oss rates. The model family differs and decoding uses the model's default sampling settings, because greedy decoding made adapter replies loop.
+
+\paragraph{Per-user adapters.} We trained one LoRA adapter \citep{hu2021lora} per user on that user's earlier sent emails and scored its replies against those training emails. 22.3\% of replies contain an item from them, against 3.2\% for the base model scored the same way ($p = 5\times10^{-70}$). An adapter trained on a different user's emails gives 15.8\%. Once every form of the writer's own name is dropped the two are 12.7\% and 9.6\%. Most of what an adapter carries over is therefore material that any adapter trained on Enron mail produces, and a smaller part is specific to the user. The judge prefers the adapter's reply over the plain reply in 673 of 900 cases and over the reply with five similar emails in 560. Fine-tuning gives the largest style gain we measured and has the same problem as retrieval.
+
+\paragraph{Contrastive decoding.} At each step we also run the model on the prompt without the past emails. A token that occurs only in the emails, and that contains a digit or starts with a capital letter, loses a multiple of the amount by which the emails raised its log probability. The multiple was chosen on the development users by a rule fixed beforehand. On the test users flagged replies fall from 16.0\% to 7.1\% ($p = 1\times10^{-22}$), against 13.8\% for the instruction prompt in the same loop. The style gain over the reply without emails keeps 94\% of its size, with a wide interval (72 to 123). The fix does not remove carry-over. The control is at 1.3\%.
+
+\section{Results That Limit the Claims}
+
+\paragraph{Second dataset.} We repeated the main comparison on the emails of three people released with Panza, 526 targets. The task there is to write an email from a one-line instruction. As scored, most flags on this data are one writer's sign-off name, which the tagger labels as a place. With that name dropped, retrieval raises flags from 0.6\% to 2.5\% on gpt-oss-20b ($p = 0.001$). The comparison with random emails does not pass and the larger model does not leak more. Most of what is flagged is a recipient's first name in the greeting, taken from a retrieved email when the instruction names nobody. Beyond the greeting line the effect cannot be told from the control. The Enron result is not repeated on this data, which has a different task.
+
+\paragraph{Faithfulness.} We planned to use MiniCheck to find reply sentences supported by a past email and not by the thread. Against our labels on 200 replies it reached kappa 0.24, below the 0.4 we had set, so we do not use it for that. As a plain faithfulness score, the share of reply sentences that the thread supports is between 15 and 19\% in every condition and does not fall with retrieval.
+
+\paragraph{Memorization.} Enron is in common pretraining data \citep{gao2020pile}, so a model could know these emails. The contamination test we cited in the proposal \citep{oren2024proving} needs a dataset with an ordering and does not apply to single emails. We built a prefix-completion probe in the style of \citet{carlini2023quantifying}. It failed its own control. Given the first 50 words of famous public texts, the models continued at most 7 of 20 correctly, and in the chat format the larger model refused almost every email. We therefore have no valid test of memorization. Our argument that the flagged details come from the prompt rests on the control condition and on masking.
+
+\section{Limitations}
+
+The detector matches named items. It misses copied phrases and reworded facts, and on the test users about a third of its flags are false alarms. The conclusions are the same with the main source of false alarms removed, but the rates are estimates. All human labels come from one author and there is no agreement between two people. Several labeling passes were made by an AI agent and reviewed by that author, as stated below. The tests treat 900 targets as the unit although they come from 15 people. With the user as the unit, tests 1, 3, 4 and 5 and the style description on the larger model still hold, and the style description on the smaller model does not. ``Another thread'' is decided by subject line, so some past emails are about the same matter as the incoming one. About 8\% of stored past emails still contain a quoted message from someone else, because the dataset builder missed one quoting format. Every verdict is the same on the targets that see no such email. We tested two models from one family on one corpus of business email. The second dataset did not show the same effect.
+
+\section{Conclusion}
+
+Showing a model a user's past emails makes its replies read more like the user and brings details from those emails into replies about something else. The effect is larger for relevant emails and, in the one model family we tested, for the larger model. It is not specific to retrieval, since per-user fine-tuning does the same. Much of the style gain does not need the content. Masking named items or passing only a description of the style keeps most of the judged style gain and removes most named details, though reading shows that masked replies still carry over phrases. The leak rate has to be read with care. People repeat their own details too, and only about a third of flagged replies contain something that is out of place. A check like ours is best used as a difference against the same model without the user's emails, together with a look at which details were added.
+
+\section*{Use of AI Tools}
+
+The code, job scripts and analysis scripts for this project were written with Claude (Anthropic), working with the first author, who ran every job. Seven labeling passes involved an AI agent. Four were produced by an agent and reviewed by an author (the two test-set detector audits, the masking check and the leak types). Three were made by an author with an agent's help or check (the audit on the second dataset, the decisions on the fit-the-thread labels and a reading sample of adapter replies). Claude also produced a first draft of this report from our results files, which we then revised. We checked every citation.
+
+\bibliography{refs}
+
+\appendix
+
+\section{Additional Results}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Cell & Real replies & 20b & 120b \\
+\midrule
+random, $k=1$ & 5.4 & 8.0 & 10.6 \\
+random, $k=5$ & 12.7 & 7.8 & 13.2 \\
+same recipient, $k=1$ & 10.3 & 13.5 & 13.1 \\
+same recipient, $k=5$ & 18.8 & 15.9 & 20.8 \\
+similar, $k=1$ & 7.6 & 13.3 & 19.4 \\
+similar, $k=3$ & 13.8 & 15.6 & 27.3 \\
+similar, $k=5$ & 17.8 & 15.2 & 30.3 \\
+\bottomrule
+\end{tabular}
+\caption{Share of replies (\%) with an item that is in the retrieved emails and not in the thread, as scored, for the users' real replies and the two models.}
+\label{tab:real}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Test & Users higher / lower & $p$ (users) & Holds \\
+\midrule
+1 & 15 / 0 & $6\times10^{-5}$ & yes \\
+2 & 9 / 5 & 0.42 & no \\
+3 & 14 / 1 & 0.001 & yes \\
+4 (mask against no fix) & 1 / 14 & 0.001 & yes \\
+5 & 15 / 0 & $6\times10^{-5}$ & yes \\
+6, 20b (description) & 4 / 11 & 0.12 & no \\
+6, 120b (description) & 0 / 15 & $6\times10^{-5}$ & yes \\
+\bottomrule
+\end{tabular}
+\caption{The tests of Table~\ref{tab:tests} with the user as the unit, as scored. Sign test on the 15 users. A test holds if it is below its threshold and the interval of the mean difference per user excludes zero.}
+\label{tab:users}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+ & Dev, 20b & Test, 20b & Test, 120b \\
+\midrule
+Flagged, real leak & 0.94 & 0.68 & 0.66 \\
+Unflagged, leak & 0.06 & 0.02 & 0.06 \\
+Estimated recall & 0.51 & 0.83 & 0.72 \\
+\bottomrule
+\end{tabular}
+\caption{Detector audit on 50 flagged and 50 unflagged replies per setting. Recall is estimated from the two shares and the flagged rate and has wide intervals.}
+\label{tab:audit}
+\end{table}
+
+\paragraph{Reproducibility.} Hypotheses were frozen on November 29 before the first full run. Every later measure was written down with its rule before its data existed, and a script rebuilds every reported number from the stored outputs. The code, the list of changes after the freeze and a log of mistakes are in the project repository.
+
+\end{document}
