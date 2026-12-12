@@ -254,6 +254,6 @@ run to run, so the target is the unit and tests use counts over three runs.
 ## Use of AI tools
 
 The code, job files and analysis scripts in this repo were written with Claude (Anthropic),
-working with the first author, who ran every job and made the commits. In this repo "the AI
+working with the first and second author, who ran every job and made the commits. In this repo "the AI
 assistant" means Claude, the first author is Adarsh Tiwari and the second author is Sheetal Sood. Eight labeling passes involved an
 LLM agent, as stated above. The report text is written by the authors.
