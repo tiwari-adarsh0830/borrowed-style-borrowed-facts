@@ -44,3 +44,6 @@ results/gen_small/
 # judge pairs for the small model are built on burst from results/gen_small/
 results/style_judge/small_pairs.jsonl
 results/style_judge/cd_pairs.jsonl
+# working logs of the authors, kept locally and not part of the code hand-in (in the history up to Dec 12)
+MISTAKES.md
+PROGRESS.md

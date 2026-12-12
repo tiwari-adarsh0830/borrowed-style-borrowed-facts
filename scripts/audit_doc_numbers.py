@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 DOCS = ["README.md", "PROGRESS.md", "report/plan.md", "report/project_audit.md", "prereg/CHANGES.md", "MISTAKES.md"] + sys.argv[1:]
+DOCS = [d for d in DOCS if Path(d).exists()]   # PROGRESS.md and MISTAKES.md are working logs that are not in the repository
 NUM = re.compile(r"(?<![\w./:-])(\d+(?:,\d{3})*(?:\.\d+)?(?:e-?\d+)?)(%?)(?![\w/]|\.\d|-\d)")
 canon = lambda x: f"{x:.6g}"
 pool = set()

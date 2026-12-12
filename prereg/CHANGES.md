@@ -8,6 +8,8 @@ Note added 2026-12-03: the paragraph above describes sections 1 to 4 as first wr
 Sections 5 to 16 were added later; each heading gives its date and what was known at that
 point. All sections are committed. The second author has still not reviewed this file.
 
+Note added 2026-12-12: this file, the results sheet and comments in the code refer to `MISTAKES.md` (numbered entries) and `PROGRESS.md`. Both are working logs of the authors. They are not in the repository after Dec 12 and can be read in its history before that.
+
 Note added 2026-12-12: people are named by role in this file (the first author, the second author, the AI assistant); until then it used their names. Nothing else was changed by that edit; git history has the earlier wording.
 
 ## 1. What changed in the code since the freeze
