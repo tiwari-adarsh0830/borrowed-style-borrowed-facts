@@ -1,10 +1,10 @@
 # Plan to submission (written Dec 2, states updated Dec 5, item 3 on Dec 12)
 
-Rule set by Adarsh on Dec 2: nothing promised in the proposal or asked for by Greg is dropped.
+Rule set by the first author on Dec 2: nothing promised in the proposal or asked for by Greg is dropped.
 Every result is validated and explainable. Each new measurement is defined in
 `prereg/CHANGES.md` and committed before its data exists.
 
-Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads and decides.
+Legend: A = the first author, S = the second author, C = the AI assistant. "Label" always means a person reads and decides.
 
 ## Part 1. Commitments and how each gets closed
 
@@ -24,7 +24,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 | 12 | Memorization check | Proposal | Done as far as it goes (CHANGES 15, results sheet 8c). The probe failed its own control on both models, so it is not a valid test. By its rule one of 1,684 test emails counts as reproduced with specific text; read, it is a stock closing phrase. Every hit was read | State the limit in the report | |
 | 13 | Repeat on Panza's "David" emails | Proposal | Run and tested (CHANGES 19, results sheet 8e): three people, 526 emails, six runs. D1 (retrieval against control) passes; D2 (similar against random) and D3 (larger against smaller model) do not; same verdicts with the writer's own sign-off name dropped. Rates are small and the larger model is not higher | Nothing to run. Audit done (agent-assisted labels by A, 28 disputed rows decided by A): precision 0.067 as scored and 0.133 with the own name dropped, because a borrowed recipient name is not counted as a leak; position check G1: most flags are a name in the greeting line and D1 does not pass without them. For the report: the second dataset shows name copying, not carry-over of facts, and the Enron and Panza audits differ on greeting names | |
 | 14 | Breakdown by entity type, frequency, recipient | Proposal | Done | Nothing | |
-| 15 | Leak types counted in a random sample | Proposal | Done (CHANGES 17, results sheet 4b): 71 audited leaks typed by an LLM agent and reviewed by A, second pass by Claude, A decided the 13 disputed rows | Nothing | |
+| 15 | Leak types counted in a random sample | Proposal | Done (CHANGES 17, results sheet 4b): 71 audited leaks typed by an LLM agent and reviewed by A, second pass by the AI assistant, A decided the 13 disputed rows | Nothing | |
 | 16 | Example replies and error classes | Handout rubric | Shortlist written: `report/examples_shortlist.md`. Picking is left for when the report is written (A, Dec 4) | A picks at writing time | A |
 | 17 | Why 120b carries over more | Handout rubric | Done (CHANGES 20, results sheet 8d): more contact details, more word-for-word copying, mostly at the end of the reply; about half of the gap at semantic k=5 is signature-only replies; 120b still higher without them; every test that passed holds without them. Not repeated on the second dataset | Nothing, except to state the open alternative (memory of Enron) in the report | C |
 | 18 | Hypotheses, surprising outcomes, verdicts | Greg | Done | Nothing | |
@@ -40,7 +40,7 @@ result even if the stretch goals slip"). They are attempted last and reported ei
 
 ## Part 2. Order of work
 
-No dates. Adarsh decides when each step happens. This is only the order and what depends on
+No dates. The first author decides when each step happens. This is only the order and what depends on
 what. Fixed from outside: the Dec 3 lab is project help, and the report is due Dec 14, 11:59pm,
 with no slip days.
 
@@ -63,7 +63,7 @@ Can happen at any point: S labels the second-labeler sheet (item 3).
 1. The handout mentions losing points "on the check-in". Is there a check-in, and when?
 2. The proposal cites a dataset-ordering contamination test. It does not apply to single emails.
    Is a prefix-completion probe an acceptable replacement?
-3. How should AI use be described, given that code and analysis scripts were written with Claude
+3. How should AI use be described, given that code and analysis scripts were written with the AI assistant
    and one labeling pass was produced by an LLM agent and reviewed by an author?
 
 ## Part 4. Things that can still go wrong (written Dec 3; two stale points corrected Dec 5)

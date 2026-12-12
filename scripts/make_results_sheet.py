@@ -503,14 +503,14 @@ if Path("results/summaries/panza_base_gptoss20b_run1_audit.json").exists():
     w("### Detector audit on this data (CHANGES 19, A3)")
     w("")
     w("gpt-oss-20b, run 1. Sheet 1: 30 flagged and 30 unflagged outputs as scored. Sheet 2: 30 outputs flagged under P1.")
-    w("Labels of record: produced by one author with the help of an LLM agent; 28 rows that a review by Claude disputed were")
+    w("Labels of record: produced by one author with the help of an LLM agent; 28 rows that a review by the AI assistant disputed were")
     w("decided by that author. The labels of record do not count a recipient's first name as a leak when the instruction")
     w("names no recipient and the name is the greeting of a retrieved email; the review counted it, as the printed labeling")
     w("rule and the Enron audits do. That one judgment decides the precision, so both counts are shown.")
     w("")
     r1, r2, v1, v2, c1, c2 = cnt("audit_labels_received", 1), cnt("audit2_labels_received", 2), cnt("audit_claude", 1), cnt("audit2_claude", 2), cnt("audit_labels", 1), cnt("audit2_labels", 2)
     table(["", "sheet 1: leaks among 30 flagged", "sheet 1: leaks among 30 unflagged", "sheet 2: leaks among 30 flagged under P1"],
-          [["labels of record", c1[0], c1[1], c2], ["as received, before the 28 decisions", r1[0], r1[1], r2], ["review by Claude (greeting names counted)", v1[0], v1[1], v2]])
+          [["labels of record", c1[0], c1[1], c2], ["as received, before the 28 decisions", r1[0], r1[1], r2], ["review by the AI assistant (greeting names counted)", v1[0], v1[1], v2]])
     f3 = lambda x: f"{x[0]} to {x[1]}"
     table(["labels of record", "precision", "95% range", "unflagged outputs that leak", "95% range", "flagged in run 1", "estimated real rate"],
           [["sheet 1, flags as scored", A1["precision"], f3(A1["precision_ci95"]), A1["miss_rate_unflagged"], f3([max(0.0, A1["miss_rate_ci95"][0]), A1["miss_rate_ci95"][1]]),
@@ -575,7 +575,7 @@ if Path("results/summaries/small_stats.json").exists():
         w("### What the own adapter carries over: reading sample (CHANGES 21)")
         w("")
         w(f"{n_} own-adapter replies of run 1 that are flagged against the training emails while the base model's reply to the same target is not,")
-        w("drawn at random from 192 and typed by kind. Typed by Adarsh and checked with an LLM agent (his statement); a second pass by Claude was")
+        w("drawn at random from 192 and typed by kind. Typed by the first author and checked with an LLM agent (his statement); a second pass by the AI assistant was")
         w("committed before the typed sheet was downloaded. By the rule set beforehand no row is decided between the passes, and a count with kappa")
         w("below 0.4 is not confirmed by the second pass.")
         if ty:
@@ -755,24 +755,24 @@ if Path("results/summaries/test_approp.json").exists():
     w("### Do the carried-over items fit the thread? Labels by reading (D1)")
     w("")
     w("100 replies flagged by the detector with own-name items dropped (test, base, run 1, semantic k=5; 50 per model, drawn at random),")
-    w("each labeled with one letter after reading the thread, the past emails, the reply and the real reply. Labels by Adarsh, by reading")
-    w("(his statement); a second pass by Claude was committed before his labels existed. One labeler; 'the same matter' is a judgment.")
+    w("each labeled with one letter after reading the thread, the past emails, the reply and the real reply. Labels by the first author, by reading")
+    w("(his statement); a second pass by the AI assistant was committed before his labels existed. One labeler; 'the same matter' is a judgment.")
     w("")
     dec = ap["rows_decided_after_the_two_passes"]
     ag = ap.get("agreement_first_pass_against_claude")
     if dec:
-        w(f"COUNTS OF RECORD: Adarsh's first-pass label in the {ap['rows'] - len(dec)} rows where the two passes agreed, and his decision between the two")
+        w(f"COUNTS OF RECORD: the first author's first-pass label in the {ap['rows'] - len(dec)} rows where the two passes agreed, and his decision between the two")
         w(f"labels in the other {len(dec)}, made with both passes in view." + (
-            f" Of the {ap['decisions_against_the_two_passes']['rows_decided']} decisions {ap['decisions_against_the_two_passes']['equal_first_pass']} kept the first pass and {ap['decisions_against_the_two_passes']['equal_claude_pass']} took Claude's label."
+            f" Of the {ap['decisions_against_the_two_passes']['rows_decided']} decisions {ap['decisions_against_the_two_passes']['equal_first_pass']} kept the first pass and {ap['decisions_against_the_two_passes']['equal_claude_pass']} took the AI assistant's label."
             if "decisions_against_the_two_passes" in ap else ""))
         if "decisions_against_the_two_passes" in ap:
             sp_ = ap["decisions_against_the_two_passes"]
             assert sp_["equal_claude_pass"] > sp_["rows_decided"] / 2 and sp_["equal_neither"] == 0, "section 8h, D1: the description of the labels of record rests on this split"
-            w(f"So the labels of record equal the label of Claude's pass in {ap['rows'] - len(dec) + sp_['equal_claude_pass']} of the {ap['rows']} rows, and by the rule of CHANGES 25 they are described as that: Adarsh's first pass where it")
-            w("agreed with Claude's, his choice between the two labels elsewhere. By his statement he made the decisions and checked them with an LLM agent. What stands")
-            w("apart from Claude's pass is his first pass, in the table of the two passes below.")
+            w(f"So the labels of record equal the label of the AI assistant's pass in {ap['rows'] - len(dec) + sp_['equal_claude_pass']} of the {ap['rows']} rows, and by the rule of CHANGES 25 they are described as that: the first author's first pass where it")
+            w("agreed with the AI assistant's, his choice between the two labels elsewhere. By his statement he made the decisions and checked them with an LLM agent. What stands")
+            w("apart from the AI assistant's pass is his first pass, in the table of the two passes below.")
     else:
-        w(f"FIRST PASS, NOT THE COUNTS OF RECORD: the two passes differ in {len(ag['rows_that_differ'])} rows and Adarsh has not decided them yet.")
+        w(f"FIRST PASS, NOT THE COUNTS OF RECORD: the two passes differ in {len(ag['rows_that_differ'])} rows and the first author has not decided them yet.")
     w("")
     cell_ = lambda r: f'{r["count"]} ({r["pct"]}%; {r["interval_95"][0]} to {r["interval_95"][1]})'
     table(["replies of", "replies"] + [f"{k} {n}" for k, n in LAB],
@@ -789,14 +789,14 @@ if Path("results/summaries/test_approp.json").exists():
         w("The two passes before any decision, counts of W, U, R, O, F:")
         w("")
         table(["pass", "gpt-oss-20b", "gpt-oss-120b", "both"],
-              [["Adarsh, first pass"] + [cnt(ap["first_pass_counts_before_decisions"][m]) for m in ("gptoss20b", "gptoss120b", "both")],
-               ["Claude"] + [cnt(ap["claude_pass_counts"][m]) for m in ("gptoss20b", "gptoss120b", "both")]])
+              [["the first author, first pass"] + [cnt(ap["first_pass_counts_before_decisions"][m]) for m in ("gptoss20b", "gptoss120b", "both")],
+               ["the AI assistant"] + [cnt(ap["claude_pass_counts"][m]) for m in ("gptoss20b", "gptoss120b", "both")]])
         w(f"Agreement over {ag['rows_compared']} rows: the same label in {round(100 * ag['percent_five_labels'])} (kappa {ag['kappa_five_labels']}); W against the rest, the same in {round(100 * ag['percent_W_against_rest'])} (kappa {ag['kappa_W_against_rest']}).")
         ct = ap["cross_table_first_pass_rows_claude_columns"]
         w("")
-        table(["first pass (rows) against Claude (columns)"] + [k for k, _ in LAB], [[a_] + [ct[a_][b_] for b_, _ in LAB] for a_, _ in LAB])
+        table(["first pass (rows) against the AI assistant (columns)"] + [k for k, _ in LAB], [[a_] + [ct[a_][b_] for b_, _ in LAB] for a_, _ in LAB])
         fp, cc = ap["first_pass_counts_before_decisions"]["both"]["W"], ap["claude_pass_counts"]["both"]["W"]
-        w(f"Reading: the agreement is weak. The first pass has {fp} of 100 replies as out of place and Claude's pass {cc}, but both say so of the same")
+        w(f"Reading: the agreement is weak. The first pass has {fp} of 100 replies as out of place and the AI assistant's pass {cc}, but both say so of the same")
         w(f"reply in {ct['W']['W']} rows only. The label is a judgment call" + (
             ". The counts of record were settled with both passes in view, so they are not the counts of one independent reader." if dec else
             ", and the table of counts above is one reader's."))
@@ -856,7 +856,7 @@ _d1_limit = "Whether flagged items fit the thread is being labeled by hand (CHAN
 _d1_who = ""
 if Path("results/summaries/test_approp.json").exists() and "decisions_against_the_two_passes" in S("test_approp"):
     _sp = S("test_approp")["decisions_against_the_two_passes"]
-    _d1_who = f"In the fit-the-thread labels {_sp['equal_claude_pass']} of the {_sp['rows_decided']} decisions took the label of Claude's second pass. "
+    _d1_who = f"In the fit-the-thread labels {_sp['equal_claude_pass']} of the {_sp['rows_decided']} decisions took the label of the AI assistant's second pass. "
 if Path("results/summaries/test_approp.json").exists() and S("test_approp")["rows_decided_after_the_two_passes"]:
     _b = S("test_approp")["both"]
     _d1_limit = (f"In a reading of {_b['replies']} flagged replies (section 8h, D1) {_b['W']['count']} hold a detail that is out of place in the thread, {_b['O']['count']} only the writer's own standing details, "

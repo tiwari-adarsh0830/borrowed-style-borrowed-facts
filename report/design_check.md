@@ -1,7 +1,7 @@
 # Design check (Dec 5, 2026)
 
 The second audit (CHANGES 23 and 24) showed that the numbers match the files. It did not ask
-whether the measures mean what the report will say they mean. Adarsh asked for that on Dec 5.
+whether the measures mean what the report will say they mean. The first author asked for that on Dec 5.
 This note is the reading; the four checks that came out of it are defined in `prereg/CHANGES.md`
 section 25. Every number below is an existing one, with its source.
 
@@ -109,11 +109,11 @@ How it was done: the code was read (`prereg/hypotheses.md`, `scripts/build_datas
   the report does not say that most flagged replies hold an out-of-place detail. Times the
   flagged rate, an out-of-place detail is in roughly 4.5% of the smaller model's replies and
   6.0% of the larger model's at five similar emails.
-- How firm this is: two passes (Adarsh, Claude) gave the same label in 55 of 100 replies (kappa
-  0.39). The other 45 were decided by Adarsh with both passes in view and checked with an LLM
-  agent (his statement); 44 of the 45 decisions took Claude's label. So the counts of record
-  are Claude's pass in 99 of 100 rows and are described that way (rule of CHANGES 25).
-  Adarsh's first pass has out of place in 34 of 100 (18 and 16 of 50) and own details only in
+- How firm this is: two passes (the first author, the AI assistant) gave the same label in 55 of 100 replies (kappa
+  0.39). The other 45 were decided by the first author with both passes in view and checked with an LLM
+  agent (his statement); 44 of the 45 decisions took the AI assistant's label. So the counts of record
+  are the AI assistant's pass in 99 of 100 rows and are described that way (rule of CHANGES 25).
+  The first author's first pass has out of place in 34 of 100 (18 and 16 of 50) and own details only in
   31 (14 and 17). Both passes put the out-of-place share at about a third and under half for
   either model. They differ on the contrast between the models, so none is claimed; an
   earlier version of this note read one off the counts of record (MISTAKES 56).

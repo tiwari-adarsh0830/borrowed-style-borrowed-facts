@@ -3,6 +3,8 @@
 Read this before starting any session. Add an entry whenever something goes wrong or
 a wrong claim is caught, so it is not repeated. Newest at the bottom.
 
+Note added 2026-12-12: people are named by role in this file (the first author, the second author, the AI assistant); until then it used their names. Nothing else was changed by that edit; git history has the earlier wording.
+
 1. **Python `hash()` is not reproducible across runs** (2026-11-26). The random
    retrieval seed first used `hash((seed, id))`, which changes every run
    (PYTHONHASHSEED). Fixed: md5-based seed in `scripts/build_dataset.py`. Never use
@@ -276,7 +278,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
 37. **Repeated MISTAKES 27: committed files that a burst job had written, and the next pull on
     burst aborted** (2026-12-02). The four `results/minicheck/validation_*_mc.jsonl` files were
     produced on burst, downloaded, and committed from the Mac; burst still had its own untracked
-    copies, so `git pull` refused to overwrite them. Adarsh read the pull output and stopped,
+    copies, so `git pull` refused to overwrite them. The first author read the pull output and stopped,
     so no job ran on old code. Fixed: `results/minicheck/` is ignored and untracked. Lesson,
     stated as a rule: every folder a burst job writes into is gitignored before the first job
     runs (`results/gen/`, `results/gen_sample/`, `results/minicheck/`); only files under
@@ -297,7 +299,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
 
 39. **A check was taken to remove signature material and it removed very little** (found
     2026-12-04). The Dec 2 robustness check dropped items that occur in 10% or more of a user's
-    stored emails and called them "signature content". Claude then wrote, in the results sheet,
+    stored emails and called them "signature content". The AI assistant then wrote, in the results sheet,
     the audit and in chat, that the 120b result "holds without signature-like items" (24.8
     against 11.3). The leak typing later showed 13 of 36 audited 120b leaks to be only the
     writer's own signature block, while the 10% rule marks 8% of flagged replies. Most users
@@ -328,7 +330,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     file name collides as soon as two datasets reuse file names.
 
 42. **Wrote "all 43" after looking at 14** (2026-12-04, caught in the same step, before the commit).
-    The first-line check could not place 43 flagged items in a line. Claude listed the first 14,
+    The first-line check could not place 43 flagged items in a line. The AI assistant listed the first 14,
     saw that each was a number inside a link, and wrote into CHANGES 19 that all 43 were. Listing
     all of them gave 40 link numbers, 2 occurrences of one name in the body and 1 two-line sign-off. The conclusion
     (none is in the first line) held, the sentence was wrong. Same root as MISTAKES 36: text
@@ -346,7 +348,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     not changed, since all results rest on its first output. Lesson: sort every directory listing,
     and after building a dataset build it a second time and compare before using it.
 
-44. **A command block for burst ran on the Mac** (2026-12-04). Claude gave a block labeled "On
+44. **A command block for burst ran on the Mac** (2026-12-04). The AI assistant gave a block labeled "On
     burst" as separate lines. It was pasted into the Mac terminal: `cd` and `source` failed, and
     the next lines still ran, in the Mac repository: a 422 MB download and the training-set build.
     It did no harm (the Mac is where the first build ran, and the checks passed there), but the
@@ -368,7 +370,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
 
 46. **"Most of what is left is the signature block" written from the top items, not from a count**
     (2026-12-04, CHANGES 22). After reading the eight most frequent flagged items per user for
-    the contrastive-decoding runs, Claude wrote into the note committed before the tests that in
+    the contrastive-decoding runs, the AI assistant wrote into the note committed before the tests that in
     C1 "most of what is left ... is the writer's own signature block". The counts computed
     afterwards say about a third: 7.1% of replies flagged as scored, 4.5% without signature-only
     replies and own-name items. Corrected in the RESULT block of the same section and in the
@@ -378,7 +380,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
 
 47. **A count computed on the spot, without a definition** (2026-12-04, second audit). While
     checking the sentence "the direction is the same for 14 or 15 of the 15 users in every main
-    comparison", Claude found that the stored count covers tests 1 to 5 only and counted test 6
+    comparison", the AI assistant found that the stored count covers tests 1 to 5 only and counted test 6
     by user in a one-off command. The project rule is: define, commit, compute, post hoc checks
     included. The count was not written into any document or result file, the sentence was
     corrected to say what had been counted, and the step is stated in the audit result
@@ -418,7 +420,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     a cleanliness guard looks at tracked files only.
 
 51. **A design note that said the project lacks things it partly has** (2026-12-05, design check,
-    CHANGES 25). In the first pass of the design check Claude told Adarsh that the project audit
+    CHANGES 25). In the first pass of the design check the AI assistant told the first author that the project audit
     "does not list" the difference between carried over and wrong as a weakness, and proposed a
     user-level test as if nothing at user level existed. The project audit has the line
     "Carried over is not the same as wrong"; `test_robustness.txt` has intervals that resample
@@ -433,32 +435,32 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     is missing.
 
 52. **Counts written into CHANGES from a one-off command, not from a script** (2026-12-05,
-    CHANGES 25, D1). When the first pass arrived, Claude printed the counts of its own pass per
+    CHANGES 25, D1). When the first pass arrived, the AI assistant printed the counts of its own pass per
     model and the cross table of the two passes with a few lines typed into the terminal and
     wrote them into the block "D1, FIRST PASS RECEIVED". `scripts/approp_counts.py` wrote neither.
     Both describe the two passes the definition names, so nothing undefined was measured, but
     the numbers had no writer, which is what entries 47 and 49 are about. A further one-off
     count on the two passes was refused by the session's own check the same afternoon. Fixed the
-    same day: the script now writes the first-pass counts before decisions, Claude's counts and
+    same day: the script now writes the first-pass counts before decisions, the AI assistant's counts and
     the cross table into `test_approp.json`, and they equal what had been written. Rule: when a
     number is about to go into a document, the command that printed it has to be a script in
     the repo first.
 
 53. **A script that rewrites many result files was started without knowing it could finish**
-    (2026-12-05). To re-run `scripts/audit_regen.py` after the design check, Claude started it in
+    (2026-12-05). To re-run `scripts/audit_regen.py` after the design check, the AI assistant started it in
     the background of the session's shell, where background processes end with the call, and
     then once more under a 41-second limit. Both runs were cut off part way. The script rewrites
     summaries one after another and puts differing files back at the end of each step, so a cut
     at the wrong moment could have left a half-written file. Checked afterwards: every summary
     is valid JSON and git shows no summary changed except the one changed on purpose. The run
-    was handed to Adarsh to do on the Mac. Rule: before starting a script that rewrites result
+    was handed to the first author to do on the Mac. Rule: before starting a script that rewrites result
     files, know how long it takes and that the shell will let it finish; otherwise it is run
     where it can finish.
 
 54. **A counting rule with no provision for a sheet typed against the guide** (2026-12-05,
-    CHANGES 21, reading sample of the adapters). The rule Claude wrote before the typing says
+    CHANGES 21, reading sample of the adapters). The rule the AI assistant wrote before the typing says
     the typed sheet is the record and rows where the two passes differ are listed, not decided,
-    "so that no further labeling is needed", and Claude told Adarsh there would be no further
+    "so that no further labeling is needed", and the AI assistant told the first author there would be no further
     decisions after the 30 rows. The rule assumed the sheet would follow the typing rule. The
     sheet that came has P for "FYI" and S for the writer's own sign-off name or initials in 11
     rows whose only flagged item is one the guide names as an example of X, and X nowhere. The
@@ -467,12 +469,12 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     changed. Rule: a rule that makes a label file the record also says what happens when a
     label contradicts an example the guide spells out, and the labeling page checks what can
     be checked (a row whose only flagged item is a listed false-alarm item).
-    Resolved the same evening: Adarsh decided to correct the 11 rows; the rule was defined and
+    Resolved the same evening: the first author decided to correct the 11 rows; the rule was defined and
     committed before it was applied, the typed sheet is kept, and both versions are reported
     (CHANGES 21, "CORRECTION OF ROWS TYPED AGAINST THE GUIDE").
 
-55. **Claude's own pass on the adapter sample departs from the guide** (2026-12-05, CHANGES 21).
-    The guide says asserted is 0 when an item only sits in the greeting. Claude's pass has
+55. **The AI assistant's own pass on the adapter sample departs from the guide** (2026-12-05, CHANGES 21).
+    The guide says asserted is 0 when an item only sits in the greeting. The AI assistant's pass has
     asserted 1 for a name that is the addressee in the greeting in four rows (3, 9, 25, 30).
     It also typed "Houston" as X in row 6 and as T in rows 7 and 18. Found when the rows that
     differ were read against the guide; the pass is not the record and is left as committed,
@@ -481,13 +483,13 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     item in several rows) is checked over the whole sheet.
 
 56. **A reading of D1 taken from the counts of record alone** (2026-12-05, CHANGES 25). When the
-    counts of record came, Claude wrote into CHANGES 25 and the design note that the larger
+    counts of record came, the AI assistant wrote into CHANGES 25 and the design note that the larger
     model's higher flagged rate is mostly own standing details and that the out-of-place share
     of all replies is the same size for the two models. At that moment the summary file already
-    showed that the counts of record were Claude's own pass in all but one reply, and the
+    showed that the counts of record were the AI assistant's own pass in all but one reply, and the
     first pass says otherwise (out of place 18 and 16 of 50, against 20 and 11). The sentence
-    was a finding read off one reader's labels, and that reader was Claude. Found the same
-    evening when the split of the decisions was computed (44 of 45 took Claude's label).
+    was a finding read off one reader's labels, and that reader was the AI assistant. Found the same
+    evening when the split of the decisions was computed (44 of 45 took the AI assistant's label).
     Corrected in CHANGES 25 by a dated note, in the design note and in the results sheet, which
     now gives both passes by model. Rule: a contrast read from labels is written down only
     after it is checked in each pass that exists; where the passes differ, the contrast is
@@ -509,7 +511,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     found 2026-12-11). README, project audit, plan and results sheet said seven passes involved
     an LLM agent. CHANGES 2 and results sheet section 3 say the dev detector audit was labeled
     by an author and checked by an LLM agent, with three labels changed after the check. The
-    lists were built from the passes labeled by an agent and from Adarsh's statements of Dec 3
+    lists were built from the passes labeled by an agent and from the first author's statements of Dec 3
     to 5, and the dev audit was never added. Found while checking the AI-use statement of the
     report draft against CHANGES. Corrected to eight in all five places and in the draft. Rule:
     a count of items across the project is rebuilt from the sections that define the items,
@@ -527,7 +529,7 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
 60. **A result block that said nothing else was labeled twice, and a rename that hit a second
     variable** (2026-12-12, CHANGES 9; both caught before the commit). (a) The first version of
     the SECOND LABELER RESULT block said the other labeling passes have no second labeling.
-    Three of them have a second pass by Claude (leak types, fit-the-thread labels, adapter
+    Three of them have a second pass by the AI assistant (leak types, fit-the-thread labels, adapter
     reading sample), and the dev audit sheet was labeled twice by the same author. The same
     sentence pointed to section 2 for that relabeling, which section 2 does not describe.
     Reworded to what the files show: of the three detector audit sheets, the dev sheet was

@@ -1,9 +1,9 @@
-"""Rows of the D1 sheet where the two passes differ, for Adarsh to decide (prereg/CHANGES.md section 25, part D1).
+"""Rows of the D1 sheet where the two passes differ, for the first author to decide (prereg/CHANGES.md section 25, part D1).
 
-Reads the first pass (results/labels/test_approp_labels.csv) and Claude's pass
+Reads the first pass (results/labels/test_approp_labels.csv) and the AI assistant's pass
 (results/labels/test_approp_claude.csv) and writes results/labels/test_approp_decisions.csv with one
 row per item on which they differ: the item number (the same number as in test_approp_tool.html),
-an empty column `final` to fill in (W, U, R, O or F), both labels, the flagged items, and Claude's
+an empty column `final` to fill in (W, U, R, O or F), both labels, the flagged items, and the AI assistant's
 note with the fact from the texts its label rests on. Save the filled file as
 results/labels/test_approp_decisions_filled.csv; scripts/approp_counts.py then uses `final`.
 Usage: python scripts/make_approp_decisions.py

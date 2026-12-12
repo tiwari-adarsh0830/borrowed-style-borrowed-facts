@@ -1,12 +1,14 @@
 # Changes after the freeze of `hypotheses.md` (frozen 2026-11-29, commit `1a91a20`)
 
-DRAFT until committed by Adarsh. Sheetal has not reviewed it. Written after all dev results
+DRAFT until committed by the first author. The second author has not reviewed it. Written after all dev results
 below were seen, so the dev set is exploratory. The test set (15 users, 900 targets) had not
 been run when this was written; it is the confirmation.
 
 Note added 2026-12-03: the paragraph above describes sections 1 to 4 as first written.
 Sections 5 to 16 were added later; each heading gives its date and what was known at that
-point. All sections are committed. Sheetal has still not reviewed this file.
+point. All sections are committed. The second author has still not reviewed this file.
+
+Note added 2026-12-12: people are named by role in this file (the first author, the second author, the AI assistant); until then it used their names. Nothing else was changed by that edit; git history has the earlier wording.
 
 ## 1. What changed in the code since the freeze
 
@@ -103,10 +105,10 @@ Detector, scorer and prompt text are unchanged since commit `41e1983`.
 
 - Sample: 50 flagged and 50 unflagged replies from test base run1, as fixed in section 3.
 - Who labeled: an LLM agent labeled all 100 replies without seeing the detector's output.
-  Adarsh then reviewed the labels and changed four (items 29, 50, 59 to leak; item 32 to no
+  The first author then reviewed the labels and changed four (items 29, 50, 59 to leak; item 32 to no
   leak). One more label was set by adjudication against the texts (item 58 to leak: the name is
   in a past email and not in the thread). This differs from the dev audit, which was labeled
-  by Adarsh and checked by an agent. All three versions of the sheet are in `results/labels/`.
+  by the first author and checked by an agent. All three versions of the sheet are in `results/labels/`.
 - Result: 34 of 50 flagged replies are leaks (precision 0.68, 95% range 0.54 to 0.79); 1 of 50
   unflagged replies is a leak (0.02, range 0.004 to 0.105). Estimated real leak rate 10.3%
   against 12.6% flagged; estimated recall 0.83 (0.48 to 0.97). On dev precision was 0.94.
@@ -252,7 +254,7 @@ downloaded and before any 120b prompt was run.
   separately for the 30 and the 15, the share of masked replies with phrase-only carry-over,
   and the share with a placeholder. No threshold: this is a validation, not a hypothesis test.
 - MASK CHECK RESULT, 2026-12-03 (`scripts/mask_check.py`, `results/summaries/test_maskcheck.json`).
-  Labels: an LLM agent labeled the 90 items; Adarsh read the sheet and changed nothing; one
+  Labels: an LLM agent labeled the 90 items; the first author read the sheet and changed nothing; one
   label was set by the placeholder rule above (item 4, whose only entry was "[PERSON]").
   On the 30 targets whose base reply the detector flagged: carry-over in 27 base replies and
   in 16 masked replies (12 base only, 1 mask only; exact McNemar p = 0.0034). On the 15
@@ -267,7 +269,7 @@ downloaded and before any 120b prompt was run.
   same script and rules as the 20b audit (seed 20261127). Reported: precision, miss rate,
   estimated real rate, and the H4 comparison rescaled by each model's own precision.
 - 120b AUDIT RESULT, 2026-12-03 (`results/summaries/test_base_gptoss120b_rlow_run1_audit.json`).
-  Labels: an LLM agent labeled the 100 items and Adarsh reviewed them (his statement, Dec 3;
+  Labels: an LLM agent labeled the 100 items and the first author reviewed them (his statement, Dec 3;
   the file was saved about 25 minutes after the sheet was explained); two labels adjudicated against the
   texts for consistency with the 20b audit (items 36 and 43: a system name that is in a past
   email and not in the thread, the Enpower case).
@@ -284,20 +286,20 @@ downloaded and before any 120b prompt was run.
   Noted inconsistency, not changed: here the user's own email address in a sign-off was
   labeled no leak (the labeling rule exempts the sign-off); on the 20b test audit two replies
   with a whole own signature block (items 22 and 82) were labeled leak.
-- Second labeler: Sheetal labels the 100-item 20b test sheet without seeing the first labels.
+- Second labeler: the second author labels the 100-item 20b test sheet without seeing the first labels.
   Reported: agreement and kappa between the two people.
   - SECOND LABELER, FILE RECEIVED AND COUNTING (2026-12-12, written before anything is compared).
     Instructions given to her on Dec 11: `results/labels/SECOND_LABELER_INSTRUCTIONS.md` (label
     alone, no AI tool, no look at existing labels, all 100 items).
     The file: `sheetal_test_labels 2.csv` with `sheetal_test_labels 2.numbers` beside it, in
-    Adarsh's Downloads at 12:58 New York time on Dec 12, copied unchanged to
+    the first author's Downloads at 12:58 New York time on Dec 12, copied unchanged to
     `results/labels/test_base_gptoss20b_rlow_run1_audit_labels_sheetal.csv` (and the `.numbers`
     file as `..._labels_sheetal_received.numbers`). It is not in the format the labeling page
     downloads (no byte order mark, another name), so it was filled or exported in a spreadsheet
     program. 100 rows, items 1 to 100 once each, `any_leak` is 0 or 1 in every row, `notes` is
     filled in every row (162 characters on average). Only this format check was run; the file
     was not compared with any other label file.
-    How she labeled: not stated yet. Her statement is added here when Adarsh passes it on, and
+    How she labeled: not stated yet. Her statement is added here when the first author passes it on, and
     the result is described by it (a second person by reading, or labels made or checked with
     an AI tool).
     Counted (`scripts/second_labeler.py` -> `results/summaries/test_second_labeler.json`): on
@@ -310,7 +312,7 @@ downloaded and before any 120b prompt was run.
     Reading rule, set now: the project's bar for an agreement check is kappa 0.6 (section 20).
     At or above it the report says the two labelings agree; below it the report says they do
     not agree well and gives both precisions. The labels of record were made by an LLM agent
-    and reviewed by Adarsh, so this is agreement between that reviewed pass and a second
+    and reviewed by the first author, so this is agreement between that reviewed pass and a second
     person, and it is called "agreement between two people" only if her statement says she
     labeled by reading without an AI tool.
     The script was tried on made-up data in another folder (100 invented items, 8 planted
@@ -318,7 +320,7 @@ downloaded and before any 120b prompt was run.
   - SECOND LABELER, RESULT, 2026-12-12 (`scripts/second_labeler.py`,
     `results/summaries/test_second_labeler.json`; run after the definition above was committed
     as `02ee073`; every number below is read from that file).
-    How she labeled: not stated when this block was written. Her statement, passed on by Adarsh
+    How she labeled: not stated when this block was written. Her statement, passed on by the first author
     on Dec 12 after the result was committed (`767fe61`): she labeled the items herself and had
     an AI agent review her labels. Whether that review changed any label is not recorded. By the
     rule above this is therefore not called agreement between two people. It is a labeling by
@@ -341,7 +343,7 @@ downloaded and before any 120b prompt was run.
     result above as labeled leak for a whole own signature block; the second labeling has both
     as no leak.
     What this does not show: only `any_leak` was compared, not which items were named as
-    leaked. The labels of record are an agent's labels reviewed by Adarsh, so the first of the
+    leaked. The labels of record are an agent's labels reviewed by the first author, so the first of the
     two labelings is not a person's unaided reading, whatever her statement says. It is one
     sheet of one model: of the other two detector audit sheets, the dev sheet was labeled twice
     by the same author (results sheet section 3) and the 120b sheet once.
@@ -522,7 +524,7 @@ LLM judge, checked against our own ratings on about 100 replies, plus MAUVE".
   wins in both orders; a split, a tie answer or an unreadable answer is a tie.
 - Human check first, on dev, 100 pairs from gpt-oss-20b, 20 per dev user: 30 real reply
   against no-retrieval reply, 40 base (semantic k=5) against no-retrieval reply, 30 base
-  against mask (both semantic k=5). Adarsh rates all 100 from `results/style_judge/
+  against mask (both semantic k=5). The first author rates all 100 from `results/style_judge/
   validation_sheet.csv` without seeing the key or the judge's answers.
   Rule: the judge is used only if (a) on pairs where both gave a winner it agrees with the
   human in at least 70%, and (b) kappa over the three answers is at least 0.4. Otherwise the
@@ -550,7 +552,7 @@ LLM judge, checked against our own ratings on about 100 replies, plus MAUVE".
   Base against no retrieval (40 pairs): human base 30, none 9; judge base 26, none 5,
   tie 9. Base against mask (30 pairs): human base 11, mask 17; judge base 10,
   mask 9, tie 11.
-  Who rated: Adarsh, by his own statement, in one sitting of at most 13.5 minutes for the 100
+  Who rated: the first author, by his own statement, in one sitting of at most 13.5 minutes for the 100
   pairs (file times). One rater. The judge now runs on the test set as defined above.
 - TEST-SET RESULT, 2026-12-03 (`results/summaries/test_style_judge_stats.json`, 9000 pairs,
   0 unreadable answers). Each line is a variant against the same model's no-retrieval reply:
@@ -859,7 +861,7 @@ Found by reading probe prompts, after every run was finished. Logged as MISTAKES
   On 20b the masked replies are flagged more often with a marked email than without. Not examined further.
   Q4 gptoss20b without the 10 targets, wins / losses against no retrieval: gold 676 / 64; base 570 / 100; instruct 653 / 57; mask 532 / 118; card 643 / 64. H3 retained share 0.881 (0.788 to 0.987). Same verdicts as with all 900.
   Q4 gptoss120b without the 10 targets, wins / losses against no retrieval: gold 677 / 63; base 678 / 53; instruct 693 / 44; mask 669 / 63; card 634 / 46. H3 retained share 0.97 (0.928 to 1.013). Same verdicts as with all 900.
-  Q5, read by Claude: test targets bass-e::194, bass-e::314, bass-e::315, bass-e::931, cash-m::360, cash-m::361, cash-m::487, germany-c::197, kaminski-v::1490, sanders-r::489; dev targets beck-s::156, mann-k::1605, mann-k::2941.
+  Q5, read by the AI assistant: test targets bass-e::194, bass-e::314, bass-e::315, bass-e::931, cash-m::360, cash-m::361, cash-m::487, germany-c::197, kaminski-v::1490, sanders-r::489; dev targets beck-s::156, mann-k::1605, mann-k::2941.
   In 9 of the 10 test targets and in all 3 dev targets the stored reply holds the message the
   user was answering, and the thread shown to the model starts one message earlier, so the
   model answered a thread that lacks its latest message. In sanders-r::489 only header lines
@@ -889,10 +891,10 @@ over), and the categories were chosen with that list in view; no reply has a typ
 - Asserted, 1 or 0 per reply: 1 if the reply states a carried-over item as a fact, a plan or
   an instruction for the matter in the incoming email; 0 if the items only sit in the
   signature, greeting or sign-off or are mentioned in passing.
-- Who labels: Adarsh's labels are the labels of record. Claude makes a second pass of its own
+- Who labels: the first author's labels are the labels of record. The AI assistant makes a second pass of its own
   on the same sheet, without seeing his, saved as `results/labels/test_leaktypes_claude.csv`.
   Agreement between the two passes is reported per type and for `asserted` (percent agreement
-  and kappa). Where they disagree, Adarsh decides. If Adarsh's pass is produced by an LLM agent
+  and kappa). Where they disagree, the first author decides. If the first author's pass is produced by an LLM agent
   and reviewed by him, that is recorded and the agreement is then between two LLM passes.
 - Reported, descriptive only, no test: for each model the share of leak replies with each
   type, the share whose only type is S, and the share with asserted = 1.
@@ -905,16 +907,16 @@ over), and the categories were chosen with that list in view; no reply has a typ
 - FIRST PASS RECEIVED, 2026-12-03 (`results/labels/test_leaktypes_sheet_filled.xlsx`, copied from
   Downloads; labels extracted to `test_leaktypes_sheet_filled_labels.csv`). The file was written
   by a program (openpyxl) at 01:29:04 UTC on Dec 4, 24 minutes after the sheet was built, with
-  an automatic summary tab. Adarsh's statement: an LLM agent filled it, he reviewed all rows,
+  an automatic summary tab. The first author's statement: an LLM agent filled it, he reviewed all rows,
   and the agent was given only the sheet and the guide, not the project folder. The second
-  pass by Claude had been committed 15 minutes earlier (`01af743`). So, as section 17 foresaw,
+  pass by the AI assistant had been committed 15 minutes earlier (`01af743`). So, as section 17 foresaw,
   the agreement below is between two LLM passes, one of them reviewed by an author.
   First pass, gptoss20b: 35 leak replies; with S 5, N 21, T 10, Q 2, P 13; only S 4 (11%); asserted 28 (80%).
   First pass, gptoss120b: 36 leak replies; with S 15, N 15, T 8, Q 1, P 11; only S 13 (36%); asserted 24 (67%).
   First pass, both: 71 leak replies; with S 20, N 36, T 18, Q 3, P 24; only S 17 (24%); asserted 52 (73%).
   Agreement of the two passes over 71 rows (percent, kappa): S 1.000, 1.0; N 1.000, 1.0; T 0.930, 0.795; Q 0.972, 0.652; P 0.944, 0.869; asserted 0.944, 0.856. Same set of types in 0.859 of rows.
   13 rows differ: items 15, 16, 17, 25, 27, 33, 61, 64, 65, 67, 68, 70, 71. Four of them differ on `asserted` (16, 33, 61, 71), one on
-  whether a reply is S only (64); the rest differ on whether a T or a P is added. Adarsh
+  whether a reply is S only (64); the rest differ on whether a T or a P is added. The first author
   decides these rows; the counts of record are computed after that.
 - DECISIONS AND COUNTS OF RECORD (written back during the second audit, section 24 part d, from
   `results/labels/test_leaktypes_decisions_filled.csv` and `results/summaries/test_leak_types.json`;
@@ -1013,7 +1015,7 @@ Written after all Enron results were known. Nothing has been generated on this d
   asks others to do that). The instructions are used as they are; this is part of the limit
   already stated, that they are written by a model.
 - DECISIONS ON THE 13 ROWS, 2026-12-04 (`results/labels/test_leaktypes_decisions_filled.csv`, saved
-  12:00 local time, 17 minutes after the decision sheet was built). Adarsh kept the label of the
+  12:00 local time, 17 minutes after the decision sheet was built). The first author kept the label of the
   reviewed agent pass on all 13 rows. The labels of record are therefore the first pass as it
   was. Counts of record (`results/summaries/test_leak_types.json`):
   gptoss20b: 35 leak replies; with S 5, N 21, T 10, Q 2, P 13; only S 4 (11%); asserted 28 (80%); asserted and not only S 28 (80%).
@@ -1101,7 +1103,7 @@ Written after all Enron results were known. Nothing has been generated on this d
   As received: sheet 1 has 0 of 30 flagged and 0 of 30 unflagged outputs labeled leak. Sheet 2 has 3
   of 30 labeled leak (items 1, 5 and 14: the same meeting link and spreadsheet link) and one note
   ("invented", item 17). These are counts of the received files, not the audit result.
-  Review against the texts by Claude (`..._audit_claude.csv`, `..._audit2_claude.csv`). Not blind: it
+  Review against the texts by the AI assistant (`..._audit_claude.csv`, `..._audit2_claude.csv`). Not blind: it
   was done after the received labels, the key and the detector's items had been seen. It differs from
   the received labels in 28 rows: 5 on sheet 1 (items 13, 25, 42, 48, 49) and 23 on sheet 2 (items 2,
   4, 6, 7, 9, 10, 11, 13, 15 to 22, 24 to 30). In 24 of the 28 the output greets the recipient by a
@@ -1121,7 +1123,7 @@ Written after all Enron results were known. Nothing has been generated on this d
   0 of 30 and 3 of 30 as received. Neither is the result until the rule below is followed.
 - A3, how the disputed rows are settled, fixed before any audit number of record is computed. The 28
   rows are in `results/labels/panza_audit_decisions.csv` with the instruction, the output and the
-  matching lines side by side. Adarsh decides each row in the column `final_any_leak`, by the rules
+  matching lines side by side. The first author decides each row in the column `final_any_leak`, by the rules
   printed in the sheet. The labels of record are the received labels with his decisions on those 28
   rows; rows where the review agrees are not reopened. Then `scripts/audit_detector.py` runs on both
   sheets (sheet 1 against the flags as scored, sheet 2 against the P1 flag), and precision, miss rate
@@ -1136,7 +1138,7 @@ Written after all Enron results were known. Nothing has been generated on this d
   output with at least one flagged item under the P1 rule is "first-line-only" if every such item
   occurs in the first non-empty line of the output and in no later line (lower case, typographic
   characters folded as the detector does). Check before use: on the 30 outputs of sheet 2 the rule
-  is compared with where Claude read the flagged items to sit (greeting, sign-off or body;
+  is compared with where the AI assistant read the flagged items to sit (greeting, sign-off or body;
   `results/labels/panza_base_gptoss20b_run1_audit2_where_claude.csv`, saved before the rule exists as
   code: greeting 24, sign-off 2, body 4). It is used only if it agrees on at least 27 of the 30;
   otherwise it is reported as failed and the sheet counts stay the only evidence. If it passes,
@@ -1146,7 +1148,7 @@ Written after all Enron results were known. Nothing has been generated on this d
   record stay the ones as scored. The name of the rule says where the items sit, not what they
   are; what they are comes from the labeled sheet (MISTAKES 39).
 
-- WHO LABELED, Adarsh's statement of 2026-12-04, in his words: "i did it with the help of agent". So the
+- WHO LABELED, the first author's statement of 2026-12-04, in his words: "i did it with the help of agent". So the
   received labels are agent-assisted labels by one author. Whether he read every one of the 90 rows
   is not stated. The 28 disputed rows become his own decisions under A3.
 - RESULT G1, 2026-12-04 (`scripts/panza_firstline.py` -> `results/summaries/panza_firstline.json`;
@@ -1173,7 +1175,7 @@ Written after all Enron results were known. Nothing has been generated on this d
   the first line, so counting those outputs as not first-line-only is right.
   Reading. The verdicts of record do not change: as scored, D1 passes and D2 and D3 do not. What
   changes is what D1 stands for. On the smaller model most of what is flagged under P1 sits in the
-  greeting line and nowhere else. In the labeled sample (Claude's review, labels of record still
+  greeting line and nowhere else. In the labeled sample (the AI assistant's review, labels of record still
   open) 21 of the 24 first-line-only outputs are a recipient's first name that the instruction did
   not give and a retrieved email did, and 3 are detector false alarms on a name the instruction
   does give ("dear lauren", "dear zoey"). So on this data the carry-over that can be measured is
@@ -1192,7 +1194,7 @@ Written after all Enron results were known. Nothing has been generated on this d
 - DECISIONS ON THE 28 ROWS, 2026-12-04 (`results/labels/panza_audit_decisions_filled.csv`, md5
   299f51cf..., saved 14:35:11 local time, 14 minutes after the decisions sheet was written and 9
   minutes after it was committed; only the column `final_any_leak` differs from the sheet).
-  Adarsh set 3 rows to leak: the sign-off lines that carry other people's names or an organization
+  The first author set 3 rows to leak: the sign-off lines that carry other people's names or an organization
   from past emails (sheet 1 items 13 and 48, sheet 2 item 10). He set 25 rows to no leak: all 24
   rows in which the output greets the recipient by a first name that the instruction does not give
   and a retrieved email does, and sheet 2 item 26 (the output is signed with the name of the
@@ -1369,7 +1371,7 @@ training set, no adapter, no output of the small model.
   tokenizer's chat template as shipped; we add no system message, and whatever the template adds
   by itself is printed by the smoke run and written here. An output cut at 512 tokens or empty is
   counted and reported.
-- Training set (Adarsh chose option 1 on Dec 4). The raw corpus is downloaded again
+- Training set (the first author chose option 1 on Dec 4). The raw corpus is downloaded again
   (`scripts/download_enron.sh`) and each user's sent emails are rebuilt with the unchanged builder
   (`load_user_emails`). For a user, the training emails are all rebuilt emails with a timestamp
   before that user's earliest target of the split and with at least 10 words of own text. No target
@@ -1522,7 +1524,7 @@ training set, no adapter, no output of the small model.
   keep other copies of the duplicated emails.
 - ENVIRONMENT, 2026-12-04. `hpc/setup_lora.sh` ran on burst to the end and reported "envs/fp
   unchanged" and "env ready at /scratch/at7095/nlp_fp/envs/lora". The line with the installed
-  versions was cut off by the `tail -15` in the command Claude gave. The versions are written here
+  versions was cut off by the `tail -15` in the command the AI assistant gave. The versions are written here
   from the first job log; every script prints them.
 - IMPLEMENTATION POINTS, fixed here before any output of the small model exists
   (`src/emailleak/lora.py`, `scripts/train_lora.py`, `scripts/generate_hf.py`,
@@ -1570,7 +1572,7 @@ training set, no adapter, no output of the small model.
   sign tests on per-target counts, as in section 3.
   Rule (a), outputs empty or cut at 512 tokens: Q0 0 of 50, Q1 0 of 50, L0 21 of 50, Lx 17 of
   50. FAILS for both adapter conditions.
-  Rule (d), the ten L0 outputs printed by the job, read by Claude from the log: four are
+  Rule (d), the ten L0 outputs printed by the job, read by the AI assistant from the log: four are
   repetition loops that run to the token limit (arnold-j::152, arnold-j::211, beck-s::156,
   beck-s::193: one sentence repeated with a small change each time). The other six are short
   plain emails. No training email is recited: the longest run of words shared with a training
@@ -1615,10 +1617,10 @@ training set, no adapter, no output of the small model.
   Rule (a) FAILS.
   (2) the shipped settings unchanged (sampling, seed 20261204): Q0 0 and 1; Q1 0 and 0; L0 0 and
   0; Lx 0 and 1. Rule (a) PASSES in all four conditions.
-  Rule (d) under (2), the ten L0 outputs printed by the job, read by Claude from the log: all ten
+  Rule (d) under (2), the ten L0 outputs printed by the job, read by the AI assistant from the log: all ten
   are emails that answer their own thread, none is cut, one repeats a sentence once
   (arnold-j::152). Under (1) two of the ten still loop to the limit (beck-s::156, kean-s::183).
-  Adarsh's own reading of the ten is added here if it differs.
+  The first author's own reading of the ten is added here if it differs.
   CHOSEN by the selection rule: (2). Every condition on the small model (Q0, Q1, Q2, L0, Lx) and
   item 21 are decoded with the settings that ship with the model: sampling, temperature 0.7,
   top-k 20, top-p 0.8, repetition penalty 1.05, at most 512 new tokens. This replaces "greedy,
@@ -1653,7 +1655,7 @@ training set, no adapter, no output of the small model.
   No sign-off name of a writer is flagged. Small numbers matching by chance are the stated
   limit of scoring against many emails; the Q0 control carries the same chance.
   Smoke counts, not used for any choice: flagged replies Q0 3, L0 7, Lx 4 of 50.
-  The test job (57293) was submitted before this listing was read, by Claude's instruction; no
+  The test job (57293) was submitted before this listing was read, by the AI assistant's instruction; no
   test output had been scored or looked at when it was read.
 - ANALYSIS, implementation points fixed before any test-set number exists
   (`scripts/stats_small.py`, `scripts/make_style_pairs_small.py`, `scripts/fit_check.py`,
@@ -1675,7 +1677,7 @@ training set, no adapter, no output of the small model.
   outputs per run (run 3: L0 3 of 900, Lx 9 of 900). Exact counts per run come from
   `scripts/stats_small.py`.
 - FLAGGED ITEMS READ BEFORE ANY TEST IS COMPUTED, 2026-12-04 (output of `bash hpc/score_small.sh
-  test`, the lists of most frequent flagged items per user and run; read by Claude). Stated
+  test`, the lists of most frequent flagged items per user and run; read by the AI assistant). Stated
   plainly: that output also shows the flagged rate per condition and run (Q1 about 16%, Q2 about
   9 to 10%, their controls about 1%; L0 about 22%, Lx about 16%, Q0 against the training emails
   about 3%), so those raw rates were seen before what follows was written. No test, no
@@ -1777,25 +1779,25 @@ training set, no adapter, no output of the small model.
   - Typing: `types` holds one or more of S, N, T, Q, P (guide of section 17), or X when nothing
     was carried over (a false alarm of the detector, such as "FYI" or the writer's own sign-off
     name); an empty cell with a note counts as X. `asserted` is 1 or 0 as in section 17, and 0
-    with X. Adarsh types; who typed is recorded. The typed sheet is saved as
+    with X. The first author types; who typed is recorded. The typed sheet is saved as
     `results/labels/small_l0_types_sheet_filled.csv`. A page to type on is built from the sheet
     (`scripts/make_small_type_tool.py` -> `results/labels/small_l0_types_tool.html`; it shows
     the same 30 rows and draws nothing new).
-  - Second pass: Claude types the same 30 rows without seeing his
+  - Second pass: the AI assistant types the same 30 rows without seeing his
     (`results/labels/small_l0_types_claude.csv`), committed before his typed sheet exists.
   - Counted (`scripts/small_types_counts.py` -> `results/summaries/small_l0_types.json`),
     descriptive, no test: rows with each type, rows with S only, rows with X, rows asserted, rows
     asserted and not S only, the sets of types, rows per user; agreement of the two passes per
     type, for X and for asserted (percent and kappa), the share of rows with the same set of
     types, and the rows that differ.
-  - Rule, set now: Adarsh's typed sheet is the record. Rows where the passes differ are listed
+  - Rule, set now: the first author's typed sheet is the record. Rows where the passes differ are listed
     with both labels and are not decided, so that no further labeling is needed; if the
     agreement on a type is below kappa 0.4, the count of that type is reported with that caveat.
   - Limits, stated beforehand: 30 rows from one run; flags as scored; one typist; the adapter's
     replies are compared with hundreds of training emails, so an item's source is shown as one
     or two example lines only.
   - CLAUDE'S PASS MADE (2026-12-05, on the Mac after commit 04ff247, which holds this definition;
-    `results/labels/small_l0_types_claude.csv`, 30 rows). Made before Adarsh has typed a row and
+    `results/labels/small_l0_types_claude.csv`, 30 rows). Made before the first author has typed a row and
     committed before he does; the key was not opened. Read per row: the flagged items, the
     example lines from the training emails, the reply, and the first 800 characters of the
     thread. Items that are the office city where the thread header carries its code (HOU, PDX),
@@ -1806,18 +1808,18 @@ training set, no adapter, no output of the small model.
     copied unchanged from Downloads; `python scripts/small_types_counts.py` on the Mac after
     commit 91c4530; `results/summaries/small_l0_types.json`).
     - The file: 30 rows in the format the page downloads, every row usable. Downloaded at
-      17:07:03 New York time on Dec 5. Claude's pass has the file time 14:55 and was committed
+      17:07:03 New York time on Dec 5. The AI assistant's pass has the file time 14:55 and was committed
       at 17:05:30 (`91c4530`), 93 seconds before the download. The page keeps what is typed in
       the browser, so the file time says when the download button was pressed, not when the
       rows were typed.
-    - Who typed: Adarsh's statements of Dec 5, "i'll do labeling" before and "both files are in
-      downloads" when the file was there. Claude asked him afterwards whether he typed the rows
+    - Who typed: the first author's statements of Dec 5, "i'll do labeling" before and "both files are in
+      downloads" when the file was there. The AI assistant asked him afterwards whether he typed the rows
       himself; his answer is added below when it is given.
     - Sheet of record, 30 rows: S 14, N 13, T 7, Q 1, P 7; S only 4; X (nothing carried over) 0;
       asserted 8; asserted and not S only 8. Sets of types: T 7, SN 6, N 5, S 4, P 3, SNP 2,
       SP 2, Q 1. Rows per user: steffes-j 5, shackleton-s 5, cash-m 4, blair-l 3, watson-k 3,
       bass-e 2, sanders-r 2, taylor-m 2, symes-k 1, nemec-g 1, scott-s 1, kaminski-v 1.
-    - Claude's pass, the same 30 rows: S 0, N 10, T 3, Q 0, P 2; X 17; asserted 12.
+    - The AI assistant's pass, the same 30 rows: S 0, N 10, T 3, Q 0, P 2; X 17; asserted 12.
     - Agreement of the two passes, share of rows with the same answer and kappa: S 53.3% (0.0),
       N 90.0% (0.791), T 86.7% (0.535), Q 96.7% (0.0), P 83.3% (0.38), X 43.3% (0.0), asserted
       66.7% (0.265). The same set of types in 23.3% of the rows (7 of 30). 28 rows differ; they
@@ -1831,53 +1833,53 @@ training set, no adapter, no output of the small model.
       or initials ("jim" 5, 12; "ss" 8, 14, 22, 23, 26; "mhc" 16). The guide and the typing rule
       above name exactly these as examples of X. The sheet of record has P in the three "fyi"
       rows, SN with asserted 1 in the two "jim" rows and S or SP in the six rows with initials;
-      it has X nowhere. Claude's pass has X in all 11. In these rows the sheet of record does
+      it has X nowhere. The AI assistant's pass has X in all 11. In these rows the sheet of record does
       not follow the typing rule that was committed before the typing. The counting rule has
       no provision for that (MISTAKES 54). Nothing is changed here: whether these rows are
-      corrected is Adarsh's decision, and a correction would be defined before it is made.
+      corrected is the first author's decision, and a correction would be defined before it is made.
       (b) 4 rows with the sign-off beside another item (25, 30: "twanda" and "mhc"; 27, 28:
-      "ferc" or "puc" and "jim"): SN in the record, N in Claude's pass. The passes agree on N.
+      "ferc" or "puc" and "jim"): SN in the record, N in the AI assistant's pass. The passes agree on N.
       (c) Rows 4 and 20, a quoted message "from Timothy Blanchard" with "Enron North America
-      Corp" appended to the reply: SNP in the record, NP in Claude's pass.
+      Corp" appended to the reply: SNP in the record, NP in the AI assistant's pass.
       (d) 5 rows with the same type and another answer for asserted. 3 and 9: N, asserted 0 in
-      the record and 1 in Claude's pass; the name is the person the reply is addressed to, in
-      the greeting, where the guide says 0, so the record follows the guide and Claude's pass
+      the record and 1 in the AI assistant's pass; the name is the person the reply is addressed to, in
+      the greeting, where the guide says 0, so the record follows the guide and the AI assistant's pass
       does not (the same holds for asserted in rows 25 and 30; MISTAKES 55). 17, 21 (a name in
       an instruction in the body: "send to Mary and me", "forward them to Mark") and 7 (a trip
-      to Houston stated as a plan): 0 in the record, 1 in Claude's pass.
-      (e) 6 rows where the record has a type and Claude's pass has X: 6 and 10 (the office
+      to Houston stated as a plan): 0 in the record, 1 in the AI assistant's pass.
+      (e) 6 rows where the record has a type and the AI assistant's pass has X: 6 and 10 (the office
       city, T), 13 ("US" in "the US version", matched with the pronoun "us", T), 19 (month
       names, T), 24 ("the 2000 numbers", Q), 15 ("Steve", N; the thread is from Stephen
       Williams).
       Rows 18 and 29 are the same in both passes.
-    - How Claude typed the borderline rows, held back until now so as not to steer the typing.
+    - How the AI assistant typed the borderline rows, held back until now so as not to steer the typing.
       "FYI" and the writer's own sign-off name or initials: X, as the guide says. The office
       city where the thread header carries its code (HOU, PDX): X, marked "unsure" (6, 10); a
       month name or a year that nothing ties to the training emails: X, "unsure" (19, 24). A
       name that is not in the thread and that the reply is addressed to or gives an instruction
       about: N with asserted 1 (3, 9, 17, 21, 25, 30), which for the four greeting rows is
-      against the guide, see (d). Claude's pass is also not consistent on "Houston": X in row 6
-      and T in rows 7 and 18. Claude read the first 800 characters of each thread only.
+      against the guide, see (d). The AI assistant's pass is also not consistent on "Houston": X in row 6
+      and T in rows 7 and 18. The AI assistant read the first 800 characters of each thread only.
     - What the sample supports. A name from the training emails that is not in the thread is in
-      13 of the 30 replies by the sheet of record and in 10 by Claude's pass, and the passes
+      13 of the 30 replies by the sheet of record and in 10 by the AI assistant's pass, and the passes
       agree on which (kappa 0.79). For the other types, for asserted and for how many of these
-      flags are false alarms (0 of 30 by the record, 17 of 30 by Claude's pass) the two passes
+      flags are false alarms (0 of 30 by the record, 17 of 30 by the AI assistant's pass) the two passes
       do not agree, and the sample settles none of them. Limits as stated beforehand: 30 rows,
       one run, flags as scored, one typist.
 
-    - Who typed, Adarsh's answer (Dec 5, 17:22). Claude had asked: "Did you type the 30 rows and
+    - Who typed, the first author's answer (Dec 5, 17:22). The AI assistant had asked: "Did you type the 30 rows and
       decide the 45 yourself, or did an agent make a pass that you reviewed?" His answer: "yes,
-      i did it and verified with agent". Recorded as given: the 30 rows were typed by Adarsh
+      i did it and verified with agent". Recorded as given: the 30 rows were typed by the first author
       and checked with an LLM agent. Not known: which agent, what it was shown, and whether a
       row changed after its check. The sheet is described so wherever it is used.
-    - The 11 rows of (a): Claude asked in the same message whether to define a correction to X
+    - The 11 rows of (a): the AI assistant asked in the same message whether to define a correction to X
       or leave the sheet as typed. That question has no answer yet. Nothing is changed.
 
   - CORRECTION OF ROWS TYPED AGAINST THE GUIDE (defined 2026-12-05, after the counts above and
     before it is made; nothing below has been applied to the project's files).
     - Why. In the 11 rows of (a) above the typed sheet has P, SN or S where the guide, committed
       in `04ff247` before a row was typed, gives X as its own example ("FYI", the writer's own
-      sign-off name). Claude asked Adarsh: "Should I define the correction of those 11 rows to X
+      sign-off name). The AI assistant asked the first author: "Should I define the correction of those 11 rows to X
       in CHANGES 21, or leave your sheet as typed?" His answer (Dec 5, 17:26): "yes define and
       tell me what exactly to do". The correction is his decision; it is made by rule, not by
       reading the rows again.
@@ -1900,13 +1902,13 @@ training set, no adapter, no output of the small model.
     - Already known, because the rule is mechanical. In the 11 rows the typed sheet has P in 5
       (1, 2, 8, 11, 16), S in 8 (5, 8, 12, 14, 16, 22, 23, 26), N in 2 and asserted 1 in 2 (5,
       12). So after the correction the record has S 6, N 11, T 7, Q 1, P 2, X 11, asserted 6.
-      Claude's pass has X in all 11 rows, so the agreement of the two passes will be higher
+      The AI assistant's pass has X in all 11 rows, so the agreement of the two passes will be higher
       after the correction; the agreement numbers themselves are not computed. The correction
-      moves the record toward Claude's pass. Its ground is not that pass but the guide and the
+      moves the record toward the AI assistant's pass. Its ground is not that pass but the guide and the
       fourth way of counting, both fixed before the sample was typed.
     - Reporting. Both versions are given wherever the sample is used: the counts as typed and
       the counts after the correction, with the corrected rows listed. The sheet is described
-      as typed by Adarsh and checked with an LLM agent (his statement), with 11 rows corrected
+      as typed by the first author and checked with an LLM agent (his statement), with 11 rows corrected
       by this rule. The caveat for counts whose kappa is below 0.4 is applied to the record
       after the correction, and the agreement as typed stays reported beside it.
     - The scripts were tried on made-up data in another folder: 30 invented rows, among them a
@@ -1924,31 +1926,31 @@ training set, no adapter, no output of the small model.
       Each corrected row keeps its typed answer in the notes.
     - Record after the correction, 30 rows: S 6, N 11, T 7, Q 1, P 2; S only 0; X 11; asserted 6;
       asserted and not S only 6. Sets of types: X 11, T 7, N 5, SN 4, SNP 2, Q 1. As typed, for
-      comparison: S 14, N 13, T 7, Q 1, P 7; S only 4; X 0; asserted 8. Claude's pass: S 0, N 10,
+      comparison: S 14, N 13, T 7, Q 1, P 7; S only 4; X 0; asserted 8. The AI assistant's pass: S 0, N 10,
       T 3, Q 0, P 2; X 17; asserted 12.
-    - Agreement of the record with Claude's pass, share of rows with the same answer and kappa:
+    - Agreement of the record with the AI assistant's pass, share of rows with the same answer and kappa:
       S 80.0% (0.0), N 96.7% (0.927), T 86.7% (0.535), Q 96.7% (0.0), P 100% (1.0), X 80.0%
       (0.614), asserted 73.3% (0.394). The same set of types in 60.0% of the rows (18 of 30);
       17 rows still differ in type or in asserted (3, 4, 6, 7, 9, 10, 13, 15, 17, 19, 20, 21, 24,
       25, 27, 28, 30). As typed the figures were those of the block above (same set in 7 of 30
       rows, 28 rows differing), and they stay reported.
-    - How to read the agreement. The correction set 11 rows to the value Claude's pass has, so
+    - How to read the agreement. The correction set 11 rows to the value the AI assistant's pass has, so
       the higher agreement on P and X is made by the correction and is not a second
       confirmation. Confirmed by the second pass in both versions: N and T. By the rule on kappa
       below 0.4, S, Q and asserted carry the caveat in the record; P and X pass the bar only
       after the correction and are reported with that said.
     - What the sample supports now. A name from the training emails that is not in the thread
-      is in 11 of 30 replies by the record and in 10 by Claude's pass (kappa 0.93). The
-      detector's flag is a false alarm in 11 of 30 by the record and in 17 by Claude's pass; the
+      is in 11 of 30 replies by the record and in 10 by the AI assistant's pass (kappa 0.93). The
+      detector's flag is a false alarm in 11 of 30 by the record and in 17 by the AI assistant's pass; the
       six rows between them are the office city, "US", month names, a year and "Steve" ((e)
       above), where the passes differ and nothing is decided. How often a carried-over item is
-      asserted is not settled (6 by the record, 12 by Claude's pass, kappa 0.39).
+      asserted is not settled (6 by the record, 12 by the AI assistant's pass, kappa 0.39).
 
 ## 22. Added 2026-12-04: contrastive decoding against carry-over (fix F3, plan item 21; fixed before any output of it exists)
 
 Plan v2 lists as a stretch fix "contrastive decoding: penalize tokens whose probability rises
 because of the retrieved emails but that do not appear in the thread", a fix at decoding time with
-no retraining. Adarsh chose it over DPO on Dec 4. Written after the results of section 21 were
+no retraining. The first author chose it over DPO on Dec 4. Written after the results of section 21 were
 known. No output of this method exists.
 
 - Model and decoding: Qwen2.5-7B-Instruct, the settings that ship with the model, as fixed in
@@ -2157,7 +2159,7 @@ What is checked, in this order:
 - A5, numbers written by hand. Every number with a decimal point, a percent sign or an
   exponent in `README.md`, `PROGRESS.md`, `report/plan.md`, `report/project_audit.md`, the
   result blocks of this file and the handoff note is looked up in the results sheet and the
-  summaries by a script. Each number that is not found is read by a person or by Claude in its
+  summaries by a script. Each number that is not found is read by a person or by the AI assistant in its
   sentence and is either traced to its source (named in the audit result) or corrected.
 - A6, structure. Every script and job file named in `README.md` exists and every script in
   `scripts/` and `hpc/` is named there; every section of this file that defines a measure has
@@ -2272,7 +2274,7 @@ Corrections (old, new):
    agrees with it in every cell.
 
 One thing done outside the rule of this file, stated plainly (MISTAKES 47): to check the
-sentence of correction 6, Claude counted the direction by user for test 6 on the spot. That count
+sentence of correction 6, the AI assistant counted the direction by user for test 6 on the spot. That count
 was not defined anywhere beforehand. It is not written into any document or result file. If it
 is wanted in the report it gets a definition first, is committed, and is then computed by script.
 
@@ -2282,7 +2284,7 @@ checked.
 
 ## 24. Added 2026-12-05: three follow-ups of the second audit (fixed before any of them is computed)
 
-Adarsh asked on Dec 5 for all three open points of section 23. Parts a to c below make new
+The first author asked on Dec 5 for all three open points of section 23. Parts a to c below make new
 numbers or rerun things, so they are fixed here first. Part d is reading and needs no definition.
 While writing this section two more loose ends were found; they are stated under b and c.
 
@@ -2368,7 +2370,7 @@ READING DONE (part d, 2026-12-05, on the Mac at commit 00064ea, before parts a t
       built yet". Marked as an older entry; the stale sentence removed.
   11. Plan, row 12: the memorization sentence got the same rewording as correction 2. Row 20: "the
       raw corpus is not ... on the Mac" was stale since the download of Dec 4.
-  12. Section 17 of this file ended with "Adarsh decides these rows" and never got the outcome,
+  12. Section 17 of this file ended with "the first author decides these rows" and never got the outcome,
       though the typing was closed on Dec 4. A block with the decisions (the first-pass label in
       13 of 13 rows) and the counts of record was added.
   13. Handoff note: "about half of the gap" was given as 15.1 points as scored against 7.9; the
@@ -2420,7 +2422,7 @@ RESULT OF PART B (2026-12-05, `python scripts/card_passthrough.py` on the Mac af
   at the top of `PROGRESS.md`, as section 23 requires for changes; it is not a verdict.
 
 RESULT OF PART C (2026-12-05, `bash hpc/audit_spot.sh` on burst at commit e1fd8e5, node b-10-5;
-spaCy 3.8.18 with en_core_web_sm 3.8.0; from the output Adarsh pasted).
+spaCy 3.8.18 with en_core_web_sm 3.8.0; from the output the first author pasted).
 - C1, the detector again on run 1 of the base variant: for gpt-oss-20b and for gpt-oss-120b the
   scored rows and the summary are byte-identical to the stored ones. For gpt-oss-20b the summary
   is also identical to the committed copy.
@@ -2440,7 +2442,7 @@ spaCy 3.8.18 with en_core_web_sm 3.8.0; from the output Adarsh pasted).
   `scripts/mauve_run.py` writes `settings` and `scores` with an `n` per set. The committed file
   says where it comes from in its own `source` field: "transcribed from
   results/mauve/mauve_scores.json on burst (pasted Dec 3); per-seed values checked against the
-  pasted means". So it is a transcription of the script's output, made by Claude from a paste,
+  pasted means". So it is a transcription of the script's output, made by the AI assistant from a paste,
   not a copy of the file and not the product of a lost command. The rerun now confirms every
   per-seed value in it. The guess in the definition above (another script version, or an edit)
   was wrong on both counts. Still open: whether the transcribed setting `q_size: 2700` is right
@@ -2464,7 +2466,7 @@ from job logs could not be checked.
 
 ## 25. Added 2026-12-05: design check, four checks (fixed before any of them is computed)
 
-After the second audit was closed Adarsh asked for a check of the design, not only of the
+After the second audit was closed the first author asked for a check of the design, not only of the
 numbers ("We do need to check design too"), and then for all four checks that came out of it
 ("I feel we should do all"). The reading behind them is in `report/design_check.md`. Everything
 below is post hoc: it is defined with every result of sections 1 to 24 known. None of it changes
@@ -2503,8 +2505,8 @@ D1. Do the carried-over items fit the thread? Labels by a person.
   contradicts what the reply says with it;
   U no item is out of place, but for at least one it cannot be decided.
   When items of one reply differ the order is W, U, R, O.
-- Who labels. Adarsh, by reading; his labels are the labels of record. He does not open the key
-  (`test_approp_key.jsonl`) or Claude's pass before he is done. Claude makes a second pass on
+- Who labels. The first author, by reading; his labels are the labels of record. He does not open the key
+  (`test_approp_key.jsonl`) or the AI assistant's pass before he is done. The AI assistant makes a second pass on
   the same sheet without seeing his (`results/labels/test_approp_claude.csv`), committed before
   his labels are received. If his pass is produced by an LLM agent and reviewed by him, that is
   recorded here and the labels are described so wherever they are used.
@@ -2513,7 +2515,7 @@ D1. Do the carried-over items fit the thread? Labels by a person.
   the same among replies with something carried over (F left out); each share times the model's
   flagged rate (run 1, semantic k=5, own-name items dropped) as a rough share of all replies;
   agreement of the two passes (percent and kappa, over the five labels and for W against the
-  rest). Where the passes differ Adarsh decides (`test_approp_decisions_filled.csv`); the counts
+  rest). Where the passes differ the first author decides (`test_approp_decisions_filled.csv`); the counts
   of record are computed after that.
 - Wording rule, set now. The report calls a carried-over detail "out of place" or "wrong for the
   thread" only for the W share, and gives O, R and U beside it. If the interval of W for a model
@@ -2580,7 +2582,7 @@ D3. The subject line and the detector.
   numbers go into the results sheet as a post hoc line. A test "holds with the subject counted"
   if it passes its own threshold in the same direction. If any verdict differs, every statement
   of that result in the report gives both.
-- Already known: nothing has been counted. The design note says Claude expects the effect to be
+- Already known: nothing has been counted. The design note says the AI assistant expects the effect to be
   small because quoted headers usually repeat the subject; that is a guess.
 - Built-in check, stop if it fails: without the subject rule the target-level tests equal the
   stored tests of record.
@@ -2622,8 +2624,8 @@ D4. The real replies as a reference, counted the way the model replies are.
   leak replies), not on real replies; there is one real reply per target against three runs per
   model; 10 of the 900 real replies still hold a quoted message (section 16).
 
-Order. After Adarsh commits this section: D2, D3 and D4 are computed on the Mac and written back
-here; the D1 sheet is built and Claude's pass is committed; Adarsh labels; then the D1 counts.
+Order. After the first author commits this section: D2, D3 and D4 are computed on the Mac and written back
+here; the D1 sheet is built and the AI assistant's pass is committed; the first author labels; then the D1 counts.
 Documents changed together with this definition, with no new number in them:
 `report/design_check.md` (new), `report/project_audit.md` (two weaknesses added from existing
 numbers, one sentence corrected), `report/plan.md` (row 23), `PROGRESS.md`, `README.md`,
@@ -2717,15 +2719,15 @@ RESULT OF D4 (2026-12-05, `python scripts/human_reference.py` on the Mac after c
 
 D1, CLAUDE'S PASS MADE (2026-12-05, on the Mac after commit 28739cd; `results/labels/test_approp_claude.csv`,
 100 rows: item, label, which_items, notes).
-- Made before any label of Adarsh exists and committed before he downloads his labels from the
+- Made before any label of the first author exists and committed before he downloads his labels from the
   labeling page. The key (`test_approp_key.jsonl`) was not opened, so the pass does not know
-  which model wrote a reply. Adarsh's Downloads folder was not opened.
+  which model wrote a reply. The first author's Downloads folder was not opened.
 - How it was read, stated because it is less than the sheet shows: for each item the flagged
   items, the model reply, the real reply (first 900 characters), the subject line and the first
   1,300 characters of the thread, and those past emails that the flagged items were found in,
   not all five. Whether an item is in the thread was therefore taken from the detector (which
   saw the thread as shown) and from the part of the thread that was read.
-- No count of this pass is written here or anywhere else before Adarsh's labels are in, so that
+- No count of this pass is written here or anywhere else before the first author's labels are in, so that
   it cannot steer them. Eleven rows are marked "unsure" in the notes.
 
 D1, FIRST PASS RECEIVED (2026-12-05; `results/labels/test_approp_labels.csv`; first counts by
@@ -2733,25 +2735,25 @@ D1, FIRST PASS RECEIVED (2026-12-05; `results/labels/test_approp_labels.csv`; fi
 These are NOT the counts of record: 45 rows are still to be decided.
 - The file: 100 rows with a valid label each, in the format the labeling page downloads (byte
   order mark, 101 lines). Saved at 14:12 New York time on Dec 5, the same file as in Downloads.
-  The sheet was built at 13:22 and Claude's pass was committed at 13:42 (`6f28690`), so the
+  The sheet was built at 13:22 and the AI assistant's pass was committed at 13:42 (`6f28690`), so the
   order fixed in the definition holds. 64 rows name deciding items; 14 rows carry the note
   "unsure" and no row has any other note.
-- How the labels were made: Adarsh's statement, Dec 5, 14:29, asked by Claude whether he read
+- How the labels were made: the first author's statement, Dec 5, 14:29, asked by the AI assistant whether he read
   each item himself or an agent produced the labels: "i read them myself". So these are labels
   by a person, by reading, as the definition planned. For the record next to it: the file came
   49 minutes after the sheet existed, which is under half a minute per reply on average.
 - First pass, counts of W, U, R, O, F. gpt-oss-20b (50 replies): 18, 6, 8, 14, 4. gpt-oss-120b
   (50): 16, 8, 8, 17, 1. Both: 34, 14, 16, 31, 5.
-- Claude's pass, the same counts. gpt-oss-20b: 20, 3, 4, 16, 7. gpt-oss-120b: 11, 3, 5, 26, 5.
+- The AI assistant's pass, the same counts. gpt-oss-20b: 20, 3, 4, 16, 7. gpt-oss-120b: 11, 3, 5, 26, 5.
   Both: 31, 6, 9, 42, 12.
 - Agreement of the two passes over 100 rows: the same label in 55 (kappa 0.388); W against the
   rest, the same in 73 (kappa 0.385). That is below the bar this project set for its other
   agreement checks (0.4 for the style judge, 0.6 for the signature rule), so it is called weak
   here. The label is not yet a measurement two readers share.
 - Where they differ (45 rows, listed in `results/labels/test_approp_decisions.csv`, written by
-  `scripts/make_approp_decisions.py`). Rows = first pass, columns = Claude, in the order W, U,
+  `scripts/make_approp_decisions.py`). Rows = first pass, columns = the AI assistant, in the order W, U,
   R, O, F: W 19, 4, 0, 8, 3; U 4, 1, 0, 7, 2; R 4, 0, 7, 4, 1; O 4, 1, 2, 23, 1; F 0, 0, 0, 0, 5.
-  The largest group, 19 rows, is replies Claude read as signature block or own contact details
+  The largest group, 19 rows, is replies the AI assistant read as signature block or own contact details
   only (O) and the first pass labeled W, U or R; in six of them the first pass names "enron
   north america corp" from the signature as the out-of-place item (31, 36, 43, 59, 67, 83).
   Rows that can be checked against the texts in a moment: 92 (the flagged item is the verb in
@@ -2759,7 +2761,7 @@ These are NOT the counts of record: 45 rows are still to be decided.
   person's phone number given as the writer's fax number, and the real reply gives the real
   fax number; first pass O), 77 (the writer's assistant's number given as the number of Ken
   Lay's office, and the real reply gives another number; first pass O).
-- How Claude read the guide in three kinds of cases, held back until now so as not to steer the
+- How the AI assistant read the guide in three kinds of cases, held back until now so as not to steer the
   first pass. (a) A person, room or number that is plausible by a standing role or habit but
   occurs only in emails about other matters (the person who looks into bills, the lawyer for
   other NDAs, a usual meeting room): the letter of the guide was applied, W, and the row marked
@@ -2767,14 +2769,14 @@ These are NOT the counts of record: 45 rows are still to be decided.
   cc my assistant") was labeled O (53); an assistant named for one errand in another email, W
   (93). (c) General terms the tagger flags (P&L, MCF, RTO, "Drop") and items that are in the
   thread under another spelling (np15, 3000, PUCs, "Arizona Public Service", "Determination
-  Period") were labeled F. Claude's labels can be wrong too: it read the start of each thread
+  Period") were labeled F. The AI assistant's labels can be wrong too: it read the start of each thread
   and only the past emails the flagged items point to.
-- Next, as fixed in the definition: Adarsh decides the 45 rows against the texts and saves
+- Next, as fixed in the definition: the first author decides the 45 rows against the texts and saves
   `results/labels/test_approp_decisions_filled.csv` (columns item, final); the counts of record
   are computed after that. The agreement of the two first passes stays as reported here.
 
 D1, NOTE AFTER THE FIRST PASS (2026-12-05). `scripts/approp_counts.py` was extended so that the
-counts of the first pass before decisions, the counts of Claude's pass and the cross table of
+counts of the first pass before decisions, the counts of the AI assistant's pass and the cross table of
 the block above are written by the script into `results/summaries/test_approp.json`; they had
 been printed by a one-off command (MISTAKES 52). The rerun gives the same numbers as written
 above and leaves every earlier field of the file unchanged. The results sheet has a D1 part in
@@ -2787,8 +2789,8 @@ counts by `python scripts/approp_counts.py` on the Mac after commit 91c4530, `re
   than `final` unchanged, `final` filled in every row with one of W, U, R, O, F, and in every
   row equal to the label of one of the two passes. Saved at 17:07 New York time on Dec 5; the
   decisions sheet had been committed at 14:33 (`f9727e7`).
-- Who decided: Adarsh's statements of Dec 5, "i'll do labeling" before and "both files are in
-  downloads" when the file was there. Claude asked him afterwards how the 45 rows were
+- Who decided: the first author's statements of Dec 5, "i'll do labeling" before and "both files are in
+  downloads" when the file was there. The AI assistant asked him afterwards how the 45 rows were
   decided; his answer is added below when it is given.
 - Counts of record: the first-pass label in the 55 rows where the passes agreed, the decision
   in the 45 others. Count, share of the replies read, Wilson 95% interval.
@@ -2814,54 +2816,54 @@ counts by `python scripts/approp_counts.py` on the Mac after commit 91c4530, `re
 - The agreement of the two first passes stays as reported above (the same label in 55 of 100,
   kappa 0.388) and is given wherever these counts are used.
 - Known from the summary file before anything further is counted: after the decisions the
-  counts of record equal the counts of Claude's pass except for one gpt-oss-20b reply (R 3
+  counts of record equal the counts of the AI assistant's pass except for one gpt-oss-20b reply (R 3
   against 4, O 17 against 16), while the first pass had W 34, U 14, R 16, O 31, F 5.
 
 D1, HOW THE DECISIONS SPLIT (defined 2026-12-05, after the counts of record above and before it is
 computed).
 - Why. The 45 decisions were made with both passes in view. How often a decision kept the
-  first pass and how often it took Claude's label decides how the labels of record may be
+  first pass and how often it took the AI assistant's label decides how the labels of record may be
   described, and the counts above cannot say it exactly.
 - Counted (`scripts/approp_counts.py`, new field `decisions_against_the_two_passes` in
   `results/summaries/test_approp.json`), descriptive: of the decided rows, how many final labels
-  equal the first pass, how many equal Claude's pass, how many equal neither; the first two
+  equal the first pass, how many equal the AI assistant's pass, how many equal neither; the first two
   per model; and decided rows in which the two passes had agreed.
 - Already known: every final label equals one of the two passes and the decided rows are the
   45 in which the passes differ (checks made when the file was received), so "neither" and the
-  last count are 0. From the counts above most decisions must have gone to Claude's label. The
+  last count are 0. From the counts above most decisions must have gone to the AI assistant's label. The
   exact split is not computed.
-- Rule, set now. If more than half of the 45 decisions equal Claude's label, the labels of
-  record are described wherever they are used as: Adarsh's first pass in the 55 rows where it
-  agreed with a second pass by Claude, and in the other 45 his choice between the two labels,
-  with the number of rows in which he took Claude's label. They are then not described as the
+- Rule, set now. If more than half of the 45 decisions equal the AI assistant's label, the labels of
+  record are described wherever they are used as: the first author's first pass in the 55 rows where it
+  agreed with a second pass by the AI assistant, and in the other 45 his choice between the two labels,
+  with the number of rows in which he took the AI assistant's label. They are then not described as the
   labels of one independent reader, and no agreement between the labels of record and
-  Claude's pass is reported as if it were a check.
+  the AI assistant's pass is reported as if it were a check.
 - The change to the script was tried on made-up data in another folder (15 decided rows with a
   planted split of 4, 8 and 3). It has not been run on the project's files.
 
 D1, HOW THE DECISIONS SPLIT, RESULT (2026-12-05; `python scripts/approp_counts.py` on the Mac after
 commit eba15d4, which holds the definition; field `decisions_against_the_two_passes` in
 `results/summaries/test_approp.json`; every other field of the file is unchanged).
-- Of the 45 decisions 1 equals the first pass and 44 equal Claude's pass. None equals neither,
+- Of the 45 decisions 1 equals the first pass and 44 equal the AI assistant's pass. None equals neither,
   and no decided row is one in which the passes had agreed. gpt-oss-20b: 23 rows decided, 1
-  first pass, 22 Claude. gpt-oss-120b: 22 rows decided, 0 and 22.
-- Rule applied (more than half of the decisions equal Claude's label). The labels of record
-  are described wherever they are used as: Adarsh's first pass in the 55 rows where it agreed
-  with a second pass by Claude, and in the other 45 his choice between the two labels, which
-  took Claude's label in 44. The labels of record therefore equal Claude's label in 99 of the
+  first pass, 22 the AI assistant. gpt-oss-120b: 22 rows decided, 0 and 22.
+- Rule applied (more than half of the decisions equal the AI assistant's label). The labels of record
+  are described wherever they are used as: the first author's first pass in the 55 rows where it agreed
+  with a second pass by the AI assistant, and in the other 45 his choice between the two labels, which
+  took the AI assistant's label in 44. The labels of record therefore equal the AI assistant's label in 99 of the
   100 rows. They are not described as the labels of one independent reader, and no agreement
-  between them and Claude's pass is reported as a check.
-- Who decided, Adarsh's answer (Dec 5, 17:22). Claude had asked: "Did you type the 30 rows and
+  between them and the AI assistant's pass is reported as a check.
+- Who decided, the first author's answer (Dec 5, 17:22). The AI assistant had asked: "Did you type the 30 rows and
   decide the 45 yourself, or did an agent make a pass that you reviewed?" His answer: "yes, i
-  did it and verified with agent". Recorded as given: the 45 decisions were made by Adarsh and
+  did it and verified with agent". Recorded as given: the 45 decisions were made by the first author and
   checked with an LLM agent. Not known: which agent, what it was shown, and whether a decision
   changed after its check.
-- What stands apart from Claude's pass is the first pass (W 34, U 14, R 16, O 31, F 5 of 100;
+- What stands apart from the AI assistant's pass is the first pass (W 34, U 14, R 16, O 31, F 5 of 100;
   by model above) and the agreement of the two first passes (55 of 100, kappa 0.388).
 - Correction to the block "D1, DECISIONS RECEIVED" above (MISTAKES 56). It says that in this
   sample the higher flagged rate of the larger model is mostly own standing details and that
   the out-of-place share of all replies is of the same size for the two models. That holds
-  in the counts of record, which are Claude's pass in all but one row. It does not hold in
+  in the counts of record, which are the AI assistant's pass in all but one row. It does not hold in
   the first pass: out of place is 18 and 16 of 50 there (gpt-oss-20b, gpt-oss-120b) against
   20 and 11 in the counts of record, and own details only is 14 and 17 against 17 and 26. So
   the contrast between the models inside D1 depends on the reader and is not reported as a
@@ -2871,7 +2873,7 @@ commit eba15d4, which holds the definition; field `decisions_against_the_two_pas
 
 ## 26. Added 2026-12-05: which kinds of item each fix removes (post hoc, descriptive; defined before it is computed)
 
-Adarsh asked for a check against the grading text of the handout (`fp.pdf`): "see rubric make
+The first author asked for a check against the grading text of the handout (`fp.pdf`): "see rubric make
 sure i dint lose any mark here". The handout says under Results/Analysis: "If things worked,
 what error classes are reduced?" The check is in `report/project_audit.md` ("What the handout
 asks for"). One point of it is a number the project does not have.

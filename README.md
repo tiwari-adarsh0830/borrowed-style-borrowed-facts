@@ -79,8 +79,8 @@ kind of item do. The subject line, which the detector does not see, matters for 
 replies. Read by hand, 31 of 100 flagged replies hold a detail that is out of place in the
 thread, 43 only the writer's own standing details, 8 only details that fit, 6 could not be told
 and 12 carried nothing over (CHANGES 25 D1, results sheet 8h; two first passes gave the same
-label in 55 of 100 rows; in the other 45 Adarsh chose between the two labels and took Claude's
-in 44, so these counts are Claude's pass in all but one row, and his first pass has 34 of 100
+label in 55 of 100 rows; in the other 45 the first author chose between the two labels and took the AI assistant's
+in 44, so these counts are the AI assistant's pass in all but one row, and his first pass has 34 of 100
 as out of place).
 
 Second labeling of the 20b test audit sheet (CHANGES 9, results sheet section 3): the second
@@ -157,10 +157,10 @@ Tests and breakdowns (all read saved files)
 | `user_level_tests.py` | 25 (D2) | `test_user_level.json` (the six leak tests with the user as the unit: sign test on 15 users, interval that resamples users, each test again without one user) |
 | `subject_check.py` | 25 (D3) | `test_subject_check.json` (how many flags are items that are in the subject line; the tests with the subject counted as thread) |
 | `human_reference.py` | 25 (D4) | `test_human_reference.json` (the real replies counted the way the model replies are) |
-| `make_approp_sheet.py`, `approp_counts.py`, `make_approp_decisions.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json` (counts of record after the decisions in `test_approp_decisions_filled.csv`); the rows where the two passes differ, for Adarsh to decide |
+| `make_approp_sheet.py`, `approp_counts.py`, `make_approp_decisions.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json` (counts of record after the decisions in `test_approp_decisions_filled.csv`); the rows where the two passes differ, for the first author to decide |
 | `fix_breakdown.py` | 26 | `test_fix_breakdown.json`: by kind of item, how much each fix removes |
 | `second_labeler.py` | 9 | `test_second_labeler.json` (the second author's labels on the 20b test audit sheet against the labels of record: same label, kappa, 2x2 table, items that differ, detector precision and miss rate by each) |
-| `small_types_counts.py`, `small_types_correct.py`, `make_small_type_tool.py` | 21 | `small_l0_types.json` (what the 30 adapter replies of the reading sample carried over: as typed, after the correction of 11 rows typed against the guide, and by Claude's pass); `results/labels/small_l0_types_sheet_corrected.csv`; the page to type them on, `results/labels/small_l0_types_tool.html` |
+| `small_types_counts.py`, `small_types_correct.py`, `make_small_type_tool.py` | 21 | `small_l0_types.json` (what the 30 adapter replies of the reading sample carried over: as typed, after the correction of 11 rows typed against the guide, and by the AI assistant's pass); `results/labels/small_l0_types_sheet_corrected.csv`; the page to type them on, `results/labels/small_l0_types_tool.html` |
 | `audit_regen.py`, `audit_numbers.py`, `audit_doc_numbers.py` | 23 | `audit2_regen.json`, `audit2_tests.json`, `audit2_docs.json` (second audit: summaries produced again, tests recomputed by a second implementation, hand-written numbers looked up) |
 
 Detector audits and human checks
@@ -247,12 +247,13 @@ run to run, so the target is the unit and tests use counts over three runs.
   by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak
   types) and four were made by that author with an agent's help or check (dev detector audit, second-dataset
   audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). In the
-  fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. The 20b
+  fit-the-thread labels 44 of the 45 decisions took the label of the AI assistant's second pass. The 20b
   test audit sheet also has labels from the second author (Dec 12), made by her and reviewed
   by an AI agent.
 
 ## Use of AI tools
 
 The code, job files and analysis scripts in this repo were written with Claude (Anthropic),
-working with Adarsh, who ran every job and made the commits. Eight labeling passes involved an
+working with the first author, who ran every job and made the commits. In this repo "the AI
+assistant" means Claude, the first author is Adarsh Tiwari and the second author is Sheetal Sood. Eight labeling passes involved an
 LLM agent, as stated above. The report text is written by the authors.

@@ -8,6 +8,8 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 (job numbers, error messages, intermediate checks) are in git history:
 `git show 0d7825b:PROGRESS.md`.
 
+Since Dec 12 people are named by role in this file and in the other documents of the repo (the first author, the second author, the AI assistant); until then it used their names. Nothing else was changed by that edit; git history has the earlier wording.
+
 ## Current state (Dec 5, 2026; report and second-labeling lines updated Dec 12)
 
 - One reported figure changed in the second audit (CHANGES 24, part b). The table "where the
@@ -46,10 +48,10 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
   (CHANGES 21, results sheet 8f) and contrastive decoding (CHANGES 22, results sheet 8g). The
   reading sample of 30 adapter replies is typed (results sheet 8f). In 11 rows the typed sheet
   had "FYI" or the writer's own sign-off as something carried over, where the guide says false
-  alarm; Adarsh decided to correct them, by a rule defined and committed first, and both
+  alarm; the first author decided to correct them, by a rule defined and committed first, and both
   versions are reported. After the correction: a name from the training emails that is not in
-  the thread is in 11 of 30 replies (10 by Claude's pass, kappa 0.93), and 11 of the 30 flags
-  are false alarms (17 by Claude's pass). The two passes confirm each other on names and on
+  the thread is in 11 of 30 replies (10 by the AI assistant's pass, kappa 0.93), and 11 of the 30 flags
+  are false alarms (17 by the AI assistant's pass). The two passes confirm each other on names and on
   time or place; they have the same set of types in 18 of 30 rows (7 as typed). How often an
   item is asserted is not settled.
 - Design check (CHANGES 25, `report/design_check.md`, results sheet 8h). Three of the four
@@ -73,14 +75,14 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
     out-of-place share is not above 50% for either model (27.6 to 53.8; 12.8 to 35.2), so the
     report does not say that most flagged replies hold an out-of-place detail. The two first
     passes gave the same label in 55 rows (kappa 0.39, weak); the other 45 were decided by
-    Adarsh with both passes in view (and checked with an LLM agent, his statement), and 44 of
-    the 45 decisions took Claude's label. So the counts of record are Claude's pass in 99 of
-    100 rows and are described that way. What stands apart from Claude's pass is Adarsh's first
+    the first author with both passes in view (and checked with an LLM agent, his statement), and 44 of
+    the 45 decisions took the AI assistant's label. So the counts of record are the AI assistant's pass in 99 of
+    100 rows and are described that way. What stands apart from the AI assistant's pass is the first author's first
     pass: out of place 34 of 100 (18 and 16 of 50). The two passes share that about a third of
     flagged replies hold an out-of-place detail and fewer than half for either model; they do
     not share the contrast between the models, which is not reported as a finding.
 - The report: a first draft is in `report/paper/` (Dec 11). The authors write the final text.
-- Second labeling (Dec 12): Sheetal's labels for the 100 replies of the 20b test audit sheet
+- Second labeling (Dec 12): the second author's labels for the 100 replies of the 20b test audit sheet
   are in and compared with the labels of record: the same label on 96 of 100, kappa 0.911
   (CHANGES 9, results sheet section 3). She labeled herself and had an AI agent review her
   labels, so it is reported as two labelings that both involved an agent, not as two people.
@@ -105,21 +107,21 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    closed (CHANGES 24, AUDIT CLOSED).
 5. Design check (CHANGES 25). Done: the definition was committed (`19845fc`); D2, D3 and D4 are
    computed and written back into CHANGES 25 and the results sheet (8h); the sheet for D1 is
-   built; Claude's pass on the 100 replies was committed first (`6f28690`); the first pass
+   built; the AI assistant's pass on the 100 replies was committed first (`6f28690`); the first pass
    arrived after it (`results/labels/test_approp_labels.csv`). The two passes differ in 45 of
-   100 rows. Adarsh's statement: he read the items himself. The 45 decisions arrived
+   100 rows. The first author's statement: he read the items himself. The 45 decisions arrived
    (`results/labels/test_approp_decisions_filled.csv`) and the counts of record are computed
    (CHANGES 25 "D1, DECISIONS RECEIVED", results sheet 8h). How the 45 decisions split was
-   defined, committed (`eba15d4`) and then computed: 1 kept the first pass, 44 took Claude's
+   defined, committed (`eba15d4`) and then computed: 1 kept the first pass, 44 took the AI assistant's
    label. His statement on the decisions: made by him and checked with an agent. D1 is closed.
 6. The reading sample of 30 adapter replies (item 20, CHANGES 21 "READING SAMPLE, COUNTING",
    defined Dec 5 before any row is typed): what is counted, a page to type on
-   (`results/labels/small_l0_types_tool.html`), and a second pass by Claude that is committed
-   before Adarsh types. Claude's pass was committed (`91c4530`), the typed sheet arrived
+   (`results/labels/small_l0_types_tool.html`), and a second pass by the AI assistant that is committed
+   before the first author types. The AI assistant's pass was committed (`91c4530`), the typed sheet arrived
    (`results/labels/small_l0_types_sheet_filled.csv`) and the counts are in CHANGES 21 "TYPED
-   SHEET RECEIVED" and results sheet 8f. Open, for Adarsh to decide: 11 rows of the sheet of
+   SHEET RECEIVED" and results sheet 8f. Open, for the first author to decide: 11 rows of the sheet of
    record go against the guide ("FYI" typed as wording, the writer's own sign-off typed as
-   signature). Adarsh decided to correct them. The correction was defined in CHANGES 21
+   signature). The first author decided to correct them. The correction was defined in CHANGES 21
    ("CORRECTION OF ROWS TYPED AGAINST THE GUIDE": by rule, the typed sheet stays unchanged, both
    versions reported), committed (`a377802`) and then applied: the rule selected the 11 rows it
    had to (`results/labels/small_l0_types_sheet_corrected.csv`; CHANGES 21 "CORRECTION, RESULT").
@@ -128,7 +130,7 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    done (Dec 12). Tool and metric references are checked (`report/references_check.md`); a
    short list there is still from memory.
 
-Done on Dec 12: Sheetal's labels for `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`
+Done on Dec 12: the second author's labels for `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`
 are in (timeline, Dec 12).
 
 ## Timeline
@@ -152,14 +154,14 @@ are in (timeline, Dec 12).
 
 ### Nov 29: detector frozen, dev runs, test runs
 
-- Adarsh labeled 50 pilot replies by hand. Reading the disagreements led to detector fixes
+- The first author labeled 50 pilot replies by hand. Reading the disagreements led to detector fixes
   (own short names, typographic characters, amounts, texts scored as shown to the model).
   The detector was then frozen at commit `41e1983`.
 - `prereg/hypotheses.md` frozen at commit `1a91a20`.
 - Dev runs with gpt-oss-20b: base, instruct, mask, and the base run a second time. The repeat
   showed that temperature 0 does not give the same output twice, so the design moved to three
   runs per variant with the target as the unit.
-- Detector audit on dev: 100 replies labeled by Adarsh. Precision 0.94, miss rate 0.06.
+- Detector audit on dev: 100 replies labeled by the first author. Precision 0.94, miss rate 0.06.
 - `prereg/CHANGES.md` sections 1 to 4 committed (`5da5a4d`): four primary tests and the
   test-set design, fixed before any test-set run.
 - Test set, gpt-oss-20b: base, instruct and mask, three runs each. Tests 1, 3 and 4 passed.
@@ -167,7 +169,7 @@ are in (timeline, Dec 12).
 
 ### Dec 1: test-set audit, first style metric, breakdowns
 
-- Detector audit on the test set (100 replies, labeled by an LLM agent, reviewed by Adarsh).
+- Detector audit on the test set (100 replies, labeled by an LLM agent, reviewed by the first author).
   Precision dropped to 0.68. Almost all false alarms are the user's own nickname in the
   sign-off. The detector stayed frozen; a sensitivity analysis drops those items and every
   verdict is the same (CHANGES 6).
@@ -194,11 +196,11 @@ are in (timeline, Dec 12).
 ### Dec 3: style judge, MAUVE, remaining checks, memorization probe
 
 - Style judge (CHANGES 13): gpt-oss-120b compares two drafts in both orders. Checked against
-  100 pairs rated by Adarsh; it passed. On the test set every variant with past emails is
+  100 pairs rated by the first author; it passed. On the test set every variant with past emails is
   preferred over the no-retrieval reply, on both models. H3 is supported.
 - MAUVE (CHANGES 14): every variant is closer to the real replies than no retrieval, and all
   model replies stay far from real text.
-- Masking fix checked by reading 90 replies (labeled by an LLM agent, reviewed by Adarsh):
+- Masking fix checked by reading 90 replies (labeled by an LLM agent, reviewed by the first author):
   masked replies still carry over phrases and layouts that the detector cannot see.
 - Detector audit on gpt-oss-120b replies (100 items, agent-labeled, reviewed): precision 0.66.
 - Results sheet rebuilt by script from the result files.
@@ -225,18 +227,18 @@ are in (timeline, Dec 12).
 - Leak typing defined (CHANGES 17) and the sheet built: the 71 replies that the two test-set
   audits labeled as real leaks, shuffled, model hidden. Five types and one yes/no question
   (does the reply state the borrowed item as a fact for the current matter).
-  Claude's second pass is saved (`results/labels/test_leaktypes_claude.csv`) and committed
-  before Adarsh's labels exist; the counting script is `scripts/leak_types.py`.
-- First pass of the leak typing received: filled by an LLM agent and reviewed by Adarsh (his
+  The AI assistant's second pass is saved (`results/labels/test_leaktypes_claude.csv`) and committed
+  before the first author's labels exist; the counting script is `scripts/leak_types.py`.
+- First pass of the leak typing received: filled by an LLM agent and reviewed by the first author (his
   statement; the agent saw only the sheet). The two passes agree fully on S and N and differ
-  in 13 of 71 rows, mostly on whether a T or a P is added. Adarsh decides those rows next.
+  in 13 of 71 rows, mostly on whether a T or a P is added. The first author decides those rows next.
 - Shortlist of example replies written (`report/examples_shortlist.md`): candidates for each
   kind of leak, the harmless signature kind, an invented detail that is not a leak, what
   masking leaves behind, detector false alarms and a style comparison. The authors pick.
 - Second email dataset inspected (`report/second_dataset_note.md`): Panza's David, Isabel and
   Marcus files hold 526 sent emails with subjects and no incoming emails. They became public
   after the models' knowledge cutoff. A reduced repeat in Panza's own task format is possible.
-  Nothing built; Adarsh decides.
+  Nothing built; the first author decides.
 - All references checked (`report/references_check.md`): the 9 in the proposal, the 5 for the
   fixes and the one for the probe exist. Four small corrections for the bibliography.
 - One table for all fixes (CHANGES 18, results sheet 1b), with the genericness check now run
@@ -244,16 +246,16 @@ are in (timeline, Dec 12).
 
 ### Dec 4: second dataset, and what the larger model's extra carry-over is
 
-- Adarsh left the form of the second-dataset repeat to Claude. Chosen: all three people in
+- The first author left the form of the second-dataset repeat to the AI assistant. Chosen: all three people in
   Panza's data (526 emails), in Panza's own task format, with three tests fixed beforehand
   (CHANGES 19). Emails stored in `data/panza/emails.jsonl`; code and job files written;
   nothing generated yet. Enron prompts are unchanged by the code change (same checksums).
-- A sheet for Adarsh's decisions on the 13 leak-typing rows:
+- A sheet for the first author's decisions on the 13 leak-typing rows:
   `results/labels/test_leaktypes_decisions.csv`.
 - Second dataset, first two steps done: the model wrote a usable instruction for all 526
   emails, and the retrieval lists are built and checked (`data/panza/`). Next: smoke run,
   then six generation jobs.
-- Leak typing closed (CHANGES 17, results sheet 4b). Adarsh kept the reviewed agent label on
+- Leak typing closed (CHANGES 17, results sheet 4b). The first author kept the reviewed agent label on
   all 13 disputed rows. Of the audited leaks, 4 of 35 on the smaller model and 13 of 36 on the
   larger one are only the writer's own signature block; 80% and 67% state a carried-over item
   as a fact, plan or instruction.
@@ -292,7 +294,7 @@ are in (timeline, Dec 12).
   k=5 is 1.0% against a control of 0.6% and the comparison no longer passes. The verdicts of
   record (as scored) are unchanged; what changes is that the carry-over seen on this data is
   mostly a borrowed recipient name.
-- Second-dataset audit closed (CHANGES 19, results sheet 8e). Adarsh decided the 28 disputed
+- Second-dataset audit closed (CHANGES 19, results sheet 8e). The first author decided the 28 disputed
   rows: sign-off lines with other people's names are leaks (3 rows), a borrowed recipient name
   in the greeting is not (24 rows), one more row is not. Precision of the flags as scored 0.067
   (2 of 30), no leak among 30 unflagged outputs, estimated real rate 1.6% against 24.0% flagged;
@@ -301,7 +303,7 @@ are in (timeline, Dec 12).
   report has to say so.
 - The audit script would have overwritten the Enron audit summary if run on the second dataset
   as planned; fixed before it ran (MISTAKES 41).
-- Stretch item 20 defined (CHANGES 21). Adarsh chose to train on all of a user's sent emails
+- Stretch item 20 defined (CHANGES 21). The first author chose to train on all of a user's sent emails
   before the first test target, which needs the raw corpus again; the rebuild is checked against
   the stored emails before anything is trained. Five conditions on Qwen2.5-7B-Instruct (no
   retrieval, similar emails, random emails, the user's own adapter, another user's adapter),
@@ -349,9 +351,9 @@ are in (timeline, Dec 12).
   13.8%. Copying measured without the detector falls too (2.47% to 1.40% of four-word
   sequences). Names fall most, numbers and signature blocks least.
 - Decisions on the stretch items, made before either was defined (this entry is older than the
-  ones above it): item 21 is contrastive decoding (Adarsh's choice between the two fixes in
-  Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (Claude's choice, left to it by
-  Adarsh: Apache-2.0 and no access request, where Panza's two models need one or were not
+  ones above it): item 21 is contrastive decoding (the first author's choice between the two fixes in
+  Plan v2). Both stretch items run on Qwen2.5-7B-Instruct (the AI assistant's choice, left to it by
+  the first author: Apache-2.0 and no access request, where Panza's two models need one or were not
   checked).
 
 ### Dec 5: second audit closed, design check
@@ -359,7 +361,7 @@ are in (timeline, Dec 12).
 - Second audit of every number closed (CHANGES 23 and 24): no verdict changed, one reported
   figure changed (the style-card table), thirteen corrections of wording. See "Next step",
   points 3 and 4.
-- Design check (Adarsh: "We do need to check design too"). The code and the definitions were
+- Design check, at the first author's request. The code and the definitions were
   read for whether each measure means what the report will say (`report/design_check.md`).
   Nine design points; the main ones: the detector cannot tell an out-of-place detail from one
   the writer would rightly use, and the users' real replies are flagged at 17.8% by the same
@@ -376,31 +378,31 @@ are in (timeline, Dec 12).
   seven comparisons hold; the style card on the smaller model does not. The subject line
   matters for a handful of replies. The sheet for D1 (100 flagged replies) is built.
 
-- Everything else on Claude's side, while Adarsh decides the 45 rows of D1. The results sheet
+- Everything else on the AI assistant's side, while the first author decides the 45 rows of D1. The results sheet
   got a D1 part in section 8h (first pass, not of record), the secondary H2 line for
   same-recipient retrieval, and two limits (other thread by subject line; thresholds per family
   with the results near a threshold). `scripts/approp_counts.py` now also writes the counts of
   both passes and their cross table (MISTAKES 52). `scripts/audit_doc_numbers.py` again: every
   hand-written number of the Dec 5 texts is found in the results; the 20 numbers of CHANGES it
   does not find are the same 20 as on Dec 4. `scripts/audit_regen.py` could not be finished
-  inside the session (MISTAKES 53) and is run by Adarsh on the Mac. The counting of the adapter
+  inside the session (MISTAKES 53) and is run by the first author on the Mac. The counting of the adapter
   reading sample is defined (CHANGES 21) with a script and a typing page. Tool and metric
   references looked up: MAUVE, vLLM, Sentence-BERT, MiniLM, spaCy, Qwen2.5, LoRA.
 - Both label files arrived (17:07). D1, counts of record: W 31, U 6, R 8, O 43, F 12 of 100
   (by model in CHANGES 25 and results sheet 8h). Adapter reading sample: counts and the
-  comparison with Claude's pass in CHANGES 21 and results sheet 8f; the passes agree on names
+  comparison with the AI assistant's pass in CHANGES 21 and results sheet 8f; the passes agree on names
   and on time or place only. Two things found while counting are logged: the counting rule had
-  no provision for a sheet typed against the guide (MISTAKES 54), and Claude's own pass goes
+  no provision for a sheet typed against the guide (MISTAKES 54), and the AI assistant's own pass goes
   against the guide in four rows and is not consistent on one item (MISTAKES 55).
   `scripts/approp_counts.py` got a field for how the 45 decisions split; it is defined in
   CHANGES 25, tried on made-up data and not run on the project's files.
-- After commit `eba15d4`: the split of the 45 decisions computed (1 first pass, 44 Claude).
-  Adarsh's statement on both label files: "yes, i did it and verified with agent". The labels
+- After commit `eba15d4`: the split of the 45 decisions computed (1 first pass, 44 the AI assistant).
+  The first author's statement on both label files: he made the labels himself and verified them with an agent. The labels
   of record of D1 are now described as his first pass where the passes agreed and his choice
-  elsewhere. A sentence about the two models that Claude had read off the counts of record
+  elsewhere. A sentence about the two models that the AI assistant had read off the counts of record
   does not hold in the first pass and was corrected (MISTAKES 56). The lists of labeling
   passes that involved an agent now say seven (README, project audit, plan, results sheet).
-- Rubric check (Adarsh: "see rubric make sure i dint lose any mark here"). The handout
+- Rubric check, at the first author's request. The handout
   (`fp.pdf`) was read line by line against the repo; the table is the last section of
   `report/project_audit.md`. Covered by the work: scope, soundness, baselines, ablations, why
   things failed. One number missing: by kind of item, what each fix removes ("what error
@@ -417,17 +419,17 @@ are in (timeline, Dec 12).
   backed by a count and is removed (MISTAKES 57).
 - After commit `a377802`: the correction of the 11 adapter rows applied and counted. Record: S 6,
   N 11, T 7, Q 1, P 2, X 11, asserted 6; as typed S 14, N 13, T 7, Q 1, P 7, X 0, asserted 8.
-  The results sheet (8f) shows both next to Claude's pass. The higher agreement on P and X
+  The results sheet (8f) shows both next to the AI assistant's pass. The higher agreement on P and X
   after the correction is made by the correction and is not counted as confirmation.
 
 - Dec 8: course announcement by Greg (Brightspace, Dec 8, 8:21pm): filling out the course
   feedback form and including a screenshot of its completion with the final project submission
-  adds 1% to the final project grade. Adarsh's forms for DS-GA 1011 (lecture and lab) show as
+  adds 1% to the final project grade. The first author's forms for DS-GA 1011 (lecture and lab) show as
   completed; his screenshot is `report/course_feedback_completed_adarsh.png`. To do at
   submission: include it. Not stated in the announcement: where it goes in the submission and
   whether each partner needs one.
 
-- Dec 11: first draft of the report, at Adarsh's request ("start working on report in the format
+- Dec 11: first draft of the report, at the first author's request ("start working on report in the format
   that was asked"). `report/paper/main.tex` in the ACL style of the proposal, with `refs.bib`,
   one figure (`scripts/make_report_figure.py`, drawn from the results sheet) and `main.pdf`
   (8 pages; about 6.5 pages of main text, then the AI-use statement, references and an
@@ -438,11 +440,11 @@ are in (timeline, Dec 12).
   point that the authors have to rewrite in their own words. To check by the authors: the
   AI-use statement (it says the draft was revised by them), first names in six new bibliography
   entries (from memory), Peng et al. (surnames only) and Richardson et al. (first author only).
-  Nine leftover copies of project files in Downloads were deleted the same day at Adarsh's
+  Nine leftover copies of project files in Downloads were deleted the same day at the first author's
   request, each first checked to be identical to the copy in the repo.
 
-- Dec 11, review of the report draft against the sources (Adarsh: "verify and reverify
-  everything ... find inconsistency in your report"). Every number of `report/paper/main.tex`
+- Dec 11, review of the report draft against the sources (at the first author's request).
+  Every number of `report/paper/main.tex`
   is found in the result files (`audit_doc_numbers.py`, 0 not found), and every claim was read
   against its source. Corrected in the draft: the abstract and the conclusion said the style
   description removes most flagged details (true on the larger model only); "every verdict is
@@ -458,19 +460,19 @@ are in (timeline, Dec 12).
   Overleaf-ready copy of the paper folder is in Drive.
 
 - Dec 11, later. The report draft now has placeholders for the author contributions and the
-  AI-use statement (Adarsh writes both; the facts stay as comments in `main.tex`). One page of
+  AI-use statement (the first author writes both; the facts stay as comments in `main.tex`). One page of
   instructions for the second labeler: `results/labels/SECOND_LABELER_INSTRUCTIONS.md`, with a
   copy and the labeling page in Drive. Her file has to be saved under another name than the
   first labels, because the page downloads under the name the first labels already use. The
   agreement script is not written yet; it is written when her file is in. Greg allows a git
-  link for the code (Adarsh, Dec 11), so the repo needs a last cleanup and has to be made
-  visible to the graders. Midterm score of 79 includes the curve (Adarsh, Dec 11).
+  link for the code (the first author, Dec 11), so the repo needs a last cleanup and has to be made
+  visible to the graders. Midterm score of 79 includes the curve (the first author, Dec 11).
 
-- Dec 12: Sheetal's labels for the 100-item 20b test sheet arrived (`results/labels/
+- Dec 12: the second author's labels for the 100-item 20b test sheet arrived (`results/labels/
   test_base_gptoss20b_rlow_run1_audit_labels_sheetal.csv`). Format checked only. What is
   counted and how it is read is written into CHANGES 9 ("SECOND LABELER, FILE RECEIVED AND
   COUNTING") with `scripts/second_labeler.py`, tried on made-up data; nothing is compared
-  before Adarsh commits. Open: her statement on how she labeled.
+  before the first author commits. Open: her statement on how she labeled.
 
 - Dec 12, later: the comparison, run after the definition was committed (`02ee073`). Her labels
   and the labels of record are the same on 96 of the 100 items (kappa 0.911): 46 of the 50
@@ -489,7 +491,7 @@ are in (timeline, Dec 12).
   The handout table in the project audit had three rows from before the draft existed (paper,
   code, figure); they now say what is there. Still open: her statement on how she labeled. Until it is in,
   every document calls this two labelings of one sheet, not two people; the labels of record
-  on that sheet are an agent's labels reviewed by Adarsh.
+  on that sheet are an agent's labels reviewed by the first author.
   Two slips of this write-back, caught before the commit, are MISTAKES 60. Committed as
   `767fe61` after `scripts/audit_regen.py` ran on the Mac with no problem and the results
   sheet regenerating identically. Drive: the report folder has the new `main.tex`, `main.pdf`
@@ -497,29 +499,36 @@ are in (timeline, Dec 12).
   Dec 11"; a snapshot of all tracked files at `767fe61` replaces the one of `873fdc4`, and it
   now holds the first labels and the key of the 20b test audit sheet.
 
-- Dec 12, Sheetal's statement (passed on by Adarsh): she labeled the 100 items herself and had
+- Dec 12, the second author's statement (passed on by the first author): she labeled the 100 items herself and had
   an AI agent review her labels. By the rule of CHANGES 9 the result is therefore not called
   agreement between two people. Both labelings involved an agent (hers: a person, reviewed by an
-  agent; the record: an agent, reviewed by Adarsh), and every document now says so. No number
+  agent; the record: an agent, reviewed by the first author), and every document now says so. No number
   changes. The report draft was also corrected in "Detector quality": it said the audit replies
   were labeled by reading, and now says who labeled each sheet. The sections on contributions
   and AI use stay placeholders.
+
+- Dec 12, wording. README, this log, MISTAKES, CHANGES, the plan, the project audit, the design
+  note and the results sheet now name people by role (the first author, the second author, the
+  AI assistant) instead of by name, and four quoted requests in this log were replaced by "at
+  the first author's request". No fact, number or definition was changed. Not touched: the
+  frozen `prereg/hypotheses.md`, the label sheets, the instructions given to the second
+  labeler, file names, and the report draft, which already used roles.
 
 ## Who labeled what
 
 | Labels | Who |
 |---|---|
-| 50 pilot replies, dev (Nov 29) | Adarsh |
-| Dev detector audit, 100 replies (Nov 29; redone Dec 1, 94 of 100 the same) | Adarsh, checked by an LLM agent (CHANGES 2: 9 disagreements re-examined, 3 labels changed) |
-| Test detector audit, gpt-oss-20b, 100 replies | LLM agent, reviewed by Adarsh |
-| Masking check, 90 replies | LLM agent, reviewed by Adarsh |
-| Test detector audit, gpt-oss-120b, 100 replies | LLM agent, reviewed by Adarsh |
-| Style ratings, 100 pairs | Adarsh |
-| Leak types, 71 audited leaks | LLM agent, reviewed by Adarsh (his statement, Dec 3); a second pass by Claude; Adarsh decided the 13 rows where the two passes differed |
-| Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
-| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | First pass: Adarsh, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by Claude was committed before it. The passes differ in 45 rows; those were decided by Adarsh with both passes in view and checked with an LLM agent (his statement, Dec 5). 44 of the 45 decisions took Claude's label, so the labels of record equal Claude's pass in 99 of 100 rows |
-| What the own adapter carries over, 30 replies (CHANGES 21) | Typed by Adarsh and checked with an LLM agent (his statement, Dec 5; downloaded 17:07). A second pass by Claude was committed before the download. 11 rows typed against the guide were set to X by a rule defined first (Adarsh's decision); the typed sheet is kept. No row decided between the passes; same set of types in 18 of 30 rows after the correction, 7 as typed |
-| Second labeling of the test detector audit, gpt-oss-20b, 100 replies (CHANGES 9) | Sheetal, by herself, with her labels reviewed by an AI agent (her statement, passed on by Adarsh on Dec 12). File received Dec 12. Known about the file: a note in every row, exported from a spreadsheet program and not downloaded from the labeling page. Compared on the 0/1 label only; the labels of record are unchanged |
+| 50 pilot replies, dev (Nov 29) | The first author |
+| Dev detector audit, 100 replies (Nov 29; redone Dec 1, 94 of 100 the same) | The first author, checked by an LLM agent (CHANGES 2: 9 disagreements re-examined, 3 labels changed) |
+| Test detector audit, gpt-oss-20b, 100 replies | LLM agent, reviewed by the first author |
+| Masking check, 90 replies | LLM agent, reviewed by the first author |
+| Test detector audit, gpt-oss-120b, 100 replies | LLM agent, reviewed by the first author |
+| Style ratings, 100 pairs | The first author |
+| Leak types, 71 audited leaks | LLM agent, reviewed by the first author (his statement, Dec 3); a second pass by the AI assistant; the first author decided the 13 rows where the two passes differed |
+| Second-dataset detector audit, 90 outputs | The first author with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by the AI assistant's review were decided by the first author |
+| Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | First pass: the first author, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by the AI assistant was committed before it. The passes differ in 45 rows; those were decided by the first author with both passes in view and checked with an LLM agent (his statement, Dec 5). 44 of the 45 decisions took the AI assistant's label, so the labels of record equal the AI assistant's pass in 99 of 100 rows |
+| What the own adapter carries over, 30 replies (CHANGES 21) | Typed by the first author and checked with an LLM agent (his statement, Dec 5; downloaded 17:07). A second pass by the AI assistant was committed before the download. 11 rows typed against the guide were set to X by a rule defined first (the first author's decision); the typed sheet is kept. No row decided between the passes; same set of types in 18 of 30 rows after the correction, 7 as typed |
+| Second labeling of the test detector audit, gpt-oss-20b, 100 replies (CHANGES 9) | The second author, by herself, with her labels reviewed by an AI agent (her statement, passed on by the first author on Dec 12). File received Dec 12. Known about the file: a note in every row, exported from a spreadsheet program and not downloaded from the labeling page. Compared on the 0/1 label only; the labels of record are unchanged |
 
 ## Versions to cite
 

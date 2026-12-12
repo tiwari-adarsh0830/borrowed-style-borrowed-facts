@@ -2,7 +2,7 @@
 
 Reads the labels of record (results/labels/test_approp_labels.csv: item, label, which_items, notes;
 labels W out of place, U cannot tell, R fits, O own standing details only, F nothing carried over),
-the key, and, if it exists, the second pass by Claude (results/labels/test_approp_claude.csv).
+the key, and, if it exists, the second pass by the AI assistant (results/labels/test_approp_claude.csv).
 If results/labels/test_approp_decisions_filled.csv exists (item, final), its labels replace the
 first-pass labels in the rows it lists; the counts of record are computed after that.
 Reported per model and for both: count and share of each label with a Wilson 95% interval; the
@@ -10,7 +10,7 @@ same shares among replies with something carried over (F left out); each share t
 flagged rate at semantic k=5 in run 1 (own-name items dropped), as a rough share of all replies;
 agreement of the two passes (percent and kappa, over the five labels and for W against the rest),
 with the counts of each pass before any decision and their cross table; and, once decisions exist,
-how many of them equal the first pass, Claude's pass or neither (for both models and per model).
+how many of them equal the first pass, the AI assistant's pass or neither (for both models and per model).
 Needs no spaCy. Usage: python scripts/approp_counts.py   -> results/summaries/test_approp.json
 """
 import csv
