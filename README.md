@@ -2,7 +2,7 @@
 
 Cross-thread leakage in retrieval-personalized email replies.
 DS-GA 1011 (Fundamentals of NLP, Fall 2026) final project. Adarsh Tiwari (at7095) and
-Sheetal Sood (ss21040). Final report due Dec 14, 2026, 11:59pm, no slip days.
+Sheetal Sood (ss21040). 
 
 When a model drafts an email reply and is shown some of the user's past emails, the reply can
 sound more like the user. It can also pick up names, numbers and dates from those past emails
