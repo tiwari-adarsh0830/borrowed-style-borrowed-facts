@@ -286,6 +286,35 @@ downloaded and before any 120b prompt was run.
   with a whole own signature block (items 22 and 82) were labeled leak.
 - Second labeler: Sheetal labels the 100-item 20b test sheet without seeing the first labels.
   Reported: agreement and kappa between the two people.
+  - SECOND LABELER, FILE RECEIVED AND COUNTING (2026-12-12, written before anything is compared).
+    Instructions given to her on Dec 11: `results/labels/SECOND_LABELER_INSTRUCTIONS.md` (label
+    alone, no AI tool, no look at existing labels, all 100 items).
+    The file: `sheetal_test_labels 2.csv` with `sheetal_test_labels 2.numbers` beside it, in
+    Adarsh's Downloads at 12:58 New York time on Dec 12, copied unchanged to
+    `results/labels/test_base_gptoss20b_rlow_run1_audit_labels_sheetal.csv` (and the `.numbers`
+    file as `..._labels_sheetal_received.numbers`). It is not in the format the labeling page
+    downloads (no byte order mark, another name), so it was filled or exported in a spreadsheet
+    program. 100 rows, items 1 to 100 once each, `any_leak` is 0 or 1 in every row, `notes` is
+    filled in every row (162 characters on average). Only this format check was run; the file
+    was not compared with any other label file.
+    How she labeled: not stated yet. Her statement is added here when Adarsh passes it on, and
+    the result is described by it (a second person by reading, or labels made or checked with
+    an AI tool).
+    Counted (`scripts/second_labeler.py` -> `results/summaries/test_second_labeler.json`): on
+    `any_leak` only, against the labels of record of section 6
+    (`test_base_gptoss20b_rlow_run1_audit_labels.csv`): items with the same label, percent,
+    Cohen's kappa and the 2x2 table, for all 100 items and within the 50 flagged and the 50
+    unflagged; the items that differ; and the detector's precision and miss rate by her labels
+    alone, with Wilson 95% intervals, next to the same from the labels of record. Descriptive.
+    The labels of record do not change and no disagreement is decided.
+    Reading rule, set now: the project's bar for an agreement check is kappa 0.6 (section 20).
+    At or above it the report says the two labelings agree; below it the report says they do
+    not agree well and gives both precisions. The labels of record were made by an LLM agent
+    and reviewed by Adarsh, so this is agreement between that reviewed pass and a second
+    person, and it is called "agreement between two people" only if her statement says she
+    labeled by reading without an AI tool.
+    The script was tried on made-up data in another folder (100 invented items, 8 planted
+    differences found as 8). It has not been run on the project's files.
 - Descriptive checks from saved files, no labels (`scripts/robustness_checks.py`,
   `scripts/extra_checks.py`): counts that leave out signature-like items and items the real
   reply also contains; direction per user; intervals that resample users; word overlap with

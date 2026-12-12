@@ -462,6 +462,12 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   link for the code (Adarsh, Dec 11), so the repo needs a last cleanup and has to be made
   visible to the graders. Midterm score of 79 includes the curve (Adarsh, Dec 11).
 
+- Dec 12: Sheetal's labels for the 100-item 20b test sheet arrived (`results/labels/
+  test_base_gptoss20b_rlow_run1_audit_labels_sheetal.csv`). Format checked only. What is
+  counted and how it is read is written into CHANGES 9 ("SECOND LABELER, FILE RECEIVED AND
+  COUNTING") with `scripts/second_labeler.py`, tried on made-up data; nothing is compared
+  before Adarsh commits. Open: her statement on how she labeled.
+
 ## Who labeled what
 
 | Labels | Who |
