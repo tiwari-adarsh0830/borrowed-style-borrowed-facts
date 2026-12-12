@@ -318,8 +318,13 @@ downloaded and before any 120b prompt was run.
   - SECOND LABELER, RESULT, 2026-12-12 (`scripts/second_labeler.py`,
     `results/summaries/test_second_labeler.json`; run after the definition above was committed
     as `02ee073`; every number below is read from that file).
-    How she labeled: still not stated on Dec 12 (asked twice). Until her statement is here the
-    result is described as two labelings of one sheet, not as two people.
+    How she labeled: not stated when this block was written. Her statement, passed on by Adarsh
+    on Dec 12 after the result was committed (`767fe61`): she labeled the items herself and had
+    an AI agent review her labels. Whether that review changed any label is not recorded. By the
+    rule above this is therefore not called agreement between two people. It is a labeling by
+    the second author, reviewed by an agent, against a labeling by an agent, reviewed by the
+    first author. Both involved an agent, so the agreement is not that of two independent human
+    readers.
     All 100 items: 96 have the same label (0.96), kappa 0.911. Table, label of record / second
     label: 1/1 32, 1/0 3, 0/1 1, 0/0 64.
     The 50 flagged items: 46 the same (0.92), kappa 0.822 (31, 3, 1, 15). The 50 unflagged

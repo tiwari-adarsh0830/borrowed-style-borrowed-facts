@@ -136,11 +136,11 @@ table(["by the labels of", "leaks labeled", "flagged replies that are leaks", "u
        for n, v in (("the record", sec2["by_labels_of_record"]), ("the second labeling", sec2["by_second_labeler"]))])
 w("Items that differ: " + "; ".join(f'{d["item"]} (record {d["record"]}, second {d["second"]}, {"flagged" if d["detector"] else "unflagged"})' for d in sec2["items_that_differ"]) + ".")
 assert all(sec2[k]["kappa"] >= 0.6 for k in ("all_items", "flagged_items", "unflagged_items")), "section 3: the reading rule of CHANGES 9 gives another sentence"
-# The next four lines and the labeling limit in section 11 say that her statement on how she labeled is missing: reword both when it is in (CHANGES 9).
-w("The second labeling is the file the second author sent for the same 100 items. How she labeled (by reading alone, or with an AI tool")
-w("filling or checking) is not stated yet, so this is reported as two labelings of one sheet and not as two people. Only the 0/1 label is")
-w("compared. The labels of record (an LLM agent, reviewed by an author) are unchanged and no disagreement is decided. Rule set before the")
-w("comparison: kappa at or above 0.6 reads as 'the two labelings agree'. It is, on all items and in both halves.")
+w("The second labeling: the second author labeled the same 100 items herself and had an AI agent review her labels (her statement, passed")
+w("on Dec 12, after the comparison). The labels of record are an LLM agent's, reviewed by the first author. Both labelings involved an agent,")
+w("so this is not agreement between two independent human readers. Only the 0/1 label is compared; the labels of record are unchanged and no")
+w("disagreement is decided. Rule set before the comparison: kappa at or above 0.6 reads as 'the two labelings agree'. It is, on all items")
+w("and in both halves.")
 w("")
 w("### Blind check of the masking fix by reading (CHANGES 9)")
 w("")
@@ -866,7 +866,7 @@ for x in [
     "The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts.",
     "On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.",
     "The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.",
-    "All labels of record come from one author, working alone or with an LLM agent. Eight labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types); four were made by that author with an agent's help or check (dev detector audit, second-dataset audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). " + _d1_who + f"One sheet has a second labeling, the 20b test audit ({sec2['all_items']['same']} of {sec2['all_items']['items']} labels the same, kappa {sec2['all_items']['kappa']}; section 3); how that labeling was made is not stated yet, so it is not counted as a second person's reading. No other label set has labels from a second person.",
+    "All labels of record come from one author, working alone or with an LLM agent. Eight labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types); four were made by that author with an agent's help or check (dev detector audit, second-dataset audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). " + _d1_who + f"One sheet has a second labeling, the 20b test audit ({sec2['all_items']['same']} of {sec2['all_items']['items']} labels the same, kappa {sec2['all_items']['kappa']}; section 3); it was made by the second author and reviewed by an LLM agent, so together with the agent-made labels of record it is not agreement between two independent human readers. No other label set has labels from a second person.",
     "Carried over is not the same as wrong: a leak rate does not say whether a carried-over detail is out of place in the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. " + _d1_limit,
     "The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.",
     "The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).",

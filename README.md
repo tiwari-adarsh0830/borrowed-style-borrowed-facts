@@ -85,12 +85,13 @@ as out of place).
 
 Second labeling of the 20b test audit sheet (CHANGES 9, results sheet section 3): the second
 author's labels and the labels of record are the same on 96 of the 100 replies (kappa 0.911);
-the detector's precision is 0.64 by her labels and 0.68 by the labels of record. How she labeled
-(by reading alone, or with an AI tool) is not stated yet, so this is reported as two labelings of
-one sheet, not as two people.
+the detector's precision is 0.64 by her labels and 0.68 by the labels of record. She labeled the
+replies herself and had an AI agent review her labels; the labels of record are an agent's,
+reviewed by the first author. Both labelings involved an agent, so this is reported as two
+labelings of one sheet, not as two independent human readers.
 
-Open: the second author's statement on how she labeled; the final report text (a draft is in
-`report/paper/`) and the code link. The rubric check of Dec 5 is the
+Open: the final report text (a draft is in `report/paper/`), the cleanup of the repo and the
+code link. The rubric check of Dec 5 is the
 last section of `report/project_audit.md`; the one number it found missing (which kinds of item
 each fix removes) is computed (CHANGES 26, results sheet section 4). The second audit of every number is closed (CHANGES 23 and 24). See
 `report/plan.md`.
@@ -247,8 +248,8 @@ run to run, so the target is the unit and tests use counts over three runs.
   types) and four were made by that author with an agent's help or check (dev detector audit, second-dataset
   audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). In the
   fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. The 20b
-  test audit sheet also has labels from the second author (Dec 12); how she labeled is not
-  stated yet.
+  test audit sheet also has labels from the second author (Dec 12), made by her and reviewed
+  by an AI agent.
 
 ## Use of AI tools
 

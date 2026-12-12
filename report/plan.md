@@ -12,7 +12,7 @@ Legend: A = Adarsh, S = Sheetal, C = Claude. "Label" always means a person reads
 |---|---|---|---|---|---|
 | 1 | Leakage vs no-retrieval, all conditions, k sweep | Proposal | Done | Nothing | |
 | 2 | Detector precision and recall from hand labels | Proposal | Done on dev (20b) and on test for both models. The two test sheets were labeled by an LLM agent and reviewed by A | Nothing, beyond item 3 | |
-| 3 | A second human labeler | Audit | S's labels for the 100 items are in and compared (Dec 12; CHANGES 9, results sheet section 3): same label as the labels of record on 96 of 100, kappa 0.911; detector precision 0.64 by her labels against 0.68. By the rule set first, the two labelings agree | S's one-line statement on how she labeled (by reading alone, or with an AI tool). Until it is in, the result is reported as two labelings of one sheet, not as two people | S |
+| 3 | A second human labeler | Audit | S's labels for the 100 items are in and compared (Dec 12; CHANGES 9, results sheet section 3): same label as the labels of record on 96 of 100, kappa 0.911; detector precision 0.64 by her labels against 0.68. By the rule set first, the two labelings agree | Nothing. Her statement (Dec 12): she labeled herself and had an AI agent review her labels, so by the rule of CHANGES 9 this is reported as two labelings that both involved an agent, not as two people | S |
 | 4 | Fix: masking | Greg, Plan v2 | Done, with the reading check (CHANGES 9; agent-labeled, reviewed by A) | Nothing | |
 | 5 | Fix: instruction | Plan v2 | Done | Nothing | |
 | 6 | Fix: style card (F2b) | Plan v2 core | Done: 3 runs x 2 models, test 6, card pass-through check (CHANGES 10; its table was rebuilt by script on Dec 5, CHANGES 24) | Nothing | |
@@ -72,8 +72,8 @@ Can happen at any point: S labels the second-labeler sheet (item 3).
   check, 120b audit, leak types), and four were made by A with an agent's help or check (the dev detector audit and the three that follow)
   (second-dataset audit, the 45 decisions of D1, the adapter reading sample); in D1, 44 of the
   45 decisions took C's label. The report has to say so, and that validation is weaker than a blind human pass.
-  Item 3 now gives a second labeling of one sheet (20b test audit: 96 of 100 the same, kappa 0.911). It counts as a second
-  person's reading only once S has stated how she labeled, and the labels of record on that sheet are an agent's labels reviewed by A.
+  Item 3 now gives a second labeling of one sheet (20b test audit: 96 of 100 the same, kappa 0.911). S labeled herself and had an agent review her labels,
+  and the labels of record on that sheet are an agent's labels reviewed by A, so this is not agreement between two independent human readers.
 - The second dataset has been run (item 13). It shows a borrowed recipient name, not carry-over
   of facts; the report has to say that it does not replicate the Enron result.
 - The design check (item 23) can change how results are worded: if the real replies are flagged

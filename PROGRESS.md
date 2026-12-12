@@ -82,8 +82,8 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 - The report: a first draft is in `report/paper/` (Dec 11). The authors write the final text.
 - Second labeling (Dec 12): Sheetal's labels for the 100 replies of the 20b test audit sheet
   are in and compared with the labels of record: the same label on 96 of 100, kappa 0.911
-  (CHANGES 9, results sheet section 3). How she labeled is not stated yet, so it is reported
-  as two labelings of one sheet, not as two people.
+  (CHANGES 9, results sheet section 3). She labeled herself and had an AI agent review her
+  labels, so it is reported as two labelings that both involved an agent, not as two people.
 
 ## Next step
 
@@ -124,8 +124,8 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    versions reported), committed (`a377802`) and then applied: the rule selected the 11 rows it
    had to (`results/labels/small_l0_types_sheet_corrected.csv`; CHANGES 21 "CORRECTION, RESULT").
    His statement on who typed: he did, and checked with an agent. Item 20 is closed.
-7. The report, written by the authors. Examples are picked then. Still open next to it:
-   Sheetal's statement on how she labeled (her labels are in, Dec 12). Tool and metric references are checked (`report/references_check.md`); a
+7. The report, written by the authors. Examples are picked then. The second labeling is
+   done (Dec 12). Tool and metric references are checked (`report/references_check.md`); a
    short list there is still from memory.
 
 Done on Dec 12: Sheetal's labels for `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`
@@ -497,6 +497,14 @@ are in (timeline, Dec 12).
   Dec 11"; a snapshot of all tracked files at `767fe61` replaces the one of `873fdc4`, and it
   now holds the first labels and the key of the 20b test audit sheet.
 
+- Dec 12, Sheetal's statement (passed on by Adarsh): she labeled the 100 items herself and had
+  an AI agent review her labels. By the rule of CHANGES 9 the result is therefore not called
+  agreement between two people. Both labelings involved an agent (hers: a person, reviewed by an
+  agent; the record: an agent, reviewed by Adarsh), and every document now says so. No number
+  changes. The report draft was also corrected in "Detector quality": it said the audit replies
+  were labeled by reading, and now says who labeled each sheet. The sections on contributions
+  and AI use stay placeholders.
+
 ## Who labeled what
 
 | Labels | Who |
@@ -511,7 +519,7 @@ are in (timeline, Dec 12).
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
 | Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | First pass: Adarsh, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by Claude was committed before it. The passes differ in 45 rows; those were decided by Adarsh with both passes in view and checked with an LLM agent (his statement, Dec 5). 44 of the 45 decisions took Claude's label, so the labels of record equal Claude's pass in 99 of 100 rows |
 | What the own adapter carries over, 30 replies (CHANGES 21) | Typed by Adarsh and checked with an LLM agent (his statement, Dec 5; downloaded 17:07). A second pass by Claude was committed before the download. 11 rows typed against the guide were set to X by a rule defined first (Adarsh's decision); the typed sheet is kept. No row decided between the passes; same set of types in 18 of 30 rows after the correction, 7 as typed |
-| Second labeling of the test detector audit, gpt-oss-20b, 100 replies (CHANGES 9) | Sheetal's file, received Dec 12. How she labeled is not stated yet (asked twice). Known about the file: a note in every row, exported from a spreadsheet program and not downloaded from the labeling page. Compared on the 0/1 label only; the labels of record are unchanged |
+| Second labeling of the test detector audit, gpt-oss-20b, 100 replies (CHANGES 9) | Sheetal, by herself, with her labels reviewed by an AI agent (her statement, passed on by Adarsh on Dec 12). File received Dec 12. Known about the file: a note in every row, exported from a spreadsheet program and not downloaded from the labeling page. Compared on the 0/1 label only; the labels of record are unchanged |
 
 ## Versions to cite
 
