@@ -514,6 +514,20 @@ are in (timeline, Dec 12).
   frozen `prereg/hypotheses.md`, the label sheets, the instructions given to the second
   labeler, file names, and the report draft, which already used roles.
 
+- Dec 12, figures in the report draft. The draft had one figure and five tables. It now has three
+  figures, all drawn by `scripts/make_report_figure.py` at the width of a column, with nothing
+  computed in the script: the leak rate by number of emails (redrawn so the text is not scaled
+  down), leakage against the judge's style preference for each variant
+  (`test_fixes_table.json`), and the seven planned comparisons with one dot per user and the
+  interval of the mean (`test_user_level.json`). The second replaces the table of fixes and the
+  third the appendix table of user-level tests; the numbers the text needs from those tables are
+  now in the text, and the full tables stay in the results sheet (sections 1b and 8h). The
+  appendix table of the detector audit became one sentence with the three recall estimates.
+  Three sentences were reworded (a hypothesis was called "our third" without a list of
+  hypotheses in the paper). Still 8 pages. `audit_doc_numbers.py` on the draft: every number is
+  found in the result files. The values in the figures are read from the result files by the
+  script and were checked by eye against the tables they replace.
+
 ## Who labeled what
 
 | Labels | Who |

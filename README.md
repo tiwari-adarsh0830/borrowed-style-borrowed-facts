@@ -19,7 +19,7 @@ Last updated: Dec 4, 2026.
 | `MISTAKES.md` | Every mistake made so far (59) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 24 commitments (proposal, instructor feedback, handout, audit, design check, rubric check) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
-| `report/paper/` | First draft of the report (Dec 11): `main.tex` in ACL style, `refs.bib`, the figure, `main.pdf`. The figure is drawn by `scripts/make_report_figure.py`. |
+| `report/paper/` | First draft of the report (Dec 11): `main.tex` in ACL style, `refs.bib`, three figures, `main.pdf`. The figures are drawn by `scripts/make_report_figure.py` from the result files (Dec 12). |
 | `report/references_check.md` | Every reference looked up, with corrections for the bibliography. |
 | `report/second_dataset_note.md` | What Panza's email data contains and what a repeat on it would look like. |
 | `report/examples_shortlist.md` | Candidate example replies for each kind of error, with excerpts, to pick from for the report. |
