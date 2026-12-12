@@ -523,3 +523,20 @@ a wrong claim is caught, so it is not repeated. Newest at the bottom.
     record as it is. Found when each sentence of the draft was read against its source.
     Corrected in the project audit and in the draft. Rule: a summary sentence about a table is
     checked against every row of that table, including the rows that did not pass.
+
+60. **A result block that said nothing else was labeled twice, and a rename that hit a second
+    variable** (2026-12-12, CHANGES 9; both caught before the commit). (a) The first version of
+    the SECOND LABELER RESULT block said the other labeling passes have no second labeling.
+    Three of them have a second pass by Claude (leak types, fit-the-thread labels, adapter
+    reading sample), and the dev audit sheet was labeled twice by the same author. The same
+    sentence pointed to section 2 for that relabeling, which section 2 does not describe.
+    Reworded to what the files show: of the three detector audit sheets, the dev sheet was
+    labeled twice by the same author and the 120b sheet once. (b) In
+    `scripts/make_results_sheet.py` the new variable was first named `sl`, a name the section
+    8h code already uses. The script stopped with a KeyError before it wrote anything. The
+    rename that followed was a pattern replace and also renamed two lines of section 8h. Found
+    by comparing the script with its committed version line by line; the rebuilt sheet differs
+    from the committed one in section 3 and in one line of section 11 only. Rule: MISTAKES 51
+    holds for "nothing else has X" as much as for "X is missing". After any edit of the sheet
+    script, the script and the rebuilt sheet are both compared with the committed versions
+    before the next step.

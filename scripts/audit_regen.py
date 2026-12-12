@@ -59,6 +59,7 @@ CMDS = [  # (script and arguments, summary files it writes)
     ("approp_counts.py", ["test_approp.json"]),
     ("small_types_counts.py", ["small_l0_types.json"]),
     ("fix_breakdown.py", ["test_fix_breakdown.json"]),
+    ("second_labeler.py", ["test_second_labeler.json"]),
     (f"stats_multirun.py --base {runs('base')} --mask {runs('mask')} --instruct {runs('instruct')} --out {S}/test_multirun_stats.json", ["test_multirun_stats.json"]),
     (f"audit_detector.py --gen {G}/dev_base_gptoss20b_rlow.jsonl", ["dev_base_gptoss20b_rlow_audit.json"]),
     (f"audit_detector.py --gen {G}/test_base_gptoss20b_rlow_run1.jsonl", ["test_base_gptoss20b_rlow_run1_audit.json"]),

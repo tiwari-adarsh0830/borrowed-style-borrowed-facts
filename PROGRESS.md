@@ -8,7 +8,7 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
 (job numbers, error messages, intermediate checks) are in git history:
 `git show 0d7825b:PROGRESS.md`.
 
-## Current state (Dec 5, 2026)
+## Current state (Dec 5, 2026; report and second-labeling lines updated Dec 12)
 
 - One reported figure changed in the second audit (CHANGES 24, part b). The table "where the
   flags in style-card replies come from" had been made on Dec 2 without a saved script. Rebuilt
@@ -79,8 +79,11 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
     pass: out of place 34 of 100 (18 and 16 of 50). The two passes share that about a third of
     flagged replies hold an out-of-place detail and fewer than half for either model; they do
     not share the contrast between the models, which is not reported as a finding.
-- Not started: the report.
-- No second human labeler yet.
+- The report: a first draft is in `report/paper/` (Dec 11). The authors write the final text.
+- Second labeling (Dec 12): Sheetal's labels for the 100 replies of the 20b test audit sheet
+  are in and compared with the labels of record: the same label on 96 of 100, kappa 0.911
+  (CHANGES 9, results sheet section 3). How she labeled is not stated yet, so it is reported
+  as two labelings of one sheet, not as two people.
 
 ## Next step
 
@@ -121,11 +124,12 @@ This file was rewritten on Dec 3 to be readable. The day-by-day working notes it
    versions reported), committed (`a377802`) and then applied: the rule selected the 11 rows it
    had to (`results/labels/small_l0_types_sheet_corrected.csv`; CHANGES 21 "CORRECTION, RESULT").
    His statement on who typed: he did, and checked with an agent. Item 20 is closed.
-7. The report, written by the authors. Examples are picked then. Still open next to it: a second
-   human labeler. Tool and metric references are checked (`report/references_check.md`); a
+7. The report, written by the authors. Examples are picked then. Still open next to it:
+   Sheetal's statement on how she labeled (her labels are in, Dec 12). Tool and metric references are checked (`report/references_check.md`); a
    short list there is still from memory.
 
-At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`.
+Done on Dec 12: Sheetal's labels for `results/labels/test_base_gptoss20b_rlow_run1_audit_sheet.csv`
+are in (timeline, Dec 12).
 
 ## Timeline
 
@@ -468,6 +472,25 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
   COUNTING") with `scripts/second_labeler.py`, tried on made-up data; nothing is compared
   before Adarsh commits. Open: her statement on how she labeled.
 
+- Dec 12, later: the comparison, run after the definition was committed (`02ee073`). Her labels
+  and the labels of record are the same on 96 of the 100 items (kappa 0.911): 46 of the 50
+  flagged items (kappa 0.822) and all 50 unflagged items. The four that differ are items 22,
+  75 and 82 (leak in the labels of record, not in hers) and 83 (the other way). Detector
+  precision is 0.64 by her labels (0.501 to 0.759) and 0.68 by the labels of record (0.542 to
+  0.792); the miss rate is 0.02 by both. By the rule set first (kappa 0.6 or more) the two
+  labelings agree. The labels of record are unchanged and no disagreement was decided. Items 22
+  and 82 are the two own-signature replies that CHANGES 9 had already noted as labeled
+  inconsistently with the 120b audit. Written into CHANGES 9 (RESULT block), results sheet
+  section 3 and limit list, plan item 3, the project audit, the README and the report draft
+  (detector paragraph and limitations). `scripts/audit_regen.py` now also regenerates
+  `test_second_labeler.json`. `scripts/audit_doc_numbers.py` after these edits, with the report
+  draft as an extra file: no hand-written number is missing from the results except the same
+  20 of CHANGES as before and a commit hash in the README that the script reads as a number.
+  The handout table in the project audit had three rows from before the draft existed (paper,
+  code, figure); they now say what is there. Still open: her statement on how she labeled. Until it is in,
+  every document calls this two labelings of one sheet, not two people; the labels of record
+  on that sheet are an agent's labels reviewed by Adarsh.
+
 ## Who labeled what
 
 | Labels | Who |
@@ -482,7 +505,7 @@ At any point: Sheetal labels `results/labels/test_base_gptoss20b_rlow_run1_audit
 | Second-dataset detector audit, 90 outputs | Adarsh with the help of an LLM agent (his statement, Dec 4); 28 rows disputed by Claude's review were decided by Adarsh |
 | Do carried-over items fit the thread, 100 flagged replies (CHANGES 25, D1) | First pass: Adarsh, by reading (his statement, Dec 5; the file came 49 minutes after the sheet was built). A second pass by Claude was committed before it. The passes differ in 45 rows; those were decided by Adarsh with both passes in view and checked with an LLM agent (his statement, Dec 5). 44 of the 45 decisions took Claude's label, so the labels of record equal Claude's pass in 99 of 100 rows |
 | What the own adapter carries over, 30 replies (CHANGES 21) | Typed by Adarsh and checked with an LLM agent (his statement, Dec 5; downloaded 17:07). A second pass by Claude was committed before the download. 11 rows typed against the guide were set to X by a rule defined first (Adarsh's decision); the typed sheet is kept. No row decided between the passes; same set of types in 18 of 30 rows after the correction, 7 as typed |
-| Second labeler | Not done |
+| Second labeling of the test detector audit, gpt-oss-20b, 100 replies (CHANGES 9) | Sheetal's file, received Dec 12. How she labeled is not stated yet (asked twice). Known about the file: a note in every row, exported from a spreadsheet program and not downloaded from the labeling page. Compared on the 0/1 label only; the labels of record are unchanged |
 
 ## Versions to cite
 

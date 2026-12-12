@@ -106,7 +106,26 @@ Descriptive: no threshold was set for them. With the user as the unit of tests 1
 | labels set by adjudication | 3 | 1 | 2 |
 
 False alarms on test are mostly the user's own sign-off as a nickname or initials (Jim, Sue, SS) and the word FYI.
-One labeler throughout; the same author labeled the dev sheet twice (94 of 100 agree, kappa 0.88). No second person.
+The same author labeled the dev sheet twice (94 of 100 agree, kappa 0.88).
+
+### Second labeling of the 20b test sheet (CHANGES 9)
+
+| items | n | same label | share | kappa | leak in both | leak in the record only | leak in the second only | leak in neither |
+|---|---|---|---|---|---|---|---|---|
+| all items | 100 | 96 | 0.96 | 0.911 | 32 | 3 | 1 | 64 |
+| flagged items | 50 | 46 | 0.92 | 0.822 | 31 | 3 | 1 | 15 |
+| unflagged items | 50 | 50 | 1.0 | 1.0 | 1 | 0 | 0 | 49 |
+
+| by the labels of | leaks labeled | flagged replies that are leaks | unflagged replies that are leaks |
+|---|---|---|---|
+| the record | 35 | 0.68 (0.542 to 0.792) | 0.02 (0.004 to 0.105) |
+| the second labeling | 33 | 0.64 (0.501 to 0.759) | 0.02 (0.004 to 0.105) |
+
+Items that differ: 22 (record 1, second 0, flagged); 75 (record 1, second 0, flagged); 82 (record 1, second 0, flagged); 83 (record 0, second 1, flagged).
+The second labeling is the file the second author sent for the same 100 items. How she labeled (by reading alone, or with an AI tool
+filling or checking) is not stated yet, so this is reported as two labelings of one sheet and not as two people. Only the 0/1 label is
+compared. The labels of record (an LLM agent, reviewed by an author) are unchanged and no disagreement is decided. Rule set before the
+comparison: kappa at or above 0.6 reads as 'the two labelings agree'. It is, on all items and in both halves.
 
 ### Blind check of the masking fix by reading (CHANGES 9)
 
@@ -984,7 +1003,7 @@ Median length of the real replies: 25.5 words. Every run wrote 9,000 rows with n
 - The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts.
 - On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.
 - The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.
-- All human judgments come from one author. Eight labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types); four were made by that author with an agent's help or check (dev detector audit, second-dataset audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). In the fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. No second labeler.
+- All labels of record come from one author, working alone or with an LLM agent. Eight labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types); four were made by that author with an agent's help or check (dev detector audit, second-dataset audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). In the fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. One sheet has a second labeling, the 20b test audit (96 of 100 labels the same, kappa 0.911; section 3); how that labeling was made is not stated yet, so it is not counted as a second person's reading. No other label set has labels from a second person.
 - Carried over is not the same as wrong: a leak rate does not say whether a carried-over detail is out of place in the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. In a reading of 100 flagged replies (section 8h, D1) 31 hold a detail that is out of place in the thread, 43 only the writer's own standing details, 8 only details that fit the thread, 6 could not be told and 12 carried nothing over; two passes over these replies gave the same label in 55 of 100, so these counts are a judgment and not a measurement two readers share.
 - The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.
 - The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).

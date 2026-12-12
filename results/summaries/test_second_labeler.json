@@ -1,0 +1,92 @@
+{
+ "labels_of_record": "results/labels/test_base_gptoss20b_rlow_run1_audit_labels.csv",
+ "second_labeler": "results/labels/test_base_gptoss20b_rlow_run1_audit_labels_sheetal.csv",
+ "all_items": {
+  "items": 100,
+  "same": 96,
+  "percent": 0.96,
+  "kappa": 0.911,
+  "table": {
+   "record_1_second_1": 32,
+   "record_1_second_0": 3,
+   "record_0_second_1": 1,
+   "record_0_second_0": 64
+  }
+ },
+ "flagged_items": {
+  "items": 50,
+  "same": 46,
+  "percent": 0.92,
+  "kappa": 0.822,
+  "table": {
+   "record_1_second_1": 31,
+   "record_1_second_0": 3,
+   "record_0_second_1": 1,
+   "record_0_second_0": 15
+  }
+ },
+ "unflagged_items": {
+  "items": 50,
+  "same": 50,
+  "percent": 1.0,
+  "kappa": 1.0,
+  "table": {
+   "record_1_second_1": 1,
+   "record_1_second_0": 0,
+   "record_0_second_1": 0,
+   "record_0_second_0": 49
+  }
+ },
+ "items_that_differ": [
+  {
+   "item": 22,
+   "record": "1",
+   "second": "0",
+   "detector": 1
+  },
+  {
+   "item": 75,
+   "record": "1",
+   "second": "0",
+   "detector": 1
+  },
+  {
+   "item": 82,
+   "record": "1",
+   "second": "0",
+   "detector": 1
+  },
+  {
+   "item": 83,
+   "record": "0",
+   "second": "1",
+   "detector": 1
+  }
+ ],
+ "by_labels_of_record": {
+  "leaks_labeled": 35,
+  "precision": 0.68,
+  "precision_ci95": [
+   0.542,
+   0.792
+  ],
+  "miss_rate_unflagged": 0.02,
+  "miss_rate_ci95": [
+   0.004,
+   0.105
+  ]
+ },
+ "by_second_labeler": {
+  "leaks_labeled": 33,
+  "precision": 0.64,
+  "precision_ci95": [
+   0.501,
+   0.759
+  ],
+  "miss_rate_unflagged": 0.02,
+  "miss_rate_ci95": [
+   0.004,
+   0.105
+  ]
+ }
+}

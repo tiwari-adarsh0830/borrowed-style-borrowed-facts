@@ -315,6 +315,31 @@ downloaded and before any 120b prompt was run.
     labeled by reading without an AI tool.
     The script was tried on made-up data in another folder (100 invented items, 8 planted
     differences found as 8). It has not been run on the project's files.
+  - SECOND LABELER, RESULT, 2026-12-12 (`scripts/second_labeler.py`,
+    `results/summaries/test_second_labeler.json`; run after the definition above was committed
+    as `02ee073`; every number below is read from that file).
+    How she labeled: still not stated on Dec 12 (asked twice). Until her statement is here the
+    result is described as two labelings of one sheet, not as two people.
+    All 100 items: 96 have the same label (0.96), kappa 0.911. Table, label of record / second
+    label: 1/1 32, 1/0 3, 0/1 1, 0/0 64.
+    The 50 flagged items: 46 the same (0.92), kappa 0.822 (31, 3, 1, 15). The 50 unflagged
+    items: 50 the same, kappa 1.0 (1, 0, 0, 49).
+    Items that differ: 22, 75 and 82 (leak in the labels of record, no leak in hers) and 83 (no
+    leak in the labels of record, leak in hers). All four are flagged items.
+    Leaks labeled: 35 in the labels of record, 33 in hers. Detector precision 0.68 (0.542 to
+    0.792) by the labels of record and 0.64 (0.501 to 0.759) by hers; unflagged replies that
+    leak 0.02 (0.004 to 0.105) by both.
+    Reading by the rule set above: kappa is above 0.6 on all 100 items and in both halves, so
+    the report says the two labelings agree. The labels of record are unchanged, no
+    disagreement is decided, and every number of section 6 stays as it is.
+    Noted, nothing computed for it: items 22 and 82 are the two replies named in the 120b audit
+    result above as labeled leak for a whole own signature block; the second labeling has both
+    as no leak.
+    What this does not show: only `any_leak` was compared, not which items were named as
+    leaked. The labels of record are an agent's labels reviewed by Adarsh, so the first of the
+    two labelings is not a person's unaided reading, whatever her statement says. It is one
+    sheet of one model: of the other two detector audit sheets, the dev sheet was labeled twice
+    by the same author (results sheet section 3) and the 120b sheet once.
 - Descriptive checks from saved files, no labels (`scripts/robustness_checks.py`,
   `scripts/extra_checks.py`): counts that leave out signature-like items and items the real
   reply also contains; direction per user; intervals that resample users; word overlap with

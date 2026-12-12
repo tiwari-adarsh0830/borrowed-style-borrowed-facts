@@ -83,7 +83,14 @@ label in 55 of 100 rows; in the other 45 Adarsh chose between the two labels and
 in 44, so these counts are Claude's pass in all but one row, and his first pass has 34 of 100
 as out of place).
 
-Open: a second human labeler; the report and the code upload. The rubric check of Dec 5 is the
+Second labeling of the 20b test audit sheet (CHANGES 9, results sheet section 3): the second
+author's labels and the labels of record are the same on 96 of the 100 replies (kappa 0.911);
+the detector's precision is 0.64 by her labels and 0.68 by the labels of record. How she labeled
+(by reading alone, or with an AI tool) is not stated yet, so this is reported as two labelings of
+one sheet, not as two people.
+
+Open: the second author's statement on how she labeled; the final report text (a draft is in
+`report/paper/`) and the code link. The rubric check of Dec 5 is the
 last section of `report/project_audit.md`; the one number it found missing (which kinds of item
 each fix removes) is computed (CHANGES 26, results sheet section 4). The second audit of every number is closed (CHANGES 23 and 24). See
 `report/plan.md`.
@@ -151,6 +158,7 @@ Tests and breakdowns (all read saved files)
 | `human_reference.py` | 25 (D4) | `test_human_reference.json` (the real replies counted the way the model replies are) |
 | `make_approp_sheet.py`, `approp_counts.py`, `make_approp_decisions.py` | 25 (D1) | `results/labels/test_approp_*` (sheet, labeling page, guide, key for 100 flagged replies: do the carried-over items fit the thread?); then `test_approp.json` (counts of record after the decisions in `test_approp_decisions_filled.csv`); the rows where the two passes differ, for Adarsh to decide |
 | `fix_breakdown.py` | 26 | `test_fix_breakdown.json`: by kind of item, how much each fix removes |
+| `second_labeler.py` | 9 | `test_second_labeler.json` (the second author's labels on the 20b test audit sheet against the labels of record: same label, kappa, 2x2 table, items that differ, detector precision and miss rate by each) |
 | `small_types_counts.py`, `small_types_correct.py`, `make_small_type_tool.py` | 21 | `small_l0_types.json` (what the 30 adapter replies of the reading sample carried over: as typed, after the correction of 11 rows typed against the guide, and by Claude's pass); `results/labels/small_l0_types_sheet_corrected.csv`; the page to type them on, `results/labels/small_l0_types_tool.html` |
 | `audit_regen.py`, `audit_numbers.py`, `audit_doc_numbers.py` | 23 | `audit2_regen.json`, `audit2_tests.json`, `audit2_docs.json` (second audit: summaries produced again, tests recomputed by a second implementation, hand-written numbers looked up) |
 
@@ -238,8 +246,9 @@ run to run, so the target is the unit and tests use counts over three runs.
   by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak
   types) and four were made by that author with an agent's help or check (dev detector audit, second-dataset
   audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). In the
-  fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. There is
-  no second human labeler yet.
+  fit-the-thread labels 44 of the 45 decisions took the label of Claude's second pass. The 20b
+  test audit sheet also has labels from the second author (Dec 12); how she labeled is not
+  stated yet.
 
 ## Use of AI tools
 

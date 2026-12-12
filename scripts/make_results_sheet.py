@@ -12,6 +12,7 @@ S = lambda f: json.load(open(f"results/summaries/{f}.json"))
 fx, sens, h4 = S("test_fixes_stats"), S("test_sensitivity_ownname"), S("test_h4_base_stats")
 aud = {"dev (20b)": S("dev_base_gptoss20b_rlow_audit"), "test (20b)": S("test_base_gptoss20b_rlow_run1_audit"), "test (120b)": S("test_base_gptoss120b_rlow_run1_audit")}
 mk, brk_t, brk_d, ex = S("test_maskcheck"), S("test_base_leak_breakdown"), S("dev_base_leak_breakdown"), S("test_extra_checks")
+sec2 = S("test_second_labeler")   # second labeling of the 20b test audit sheet (CHANGES 9)
 cp, cards = S("test_card_passthrough_rebuilt"), {m: S(f"test_card_{m}_rlow_run1_cards") for m in ("gptoss20b", "gptoss120b")}
 cp_dec2 = S("test_card_passthrough")   # first version of the table, made without a saved script; kept for the record (CHANGES 24)
 jv, js, jl, mv, form = S("style_judge_validation"), S("test_style_judge_stats"), S("test_style_judge_length_check"), S("test_mauve_scores"), S("test_style_stats")
@@ -123,7 +124,23 @@ table(["50 flagged + 50 unflagged replies"] + list(aud), [
     ["labels set by adjudication"] + [len(a["adjudicated_items"]) for a in aud.values()],
 ])
 w("False alarms on test are mostly the user's own sign-off as a nickname or initials (Jim, Sue, SS) and the word FYI.")
-w("One labeler throughout; the same author labeled the dev sheet twice (94 of 100 agree, kappa 0.88). No second person.")
+w("The same author labeled the dev sheet twice (94 of 100 agree, kappa 0.88).")
+w("")
+w("### Second labeling of the 20b test sheet (CHANGES 9)")
+w("")
+table(["items", "n", "same label", "share", "kappa", "leak in both", "leak in the record only", "leak in the second only", "leak in neither"],
+      [[k.replace("_", " "), v["items"], v["same"], v["percent"], v["kappa"], v["table"]["record_1_second_1"], v["table"]["record_1_second_0"], v["table"]["record_0_second_1"], v["table"]["record_0_second_0"]]
+       for k, v in ((k, sec2[k]) for k in ("all_items", "flagged_items", "unflagged_items"))])
+table(["by the labels of", "leaks labeled", "flagged replies that are leaks", "unflagged replies that are leaks"],
+      [[n, v["leaks_labeled"], f'{v["precision"]} ({v["precision_ci95"][0]} to {v["precision_ci95"][1]})', f'{v["miss_rate_unflagged"]} ({v["miss_rate_ci95"][0]} to {v["miss_rate_ci95"][1]})']
+       for n, v in (("the record", sec2["by_labels_of_record"]), ("the second labeling", sec2["by_second_labeler"]))])
+w("Items that differ: " + "; ".join(f'{d["item"]} (record {d["record"]}, second {d["second"]}, {"flagged" if d["detector"] else "unflagged"})' for d in sec2["items_that_differ"]) + ".")
+assert all(sec2[k]["kappa"] >= 0.6 for k in ("all_items", "flagged_items", "unflagged_items")), "section 3: the reading rule of CHANGES 9 gives another sentence"
+# The next four lines and the labeling limit in section 11 say that her statement on how she labeled is missing: reword both when it is in (CHANGES 9).
+w("The second labeling is the file the second author sent for the same 100 items. How she labeled (by reading alone, or with an AI tool")
+w("filling or checking) is not stated yet, so this is reported as two labelings of one sheet and not as two people. Only the 0/1 label is")
+w("compared. The labels of record (an LLM agent, reviewed by an author) are unchanged and no disagreement is decided. Rule set before the")
+w("comparison: kappa at or above 0.6 reads as 'the two labelings agree'. It is, on all items and in both halves.")
 w("")
 w("### Blind check of the masking fix by reading (CHANGES 9)")
 w("")
@@ -849,7 +866,7 @@ for x in [
     "The detector matches names, numbers, dates and similar items. It misses copied phrases and reworded facts.",
     "On the test set about a third of flags are false alarms, almost all from nickname sign-offs. Primary numbers keep the frozen detector; the own-name-dropped numbers were added after seeing the audit and drop four items only.",
     "The masker and the detector share a tagger, so the detector's masking number measures the removal of named items only. The reading check is the evidence on the rest.",
-    "All human judgments come from one author. Eight labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types); four were made by that author with an agent's help or check (dev detector audit, second-dataset audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). " + _d1_who + "No second labeler.",
+    "All labels of record come from one author, working alone or with an LLM agent. Eight labeling passes involved an LLM agent: four were produced by an agent and reviewed by that author (20b test audit, masking check, 120b test audit, leak types); four were made by that author with an agent's help or check (dev detector audit, second-dataset audit, the 45 decisions of the fit-the-thread labels, the adapter reading sample). " + _d1_who + f"One sheet has a second labeling, the 20b test audit ({sec2['all_items']['same']} of {sec2['all_items']['items']} labels the same, kappa {sec2['all_items']['kappa']}; section 3); how that labeling was made is not stated yet, so it is not counted as a second person's reading. No other label set has labels from a second person.",
     "Carried over is not the same as wrong: a leak rate does not say whether a carried-over detail is out of place in the new thread. By the same detector, with five similar emails, the users' real replies are flagged at least as often as gpt-oss-20b's replies in each way of counting (section 8h; with one or three emails the model is higher), so a leak rate is not evidence that a model brings in outside details more often than the person does; the evidence is the difference from the same model without retrieval and the fact that most flagged items are not in the real reply. " + _d1_limit,
     "The tests take the target as the unit, and the 900 targets come from 15 users, so their p values overstate the evidence. With the user as the unit (section 8h) tests 1, 3, 4, 5 and the card test on gpt-oss-120b hold; the card test on gpt-oss-20b does not.",
     "The detector does not see the subject line that the prompt shows. Counted, this touches a handful of replies and changes no verdict (section 8h).",
