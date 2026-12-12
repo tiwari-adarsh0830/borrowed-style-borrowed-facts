@@ -15,8 +15,6 @@ Last updated: Dec 4, 2026.
 
 | File | What it is |
 |---|---|
-| `PROGRESS.md` | Project log: current state, next step, and a dated timeline of what was done. |
-| `MISTAKES.md` | Every mistake made so far (59) and the rule that came out of it. Read before changing anything. |
 | `report/plan.md` | The 24 commitments (proposal, instructor feedback, handout, audit, design check, rubric check) and what closes each. |
 | `report/results_sheet.md` | Every reported number, built by script from `results/summaries/`. |
 | `report/paper/` | First draft of the report (Dec 11): `main.tex` in ACL style, `refs.bib`, three figures, `main.pdf`. The figures are drawn by `scripts/make_report_figure.py` from the result files (Dec 12). |
@@ -100,7 +98,7 @@ each fix removes) is computed (CHANGES 26, results sheet section 4). The second 
 
 ```
 final_project/
-  README.md  PROGRESS.md  MISTAKES.md
+  README.md
   prereg/
     hypotheses.md             frozen hypotheses
     CHANGES.md                everything defined after the freeze
