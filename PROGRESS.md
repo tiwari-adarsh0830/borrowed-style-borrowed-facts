@@ -490,6 +490,12 @@ are in (timeline, Dec 12).
   code, figure); they now say what is there. Still open: her statement on how she labeled. Until it is in,
   every document calls this two labelings of one sheet, not two people; the labels of record
   on that sheet are an agent's labels reviewed by Adarsh.
+  Two slips of this write-back, caught before the commit, are MISTAKES 60. Committed as
+  `767fe61` after `scripts/audit_regen.py` ran on the Mac with no problem and the results
+  sheet regenerating identically. Drive: the report folder has the new `main.tex`, `main.pdf`
+  and zip, with the Dec 11 versions retitled OLD; a "Status Dec 12" note replaces "Status
+  Dec 11"; a snapshot of all tracked files at `767fe61` replaces the one of `873fdc4`, and it
+  now holds the first labels and the key of the 20b test audit sheet.
 
 ## Who labeled what
 
