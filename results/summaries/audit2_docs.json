@@ -6,7 +6,7 @@
    "not_found": 1,
    "not_found_list": [
     {
-     "line": 113,
+     "line": 111,
      "number": "41e1983",
      "text": "leakage.py                leak detector (spaCy NER + regexes), frozen at commit 41e1983"
     }
@@ -36,102 +36,102 @@
    "not_found": 20,
    "not_found_list": [
     {
-     "line": 226,
+     "line": 228,
      "number": "37.9",
      "text": "- Second smoke job (52914), same day: 0.97 was refused at startup because only 37.9 of 39.52"
     },
     {
-     "line": 226,
+     "line": 228,
      "number": "39.52",
      "text": "- Second smoke job (52914), same day: 0.97 was refused at startup because only 37.9 of 39.52"
     },
     {
-     "line": 227,
+     "line": 229,
      "number": "0.959",
      "text": "GiB per card is free (ceiling 0.959). Memory use for 120b is set to 0.955. If the cache is"
     },
     {
-     "line": 227,
+     "line": 229,
      "number": "0.955",
      "text": "GiB per card is free (ceiling 0.959). Memory use for 120b is set to 0.955. If the cache is"
     },
     {
-     "line": 233,
+     "line": 235,
      "number": "0.955",
      "text": "graphs off. The third smoke job (0.955 with CUDA graphs) had started and then run out of"
     },
     {
-     "line": 480,
+     "line": 482,
      "number": "0.9806",
      "text": "package's README example returns labels [1, 0] with probabilities 0.9806 and 0.0071 in our"
     },
     {
-     "line": 618,
+     "line": 620,
      "number": "2202.07646",
      "text": "(Carlini et al., ICLR 2023, arXiv 2202.07646): show the model the beginning of a text and see"
     },
     {
-     "line": 1567,
+     "line": 1569,
      "number": "2.9054",
      "text": "Rule (c), loss per token in the first and the last epoch: arnold-j 2.9054 and 2.3424; beck-s"
     },
     {
-     "line": 1567,
+     "line": 1569,
      "number": "2.3424",
      "text": "Rule (c), loss per token in the first and the last epoch: arnold-j 2.9054 and 2.3424; beck-s"
     },
     {
-     "line": 1568,
+     "line": 1570,
      "number": "2.4904",
      "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
     },
     {
-     "line": 1568,
+     "line": 1570,
      "number": "2.0051",
      "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
     },
     {
-     "line": 1568,
+     "line": 1570,
      "number": "2.7875",
      "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
     },
     {
-     "line": 1568,
+     "line": 1570,
      "number": "2.3216",
      "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
     },
     {
-     "line": 1568,
+     "line": 1570,
      "number": "2.7554",
      "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
     },
     {
-     "line": 1568,
+     "line": 1570,
      "number": "2.3186",
      "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
     },
     {
-     "line": 1568,
+     "line": 1570,
      "number": "2.6093",
      "text": "2.4904 and 2.0051; dasovich-j 2.7875 and 2.3216; kean-s 2.7554 and 2.3186; mann-k 2.6093 and"
     },
     {
-     "line": 1569,
+     "line": 1571,
      "number": "2.1303",
      "text": "2.1303. Lower at the end for all five. PASSES."
     },
     {
-     "line": 2022,
+     "line": 2024,
      "number": "510.5",
      "text": "targets): Q0 no output empty or cut, 1 looping; eligible tokens per prompt, median, 510.5 and"
     },
     {
-     "line": 2023,
+     "line": 2025,
      "number": "631.5",
      "text": "631.5 under `ent`, 918 and 1107.5 under `all`."
     },
     {
-     "line": 2023,
+     "line": 2025,
      "number": "1107.5",
      "text": "631.5 under `ent`, 918 and 1107.5 under `all`."
     }
@@ -150,8 +150,8 @@
    "not_found_list": []
   },
   "report/paper/main.tex": {
-   "numbers": 187,
-   "found": 187,
+   "numbers": 188,
+   "found": 188,
    "not_found": 0,
    "not_found_list": []
   }
